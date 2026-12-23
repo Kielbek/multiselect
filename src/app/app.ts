@@ -66,7 +66,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
                 @if (plan.isDemo()) {
                   <button
                     type="button"
-                    class="min-h-11 px-2 text-sm leading-tight max-sm:w-min text-white/80 underline hover:text-white"
+                    class="min-h-11 px-2 text-sm leading-tight max-sm:w-min text-white/80 underline hover:text-white max-sm:px-1"
                     (click)="plan.endDemo()"
                   >
                     Zakończ demo
