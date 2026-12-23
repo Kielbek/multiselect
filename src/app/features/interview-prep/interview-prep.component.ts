@@ -3,6 +3,7 @@ import { CATEGORY_LABELS } from '../../core/models/question.model';
 import { HistoryService } from '../../core/services/history.service';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { StorageService } from '../../core/services/storage.service';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { answerLabel } from '../../shared/ui/format';
 
 const GROUPS = [
@@ -97,6 +98,7 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
 
 @Component({
   selector: 'app-interview-prep',
+  imports: [EmptyStateComponent],
   template: `
     <div class="page max-w-3xl space-y-10">
       <header>
@@ -127,7 +129,18 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
               }
             </li>
           } @empty {
-            <li class="text-muted py-3">Ostatnie podejścia nie zawierają sprzecznych par.</li>
+            <li>
+              <app-empty art="chairs">
+                <p class="font-semibold">Nie ma sprzecznych par</p>
+                <p class="text-muted mt-1">
+                  {{
+                    tested()
+                      ? 'W ostatnich podejściach odpowiedzi do siebie pasują.'
+                      : 'Zrób test diagnostyczny, a tematy do przemyślenia pojawią się tutaj.'
+                  }}
+                </p>
+              </app-empty>
+            </li>
           }
         </ul>
       </section>
@@ -200,6 +213,10 @@ export class InterviewPrepComponent {
         return [{ id: p.pairId, category: CATEGORY_LABELS[p.category], lines }];
       });
   });
+
+  protected readonly tested = computed(() =>
+    this.history.attempts().some((a) => a.report.pairs.length > 0),
+  );
 
   protected toggle(id: string): void {
     this.done.update((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));

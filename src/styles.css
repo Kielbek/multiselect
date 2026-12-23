@@ -24,6 +24,16 @@
   --c-warn-soft: #f5efe3;
   --c-bad: #a81e17;
   --c-bad-soft: #f7eae9;
+  --sk-light: #ffffffb3;
+  --il-ground: #e4e9f1;
+  --il-shadow: #c5cedd;
+  --il-paper: #ffffff;
+  --il-paper-2: #cdd6e4;
+  --il-line: #9eabc0;
+  --il-navy: #0b1f3f;
+  --il-navy-2: #2c4f8a;
+  --il-blue: #0b46b8;
+  --il-blue-2: #5c8bea;
 }
 /* Tylko ekran: wydruk zawsze używa jasnych kolorów. */
 @media screen {
@@ -48,6 +58,16 @@
     --c-warn-soft: #2e281c;
     --c-bad: #f39b94;
     --c-bad-soft: #331f1e;
+    --sk-light: #ffffff14;
+    --il-ground: #262a31;
+    --il-shadow: #0b0c0d;
+    --il-paper: #e3e8f0;
+    --il-paper-2: #aab5c8;
+    --il-line: #8391aa;
+    --il-navy: #3f5f98;
+    --il-navy-2: #7093cf;
+    --il-blue: #4d84e6;
+    --il-blue-2: #a3c3ff;
   }
   /* Granatowy blok podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
   .block-navy {
@@ -71,6 +91,15 @@
     --c-warn-soft: #2e281c;
     --c-bad: #f39b94;
     --c-bad-soft: #331f1e;
+    --il-ground: #1c3866;
+    --il-shadow: #071429;
+    --il-paper: #e3e8f0;
+    --il-paper-2: #aab5c8;
+    --il-line: #8391aa;
+    --il-navy: #3f5f98;
+    --il-navy-2: #7093cf;
+    --il-blue: #4d84e6;
+    --il-blue-2: #a3c3ff;
   }
 }
 
@@ -151,12 +180,121 @@
   .page {
     @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6;
   }
+  /* Wynik: na telefonie liczba po prawej, na większym ekranie pod etykietą. */
+  .stat {
+    @apply max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-4 max-sm:py-3;
+  }
+  .stat > :nth-child(2) {
+    @apply max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1 max-sm:mt-0;
+  }
+  .nav-tab {
+    @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium;
+  }
+  .nav-tab svg,
+  .nav-icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nav-on::before {
+    @apply bg-accent absolute inset-x-3 -top-px h-0.5;
+    content: '';
+  }
+  /* Menu wysuwane od dołu ekranu. */
+  .sheet {
+    @apply mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-lg overflow-y-auto;
+  }
+  .sheet::backdrop {
+    background: rgb(5 12 26 / 0.55);
+  }
+  .sheet[open] {
+    animation: sheet-in 0.2s ease-out;
+  }
+  /* Pasek szkieletu: jasny pas przesuwa się po szarym tle. */
+  .sk {
+    @apply bg-sunken relative overflow-hidden;
+  }
+  .sk::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(90deg, transparent, var(--sk-light), transparent);
+    animation: sk-move 1.4s ease-in-out infinite;
+  }
+  /* Szybkie wczytanie nie powinno mrugać szkieletem. */
+  .skeleton {
+    animation: sk-show 0.15s 0.12s both;
+  }
+  .loading-bar {
+    @apply bg-accent fixed inset-x-0 top-0 z-50 h-0.5 origin-left;
+    animation: bar-grow 4s 0.2s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+  }
+  /* Na telefonie wiersz tabeli staje się opisanym blokiem. */
+  @media (width < 40rem) {
+    .stack thead {
+      @apply sr-only;
+    }
+    .stack,
+    .stack tbody,
+    .stack tr {
+      @apply block;
+    }
+    .stack tr {
+      @apply py-3;
+    }
+    .stack :is(td, th) {
+      @apply flex justify-between gap-6 px-0! py-1 text-right font-normal;
+    }
+    .stack :is(td, th)::before {
+      @apply text-muted text-left;
+      content: attr(data-l);
+    }
+    .stack :is(td, th):first-child {
+      @apply block text-left font-medium;
+    }
+    .stack :is(td, th):first-child::before {
+      content: none;
+    }
+  }
   .tag {
     @apply inline-flex items-center gap-1 border border-current px-1.5 text-xs leading-5 font-medium whitespace-nowrap;
   }
 }
 
+@keyframes sk-move {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sk-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sk::after,
+  .sheet[open] {
+    animation: none;
+  }
   * {
     transition-duration: 0.01ms !important;
   }

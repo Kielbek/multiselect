@@ -10,6 +10,7 @@ import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { PAIR_STATUS, answerLabel, clock, plural } from '../../shared/ui/format';
 import { FigureCellComponent, FigureComponent } from '../../shared/ui/figure.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
 
 type PairFilter = 'all' | 'contradiction' | 'tension' | 'consistent';
@@ -17,7 +18,14 @@ type TaskFilter = 'wrong' | 'all';
 
 @Component({
   selector: 'app-report',
-  imports: [DatePipe, RouterLink, ProBadgeComponent, FigureComponent, FigureCellComponent],
+  imports: [
+    DatePipe,
+    RouterLink,
+    ProBadgeComponent,
+    FigureComponent,
+    FigureCellComponent,
+    EmptyStateComponent,
+  ],
   template: `
     <div class="page max-w-4xl space-y-10">
       @if (attempt(); as a) {
@@ -45,15 +53,15 @@ type TaskFilter = 'wrong' | 'all';
           </div>
         </header>
 
-        <dl class="panel grid gap-6 sm:grid-cols-3">
-          <div>
+        <dl class="panel max-sm:divide-line grid max-sm:divide-y sm:grid-cols-3 sm:gap-6">
+          <div class="stat">
             <dt class="text-muted text-sm">Zgodność par kontrolnych</dt>
             <dd class="mt-1 text-3xl font-semibold">
               {{ a.report.index === null ? '—' : a.report.index + '%' }}
             </dd>
             <dd class="text-muted text-sm">{{ pairSummary() }}</dd>
           </div>
-          <div>
+          <div class="stat">
             <dt class="text-muted text-sm">Zadania z kluczem</dt>
             <dd class="mt-1 text-3xl font-semibold">
               {{ a.gradable ? a.correct + ' / ' + a.gradable : '—' }}
@@ -68,7 +76,7 @@ type TaskFilter = 'wrong' | 'all';
               }}
             </dd>
           </div>
-          <div>
+          <div class="stat">
             <dt class="text-muted text-sm">Zdania zbyt idealne</dt>
             <dd class="mt-1 text-3xl font-semibold">
               {{
@@ -295,13 +303,13 @@ type TaskFilter = 'wrong' | 'all';
           <a routerLink="/pulpit" class="btn">Wróć na pulpit</a>
         </div>
       } @else {
-        <div class="panel">
+        <app-empty art="folder">
           <h1 class="text-xl">Nie ma takiego raportu</h1>
           <p class="text-muted mt-2">
             Aplikacja przechowuje 20 ostatnich podejść w tej przeglądarce.
           </p>
           <a routerLink="/pulpit" class="btn btn-primary mt-4">Wróć na pulpit</a>
-        </div>
+        </app-empty>
       }
     </div>
   `,

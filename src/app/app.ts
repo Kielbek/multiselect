@@ -8,34 +8,65 @@ import { QuestionBankService } from './core/services/question-bank.service';
 import { StorageService } from './core/services/storage.service';
 import { ThemeService } from './core/services/theme.service';
 import { PaywallModalComponent } from './shared/components/paywall-modal/paywall-modal.component';
+import { MobileNavComponent } from './shared/components/mobile-nav.component';
+import { EmptyStateComponent } from './shared/ui/empty-state.component';
+import { SkeletonComponent, SkeletonKind } from './shared/ui/skeleton.component';
 import { ProBadgeComponent } from './shared/ui/pro-badge.component';
+
+/** Widoki bez gotowego HTML-u. Strony z treścią są już w pliku, więc szkieletu nie potrzebują. */
+const SKELETONS: Record<string, SkeletonKind> = {
+  pulpit: 'dashboard',
+  sesja: 'question',
+  trening: 'form',
+  powtorki: 'list',
+  rozmowa: 'form',
+  baza: 'list',
+  raport: 'report',
+};
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, PaywallModalComponent, ProBadgeComponent],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    PaywallModalComponent,
+    ProBadgeComponent,
+    MobileNavComponent,
+    SkeletonComponent,
+    EmptyStateComponent,
+  ],
   template: `
-    <div class="flex min-h-dvh flex-col">
+    @if (navigating()) {
+      <div class="loading-bar no-print" aria-hidden="true"></div>
+    }
+    <div
+      class="flex min-h-dvh flex-col"
+      [class]="focused() ? '' : 'max-lg:pb-[calc(3.5rem+env(safe-area-inset-bottom))]'"
+    >
       @if (!focused()) {
         <header class="no-print bg-navy text-white">
           <div
-            class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 lg:gap-x-6 pt-3 sm:px-6 lg:py-2"
+            class="mx-auto flex max-w-6xl items-center gap-x-3 px-4 py-1.5 sm:px-6 lg:gap-x-6 lg:py-2"
           >
             <a
               routerLink="/"
-              class="mr-auto flex min-h-11 items-center gap-2 font-semibold lg:mr-0"
+              class="mr-auto flex min-h-11 whitespace-nowrap items-center gap-2 font-semibold lg:mr-0"
             >
-              <img src="/favicon.svg" alt="" class="size-7" />
+              <img src="/favicon.svg" alt="" class="size-7 max-[22.4rem]:hidden" />
               MultiSelect Trainer PRO
             </a>
             <div class="flex items-center gap-2 lg:order-last">
               @if (plan.isPro()) {
-                <span class="tag text-white max-sm:sr-only">{{
-                  plan.isDemo() ? 'PRO · demo' : 'PRO'
-                }}</span>
+                <span
+                  class="tag text-white"
+                  [class]="plan.isDemo() ? 'max-xl:sr-only' : 'max-sm:sr-only'"
+                  >{{ plan.isDemo() ? 'PRO · demo' : 'PRO' }}</span
+                >
                 @if (plan.isDemo()) {
                   <button
                     type="button"
-                    class="min-h-11 px-2 text-sm text-white/80 underline hover:text-white"
+                    class="min-h-11 px-2 text-sm leading-tight max-sm:w-min text-white/80 underline hover:text-white"
                     (click)="plan.endDemo()"
                   >
                     Zakończ demo
@@ -44,7 +75,7 @@ import { ProBadgeComponent } from './shared/ui/pro-badge.component';
               } @else {
                 <button
                   type="button"
-                  class="min-h-11 bg-white px-3 text-sm font-medium text-[#0b1f3f] hover:bg-white/90"
+                  class="min-h-11 bg-white px-3 max-[22.4rem]:hidden whitespace-nowrap text-sm font-medium text-[#0b1f3f] hover:bg-white/90"
                   (click)="paywall.open('fullBank')"
                 >
                   <span class="max-sm:sr-only">Poznaj</span> PRO
@@ -77,10 +108,7 @@ import { ProBadgeComponent } from './shared/ui/pro-badge.component';
                 </svg>
               </button>
             </div>
-            <nav
-              aria-label="Główna"
-              class="relative -mx-4 flex w-screen overflow-x-auto px-2 lg:mx-0 lg:ml-auto lg:w-auto lg:px-0"
-            >
+            <nav aria-label="Główna" class="ml-auto flex max-lg:hidden">
               @for (link of links(); track link.path) {
                 <a
                   [routerLink]="link.path"
@@ -90,7 +118,7 @@ import { ProBadgeComponent } from './shared/ui/pro-badge.component';
                 >
                   {{ link.label }}
                   @if (link.pro && !plan.isPro()) {
-                    <app-pro-badge [locked]="true" />
+                    <app-pro-badge class="max-xl:hidden" [locked]="true" />
                   }
                 </a>
               }
@@ -108,25 +136,27 @@ import { ProBadgeComponent } from './shared/ui/pro-badge.component';
       <main class="flex-1">
         @if (bank.status() === 'error' && trainer()) {
           <div class="page">
-            <div class="panel" role="alert">
+            <app-empty art="plug" role="alert">
               <h1 class="text-xl">Nie udało się wczytać bazy pytań</h1>
               <p class="text-muted mt-2">Sprawdź połączenie i spróbuj ponownie.</p>
               <button type="button" class="btn btn-primary mt-4" (click)="reload()">
                 Wczytaj ponownie
               </button>
-            </div>
+            </app-empty>
           </div>
         } @else {
-          @if (bank.status() === 'loading') {
-            <p role="status" class="text-muted px-4 py-3 text-center text-sm">Wczytuję pytania…</p>
+          @if (skeleton(); as kind) {
+            <app-skeleton class="min-h-dvh" [kind]="kind" />
           }
-          <router-outlet />
+          <div [class.hidden]="skeleton()"><router-outlet /></div>
         }
       </main>
 
       @if (!focused()) {
         <footer class="border-line no-print mt-8 border-t">
-          <div class="mx-auto grid max-w-6xl gap-8 px-4 py-8 text-sm sm:grid-cols-3 sm:px-6">
+          <div
+            class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-8 text-sm sm:grid-cols-3 sm:px-6"
+          >
             @for (group of footer; track group.name) {
               <nav [attr.aria-label]="group.name">
                 <h2 class="font-semibold">{{ group.name }}</h2>
@@ -151,6 +181,9 @@ import { ProBadgeComponent } from './shared/ui/pro-badge.component';
         </footer>
       }
     </div>
+    @if (!focused()) {
+      <app-mobile-nav />
+    }
     <app-paywall-modal />
   `,
 })
@@ -210,12 +243,30 @@ export class App {
     },
   ];
 
-  private readonly url = toSignal(
+  private readonly visited = toSignal(
     this.router.events.pipe(
       filter((e) => e instanceof NavigationEnd),
       map((e) => e.urlAfterRedirects),
     ),
-    { initialValue: '/' },
+    { initialValue: null },
+  );
+  /** Adres, do którego idziemy, a poza nawigacją adres bieżący. */
+  private readonly target = computed(() => {
+    const going = this.router.currentNavigation()?.extractedUrl.toString();
+    return going ?? this.visited() ?? this.document.location.pathname;
+  });
+  /** Pasek postępu dopiero po pierwszym widoku, bo gotowy HTML go nie zawiera. */
+  protected readonly navigating = computed(
+    () => this.visited() !== null && this.router.currentNavigation() !== null,
+  );
+  protected readonly skeleton = computed<SkeletonKind | null>(() => {
+    if (this.visited() !== null && !this.router.currentNavigation()) return null;
+    if (this.visited() !== null && this.bank.status() === 'ready') return null;
+    if (this.bank.status() === 'error') return null;
+    return SKELETONS[this.target().split(/[/?#]/)[1]] ?? null;
+  });
+  private readonly url = computed(() =>
+    this.skeleton() ? this.target() : (this.visited() ?? this.target()),
   );
   protected readonly trainer = computed(() =>
     /^\/(pulpit|trening|sesja|powtorki|raport|rozmowa|baza)/.test(this.url()),

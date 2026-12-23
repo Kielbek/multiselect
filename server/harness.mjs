@@ -108,7 +108,9 @@ export async function startServer({
       return res;
     },
   });
-  const lastToken = () => mails.at(-1).text.match(/#token=([\w-]+)/)[1];
+  const TOKEN = /#token=([\w-]+)/;
+  const lastToken = (email) =>
+    mails.findLast((m) => TOKEN.test(m.text) && (!email || m.to === email)).text.match(TOKEN)[1];
 
   const hook = async (type, object, { secret = SECRET } = {}) => {
     const payload = JSON.stringify({
@@ -138,7 +140,7 @@ export async function startServer({
     async login(email) {
       const c = client();
       await c.post('/api/auth/request', { email });
-      await c.post('/api/auth/verify', { token: lastToken() });
+      await c.post('/api/auth/verify', { token: lastToken(email) });
       return c;
     },
     paid: ({ id, intent, status = 'paid', type = 'checkout.session.completed' }, opts) =>

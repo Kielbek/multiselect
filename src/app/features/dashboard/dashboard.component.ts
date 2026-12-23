@@ -10,12 +10,21 @@ import { StudyService } from '../../core/services/study.service';
 import { TestEngineService } from '../../core/services/test-engine.service';
 import { clock, questionsLabel } from '../../shared/ui/format';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
+import { ArtComponent, EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { StudyPanelComponent } from './study-panel.component';
 import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [StudyPanelComponent, DatePipe, RouterLink, RadarChartComponent, ProBadgeComponent],
+  imports: [
+    StudyPanelComponent,
+    DatePipe,
+    RouterLink,
+    RadarChartComponent,
+    ProBadgeComponent,
+    ArtComponent,
+    EmptyStateComponent,
+  ],
   template: `
     <div class="page space-y-10">
       @if (engine.active()) {
@@ -37,16 +46,18 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
       @if (history.attempts().length === 0) {
         <app-study-panel />
         <section class="panel">
-          <h1 class="text-xl">Zacznij od testu diagnostycznego</h1>
-          <p class="text-muted mt-2 max-w-2xl">
-            Pokaże, w których tematach odpowiadasz niespójnie i które zadania wymagają powtórki.
-          </p>
-          <button type="button" class="btn mt-5" (click)="launcher.free('diagnostic')">
-            Rozpocznij test diagnostyczny
-          </button>
-          <p class="text-muted mt-3 text-sm">
-            24 pytania na czas. Bez konta, wyniki zostają w tej przeglądarce.
-          </p>
+          <app-empty art="timer">
+            <h1 class="text-xl">Zacznij od testu diagnostycznego</h1>
+            <p class="text-muted mt-2 max-w-2xl">
+              Pokaże, w których tematach odpowiadasz niespójnie i które zadania wymagają powtórki.
+            </p>
+            <button type="button" class="btn mt-5" (click)="launcher.free('diagnostic')">
+              Rozpocznij test diagnostyczny
+            </button>
+            <p class="text-muted mt-3 text-sm">
+              24 pytania na czas. Bez konta, wyniki zostają w tej przeglądarce.
+            </p>
+          </app-empty>
         </section>
       } @else {
         <h1 class="sr-only">Pulpit</h1>
@@ -108,6 +119,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
                 }
               </button>
             } @else {
+              <app-art class="mt-2 w-40" name="sheet" />
               <p class="text-muted mt-3">
                 Żaden zbadany obszar nie spadł poniżej 75%. To próg treningowy aplikacji, nie
                 kryterium Policji.
@@ -213,7 +225,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
             </button>
           </div>
           <div class="relative overflow-x-auto">
-            <table class="w-full min-w-140 text-sm">
+            <table class="stack w-full text-sm">
               <thead class="text-muted text-left">
                 <tr>
                   <th scope="col" class="py-2 pr-4 font-medium">Data</th>
@@ -229,11 +241,11 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
                     <td class="py-2 pr-4 whitespace-nowrap tabular-nums">
                       {{ a.finishedAt | date: 'dd.MM.yyyy, HH:mm' }}
                     </td>
-                    <td class="pr-4">{{ a.title }}</td>
-                    <td class="pr-4 text-right tabular-nums">
+                    <td class="pr-4" data-l="Sesja">{{ a.title }}</td>
+                    <td class="pr-4 text-right tabular-nums" data-l="Zadania">
                       {{ a.gradable ? a.correct + ' / ' + a.gradable : '—' }}
                     </td>
-                    <td class="pr-4 text-right tabular-nums">
+                    <td class="pr-4 text-right tabular-nums" data-l="Zgodność par">
                       {{ a.report.index === null ? '—' : a.report.index + '%' }}
                     </td>
                     <td class="text-right">

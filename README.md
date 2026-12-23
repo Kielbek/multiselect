@@ -65,6 +65,8 @@ Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najpr
 | `src/app/core/services/test-engine.service.ts` | Przebieg sesji, zegar, blokada cofania, raport |
 | `src/app/core/guards/plan.guard.ts` | Strażnicy tras |
 | `src/app/core/services/account.service.ts` | Konto, zakup, uprawnienie z serwera |
+| `src/app/shared/ui/empty-state.component.ts` | Ilustracje i puste stany |
+| `src/app/shared/ui/skeleton.component.ts` | Szkielety wczytywania |
 | `server/` | API: logowanie, płatności, pytania PRO, testy |
 | `src/app/core/services/seo.strategy.ts` | Tytuły, opisy, adresy kanoniczne, dane strukturalne |
 | `src/app/features/` | Strona główna, poradniki, pulpit, sesja, raport, rozmowa, baza |

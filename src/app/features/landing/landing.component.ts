@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
+import { ArtComponent } from '../../shared/ui/empty-state.component';
 import { DEMO, GUIDES, UNITS } from '../content/content';
 import { TryQuestionComponent } from '../content/try-question.component';
 
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, TryQuestionComponent],
+  imports: [RouterLink, TryQuestionComponent, ArtComponent],
   template: `
     <section class="page grid gap-10 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-16">
       <div>
@@ -18,12 +19,14 @@ import { TryQuestionComponent } from '../content/try-question.component';
         <div class="mt-8 flex flex-wrap gap-3">
           <button
             type="button"
-            class="btn btn-primary px-6 text-base"
+            class="btn btn-primary px-6 text-base max-sm:w-full"
             (click)="launcher.free('diagnostic')"
           >
             Zrób test diagnostyczny
           </button>
-          <a routerLink="/poradniki/jak-dostac-sie-do-policji" class="btn px-6 text-base"
+          <a
+            routerLink="/poradniki/jak-dostac-sie-do-policji"
+            class="btn px-6 text-base max-sm:w-full"
             >Zobacz etapy rekrutacji</a
           >
         </div>
@@ -40,19 +43,25 @@ import { TryQuestionComponent } from '../content/try-question.component';
         <h2 id="how" class="text-2xl">Jak tu się uczysz</h2>
         <dl class="mt-6 grid gap-8 md:grid-cols-3">
           <div>
-            <dt class="font-semibold">Podajesz datę testu</dt>
+            <dt class="font-semibold">
+              <app-art class="mb-4 -ml-5 w-40" name="calendar" />Podajesz datę testu
+            </dt>
             <dd class="text-muted mt-2">
               Nowe zadania rozkładają się na dni, które zostały. Ostatnie trzy są tylko na powtórki.
             </dd>
           </div>
           <div>
-            <dt class="font-semibold">Odpowiadasz i widzisz dlaczego</dt>
+            <dt class="font-semibold">
+              <app-art class="mb-4 -ml-5 w-40" name="sheet" />Odpowiadasz i widzisz dlaczego
+            </dt>
             <dd class="text-muted mt-2">
               Po każdym zadaniu w trybie nauki jest wyjaśnienie, a nie sam wynik.
             </dd>
           </div>
           <div>
-            <dt class="font-semibold">Wracasz w dobrym momencie</dt>
+            <dt class="font-semibold">
+              <app-art class="mb-4 -ml-5 w-40" name="cards" />Wracasz w dobrym momencie
+            </dt>
             <dd class="text-muted mt-2">
               To, co umiesz, wraca po 1, 3, 7, 14 i 30 dniach. Błąd wraca od razu.
             </dd>

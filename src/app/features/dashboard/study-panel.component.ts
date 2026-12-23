@@ -3,10 +3,12 @@ import { CATEGORY_LABELS } from '../../core/models/question.model';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { dayKey } from '../../core/logic/study';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { plural } from '../../shared/ui/format';
 
 @Component({
   selector: 'app-study-panel',
+  imports: [EmptyStateComponent],
   host: { class: 'block' },
   template: `
     <section class="panel grid gap-8 lg:grid-cols-5" aria-labelledby="study-title">
@@ -24,13 +26,15 @@ import { plural } from '../../shared/ui/format';
           </p>
           <button
             type="button"
-            class="btn btn-primary mt-5 px-6 text-base"
+            class="btn btn-primary mt-5 px-6 text-base max-sm:w-full"
             (click)="launcher.daily()"
           >
             {{ study.doneToday() ? 'Ucz się dalej' : 'Zacznij naukę' }}
           </button>
         } @else {
-          <p class="text-good mt-2 font-medium">Na dziś wszystko zrobione. Wróć jutro.</p>
+          <app-empty art="calendar">
+            <p class="text-good font-medium">Na dziś wszystko zrobione. Wróć jutro.</p>
+          </app-empty>
         }
         <div class="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4 text-sm">
           <label class="block">

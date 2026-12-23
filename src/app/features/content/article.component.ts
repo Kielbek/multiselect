@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
-import { Article, SECTIONS, SectionKey } from './content';
+import { Article, SECTIONS, SectionKey, Inline } from './content';
 import { RichTextComponent } from './rich-text.component';
 import { TryQuestionComponent } from './try-question.component';
 
@@ -82,7 +82,7 @@ const CTA = {
                 role="region"
                 aria-label="Tabela"
               >
-                <table class="w-full text-left text-base">
+                <table class="stack w-full text-left text-base">
                   <thead>
                     <tr class="border-ink border-b-2">
                       @for (c of b.head; track $index) {
@@ -96,7 +96,10 @@ const CTA = {
                     @for (r of b.rows; track $index) {
                       <tr class="border-line border-b">
                         @for (c of r; track $index) {
-                          <td class="py-2.5 pr-4 align-top tabular-nums">
+                          <td
+                            class="py-2.5 pr-4 align-top tabular-nums"
+                            [attr.data-l]="plain(b.head[$index])"
+                          >
                             <app-rich [nodes]="c" />
                           </td>
                         }
@@ -161,6 +164,9 @@ const CTA = {
   `,
 })
 export class ArticleComponent {
+  /** Nagłówek kolumny jako etykieta wiersza na telefonie. */
+  protected plain = (nodes: Inline[]) => nodes.map((n) => n.t ?? '').join('');
+
   /** Z danych trasy. */
   readonly article = input.required<Article>();
   readonly section = input.required<SectionKey>();

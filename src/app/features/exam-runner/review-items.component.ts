@@ -1,9 +1,11 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { CATEGORY_LABELS } from '../../core/models/question.model';
+import { Art, EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 
 @Component({
   selector: 'app-review-items',
+  imports: [EmptyStateComponent],
   template: `
     <ul class="divide-line divide-y">
       @for (q of items(); track q.id) {
@@ -22,7 +24,12 @@ import { QuestionBankService } from '../../core/services/question-bank.service';
           </button>
         </li>
       } @empty {
-        <li class="text-muted py-3">{{ empty() }}</li>
+        <li>
+          <app-empty [art]="art()">
+            <p class="font-semibold">{{ title() }}</p>
+            <p class="text-muted mt-1">{{ empty() }}</p>
+          </app-empty>
+        </li>
       }
     </ul>
   `,
@@ -30,7 +37,9 @@ import { QuestionBankService } from '../../core/services/question-bank.service';
 export class ReviewItemsComponent {
   private readonly bank = inject(QuestionBankService);
   readonly ids = input.required<string[]>();
+  readonly title = input.required<string>();
   readonly empty = input.required<string>();
+  readonly art = input<Art>('cards');
   readonly removed = output<string>();
   protected readonly labels = CATEGORY_LABELS;
   protected readonly items = computed(() => this.ids().flatMap((id) => this.bank.get(id) ?? []));

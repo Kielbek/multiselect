@@ -12,17 +12,14 @@ import { ReviewItemsComponent } from './review-items.component';
     <div class="page max-w-3xl">
       <div class="flex flex-wrap items-center gap-4">
         <h1 class="mr-auto text-2xl">Do powtórki</h1>
-        <button
-          type="button"
-          class="btn btn-primary"
-          [disabled]="!history.reviewIds().length"
-          (click)="launcher.review()"
-        >
-          Rozpocznij powtórkę
-          @if (!plan.isPro()) {
-            <app-pro-badge [locked]="true" />
-          }
-        </button>
+        @if (history.reviewIds().length) {
+          <button type="button" class="btn btn-primary max-sm:w-full" (click)="launcher.review()">
+            Rozpocznij powtórkę
+            @if (!plan.isPro()) {
+              <app-pro-badge [locked]="true" />
+            }
+          </button>
+        }
       </div>
       @if (launcher.message(); as message) {
         <p role="alert" class="bg-warn-soft text-warn mt-4 rounded-md p-3 text-sm">{{ message }}</p>
@@ -49,12 +46,15 @@ import { ReviewItemsComponent } from './review-items.component';
         @if (tab() === 'flagged') {
           <app-review-items
             [ids]="history.flagged()"
+            title="Nie masz oznaczonych pytań"
             empty="W trybie nauki użyj przycisku „Do powtórki” przy pytaniu, a trafi tutaj."
             (removed)="history.toggleFlag($event)"
           />
         } @else {
           <app-review-items
             [ids]="history.mistakes()"
+            art="sheet"
+            title="Nie ma błędów do poprawy"
             empty="Błędne odpowiedzi i sprzeczne pary pojawią się tu po zakończeniu sesji."
             (removed)="history.dismissMistake($event)"
           />
@@ -67,5 +67,8 @@ export class ReviewListComponent {
   protected readonly history = inject(HistoryService);
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly plan = inject(PlanService);
-  protected readonly tab = signal<'flagged' | 'mistakes'>('flagged');
+  /** Zaczynamy od listy, na której coś jest. */
+  protected readonly tab = signal<'flagged' | 'mistakes'>(
+    !this.history.flagged().length && this.history.mistakes().length ? 'mistakes' : 'flagged',
+  );
 }

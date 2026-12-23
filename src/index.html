@@ -4,9 +4,10 @@
     <meta charset="utf-8" />
     <title>Trening do testów do Policji</title>
     <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Domyślnie poza wyszukiwarką; strony z treścią ustawiają index,follow. -->
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b1f3f" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <script>
       // Motyw ustawiony przed pierwszym rysowaniem, żeby strona nie mrugała.
@@ -21,6 +22,18 @@
     </script>
   </head>
   <body>
-    <app-root></app-root>
+    <!-- Widoczne tylko do startu aplikacji; na stronach z treścią zastępuje je gotowy HTML. -->
+    <app-root
+      ><div data-boot aria-hidden="true">
+        <div class="bg-navy h-17"></div>
+        <div class="skeleton page">
+          <div class="sk h-8 w-56"></div>
+          <div class="sk mt-4 h-4 w-64"></div>
+          <div class="sk mt-8 h-11 w-40"></div>
+          <div class="sk mt-10 h-44"></div>
+        </div>
+      </div>
+      <noscript><p class="page">Trening wymaga włączonego JavaScriptu.</p></noscript></app-root
+    >
   </body>
 </html>

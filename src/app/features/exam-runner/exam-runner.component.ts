@@ -1,5 +1,6 @@
 import {
   Component,
+  DOCUMENT,
   ElementRef,
   computed,
   effect,
@@ -76,11 +77,12 @@ import { ReviewItemsComponent } from './review-items.component';
         <app-review-items
           class="mt-5 block"
           [ids]="history.flagged()"
-          empty="Nic tu jeszcze nie ma. Oznacz pytanie, do którego chcesz wrócić."
+          title="Nie masz oznaczonych pytań"
+          empty="Oznacz pytanie, do którego chcesz wrócić."
           (removed)="history.toggleFlag($event)"
         />
       } @else if (engine.current(); as q) {
-        <section class="mt-8 flex-1" aria-labelledby="question">
+        <section class="mt-4 flex-1 sm:mt-8" aria-labelledby="question">
           <div class="flex min-h-6 items-center gap-3">
             @if (engine.isExam()) {
               @if (engine.questionSecondsLeft() !== null) {
@@ -162,7 +164,7 @@ import { ReviewItemsComponent } from './review-items.component';
             }
             <div aria-live="polite">
               @if (engine.answer(); as a) {
-                <div class="panel mt-6 space-y-3 text-sm leading-relaxed">
+                <div #feedback class="panel mt-6 scroll-mb-28 space-y-3 text-sm leading-relaxed">
                   @if (gradable()) {
                     <p class="font-semibold" [class]="correct() ? 'text-good' : 'text-bad'">
                       {{ correct() ? '✓ Dobrze' : '✕ Błędna odpowiedź' }}
@@ -212,11 +214,13 @@ import { ReviewItemsComponent } from './review-items.component';
           }
         </section>
 
-        <footer class="bg-page sticky bottom-0 mt-8 flex items-center gap-3 py-4">
+        <footer
+          class="bg-page border-line sticky bottom-0 -mx-4 mt-8 flex items-center gap-3 border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:mx-0 sm:px-0"
+        >
           @if (!engine.isExam()) {
             <button
               type="button"
-              class="btn"
+              class="btn max-sm:min-h-12"
               [disabled]="!engine.canGoBack()"
               (click)="engine.previous()"
             >
@@ -227,7 +231,7 @@ import { ReviewItemsComponent } from './review-items.component';
           }
           <button
             type="button"
-            class="btn btn-primary ml-auto min-w-32"
+            class="btn btn-primary ml-auto min-w-32 max-sm:min-h-12 max-sm:flex-1"
             [disabled]="engine.isExam() && engine.selected() === null"
             (click)="engine.next()"
           >
@@ -244,6 +248,8 @@ export class ExamRunnerComponent {
   protected readonly bank = inject(QuestionBankService);
   private readonly router = inject(Router);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly feedback = viewChild<ElementRef<HTMLElement>>('feedback');
+  private readonly window = inject(DOCUMENT).defaultView;
 
   protected readonly labels = CATEGORY_LABELS;
   protected readonly status = PAIR_STATUS;
@@ -287,8 +293,11 @@ export class ExamRunnerComponent {
     // Czytnik ekranu i klawiatura zaczynają od treści nowego pytania.
     effect(() => {
       this.engine.index();
-      this.heading()?.nativeElement.focus();
+      this.heading()?.nativeElement.focus({ preventScroll: true });
+      this.window?.scrollTo({ top: 0 });
     });
+    // Na telefonie wyjaśnienie wypada pod ekranem, więc je przewijamy w pole widzenia.
+    effect(() => this.feedback()?.nativeElement.scrollIntoView({ block: 'nearest' }));
   }
 
   protected optionTone(value: number): string {

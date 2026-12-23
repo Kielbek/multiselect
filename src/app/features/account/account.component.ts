@@ -2,11 +2,12 @@ import { DatePipe } from '@angular/common';
 import { Component, DOCUMENT, OnInit, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AccountService, OrderInfo, zl } from '../../core/services/account.service';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { PRO_BENEFITS } from '../../shared/ui/format';
 
 @Component({
   selector: 'app-account',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, EmptyStateComponent],
   template: `
     <div class="page max-w-2xl space-y-10">
       <h1 class="text-3xl">Konto</h1>
@@ -28,24 +29,31 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
           </button>
         </section>
       } @else if (account.status() === 'loading') {
-        <p role="status" class="text-muted">Sprawdzam konto…</p>
+        <div class="skeleton border-line border-t-2 pt-5" role="status">
+          <span class="sr-only">Sprawdzam konto…</span>
+          <div class="sk h-6 w-56"></div>
+          <div class="sk mt-4 h-4 w-72 max-w-full"></div>
+          <div class="sk mt-6 h-11"></div>
+        </div>
       } @else if (account.status() === 'unavailable') {
-        <section class="panel">
+        <app-empty art="plug">
           <p>Konta są chwilowo niedostępne. Darmowy trening działa bez nich.</p>
-          <div class="mt-4 flex flex-wrap gap-3">
+          <div class="mt-4 flex flex-wrap gap-3 max-sm:justify-center">
             <button type="button" class="btn" (click)="account.refresh()">Spróbuj ponownie</button>
             <a routerLink="/pulpit" class="btn btn-primary">Otwórz trening</a>
           </div>
-        </section>
+        </app-empty>
       } @else if (!account.user()) {
         <section class="panel" aria-labelledby="login">
           @if (sentTo(); as email) {
-            <h2 id="login" class="text-lg">Sprawdź pocztę</h2>
-            <p class="mt-2" role="status">
-              Link do logowania poszedł na <strong class="break-all">{{ email }}</strong>. Działa 15
-              minut. Jeśli go nie widać, zajrzyj do spamu.
-            </p>
-            <button type="button" class="btn mt-4" (click)="sentTo.set(null)">Zmień adres</button>
+            <app-empty art="mail">
+              <h2 id="login" class="text-lg">Sprawdź pocztę</h2>
+              <p class="mt-2" role="status">
+                Link do logowania poszedł na <strong class="break-all">{{ email }}</strong>. Działa
+                15 minut. Jeśli go nie widać, zajrzyj do spamu.
+              </p>
+              <button type="button" class="btn mt-4" (click)="sentTo.set(null)">Zmień adres</button>
+            </app-empty>
           } @else {
             <h2 id="login" class="text-lg">Zaloguj się lub załóż konto</h2>
             <p class="text-muted mt-2">

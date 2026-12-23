@@ -38,14 +38,15 @@ import STATS from '../../../content/stats.json';
         <a routerLink="/konto" class="btn btn-primary">{{
           account.salesOpen() ? 'Kup PRO' : 'Załóż konto'
         }}</a>
-        <p class="text-muted">
-          {{
-            account.priceLabel() ??
-              (account.status() === 'loading'
-                ? 'Sprawdzam cenę…'
-                : 'Sprzedaż PRO jeszcze nie ruszyła.')
-          }}
-        </p>
+        @if (account.status() === 'loading') {
+          <p role="status">
+            <span class="sr-only">Sprawdzam cenę…</span><span class="sk block h-5 w-32"></span>
+          </p>
+        } @else {
+          <p class="text-muted">
+            {{ account.priceLabel() ?? 'Sprzedaż PRO jeszcze nie ruszyła.' }}
+          </p>
+        }
       </div>
     </div>
   `,
