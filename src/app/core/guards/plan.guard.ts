@@ -3,7 +3,17 @@ import { CanActivateFn, CanDeactivateFn, Router } from '@angular/router';
 import { Feature } from '../models/question.model';
 import { PaywallService } from '../services/paywall.service';
 import { PlanService } from '../services/plan.service';
+import { QuestionBankService } from '../services/question-bank.service';
 import { TestEngineService } from '../services/test-engine.service';
+
+/** Bank i przerwana sesja muszą być gotowe, zanim ruszą pozostałe bramki. */
+export const bankGuard: CanActivateFn = async () => {
+  const bank = inject(QuestionBankService);
+  const engine = inject(TestEngineService);
+  await bank.ensure();
+  if (bank.status() === 'ready') engine.restore();
+  return true;
+};
 
 /** Wpuszcza na trasę PRO albo wraca na pulpit i otwiera okno PRO. */
 export const featureGuard =
@@ -11,11 +21,11 @@ export const featureGuard =
   () => {
     if (inject(PlanService).can(feature)) return true;
     inject(PaywallService).open(feature);
-    return inject(Router).createUrlTree(['/']);
+    return inject(Router).createUrlTree(['/pulpit']);
   };
 
 export const activeSessionGuard: CanActivateFn = () =>
-  inject(TestEngineService).active() || inject(Router).createUrlTree(['/']);
+  inject(TestEngineService).active() || inject(Router).createUrlTree(['/pulpit']);
 
 /** Egzaminu nie można cofnąć, a wyjście nie zatrzymuje zegara. */
 export const leaveExamGuard: CanDeactivateFn<unknown> = () => {

@@ -1,14 +1,15 @@
-import { Injectable, effect, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 import { StorageService } from './storage.service';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly storage = inject(StorageService);
+  private readonly root = inject(DOCUMENT).documentElement;
   /** Klasę startową ustawia skrypt w index.html, zanim strona się narysuje. */
-  readonly dark = signal(document.documentElement.classList.contains('dark'));
+  readonly dark = signal(this.root.classList.contains('dark'));
 
   constructor() {
-    effect(() => document.documentElement.classList.toggle('dark', this.dark()));
+    effect(() => this.root.classList.toggle('dark', this.dark()));
   }
 
   toggle(): void {

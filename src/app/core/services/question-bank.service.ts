@@ -29,13 +29,20 @@ export class QuestionBankService {
 
   private readonly base = signal<Question[]>([]);
   readonly packs = signal<QuestionPack[]>([]);
-  readonly status = signal<'loading' | 'ready' | 'error'>('loading');
+  readonly status = signal<'idle' | 'loading' | 'ready' | 'error'>('idle');
 
   readonly all = computed(() => [...this.base(), ...this.packs().flatMap((p) => p.questions)]);
   readonly baseCount = computed(() => this.base().length);
   /** Pytania dostępne w obecnym planie. */
   readonly accessible = computed(() => this.filter({ tier: this.plan.tier() }));
   private readonly byId = computed(() => new Map(this.all().map((q) => [q.id, q])));
+
+  private loading: Promise<void> | undefined;
+
+  /** Wczytuje bank raz. Strony z treścią go nie potrzebują, więc nie pobieramy go na starcie. */
+  ensure(): Promise<void> {
+    return (this.loading ??= this.load());
+  }
 
   async load(): Promise<void> {
     this.status.set('loading');

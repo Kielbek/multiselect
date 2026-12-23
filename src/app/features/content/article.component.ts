@@ -1,0 +1,177 @@
+import { DatePipe } from '@angular/common';
+import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { SessionLauncherService } from '../../core/services/session-launcher.service';
+import { Article, SECTIONS, SectionKey } from './content';
+import { RichTextComponent } from './rich-text.component';
+import { TryQuestionComponent } from './try-question.component';
+
+const CTA = {
+  diagnostic: {
+    text: 'Sprawdź, od czego zacząć. 24 pytania na czas.',
+    button: 'Zrób test diagnostyczny',
+  },
+  'mini-verbal': {
+    text: '10 zadań językowych z wyjaśnieniem.',
+    button: 'Ćwicz synonimy i antonimy',
+  },
+  'mini-figural': {
+    text: '10 zadań z figurami i wyjaśnieniem.',
+    button: 'Ćwicz zadania graficzne',
+  },
+  'pair-preview': {
+    text: 'Zobacz, jak test porównuje odpowiedzi.',
+    button: 'Zobacz pary kontrolne',
+  },
+};
+
+@Component({
+  selector: 'app-article',
+  imports: [DatePipe, RouterLink, RichTextComponent, TryQuestionComponent],
+  template: `
+    <div class="page grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,42rem)_1fr]">
+      <article class="min-w-0 text-[1.0625rem] leading-relaxed">
+        <nav aria-label="Okruszki" class="text-muted text-sm">
+          <a routerLink="/" class="hover:text-ink inline-flex min-h-11 items-center underline"
+            >Start</a
+          >
+          <span aria-hidden="true"> / </span>
+          <a
+            [routerLink]="parent().path"
+            class="hover:text-ink inline-flex min-h-11 items-center underline"
+            >{{ parent().name }}</a
+          >
+        </nav>
+        <h1 class="mt-2 text-3xl leading-tight sm:text-4xl">{{ article().title }}</h1>
+        <p class="text-muted mt-3 text-sm">
+          Stan na {{ article().updated | date: 'dd.MM.yyyy' }} · {{ article().minutes }} min
+          czytania
+        </p>
+
+        @for (b of article().blocks; track $index) {
+          @switch (b.k) {
+            @case ('h2') {
+              <h2 [id]="b.id" class="mt-10 scroll-mt-4 text-xl">{{ b.text }}</h2>
+            }
+            @case ('p') {
+              <p class="mt-4"><app-rich [nodes]="b.text" /></p>
+            }
+            @case ('note') {
+              <p class="border-accent bg-accent-soft mt-5 border-l-2 p-4">
+                <app-rich [nodes]="b.text" />
+              </p>
+            }
+            @case ('ul') {
+              <ul class="mt-4 list-disc space-y-2 pl-5">
+                @for (i of b.items; track $index) {
+                  <li><app-rich [nodes]="i" /></li>
+                }
+              </ul>
+            }
+            @case ('ol') {
+              <ol class="mt-4 list-decimal space-y-3 pl-6">
+                @for (i of b.items; track $index) {
+                  <li><app-rich [nodes]="i" /></li>
+                }
+              </ol>
+            }
+            @case ('table') {
+              <div
+                class="relative mt-5 overflow-x-auto"
+                tabindex="0"
+                role="region"
+                aria-label="Tabela"
+              >
+                <table class="w-full text-left text-base">
+                  <thead>
+                    <tr class="border-ink border-b-2">
+                      @for (c of b.head; track $index) {
+                        <th scope="col" class="py-2 pr-4 align-bottom font-semibold">
+                          <app-rich [nodes]="c" />
+                        </th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (r of b.rows; track $index) {
+                      <tr class="border-line border-b">
+                        @for (c of r; track $index) {
+                          <td class="py-2.5 pr-4 align-top tabular-nums">
+                            <app-rich [nodes]="c" />
+                          </td>
+                        }
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+            @case ('question') {
+              <app-try-question class="border-line mt-5 border p-4 sm:p-5" [q]="b.q" />
+            }
+          }
+        }
+
+        @if (article().sources.length) {
+          <section class="border-ink mt-12 border-t-2 pt-4 text-sm" aria-labelledby="sources">
+            <h2 id="sources" class="text-base">Źródła</h2>
+            <ol class="mt-3 list-decimal space-y-2 pl-6">
+              @for (s of article().sources; track s.url) {
+                <li [id]="'zrodlo-' + ($index + 1)" class="scroll-mt-4 break-words">
+                  <a [href]="s.url" target="_blank" rel="noopener" class="text-accent underline">{{
+                    s.name
+                  }}</a>
+                </li>
+              }
+            </ol>
+            <p class="text-muted mt-4">
+              To niezależny poradnik, nie strona Policji. Zasady naboru się zmieniają, więc przed
+              złożeniem dokumentów sprawdź ogłoszenie swojej jednostki.
+            </p>
+          </section>
+        }
+      </article>
+
+      <aside class="space-y-8 lg:pt-14">
+        <div class="block-navy lg:sticky lg:top-6">
+          <h2 class="text-lg">{{ cta().text }}</h2>
+          <p class="text-muted mt-2 text-sm">Bez konta. Wyniki zostają w Twojej przeglądarce.</p>
+          <button
+            type="button"
+            class="btn btn-primary mt-5 w-full"
+            (click)="launcher.free(preset())"
+          >
+            {{ cta().button }}
+          </button>
+        </div>
+        <nav aria-labelledby="more" class="panel">
+          <h2 id="more" class="text-lg">Czytaj dalej</h2>
+          <ul class="divide-line mt-1 divide-y">
+            @for (a of more(); track a.path) {
+              <li>
+                <a [routerLink]="a.path" class="hover:text-accent block py-3 hover:underline">{{
+                  a.title
+                }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  `,
+})
+export class ArticleComponent {
+  /** Z danych trasy. */
+  readonly article = input.required<Article>();
+  readonly section = input.required<SectionKey>();
+  protected readonly launcher = inject(SessionLauncherService);
+
+  protected readonly parent = computed(() => SECTIONS[this.section()]);
+  protected readonly preset = computed(() => this.article().cta ?? 'diagnostic');
+  protected readonly cta = computed(() => CTA[this.preset()]);
+  protected readonly more = computed(() => {
+    const { items } = this.parent();
+    const at = items.findIndex((a) => a.path === this.article().path);
+    return [...items.slice(at + 1), ...items.slice(0, at)].slice(0, 4);
+  });
+}

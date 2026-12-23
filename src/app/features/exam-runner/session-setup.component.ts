@@ -162,7 +162,7 @@ export class SessionSetupComponent {
 
   protected start(): void {
     const exam = this.mode() === 'exam';
-    this.launcher.launch({
+    void this.launcher.launch({
       preset: 'custom',
       title: exam ? 'Symulacja egzaminu' : 'Nauka',
       mode: this.mode(),

@@ -282,7 +282,7 @@ export class ExamRunnerComponent {
     effect(() => {
       if (this.engine.active()) return;
       const done = untracked(this.engine.finished);
-      void this.router.navigate(done ? ['/raport', done.id] : ['/'], { replaceUrl: true });
+      void this.router.navigate(done ? ['/raport', done.id] : ['/pulpit'], { replaceUrl: true });
     });
     // Czytnik ekranu i klawiatura zaczynają od treści nowego pytania.
     effect(() => {

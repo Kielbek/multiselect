@@ -6,14 +6,16 @@ import { HistoryService } from '../../core/services/history.service';
 import { PlanService } from '../../core/services/plan.service';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
+import { StudyService } from '../../core/services/study.service';
 import { TestEngineService } from '../../core/services/test-engine.service';
 import { clock, questionsLabel } from '../../shared/ui/format';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
+import { StudyPanelComponent } from './study-panel.component';
 import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe, RouterLink, RadarChartComponent, ProBadgeComponent],
+  imports: [StudyPanelComponent, DatePipe, RouterLink, RadarChartComponent, ProBadgeComponent],
   template: `
     <div class="page space-y-10">
       @if (engine.active()) {
@@ -33,19 +35,13 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
       }
 
       @if (history.attempts().length === 0) {
-        <section class="py-2 sm:py-6">
-          <h1 class="max-w-2xl text-3xl sm:text-4xl">
-            Przećwicz badanie psychologiczne do Policji
-          </h1>
-          <p class="text-muted mt-3 max-w-2xl text-lg">
-            Test diagnostyczny pokaże, w których tematach odpowiadasz niespójnie i które zadania
-            wymagają powtórki.
+        <app-study-panel />
+        <section class="panel">
+          <h1 class="text-xl">Zacznij od testu diagnostycznego</h1>
+          <p class="text-muted mt-2 max-w-2xl">
+            Pokaże, w których tematach odpowiadasz niespójnie i które zadania wymagają powtórki.
           </p>
-          <button
-            type="button"
-            class="btn btn-primary mt-6 px-6 text-base"
-            (click)="launcher.free('diagnostic')"
-          >
+          <button type="button" class="btn mt-5" (click)="launcher.free('diagnostic')">
             Rozpocznij test diagnostyczny
           </button>
           <p class="text-muted mt-3 text-sm">
@@ -53,7 +49,8 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           </p>
         </section>
       } @else {
-        <h1 class="text-2xl">Pulpit</h1>
+        <h1 class="sr-only">Pulpit</h1>
+        <app-study-panel />
         <div class="grid gap-8 lg:grid-cols-5">
           <section class="panel lg:col-span-3" aria-labelledby="radar-title">
             <h2 id="radar-title" class="text-lg">Wskaźnik treningowy</h2>
@@ -262,6 +259,7 @@ export class DashboardComponent {
   protected readonly bank = inject(QuestionBankService);
   protected readonly launcher = inject(SessionLauncherService);
   private readonly plan = inject(PlanService);
+  private readonly study = inject(StudyService);
 
   protected readonly labels = CATEGORY_LABELS;
   protected readonly clock = clock;
@@ -297,8 +295,12 @@ export class DashboardComponent {
 
   protected clear(): void {
     if (
-      confirm('Usunąć historię podejść, błędy i oznaczenia „Do powtórki”? Tego nie da się cofnąć.')
-    )
+      confirm(
+        'Usunąć historię podejść, błędy, oznaczenia „Do powtórki” i postęp nauki? Tego nie da się cofnąć.',
+      )
+    ) {
       this.history.clear();
+      this.study.clear();
+    }
   }
 }

@@ -1,0 +1,141 @@
+// Zamienia src/content/**/*.md na dane dla aplikacji i przerywa, gdy treść ma błąd:
+// nieznane źródło, martwy link wewnętrzny, zły opis dla wyszukiwarki.
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+
+const root = new URL('../../', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8');
+const sources = JSON.parse(read('src/content/sources.json'));
+const bank = JSON.parse(read('public/assets/questions.json')).questions;
+const CTA = ['diagnostic', 'mini-verbal', 'mini-figural', 'pair-preview'];
+const errors = [];
+const links = [];
+
+function inline(raw, page) {
+  // Liczba i jednostka zostają w jednym wierszu.
+  const text = raw.replace(/(\d) (zł|kg|m|min|procent)(?![\p{L}])/gu, '$1\u00a0$2');
+  const out = [];
+  const re = /\*\*(.+?)\*\*|\[\^([\w-]+)\]|\[([^\]]+)\]\(([^)]+)\)/g;
+  let at = 0;
+  for (const m of text.matchAll(re)) {
+    if (m.index > at) out.push({ t: text.slice(at, m.index) });
+    if (m[1]) out.push({ t: m[1], b: true });
+    else if (m[2]) {
+      if (!sources[m[2]]) errors.push(`${page.file}: nieznane źródło „${m[2]}”`);
+      if (!page.refs.includes(m[2])) page.refs.push(m[2]);
+      // Przypis przykleja się do poprzedniego słowa.
+      if (out.length && !out.at(-1).ref) out.at(-1).t = out.at(-1).t.trimEnd();
+      out.push({ t: '', ref: page.refs.indexOf(m[2]) + 1 });
+    } else {
+      out.push({ t: m[3], href: m[4] });
+      if (m[4].startsWith('/')) links.push([page.file, m[4]]);
+    }
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push({ t: text.slice(at) });
+  return out;
+}
+
+const anchor = (s) =>
+  s
+    .toLowerCase()
+    .replaceAll('ł', 'l')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+function parse(dir, name) {
+  const file = `src/content/${dir}/${name}`;
+  const m = read(file).match(/^---\n([\s\S]+?)\n---\n([\s\S]+)$/);
+  if (!m) throw new Error(`${file}: brak nagłówka ---`);
+  const meta = Object.fromEntries(
+    m[1]
+      .split('\n')
+      .map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]),
+  );
+  const page = { file, refs: [] };
+  for (const key of ['slug', 'title', 'description', 'updated'])
+    if (!meta[key]) errors.push(`${file}: brak pola ${key}`);
+  if (meta.description?.length > 160 || meta.description?.length < 70)
+    errors.push(`${file}: opis ma ${meta.description.length} znaków, powinien mieć 70–160`);
+  if (meta.cta && !CTA.includes(meta.cta)) errors.push(`${file}: nieznane cta „${meta.cta}”`);
+
+  const blocks = [];
+  const last = () => blocks.at(-1);
+  let paragraph = false;
+  for (const line of m[2].split('\n')) {
+    const rich = (s) => inline(s, page);
+    let hit;
+    if (!line.trim()) {
+      paragraph = false;
+      continue;
+    }
+    if ((hit = line.match(/^## (.+)/))) blocks.push({ k: 'h2', text: hit[1], id: anchor(hit[1]) });
+    else if ((hit = line.match(/^- (.+)/))) {
+      if (last()?.k !== 'ul') blocks.push({ k: 'ul', items: [] });
+      last().items.push(rich(hit[1]));
+    } else if ((hit = line.match(/^\d+\. (.+)/))) {
+      if (last()?.k !== 'ol') blocks.push({ k: 'ol', items: [] });
+      last().items.push(rich(hit[1]));
+    } else if (line.startsWith('|')) {
+      const cells = line
+        .split('|')
+        .slice(1, -1)
+        .map((c) => rich(c.trim()));
+      if (last()?.k !== 'table') blocks.push({ k: 'table', head: cells, rows: [] });
+      else {
+        if (cells.length !== last().head.length) errors.push(`${file}: nierówna tabela: ${line}`);
+        last().rows.push(cells);
+      }
+    } else if ((hit = line.match(/^> (.+)/))) blocks.push({ k: 'note', text: rich(hit[1]) });
+    else if ((hit = line.match(/^!\[pytanie\]\((.+)\)/))) {
+      const q = bank.find((x) => x.id === hit[1]);
+      if (!q) errors.push(`${file}: nie ma pytania ${hit[1]}`);
+      else blocks.push({ k: 'question', q });
+    } else if (paragraph) last().text.push(...rich(' ' + line));
+    else {
+      blocks.push({ k: 'p', text: rich(line) });
+      paragraph = true;
+      continue;
+    }
+    paragraph = false;
+  }
+  if (!page.refs.length && !meta.slug.startsWith('matryce')) errors.push(`${file}: brak źródeł`);
+  const words = m[2].split(/\s+/).length;
+  return {
+    ...meta,
+    path: `/${dir}/${meta.slug}`,
+    minutes: Math.max(1, Math.round(words / 180)),
+    blocks,
+    sources: page.refs.map((r) => sources[r]),
+  };
+}
+
+const load = (dir) =>
+  readdirSync(new URL(`src/content/${dir}/`, root))
+    .filter((f) => f.endsWith('.md'))
+    .sort()
+    .map((f) => parse(dir, f));
+
+const guides = load('poradniki');
+const units = load('jednostki');
+const paths = new Set([...guides, ...units].map((a) => a.path));
+for (const [file, href] of links) if (!paths.has(href)) errors.push(`${file}: martwy link ${href}`);
+if (paths.size !== guides.length + units.length) errors.push('Powtórzony slug');
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+const count = (f) => bank.filter(f).length;
+const stats = {
+  all: bank.length,
+  free: count((q) => q.tier === 'free'),
+  figural: count((q) => q.type === 'figural'),
+  figuralFree: count((q) => q.type === 'figural' && q.tier === 'free'),
+};
+const demo = bank.find((q) => q.id === 'grafika-001');
+writeFileSync(
+  new URL('src/content/content.json', root),
+  JSON.stringify({ guides, units, demo, stats }),
+);
+console.log(`Treść: ${guides.length} poradników, ${units.length} jednostek`);

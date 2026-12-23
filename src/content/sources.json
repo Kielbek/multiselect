@@ -1,0 +1,114 @@
+{
+  "etapy": {
+    "name": "Policja: Etapy rekrutacji",
+    "url": "https://praca.policja.pl/rdp/etapy-rekrutacji"
+  },
+  "faq": {
+    "name": "Policja: Pytania i odpowiedzi",
+    "url": "https://praca.policja.pl/rdp/pytania-i-odpowiedzi/236665,Pytania-i-odpowiedzi.html"
+  },
+  "rozporzadzenie": {
+    "name": "Rozporządzenie MSWiA z 14 lutego 2025 r. w sprawie postępowania kwalifikacyjnego (Dz.U. 2025 poz. 248)",
+    "url": "https://praca.policja.pl/download/13/446311/RozporzadzeniewsprawiepostepowaniakwalifikacyjnegowobeckandydatowdosluzbywPolicj.pdf"
+  },
+  "preferencje": {
+    "name": "Policja: Punktowane preferencje",
+    "url": "https://praca.policja.pl/rdp/etapy-rekrutacji/punktowane-preferencje"
+  },
+  "zarobki": {
+    "name": "Policja: Zarobki policjanta, tabela z 11 lutego 2026 r.",
+    "url": "https://praca.policja.pl/download/342/424951/zarobki-policjanta-20260211.pdf"
+  },
+  "forsal": {
+    "name": "Forsal.pl: Zarobki policji w 2026 r. i w 2027 r.",
+    "url": "https://forsal.pl/gospodarka/aktualnosci/artykuly/11273234,zarobki-policji-w-2026-r-i-w-2027-r-podstawowa-pensja-zaczyna-sie-od-6-tys-zl-dochodza-jeszcze-dodatki.html"
+  },
+  "ksp-faq": {
+    "name": "Rekrutacja KSP: Ty pytasz, my odpowiadamy",
+    "url": "https://rekrutacja-ksp.policja.gov.pl/wpd/faq/119501,TY-PYTASZ-MY-ODPOWIADAMY.html"
+  },
+  "poznan-test": {
+    "name": "KWP w Poznaniu: Test psychologiczny, wskazówki",
+    "url": "https://wielkopolska.policja.gov.pl/download/308/357526/Wskazowkidotestupsychologicznego1.pdf"
+  },
+  "poznan-terminy": {
+    "name": "KWP w Poznaniu: Terminy testu MultiSelect-R",
+    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/33440,Terminy-testu-MultiSelect-R-MS-R-dla-kandydatow-do-sluzby-w-wielkopolskiej-Polic.html"
+  },
+  "poznan-krok": {
+    "name": "KWP w Poznaniu: Postępowanie kwalifikacyjne krok po kroku",
+    "url": "https://wielkopolska.policja.gov.pl/wlk/praca-w-policji/zostan-policjantem/251067,POSTEPOWANIE-KWALIFIKACYJNE-DO-SLUZBY-W-POLICJI-KROK-PO-KROKU.html"
+  },
+  "poznan-2026": {
+    "name": "KWP w Poznaniu: Ogłoszenie o naborze 2026",
+    "url": "https://wielkopolska.policja.gov.pl/download/308/431655/Ogloszenie2026-sluzbakontraktowa.pdf"
+  },
+  "opole": {
+    "name": "KWP w Opolu: Etapy postępowania kwalifikacyjnego",
+    "url": "https://opolska.bip.policja.gov.pl/KWO/rekrutacja-do-sluzby-w/8735,Etapy-postepowania-kwalifikacyjnego.html"
+  },
+  "lublin-test": {
+    "name": "Policja Lubelska: Nowy test sprawności fizycznej",
+    "url": "https://lubelska.policja.gov.pl/lub/aktualnosci/155914,Nowy-test-sprawnosci-fizycznej-dla-kandydatow-do-sluzby-w-Policji.html"
+  },
+  "wroclaw-pytania": {
+    "name": "KWP we Wrocławiu: Pytania do testu wiedzy, bez odpowiedzi",
+    "url": "https://dolnoslaska.policja.gov.pl/download/411/254973/PYTANIADOTESTUWIEDZY-NIEZAWIERAJACEODPOWIEDZI.pdf"
+  },
+  "wroclaw-uwagi": {
+    "name": "KWP we Wrocławiu: Test wiedzy, uwagi wstępne",
+    "url": "https://dolnoslaska.policja.gov.pl/download/411/254971/DOBORDOPOLICJIUWAGIWSTEPNE.pdf"
+  },
+  "cbzc-etapy": {
+    "name": "CBZC: Etapy postępowania",
+    "url": "https://cbzc.policja.gov.pl/bzc/zostan-policjantem-cbzc/w-sluzbie-zwalczania-cyber/346,Etapy-postepowania.html"
+  },
+  "cbzc-info": {
+    "name": "CBZC: Podstawowe informacje o służbie",
+    "url": "https://cbzc.policja.gov.pl/bzc/zostan-policjantem-cbzc/w-sluzbie-zwalczania-cyber/345,Podstawowe-informacje-o-sluzbie-w-CBZC.html"
+  },
+  "cbzc-ogloszenie": {
+    "name": "CBZC: Ogłoszenie o doborze do służby",
+    "url": "https://cbzc.policja.gov.pl/bzc/zostan-policjantem-cbzc/w-sluzbie-zwalczania-cyber/355,Ogloszenie-Komendanta-CBZC-w-sprawie-doboru-do-sluzby.html"
+  },
+  "cbzc-wsparcie": {
+    "name": "CBZC: Dobór do służby wspomagającej",
+    "url": "https://cbzc.policja.gov.pl/bzc/zostan-policjantem-cbzc/w-sluzbie-wspomagajacej"
+  },
+  "cbzc-historia": {
+    "name": "CBZC: Historia powstania",
+    "url": "https://cbzc.policja.gov.pl/bzc/o-cbzc/historia-powstania"
+  },
+  "cbsp-dobor": {
+    "name": "CBŚP: Dobór wewnętrzny",
+    "url": "https://cbsp.policja.pl/cbs/praca-w-cbsp/dobor-do-cbsp/226625,Dobor-wewnetrzny.html"
+  },
+  "cbsp-bojowy": {
+    "name": "CBŚP: Nabór do wydziału bojowego Zarządu III",
+    "url": "https://cbsp.policja.pl/cbs/praca-w-cbsp/oferty-pracy-w-cbsp/210646,Trwa-nabor-do-wydzialu-bojowego-Zarzadu-III-CBSP.html"
+  },
+  "bswp": {
+    "name": "BSWP: Służba w BSWP",
+    "url": "https://bswp.bip.policja.gov.pl/bsw/sluzba-w-bswp/27487,Sluzba-w-BSWP.pdf"
+  },
+  "boa-dobor": {
+    "name": "BOA: Postępowanie dla kandydatów do działań bojowych",
+    "url": "https://policja.pl/pol/boa/dobor/dla-kandydatow-do-sluzby-w-boa/240522,Postepowanie-kwalifikacyjne-dla-kandydatow-do-sluzby-w-Centralnym-Pododdziale-Ko.html"
+  },
+  "boa-cywil": {
+    "name": "Policja.pl: Prosto z cywila do policyjnych kontrterrorystów",
+    "url": "https://policja.pl/pol/aktualnosci/247687,Prosto-z-cywila-do-policyjnych-kontrterrorystow.html"
+  },
+  "sg-rekrutacja": {
+    "name": "Straż Graniczna: Wstąp do nas",
+    "url": "https://rekrutacja.strazgraniczna.pl/pzf/wstap-do-nas"
+  },
+  "sg-wssg": {
+    "name": "Wyższa Szkoła Straży Granicznej: Nabór do służby",
+    "url": "https://wssg.strazgraniczna.pl/wss/uczelnia/nabor-do-sluzby/sluzba-przygotowawcza-i-stala/nabor-do-sluzby/64452,Nabor-do-sluzby.html"
+  },
+  "sg-rozporzadzenie": {
+    "name": "Rozporządzenie MSWiA z 17 stycznia 2025 r. w sprawie naboru do Straży Granicznej",
+    "url": "https://www.oss.strazgraniczna.pl/download/5/305788/RozporzadzenieMAWiAzdnia17012025rwsprawiepostepowaniakwalif.pdf"
+  }
+}

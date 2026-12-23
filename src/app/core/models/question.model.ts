@@ -120,7 +120,14 @@ export interface QuestionPack {
 }
 
 export type SessionPreset =
-  'diagnostic' | 'mini-verbal' | 'mini-figural' | 'pair-preview' | 'custom' | 'review' | 'weak';
+  | 'diagnostic'
+  | 'mini-verbal'
+  | 'mini-figural'
+  | 'pair-preview'
+  | 'custom'
+  | 'review'
+  | 'weak'
+  | 'daily';
 
 export interface SessionConfig {
   preset: SessionPreset;
@@ -200,6 +207,7 @@ export interface Attempt {
 }
 
 export type Feature =
+  | 'dailyStudy'
   | 'diagnostic'
   | 'miniVerbal'
   | 'miniFigural'

@@ -1,26 +1,34 @@
 import { Routes } from '@angular/router';
-import { activeSessionGuard, featureGuard, leaveExamGuard } from './core/guards/plan.guard';
+import {
+  activeSessionGuard,
+  bankGuard,
+  featureGuard,
+  leaveExamGuard,
+} from './core/guards/plan.guard';
+import { Seo } from './core/services/seo.strategy';
 
-const title = (name: string) => `${name} · MultiSelect Trainer PRO`;
+const seo = (title: string, description: string, name?: string, path?: string): { seo: Seo } => ({
+  seo: { title, description, trail: name && path ? [{ name, path }] : [] },
+});
 
-export const routes: Routes = [
+/** Trening: tylko w przeglądarce, poza wynikami wyszukiwania. */
+const APP_ROUTES: Routes = [
   {
-    path: '',
-    pathMatch: 'full',
-    title: 'MultiSelect Trainer PRO',
+    path: 'pulpit',
+    title: 'Pulpit',
     loadComponent: () =>
       import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
   },
   {
     path: 'trening',
-    title: title('Własny trening'),
+    title: 'Własny trening',
     canActivate: [featureGuard('fullBank')],
     loadComponent: () =>
       import('./features/exam-runner/session-setup.component').then((m) => m.SessionSetupComponent),
   },
   {
     path: 'sesja',
-    title: title('Sesja'),
+    title: 'Sesja',
     canActivate: [activeSessionGuard],
     canDeactivate: [leaveExamGuard],
     loadComponent: () =>
@@ -28,19 +36,19 @@ export const routes: Routes = [
   },
   {
     path: 'powtorki',
-    title: title('Do powtórki'),
+    title: 'Do powtórki',
     loadComponent: () =>
       import('./features/exam-runner/review-list.component').then((m) => m.ReviewListComponent),
   },
   {
     path: 'raport/:id',
-    title: title('Raport'),
+    title: 'Raport',
     loadComponent: () =>
       import('./features/report/report.component').then((m) => m.ReportComponent),
   },
   {
     path: 'rozmowa',
-    title: title('Rozmowa z psychologiem'),
+    title: 'Rozmowa z psychologiem',
     canActivate: [featureGuard('interviewPrep')],
     loadComponent: () =>
       import('./features/interview-prep/interview-prep.component').then(
@@ -49,17 +57,70 @@ export const routes: Routes = [
   },
   {
     path: 'baza',
-    title: title('Baza pytań'),
+    title: 'Baza pytań',
     loadComponent: () =>
       import('./features/question-bank/question-bank.component').then(
         (m) => m.QuestionBankComponent,
       ),
   },
+];
+
+const notFound = () =>
+  import('./features/landing/not-found.component').then((m) => m.NotFoundComponent);
+
+export const routes: Routes = [
+  {
+    path: '',
+    pathMatch: 'full',
+    data: seo(
+      'Testy do Policji: trening, poradniki i plan nauki',
+      'Ćwicz zadania graficzne, logiczne i językowe przed testem psychologicznym do Policji. Darmowy test diagnostyczny, powtórki i poradniki ze źródłami.',
+    ),
+    loadComponent: () =>
+      import('./features/landing/landing.component').then((m) => m.LandingComponent),
+  },
+  {
+    path: 'poradniki',
+    loadChildren: () => import('./features/content/content.routes').then((m) => m.GUIDE_ROUTES),
+  },
+  {
+    path: 'jednostki',
+    loadChildren: () => import('./features/content/content.routes').then((m) => m.UNIT_ROUTES),
+  },
+  {
+    path: 'cennik',
+    data: seo(
+      'Cennik: plan darmowy i PRO',
+      'Porównaj darmowy trening z planem PRO: liczba pytań, symulacja na czas, raport par kontrolnych i przygotowanie do rozmowy.',
+      'Cennik',
+      '/cennik',
+    ),
+    loadComponent: () =>
+      import('./features/landing/pricing.component').then((m) => m.PricingComponent),
+  },
   {
     path: 'metodologia',
-    title: title('Metodologia i źródła'),
+    data: seo(
+      'Metodologia i źródła',
+      'Skąd pochodzą zadania, jak liczymy spójność odpowiedzi i czego nie wiadomo o teście MultiSelect-R. Lista oficjalnych źródeł.',
+      'Metodologia i źródła',
+      '/metodologia',
+    ),
     loadComponent: () =>
       import('./features/methodology/methodology.component').then((m) => m.MethodologyComponent),
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: 'prywatnosc',
+    data: seo(
+      'Prywatność',
+      'Jakie dane zapisuje trening do testów do Policji, gdzie zostają i jak je usunąć. Bez kont, reklam i śledzenia.',
+      'Prywatność',
+      '/prywatnosc',
+    ),
+    loadComponent: () =>
+      import('./features/landing/privacy.component').then((m) => m.PrivacyComponent),
+  },
+  { path: '404', title: 'Nie ma takiej strony', loadComponent: notFound },
+  { path: '', canActivate: [bankGuard], children: APP_ROUTES },
+  { path: '**', title: 'Nie ma takiej strony', loadComponent: notFound },
 ];

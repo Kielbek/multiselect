@@ -7,6 +7,7 @@ const KEY = 'plan';
 const FREE: UserPlan = { tier: 'free', source: 'none', expiresAt: null };
 
 export const FEATURE_TIER: Record<Feature, Tier> = {
+  dailyStudy: 'free',
   diagnostic: 'free',
   miniVerbal: 'free',
   miniFigural: 'free',

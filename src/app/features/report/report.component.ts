@@ -292,7 +292,7 @@ type TaskFilter = 'wrong' | 'all';
               }
             </button>
           }
-          <a routerLink="/" class="btn">Wróć na pulpit</a>
+          <a routerLink="/pulpit" class="btn">Wróć na pulpit</a>
         </div>
       } @else {
         <div class="panel">
@@ -300,7 +300,7 @@ type TaskFilter = 'wrong' | 'all';
           <p class="text-muted mt-2">
             Aplikacja przechowuje 20 ostatnich podejść w tej przeglądarce.
           </p>
-          <a routerLink="/" class="btn btn-primary mt-4">Wróć na pulpit</a>
+          <a routerLink="/pulpit" class="btn btn-primary mt-4">Wróć na pulpit</a>
         </div>
       }
     </div>

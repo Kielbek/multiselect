@@ -1,0 +1,26 @@
+---
+slug: ile-zarabia-policjant
+title: Ile zarabia policjant na start w 2026 roku
+description: Stawki kursanta i policjanta po szkoleniu podstawowym, brutto i netto, z dodatkiem stołecznym i bez. Dane z tabeli Policji.
+updated: 2026-12-23
+---
+Kwoty pochodzą z tabeli Policji z 11 lutego 2026 r. [^zarobki] Dotyczą początku służby.
+
+## Stawki miesięczne
+| Etap | Brutto | Netto po 26. roku życia | Netto przed 26. rokiem życia |
+| Kursant | 6498,70 zł | 5463,82 zł | 5913,82 zł |
+| Po szkoleniu podstawowym | 6966,50 zł | 5833,51 zł | 6339,51 zł |
+| Po szkoleniu, z dodatkiem stołecznym | 7678,10 zł | 6396,07 zł | 6987,07 zł |
+
+Kursant z dodatkiem stołecznym dostaje 7210,30 zł brutto. W oddziałach prewencji stawka po szkoleniu jest wyższa i wynosi 7466,50 zł brutto bez dodatku stołecznego. [^zarobki]
+
+## Skąd różnica przed 26. rokiem życia
+Młodsi policjanci dostają więcej na rękę, bo korzystają ze zwolnienia z podatku dla młodych.
+
+## Co dochodzi do pensji
+- Dodatek za wysługę lat po co najmniej dwóch latach, od 2 do 25 procent uposażenia zasadniczego. [^forsal]
+- Świadczenie mieszkaniowe. Jego wysokość zależy od miejsca. [^forsal]
+
+> Stawki się zmieniają. Przed decyzją otwórz najnowszą tabelę na praca.policja.pl.
+
+Chcesz zacząć? Zobacz [całą rekrutację krok po kroku](/poradniki/jak-dostac-sie-do-policji).

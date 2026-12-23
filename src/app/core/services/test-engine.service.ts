@@ -16,6 +16,7 @@ import { HistoryService } from './history.service';
 import { PlanService } from './plan.service';
 import { QuestionBankService } from './question-bank.service';
 import { StorageService } from './storage.service';
+import { StudyService } from './study.service';
 
 interface SessionState {
   id: string;
@@ -44,6 +45,7 @@ const PRESET_FEATURE: Record<SessionPreset, Feature> = {
   custom: 'fullBank',
   review: 'mistakeReview',
   weak: 'mistakeReview',
+  daily: 'dailyStudy',
 };
 
 /** Szablony darmowe mają stałe ustawienia, żeby bramki nie dało się obejść dużą liczbą pytań. */
@@ -86,6 +88,7 @@ export class TestEngineService {
   private readonly bank = inject(QuestionBankService);
   private readonly plan = inject(PlanService);
   private readonly history = inject(HistoryService);
+  private readonly study = inject(StudyService);
   private readonly storage = inject(StorageService);
 
   private readonly state = signal<SessionState | null>(null);
@@ -323,6 +326,7 @@ export class TestEngineService {
     };
     const wrong = graded.map((q) => q.id).filter((id) => !right.includes(id));
     this.history.record(attempt, [...wrong, ...pairIds(true)], [...right, ...pairIds(false)]);
+    this.study.record(right, wrong);
     this.finished.set(attempt);
     return attempt;
   }
