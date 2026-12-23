@@ -1,4 +1,4 @@
-# MultiSelect Trainer PRO
+# Naboro
 
 Serwis dla kandydatów do Policji: trening przed badaniem psychologicznym, nauka z powtórkami i poradniki ze źródłami. Angular (standalone, Signals, prerendering), TypeScript, Tailwind CSS 4.
 
@@ -10,7 +10,7 @@ Serwis dla kandydatów do Policji: trening przed badaniem psychologicznym, nauka
 npm install
 npm start          # http://localhost:4200
 npm test           # testy jednostkowe (Vitest)
-npm run build      # dist/multiselect-trainer
+npm run build      # dist/naboro
 ```
 
 ## Konta i płatności lokalnie
@@ -28,7 +28,7 @@ Strona i API działają razem na Cloudflare Workers, z bazą D1.
 
 1. Ustaw repozytorium jako prywatne. `server/questions-pro.json` zawiera płatne pytania.
 2. Wpisz dane sprzedawcy i e-mail w `src/app/core/config/site.config.ts`. Bez nich zakup jest zablokowany.
-3. `npx wrangler login`, potem `npx wrangler d1 create multiselect-trainer` i wklej `database_id` do `wrangler.jsonc`.
+3. `npx wrangler login`, potem `npx wrangler d1 create naboro` i wklej `database_id` do `wrangler.jsonc`.
 4. W `wrangler.jsonc` ustaw `MAIL_FROM`, i cenę `PRO_PRICE` (w groszach).
 5. W Resend zweryfikuj domenę i utwórz klucz API.
 6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://twoja-domena.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.

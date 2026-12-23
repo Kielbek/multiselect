@@ -2,7 +2,7 @@
 import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const out = 'dist/multiselect-trainer/browser';
+const out = 'dist/naboro/browser';
 const TOKEN = 'https://site-url.invalid';
 const site = process.env.SITE_URL?.replace(/\/+$/, '');
 if (site && !/^https?:\/\/[^/]+$/.test(site))

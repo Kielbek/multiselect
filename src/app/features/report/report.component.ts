@@ -387,8 +387,7 @@ export class ReportComponent {
     const a = this.attempt();
     if (!a || !this.paywall.require('export')) return;
     const data = {
-      uwaga:
-        'Wynik treningowy z aplikacji MultiSelect Trainer PRO. Nie jest wynikiem badania psychologicznego.',
+      uwaga: 'Wynik treningowy z aplikacji Naboro. Nie jest wynikiem badania psychologicznego.',
       ...a,
       answers: a.answers.map((x) => ({
         ...x,

@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "multiselect-trainer",
+  "name": "naboro",
   "main": "server/worker.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   "assets": {
-    "directory": "dist/multiselect-trainer/browser",
+    "directory": "dist/naboro/browser",
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
@@ -17,8 +17,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "multiselect-trainer",
-      // Wklej identyfikator z `npx wrangler d1 create multiselect-trainer`.
+      "database_name": "naboro",
+      // Wklej identyfikator z `npx wrangler d1 create naboro`.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "server/migrations"
     }
