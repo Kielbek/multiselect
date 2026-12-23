@@ -14,9 +14,9 @@ for (const f of files.filter((f) => f.endsWith('.html'))) {
   html = site
     ? html.replaceAll(TOKEN, site)
     : html
-        .replace(/<link rel="canonical"[^>]*>/g, '')
+        .replace(/<link data-seo="canonical"[^>]*>/g, '')
         .replace(/<meta property="og:(url|image)"[^>]*>/g, '')
-        .replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '');
+        .replace(/<script data-seo="ld"[^>]*>[\s\S]*?<\/script>/g, '');
   writeFileSync(join(out, f), html);
 }
 if (existsSync(join(out, '404/index.html')))
