@@ -8,7 +8,8 @@ import STATS from '../../../content/stats.json';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { TestEngineService } from '../../core/services/test-engine.service';
-import { clock, questionsLabel } from '../../shared/ui/format';
+import { IconComponent, IconName } from '../../shared/ui/icon.component';
+import { clock, plural, questionsLabel } from '../../shared/ui/format';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
 import { ArtComponent, EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { StudyPanelComponent } from './study-panel.component';
@@ -17,6 +18,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 @Component({
   selector: 'app-dashboard',
   imports: [
+    IconComponent,
     StudyPanelComponent,
     DatePipe,
     RouterLink,
@@ -26,7 +28,8 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
     EmptyStateComponent,
   ],
   template: `
-    <div class="page space-y-10">
+    <div class="page space-y-5">
+      <h1 class="text-2xl">Pulpit</h1>
       @if (engine.active()) {
         <section
           class="bg-accent-soft flex flex-wrap items-center gap-4 rounded-lg p-4"
@@ -43,11 +46,23 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         </section>
       }
 
+      <dl class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
+        @for (k of tiles(); track k.label) {
+          <div class="panel flex flex-col p-4! sm:p-5!">
+            <dt class="text-muted flex items-center justify-between gap-2 text-sm">
+              {{ k.label }}<app-icon class="text-accent" [name]="k.icon" />
+            </dt>
+            <dd class="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{{ k.value }}</dd>
+            <dd class="text-muted text-sm">{{ k.note }}</dd>
+          </div>
+        }
+      </dl>
+
       @if (history.attempts().length === 0) {
         <app-study-panel />
         <section class="panel">
           <app-empty art="timer">
-            <h1 class="text-xl">Zacznij od testu diagnostycznego</h1>
+            <h2 class="text-xl">Zacznij od testu diagnostycznego</h2>
             <p class="text-muted mt-2 max-w-2xl">
               Pokaże, w których tematach odpowiadasz niespójnie i które zadania wymagają powtórki.
             </p>
@@ -60,9 +75,8 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           </app-empty>
         </section>
       } @else {
-        <h1 class="sr-only">Pulpit</h1>
         <app-study-panel />
-        <div class="grid gap-8 lg:grid-cols-5">
+        <div class="grid gap-5 lg:grid-cols-5">
           <section class="panel lg:col-span-3" aria-labelledby="radar-title">
             <h2 id="radar-title" class="text-lg">Wskaźnik treningowy</h2>
             <p class="text-muted mt-1 text-sm">
@@ -142,7 +156,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
       }
 
-      <div class="grid gap-8 lg:grid-cols-2">
+      <div class="grid gap-5 lg:grid-cols-2">
         <section class="panel" aria-labelledby="free-title">
           <h2 id="free-title" class="text-lg">Plan FREE</h2>
           <ul class="divide-line mt-2 divide-y">
@@ -281,6 +295,40 @@ export class DashboardComponent {
     const n = this.history.reviewIds().length;
     return n ? `${questionsLabel(n)} z błędów i oznaczeń.` : 'Lista jest pusta.';
   });
+
+  protected readonly tiles = computed(
+    (): { label: string; value: string; note: string; icon: IconName }[] => {
+      const left = this.study.daysLeft();
+      const days = this.study.streak();
+      const sum = (k: 'mastered' | 'total') => this.study.progress().reduce((s, p) => s + p[k], 0);
+      return [
+        {
+          label: 'Do testu',
+          value: left === null ? '—' : left === 0 ? 'Dziś' : plural(left, 'dzień', 'dni', 'dni'),
+          note: left === null ? 'Podaj datę niżej' : 'według Twojej daty',
+          icon: 'calendar',
+        },
+        {
+          label: 'Nauka z rzędu',
+          value: plural(days, 'dzień', 'dni', 'dni'),
+          note: this.study.doneToday() ? 'Dziś już zaliczone' : 'Dziś jeszcze nic',
+          icon: 'flame',
+        },
+        {
+          label: 'Opanowane',
+          value: String(sum('mastered')),
+          note: `z ${sum('total')} zadań`,
+          icon: 'check',
+        },
+        {
+          label: 'Do powtórki',
+          value: String(this.history.reviewIds().length),
+          note: 'z błędów i oznaczeń',
+          icon: 'repeat',
+        },
+      ];
+    },
+  );
 
   protected readonly freeItems = [
     {

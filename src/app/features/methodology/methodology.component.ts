@@ -3,103 +3,105 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-methodology',
   template: `
-    <article class="page max-w-3xl space-y-8 leading-relaxed">
-      <header>
-        <h1 class="text-2xl">Metodologia i źródła</h1>
-        <p class="bg-accent-soft mt-4 rounded-lg p-4">
-          <strong>To nie jest baza pytań MultiSelect-R.</strong> Aplikacja nie zawiera pytań z tego
-          testu, nie odtwarza ich i nie jest powiązana z Policją ani z wydawcą. Treść i klucz oceny
-          prawdziwego badania nie są jawne.
-        </p>
-      </header>
+    <div class="page max-w-4xl">
+      <article class="paper space-y-8 leading-relaxed">
+        <header>
+          <h1 class="text-2xl">Metodologia i źródła</h1>
+          <p class="bg-accent-soft mt-4 rounded-lg p-4">
+            <strong>To nie jest baza pytań MultiSelect-R.</strong> Aplikacja nie zawiera pytań z
+            tego testu, nie odtwarza ich i nie jest powiązana z Policją ani z wydawcą. Treść i klucz
+            oceny prawdziwego badania nie są jawne.
+          </p>
+        </header>
 
-      <section>
-        <h2 class="text-lg">Co podają materiały Policji</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5">
-          <li>
-            Badanie składa się z części komputerowej i rozmowy z psychologiem, a jego częścią jest
-            też obserwacja.
-          </li>
-          <li>
-            Ocenia między innymi predyspozycje intelektualne, stabilność, zachowania społeczne i
-            postawę w pracy.
-          </li>
-          <li>
-            Materiał KWP w Poznaniu mówi o około 400 pytaniach, z których część ma limit czasu, i
-            zaleca ćwiczenie synonimów i antonimów. To orientacja: inne publikacje podają inne
-            liczby, a przepisy jej nie określają.
-          </li>
-        </ul>
-        <p class="text-muted mt-3 text-sm">
-          Zasady naboru się zmieniają. Przed badaniem sprawdź aktualny informator jednostki, do
-          której składasz dokumenty.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-lg">Co jest autorskie</h2>
-        <p class="mt-3">
-          Wszystkie pytania podstawowe napisano na potrzeby tej aplikacji. Mają tagi cech, a część
-          tworzy pary kontrolne. Podział na kategorie, progi i wskaźniki to założenia treningowe,
-          nie normy psychologiczne. Nie były badane na grupie kandydatów.
-        </p>
-        <p class="mt-3">
-          Zadania graficzne i logiczne mają typowe formaty testów zdolności: matryce, ciągi,
-          analogie i obroty figur. Układa je generator, który zna regułę. Nie znaleźliśmy materiału
-          Policji, który opisuje, czy i jakie grafiki pojawiają się w badaniu.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-lg">Jak liczymy spójność</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5">
-          <li>
-            Każda odpowiedź dostaje wartość zgody od 0 do 1. „Tak” to 1, „nie” to 0, a pięć stopni
-            skali to 0, 0,25, 0,5, 0,75 i 1.
-          </li>
-          <li>
-            Zdania o tym samym powinny mieć podobne wartości, a zdania przeciwne powinny się
-            dopełniać do 1.
-          </li>
-          <li>Różnica do 0,25 to para spójna, do 0,5 napięcie, a powyżej 0,5 sprzeczność.</li>
-          <li>Zgodność par w raporcie to średnia ze wszystkich kompletnych par w sesji.</li>
-          <li>
-            Pytania z jednej pary są rozrzucone po teście, zwykle o co najmniej 10 pozycji, a w
-            krótkich sesjach o około jedną trzecią długości.
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="text-lg">Czego ten trening nie robi</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5">
-          <li>
-            Nie mówi, jak odpowiadać na pytania o cechy, żeby wypaść lepiej. Najprostszą drogą do
-            spójności jest szczerość.
-          </li>
-          <li>Nie przewiduje wyniku badania i nie zastępuje opinii psychologa.</li>
-          <li>Nie wysyła Twoich odpowiedzi. Zostają w pamięci tej przeglądarki.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="text-lg">Źródła</h2>
-        <ul class="mt-3 space-y-3">
-          @for (s of sources; track s.url) {
+        <section>
+          <h2 class="text-lg">Co podają materiały Policji</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
             <li>
-              <a
-                [href]="s.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-accent underline"
-                >{{ s.name }}</a
-              >
-              <span class="text-muted block text-sm">{{ s.note }}</span>
+              Badanie składa się z części komputerowej i rozmowy z psychologiem, a jego częścią jest
+              też obserwacja.
             </li>
-          }
-        </ul>
-      </section>
-    </article>
+            <li>
+              Ocenia między innymi predyspozycje intelektualne, stabilność, zachowania społeczne i
+              postawę w pracy.
+            </li>
+            <li>
+              Materiał KWP w Poznaniu mówi o około 400 pytaniach, z których część ma limit czasu, i
+              zaleca ćwiczenie synonimów i antonimów. To orientacja: inne publikacje podają inne
+              liczby, a przepisy jej nie określają.
+            </li>
+          </ul>
+          <p class="text-muted mt-3 text-sm">
+            Zasady naboru się zmieniają. Przed badaniem sprawdź aktualny informator jednostki, do
+            której składasz dokumenty.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg">Co jest autorskie</h2>
+          <p class="mt-3">
+            Wszystkie pytania podstawowe napisano na potrzeby tej aplikacji. Mają tagi cech, a część
+            tworzy pary kontrolne. Podział na kategorie, progi i wskaźniki to założenia treningowe,
+            nie normy psychologiczne. Nie były badane na grupie kandydatów.
+          </p>
+          <p class="mt-3">
+            Zadania graficzne i logiczne mają typowe formaty testów zdolności: matryce, ciągi,
+            analogie i obroty figur. Układa je generator, który zna regułę. Nie znaleźliśmy
+            materiału Policji, który opisuje, czy i jakie grafiki pojawiają się w badaniu.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg">Jak liczymy spójność</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              Każda odpowiedź dostaje wartość zgody od 0 do 1. „Tak” to 1, „nie” to 0, a pięć stopni
+              skali to 0, 0,25, 0,5, 0,75 i 1.
+            </li>
+            <li>
+              Zdania o tym samym powinny mieć podobne wartości, a zdania przeciwne powinny się
+              dopełniać do 1.
+            </li>
+            <li>Różnica do 0,25 to para spójna, do 0,5 napięcie, a powyżej 0,5 sprzeczność.</li>
+            <li>Zgodność par w raporcie to średnia ze wszystkich kompletnych par w sesji.</li>
+            <li>
+              Pytania z jednej pary są rozrzucone po teście, zwykle o co najmniej 10 pozycji, a w
+              krótkich sesjach o około jedną trzecią długości.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg">Czego ten trening nie robi</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              Nie mówi, jak odpowiadać na pytania o cechy, żeby wypaść lepiej. Najprostszą drogą do
+              spójności jest szczerość.
+            </li>
+            <li>Nie przewiduje wyniku badania i nie zastępuje opinii psychologa.</li>
+            <li>Nie wysyła Twoich odpowiedzi. Zostają w pamięci tej przeglądarki.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg">Źródła</h2>
+          <ul class="mt-3 space-y-3">
+            @for (s of sources; track s.url) {
+              <li>
+                <a
+                  [href]="s.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent underline"
+                  >{{ s.name }}</a
+                >
+                <span class="text-muted block text-sm">{{ s.note }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </article>
+    </div>
   `,
 })
 export class MethodologyComponent {

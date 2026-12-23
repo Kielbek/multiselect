@@ -11,8 +11,18 @@ export type SkeletonKind = 'dashboard' | 'question' | 'form' | 'list' | 'report'
     <div aria-hidden="true">
       @switch (kind()) {
         @case ('dashboard') {
-          <div class="page space-y-10">
-            <div class="border-line grid gap-8 border-t-2 pt-5 lg:grid-cols-5">
+          <div class="page space-y-5">
+            <div class="sk h-8 w-36"></div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
+              @for (i of [1, 2, 3, 4]; track i) {
+                <div class="panel p-4! sm:p-5!">
+                  <div class="sk h-4 w-20"></div>
+                  <div class="sk mt-3 h-7 w-12"></div>
+                  <div class="sk mt-2 h-4 w-24 max-w-full"></div>
+                </div>
+              }
+            </div>
+            <div class="panel grid gap-8 lg:grid-cols-5">
               <div class="lg:col-span-3">
                 <div class="sk h-7 w-52"></div>
                 <div class="sk mt-4 h-4 w-64"></div>
@@ -29,7 +39,7 @@ export type SkeletonKind = 'dashboard' | 'question' | 'form' | 'list' | 'report'
                 }
               </div>
             </div>
-            <div class="border-line border-t-2 pt-5">
+            <div class="panel">
               <div class="sk h-6 w-48"></div>
               <div class="sk mt-5 h-44"></div>
             </div>
@@ -52,19 +62,19 @@ export type SkeletonKind = 'dashboard' | 'question' | 'form' | 'list' | 'report'
           </div>
         }
         @default {
-          <div class="page max-w-3xl">
+          <div class="page max-w-4xl">
             <div class="sk h-8 w-56"></div>
             <div class="sk mt-4 h-4 w-full max-w-md"></div>
             @if (kind() === 'report') {
-              <div class="mt-8 grid gap-5 sm:grid-cols-3">
+              <div class="mt-6 grid gap-5 sm:grid-cols-3">
                 @for (i of [1, 2, 3]; track i) {
                   <div class="sk h-20"></div>
                 }
               </div>
             }
-            <div class="border-line mt-8 border-t-2">
+            <div class="panel mt-6 py-1!">
               @for (i of [1, 2, 3, 4, 5]; track i) {
-                <div class="border-line flex items-center gap-4 border-b py-4">
+                <div class="border-line flex items-center gap-4 border-b py-4 last:border-0">
                   @if (kind() === 'form') {
                     <div class="sk size-5 shrink-0"></div>
                   }

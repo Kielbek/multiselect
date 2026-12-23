@@ -13,7 +13,7 @@ import { questionsLabel } from '../../shared/ui/format';
 @Component({
   selector: 'app-session-setup',
   template: `
-    <div class="page max-w-3xl">
+    <div class="page max-w-4xl">
       <h1 class="text-2xl">Własny trening</h1>
       <form class="panel mt-6 space-y-7" (submit)="$event.preventDefault(); start()">
         <fieldset>

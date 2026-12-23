@@ -9,9 +9,9 @@ import { ReviewItemsComponent } from './review-items.component';
   selector: 'app-review-list',
   imports: [ReviewItemsComponent, ProBadgeComponent],
   template: `
-    <div class="page max-w-3xl">
+    <div class="page max-w-4xl">
       <div class="flex flex-wrap items-center gap-4">
-        <h1 class="mr-auto text-2xl">Do powtórki</h1>
+        <h1 class="mr-auto text-2xl">Powtórki</h1>
         @if (history.reviewIds().length) {
           <button type="button" class="btn btn-primary max-sm:w-full" (click)="launcher.review()">
             Rozpocznij powtórkę
@@ -25,7 +25,7 @@ import { ReviewItemsComponent } from './review-items.component';
         <p role="alert" class="bg-warn-soft text-warn mt-4 rounded-md p-3 text-sm">{{ message }}</p>
       }
       <section class="panel mt-6">
-        <div class="border-line flex border-b" role="group" aria-label="Lista">
+        <div class="tabs" role="group" aria-label="Lista">
           <button
             type="button"
             class="tab"

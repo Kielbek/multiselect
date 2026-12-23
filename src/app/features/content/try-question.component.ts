@@ -16,7 +16,7 @@ import { FigureCellComponent, FigureComponent } from '../../shared/ui/figure.com
       @for (cell of q().optionFigures; track $index) {
         <button
           type="button"
-          class="border-ink hover:bg-sunken aspect-square rounded-md border"
+          class="border-control bg-surface hover:border-accent hover:bg-accent-soft aspect-square rounded-md border transition-colors"
           [class]="tone($index)"
           [attr.aria-label]="'Figura ' + 'ABCDEF'[$index]"
           [attr.aria-pressed]="picked() === $index"
@@ -47,7 +47,7 @@ export class TryQuestionComponent {
   }
   protected tone(i: number): string {
     if (this.picked() === null) return '';
-    if (i === this.q().correctIndex) return 'bg-good-soft text-good border-good';
-    return i === this.picked() ? 'bg-bad-soft text-bad border-bad' : 'opacity-60';
+    if (i === this.q().correctIndex) return 'bg-good-soft! text-good border-good!';
+    return i === this.picked() ? 'bg-bad-soft! text-bad border-bad!' : 'opacity-60';
   }
 }

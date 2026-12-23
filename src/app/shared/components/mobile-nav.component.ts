@@ -2,16 +2,17 @@ import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PlanService } from '../../core/services/plan.service';
+import { IconComponent } from '../ui/icon.component';
 import { ProBadgeComponent } from '../ui/pro-badge.component';
 
 /** Dolny pasek na telefonie i tablecie. Pozostałe strony są w wysuwanym menu. */
 @Component({
   selector: 'app-mobile-nav',
-  imports: [RouterLink, RouterLinkActive, ProBadgeComponent],
+  imports: [RouterLink, RouterLinkActive, ProBadgeComponent, IconComponent],
   template: `
     <nav
       aria-label="Skróty"
-      class="no-print border-line bg-page fixed inset-x-0 bottom-0 z-20 border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
+      class="no-print border-line bg-surface fixed inset-x-0 bottom-0 z-20 border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul class="mx-auto grid max-w-lg grid-cols-5">
         @for (t of tabs; track t.path) {
@@ -22,9 +23,7 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
               ariaCurrentWhenActive="page"
               class="text-muted nav-tab"
             >
-              <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
-                <path [attr.d]="t.icon" />
-              </svg>
+              <app-icon class="size-6" [name]="t.icon" />
               {{ t.label }}
             </a>
           </li>
@@ -36,9 +35,7 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
             aria-haspopup="dialog"
             (click)="sheet.showModal()"
           >
-            <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
+            <app-icon class="size-6" name="menu" />
             Menu
           </button>
         </li>
@@ -47,7 +44,7 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
 
     <dialog
       #sheet
-      class="sheet bg-page text-ink"
+      class="sheet bg-surface text-ink"
       aria-labelledby="menu-title"
       (click)="$event.target === sheet && sheet.close()"
     >
@@ -60,9 +57,7 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
             aria-label="Zamknij menu"
             (click)="sheet.close()"
           >
-            <svg viewBox="0 0 24 24" class="nav-icon size-6" aria-hidden="true">
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
+            <app-icon class="size-6" name="close" />
           </button>
         </div>
         <ul class="divide-line border-line mt-1 divide-y border-t">
@@ -91,23 +86,11 @@ export class MobileNavComponent {
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('sheet');
 
   protected readonly tabs = [
-    { path: '/pulpit', label: 'Pulpit', icon: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z' },
-    {
-      path: '/trening',
-      label: 'Trening',
-      icon: 'M5 4h14v16H5zM8 9l1.500 1.500L12 8M14 9.500h2.500M8 15l1.500 1.500L12 14M14 15.500h2.500',
-    },
-    {
-      path: '/powtorki',
-      label: 'Powtórki',
-      icon: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5M12 8v4.500l3 2',
-    },
-    {
-      path: '/poradniki',
-      label: 'Poradniki',
-      icon: 'M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13',
-    },
-  ];
+    { path: '/pulpit', label: 'Pulpit', icon: 'home' },
+    { path: '/trening', label: 'Trening', icon: 'training' },
+    { path: '/powtorki', label: 'Powtórki', icon: 'repeat' },
+    { path: '/poradniki', label: 'Poradniki', icon: 'book' },
+  ] as const;
   protected readonly more = [
     { path: '/konto', label: 'Konto', pro: false },
     { path: '/cennik', label: 'Cennik', pro: false },

@@ -29,8 +29,8 @@ const CTA = {
   selector: 'app-article',
   imports: [DatePipe, RouterLink, RichTextComponent, TryQuestionComponent],
   template: `
-    <div class="page grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,42rem)_1fr]">
-      <article class="min-w-0 text-[1.0625rem] leading-relaxed">
+    <div class="page grid items-start gap-x-6 gap-y-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <article class="paper min-w-0 text-[1.0625rem] leading-relaxed">
         <nav aria-label="Okruszki" class="text-muted text-sm">
           <a routerLink="/" class="hover:text-ink inline-flex min-h-11 items-center underline"
             >Start</a
@@ -51,13 +51,13 @@ const CTA = {
         @for (b of article().blocks; track $index) {
           @switch (b.k) {
             @case ('h2') {
-              <h2 [id]="b.id" class="mt-10 scroll-mt-4 text-xl">{{ b.text }}</h2>
+              <h2 [id]="b.id" class="mt-10 scroll-mt-20 text-xl">{{ b.text }}</h2>
             }
             @case ('p') {
               <p class="mt-4"><app-rich [nodes]="b.text" /></p>
             }
             @case ('note') {
-              <p class="border-accent bg-accent-soft mt-5 border-l-2 p-4">
+              <p class="bg-accent-soft mt-5 rounded-md p-4">
                 <app-rich [nodes]="b.text" />
               </p>
             }
@@ -84,7 +84,7 @@ const CTA = {
               >
                 <table class="stack w-full text-left text-base">
                   <thead>
-                    <tr class="border-ink border-b-2">
+                    <tr class="border-line border-b">
                       @for (c of b.head; track $index) {
                         <th scope="col" class="py-2 pr-4 align-bottom font-semibold">
                           <app-rich [nodes]="c" />
@@ -110,17 +110,20 @@ const CTA = {
               </div>
             }
             @case ('question') {
-              <app-try-question class="border-line mt-5 border p-4 sm:p-5" [q]="b.q" />
+              <app-try-question
+                class="border-line bg-page mt-5 rounded-md border p-4 sm:p-5"
+                [q]="b.q"
+              />
             }
           }
         }
 
         @if (article().sources.length) {
-          <section class="border-ink mt-12 border-t-2 pt-4 text-sm" aria-labelledby="sources">
+          <section class="border-line mt-12 border-t pt-6 text-sm" aria-labelledby="sources">
             <h2 id="sources" class="text-base">Źródła</h2>
             <ol class="mt-3 list-decimal space-y-2 pl-6">
               @for (s of article().sources; track s.url) {
-                <li [id]="'zrodlo-' + ($index + 1)" class="scroll-mt-4 break-words">
+                <li [id]="'zrodlo-' + ($index + 1)" class="scroll-mt-20 break-words">
                   <a [href]="s.url" target="_blank" rel="noopener" class="text-accent underline">{{
                     s.name
                   }}</a>
@@ -135,8 +138,8 @@ const CTA = {
         }
       </article>
 
-      <aside class="space-y-8 lg:pt-14">
-        <div class="block-navy lg:sticky lg:top-6">
+      <aside class="space-y-5 lg:sticky lg:top-22">
+        <div class="block-navy">
           <h2 class="text-lg">{{ cta().text }}</h2>
           <p class="text-muted mt-2 text-sm">Bez konta. Wyniki zostają w Twojej przeglądarce.</p>
           <button

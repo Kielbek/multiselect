@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, DOCUMENT, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -11,6 +12,8 @@ import { PaywallModalComponent } from './shared/components/paywall-modal/paywall
 import { MobileNavComponent } from './shared/components/mobile-nav.component';
 import { EmptyStateComponent } from './shared/ui/empty-state.component';
 import { SkeletonComponent, SkeletonKind } from './shared/ui/skeleton.component';
+import { IconComponent, IconName } from './shared/ui/icon.component';
+import STATS from '../content/stats.json';
 import { ProBadgeComponent } from './shared/ui/pro-badge.component';
 
 /** Widoki bez gotowego HTML-u. Strony z treścią są już w pliku, więc szkieletu nie potrzebują. */
@@ -27,6 +30,8 @@ const SKELETONS: Record<string, SkeletonKind> = {
 @Component({
   selector: 'app-root',
   imports: [
+    NgTemplateOutlet,
+    IconComponent,
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
@@ -40,146 +45,209 @@ const SKELETONS: Record<string, SkeletonKind> = {
     @if (navigating()) {
       <div class="loading-bar no-print" aria-hidden="true"></div>
     }
-    <div
-      class="flex min-h-dvh flex-col"
-      [class]="focused() ? '' : 'max-lg:pb-[calc(3.5rem+env(safe-area-inset-bottom))]'"
-    >
-      @if (!focused()) {
-        <header class="no-print bg-navy text-white">
-          <div
-            class="mx-auto flex max-w-6xl items-center gap-x-3 px-4 py-1.5 sm:px-6 lg:gap-x-6 lg:py-2"
-          >
-            <a
-              routerLink="/"
-              class="mr-auto flex min-h-11 whitespace-nowrap items-center gap-2 font-semibold lg:mr-0"
-            >
-              <img src="/favicon.svg" alt="" class="size-7 max-[22.4rem]:hidden" />
-              MultiSelect Trainer PRO
-            </a>
-            <div class="flex items-center gap-2 lg:order-last">
-              @if (plan.isPro()) {
-                <span
-                  class="tag text-white"
-                  [class]="plan.isDemo() ? 'max-xl:sr-only' : 'max-sm:sr-only'"
-                  >{{ plan.isDemo() ? 'PRO · demo' : 'PRO' }}</span
-                >
-                @if (plan.isDemo()) {
-                  <button
-                    type="button"
-                    class="min-h-11 px-2 text-sm leading-tight max-sm:w-min text-white/80 underline hover:text-white max-sm:px-1"
-                    (click)="plan.endDemo()"
-                  >
-                    Zakończ demo
-                  </button>
-                }
-              } @else {
-                <button
-                  type="button"
-                  class="min-h-11 bg-white px-3 max-[22.4rem]:hidden whitespace-nowrap text-sm font-medium text-[#0b1f3f] hover:bg-white/90"
-                  (click)="paywall.open('fullBank')"
-                >
-                  <span class="max-sm:sr-only">Poznaj</span> PRO
-                </button>
-              }
-              <button
-                type="button"
-                class="grid size-11 place-items-center rounded-md hover:bg-white/10"
-                [attr.aria-label]="theme.dark() ? 'Włącz jasny motyw' : 'Włącz ciemny motyw'"
-                (click)="theme.toggle()"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  class="size-5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  @if (theme.dark()) {
-                    <circle cx="12" cy="12" r="4" />
-                    <path
-                      d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-                    />
-                  } @else {
-                    <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
-                  }
-                </svg>
-              </button>
-            </div>
-            <nav aria-label="Główna" class="ml-auto flex max-lg:hidden">
-              @for (link of links(); track link.path) {
-                <a
-                  [routerLink]="link.path"
-                  routerLinkActive="border-white! text-white!"
-                  ariaCurrentWhenActive="page"
-                  class="flex min-h-11 items-center gap-1.5 border-b-2 border-transparent px-2.5 text-sm whitespace-nowrap text-white/80 hover:text-white"
-                >
-                  {{ link.label }}
-                  @if (link.pro && !plan.isPro()) {
-                    <app-pro-badge class="max-xl:hidden" [locked]="true" />
-                  }
-                </a>
-              }
-            </nav>
-          </div>
-        </header>
-      }
+    <ng-template #themeButton>
+      <button
+        type="button"
+        class="hover:bg-sunken grid size-11 shrink-0 place-items-center rounded-md"
+        [attr.aria-label]="theme.dark() ? 'Włącz jasny motyw' : 'Włącz ciemny motyw'"
+        (click)="theme.toggle()"
+      >
+        <app-icon [name]="theme.dark() ? 'sun' : 'moon'" />
+      </button>
+    </ng-template>
+    <ng-template #logo>
+      <a
+        routerLink="/"
+        class="flex min-h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap"
+      >
+        <img src="/favicon.svg" alt="" class="size-8 max-[22.4rem]:hidden" />
+        MultiSelect Trainer
+      </a>
+    </ng-template>
 
-      @if (storage.failed()) {
-        <p role="alert" class="no-print bg-warn-soft text-warn px-4 py-2 text-center text-sm">
-          Przeglądarka nie zapisuje danych. Wyniki znikną po zamknięciu karty.
-        </p>
-      }
-
-      <main class="flex-1">
-        @if (bank.status() === 'error' && trainer()) {
-          <div class="page">
-            <app-empty art="plug" role="alert">
-              <h1 class="text-xl">Nie udało się wczytać bazy pytań</h1>
-              <p class="text-muted mt-2">Sprawdź połączenie i spróbuj ponownie.</p>
-              <button type="button" class="btn btn-primary mt-4" (click)="reload()">
-                Wczytaj ponownie
-              </button>
-            </app-empty>
-          </div>
-        } @else {
-          @if (skeleton(); as kind) {
-            <app-skeleton class="min-h-dvh" [kind]="kind" />
-          }
-          <div [class.hidden]="skeleton()"><router-outlet /></div>
-        }
-      </main>
-
-      @if (!focused()) {
-        <footer class="border-line no-print mt-8 border-t">
-          <div
-            class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-8 text-sm sm:grid-cols-3 sm:px-6"
-          >
-            @for (group of footer; track group.name) {
-              <nav [attr.aria-label]="group.name">
-                <h2 class="font-semibold">{{ group.name }}</h2>
-                <ul class="mt-2">
+    <div class="flex min-h-dvh">
+      @if (shell()) {
+        <aside
+          class="no-print bg-surface border-line sticky top-0 flex h-dvh w-60 shrink-0 flex-col overflow-y-auto border-r px-3 py-4 max-lg:hidden"
+        >
+          <div class="px-2"><ng-container [ngTemplateOutlet]="logo" /></div>
+          <nav aria-label="Główna" class="mt-5 space-y-6">
+            @for (group of sideLinks; track group.name) {
+              <div>
+                <p class="text-muted px-3 text-xs">{{ group.name }}</p>
+                <ul class="mt-1.5 space-y-0.5">
                   @for (link of group.links; track link.path) {
                     <li>
                       <a
                         [routerLink]="link.path"
-                        class="text-muted hover:text-ink inline-flex min-h-9 items-center underline"
-                        >{{ link.label }}</a
+                        routerLinkActive="side-on"
+                        ariaCurrentWhenActive="page"
+                        class="side-link"
                       >
+                        <app-icon [name]="link.icon" />
+                        {{ link.label }}
+                        @if (link.pro && !plan.isPro()) {
+                          <app-pro-badge class="ml-auto" [locked]="true" />
+                        }
+                      </a>
                     </li>
                   }
                 </ul>
-              </nav>
+              </div>
             }
+          </nav>
+          <div class="mt-auto space-y-3 pt-6">
+            @if (!plan.isPro()) {
+              <div class="bg-sunken rounded-md p-3.5 text-sm">
+                <p class="font-medium">Masz plan darmowy</p>
+                <p class="text-muted mt-0.5">{{ stats.free }} z {{ stats.all }} pytań</p>
+                <button type="button" class="btn mt-3 w-full" (click)="paywall.open('fullBank')">
+                  Poznaj PRO
+                </button>
+              </div>
+            } @else if (plan.isDemo()) {
+              <div class="bg-sunken rounded-md p-3.5 text-sm">
+                <p class="font-medium">Trwa demo PRO</p>
+                <button type="button" class="btn mt-3 w-full" (click)="plan.endDemo()">
+                  Zakończ demo
+                </button>
+              </div>
+            }
+            <div class="flex items-center gap-1">
+              <a
+                routerLink="/konto"
+                routerLinkActive="side-on"
+                ariaCurrentWhenActive="page"
+                class="side-link min-h-11 flex-1"
+              >
+                <app-icon name="user" /> Konto
+                @if (plan.isPro() && !plan.isDemo()) {
+                  <app-pro-badge class="ml-auto" />
+                }
+              </a>
+              <ng-container [ngTemplateOutlet]="themeButton" />
+            </div>
           </div>
-          <p class="border-line text-muted border-t px-4 py-5 text-center text-sm">
-            Niezależny materiał treningowy. Aplikacja nie jest powiązana z Policją ani z wydawcą
-            testu MultiSelect.
-          </p>
-        </footer>
+        </aside>
       }
+      <div
+        class="flex min-w-0 flex-1 flex-col"
+        [class]="focused() ? '' : 'max-lg:pb-[calc(3.5rem+env(safe-area-inset-bottom))]'"
+      >
+        @if (!focused()) {
+          <header
+            class="no-print bg-surface border-line sticky top-0 z-10 border-b"
+            [class.lg:hidden]="shell()"
+          >
+            <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6 lg:h-16">
+              <ng-container [ngTemplateOutlet]="logo" />
+              <nav aria-label="Strony" class="ml-8 flex gap-1 max-lg:hidden">
+                @for (link of siteLinks; track link.path) {
+                  <a
+                    [routerLink]="link.path"
+                    routerLinkActive="side-on"
+                    ariaCurrentWhenActive="page"
+                    class="side-link"
+                    >{{ link.label }}</a
+                  >
+                }
+              </nav>
+              <div class="ml-auto flex items-center gap-1.5">
+                @if (plan.isDemo()) {
+                  <button
+                    type="button"
+                    class="text-muted hover:text-ink min-h-11 px-2 text-sm leading-tight underline max-sm:w-min"
+                    (click)="plan.endDemo()"
+                  >
+                    Zakończ demo
+                  </button>
+                } @else if (shell() && !plan.isPro()) {
+                  <button
+                    type="button"
+                    class="btn gap-1 whitespace-nowrap"
+                    (click)="paywall.open('fullBank')"
+                  >
+                    <span class="max-sm:sr-only">Poznaj</span> PRO
+                  </button>
+                }
+                <ng-container [ngTemplateOutlet]="themeButton" />
+                @if (!shell()) {
+                  <a routerLink="/konto" class="side-link min-h-11 max-lg:hidden">Konto</a>
+                  <a routerLink="/pulpit" class="btn btn-primary max-sm:hidden">Otwórz trening</a>
+                }
+              </div>
+            </div>
+          </header>
+        }
+
+        @if (storage.failed()) {
+          <p role="alert" class="no-print bg-warn-soft text-warn px-4 py-2 text-center text-sm">
+            Przeglądarka nie zapisuje danych. Wyniki znikną po zamknięciu karty.
+          </p>
+        }
+
+        <main class="flex-1">
+          @if (bank.status() === 'error' && trainer()) {
+            <div class="page">
+              <app-empty art="plug" class="panel" role="alert">
+                <h1 class="text-xl">Nie udało się wczytać bazy pytań</h1>
+                <p class="text-muted mt-2">Sprawdź połączenie i spróbuj ponownie.</p>
+                <button type="button" class="btn btn-primary mt-4" (click)="reload()">
+                  Wczytaj ponownie
+                </button>
+              </app-empty>
+            </div>
+          } @else {
+            @if (skeleton(); as kind) {
+              <app-skeleton class="min-h-dvh" [kind]="kind" />
+            }
+            <div [class.hidden]="skeleton()"><router-outlet /></div>
+          }
+        </main>
+
+        @if (!focused()) {
+          <footer class="border-line no-print mt-8 border-t">
+            @if (!shell()) {
+              <div
+                class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-8 text-sm sm:grid-cols-3 sm:px-6"
+              >
+                @for (group of footer; track group.name) {
+                  <nav [attr.aria-label]="group.name">
+                    <h2 class="font-semibold">{{ group.name }}</h2>
+                    <ul class="mt-2">
+                      @for (link of group.links; track link.path) {
+                        <li>
+                          <a
+                            [routerLink]="link.path"
+                            class="text-muted hover:text-ink inline-flex min-h-9 items-center hover:underline"
+                            >{{ link.label }}</a
+                          >
+                        </li>
+                      }
+                    </ul>
+                  </nav>
+                }
+              </div>
+            } @else {
+              <ul class="flex flex-wrap justify-center gap-x-6 px-4 pt-3 text-sm">
+                @for (link of footer[2].links.slice(1); track link.path) {
+                  <li>
+                    <a
+                      [routerLink]="link.path"
+                      class="text-muted hover:text-ink inline-flex min-h-11 items-center hover:underline"
+                      >{{ link.label }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            }
+            <p class="text-muted px-4 pt-2 pb-6 text-center text-sm">
+              Niezależny materiał treningowy. Aplikacja nie jest powiązana z Policją ani z wydawcą
+              testu MultiSelect.
+            </p>
+          </footer>
+        }
+      </div>
     </div>
     @if (!focused()) {
       <app-mobile-nav />
@@ -196,21 +264,33 @@ export class App {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
 
-  private readonly siteLinks = [
-    { path: '/poradniki', label: 'Poradniki', pro: false },
-    { path: '/jednostki', label: 'Jednostki', pro: false },
-    { path: '/cennik', label: 'Cennik', pro: false },
-    { path: '/pulpit', label: 'Otwórz trening', pro: false },
-    { path: '/konto', label: 'Konto', pro: false },
+  protected readonly stats = STATS;
+  protected readonly siteLinks = [
+    { path: '/poradniki', label: 'Poradniki' },
+    { path: '/jednostki', label: 'Jednostki' },
+    { path: '/cennik', label: 'Cennik' },
   ];
-  private readonly trainerLinks = [
-    { path: '/pulpit', label: 'Pulpit', pro: false },
-    { path: '/trening', label: 'Trening', pro: true },
-    { path: '/powtorki', label: 'Do powtórki', pro: false },
-    { path: '/rozmowa', label: 'Rozmowa', pro: true },
-    { path: '/baza', label: 'Baza pytań', pro: false },
-    { path: '/poradniki', label: 'Poradniki', pro: false },
-    { path: '/konto', label: 'Konto', pro: false },
+  protected readonly sideLinks: {
+    name: string;
+    links: { path: string; label: string; icon: IconName; pro?: boolean }[];
+  }[] = [
+    {
+      name: 'Nauka',
+      links: [
+        { path: '/pulpit', label: 'Pulpit', icon: 'home' },
+        { path: '/trening', label: 'Trening', icon: 'training', pro: true },
+        { path: '/powtorki', label: 'Powtórki', icon: 'repeat' },
+        { path: '/rozmowa', label: 'Rozmowa', icon: 'talk', pro: true },
+        { path: '/baza', label: 'Baza pytań', icon: 'bank' },
+      ],
+    },
+    {
+      name: 'Rekrutacja',
+      links: [
+        { path: '/poradniki', label: 'Poradniki', icon: 'book' },
+        { path: '/jednostki', label: 'Jednostki', icon: 'shield' },
+      ],
+    },
   ];
   protected readonly footer = [
     {
@@ -271,7 +351,10 @@ export class App {
   protected readonly trainer = computed(() =>
     /^\/(pulpit|trening|sesja|powtorki|raport|rozmowa|baza)/.test(this.url()),
   );
-  protected readonly links = computed(() => (this.trainer() ? this.trainerLinks : this.siteLinks));
+  /** Widoki aplikacji mają na komputerze pasek boczny, a strony z treścią nagłówek. */
+  protected readonly shell = computed(
+    () => !this.focused() && (this.trainer() || this.url().startsWith('/konto')),
+  );
   /** W trakcie sesji ukrywamy nawigację, żeby nic nie rozpraszało. */
   protected readonly focused = computed(() => this.url().startsWith('/sesja'));
 

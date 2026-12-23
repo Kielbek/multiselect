@@ -7,7 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Domyślnie poza wyszukiwarką; strony z treścią ustawiają index,follow. -->
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0b1f3f" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151a21" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <script>
       // Motyw ustawiony przed pierwszym rysowaniem, żeby strona nie mrugała.
@@ -25,7 +26,7 @@
     <!-- Widoczne tylko do startu aplikacji; na stronach z treścią zastępuje je gotowy HTML. -->
     <app-root
       ><div data-boot aria-hidden="true">
-        <div class="bg-navy h-17"></div>
+        <div class="bg-surface border-line h-14 border-b"></div>
         <div class="skeleton page">
           <div class="sk h-8 w-56"></div>
           <div class="sk mt-4 h-4 w-64"></div>

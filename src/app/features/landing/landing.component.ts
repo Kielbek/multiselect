@@ -9,9 +9,13 @@ import { TryQuestionComponent } from '../content/try-question.component';
   selector: 'app-landing',
   imports: [RouterLink, TryQuestionComponent, ArtComponent],
   template: `
-    <section class="page grid gap-10 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-16">
+    <section
+      class="page grid gap-10 items-center pt-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20"
+    >
       <div>
-        <h1 class="text-4xl leading-tight sm:text-5xl">Przygotuj się do testów do Policji</h1>
+        <h1 class="text-4xl leading-[1.1] sm:text-5xl lg:text-[3.5rem]">
+          Przygotuj się do testów do Policji
+        </h1>
         <p class="text-muted mt-5 max-w-xl text-lg">
           Ćwicz zadania graficzne, logiczne i językowe 15 minut dziennie. Aplikacja pilnuje powtórek
           i pokazuje, co jeszcze sprawia Ci kłopot.
@@ -32,14 +36,14 @@ import { TryQuestionComponent } from '../content/try-question.component';
         </div>
         <p class="text-muted mt-4 text-sm">24 pytania na czas, za darmo i bez konta.</p>
       </div>
-      <div class="border-ink border-t-2 pt-5">
+      <div class="bg-surface border-line rounded-lg border p-5 shadow-(--shadow-lift) sm:p-7">
         <h2 class="text-muted mb-3 text-sm font-medium">Spróbuj od razu</h2>
         <app-try-question [q]="demo" />
       </div>
     </section>
 
-    <section class="block-navy px-0! py-12" aria-labelledby="how">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <section class="page py-0!" aria-labelledby="how">
+      <div class="block-navy sm:p-10!">
         <h2 id="how" class="text-2xl">Jak tu się uczysz</h2>
         <dl class="mt-6 grid gap-8 md:grid-cols-3">
           <div>
@@ -70,7 +74,7 @@ import { TryQuestionComponent } from '../content/try-question.component';
       </div>
     </section>
 
-    <div class="page grid gap-12 py-12 lg:grid-cols-2">
+    <div class="page grid gap-5 py-5! lg:grid-cols-2">
       <section class="panel" aria-labelledby="guides">
         <h2 id="guides" class="text-2xl">Poradniki</h2>
         <ul class="divide-line mt-2 divide-y">
@@ -110,8 +114,8 @@ import { TryQuestionComponent } from '../content/try-question.component';
       </section>
     </div>
 
-    <section class="page pt-0 pb-14">
-      <p class="bg-sunken max-w-3xl p-5">
+    <section class="page pt-0!">
+      <p class="bg-sunken rounded-lg p-5 sm:p-6">
         <strong>Bez udawania.</strong> Nie mamy pytań z prawdziwego testu MultiSelect-R i nikt nie
         powinien ich sprzedawać. Ćwiczysz na zadaniach, które ułożyliśmy sami.
         <a routerLink="/metodologia" class="text-accent underline"

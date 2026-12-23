@@ -27,7 +27,7 @@ type TaskFilter = 'wrong' | 'all';
     EmptyStateComponent,
   ],
   template: `
-    <div class="page max-w-4xl space-y-10">
+    <div class="page max-w-4xl space-y-5">
       @if (attempt(); as a) {
         <header class="flex flex-wrap items-end gap-4">
           <div class="mr-auto">
@@ -104,11 +104,7 @@ type TaskFilter = 'wrong' | 'all';
           <h2 id="pairs-title" class="text-lg">Pary kontrolne</h2>
           @if (a.report.pairs.length) {
             @if (pro()) {
-              <div
-                class="no-print border-line mt-2 flex flex-wrap border-b"
-                role="group"
-                aria-label="Filtr par"
-              >
+              <div class="tabs no-print mt-3" role="group" aria-label="Filtr par">
                 @for (f of pairFilters(); track f.id) {
                   <button
                     type="button"
@@ -183,9 +179,9 @@ type TaskFilter = 'wrong' | 'all';
               @for (s of profile(); track s.category) {
                 <li class="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[13rem_1fr_3rem]">
                   <span class="text-sm">{{ labels[s.category] }}</span>
-                  <span class="bg-sunken h-2.5 rounded-r" aria-hidden="true"
+                  <span class="bg-sunken h-2.5 overflow-hidden rounded-full" aria-hidden="true"
                     ><span
-                      class="bg-series block h-full rounded-r print:[print-color-adjust:exact]"
+                      class="bg-series block h-full rounded-full print:[print-color-adjust:exact]"
                       [style.width.%]="s.intensity"
                     ></span
                   ></span>
@@ -212,11 +208,7 @@ type TaskFilter = 'wrong' | 'all';
               }
             </h2>
             @if (pro()) {
-              <div
-                class="no-print border-line mt-2 flex border-b"
-                role="group"
-                aria-label="Filtr zadań"
-              >
+              <div class="tabs no-print mt-3" role="group" aria-label="Filtr zadań">
                 <button
                   type="button"
                   class="tab"
@@ -245,7 +237,7 @@ type TaskFilter = 'wrong' | 'all';
                       <ul class="my-3 flex flex-wrap gap-2">
                         @for (f of figures; track $index) {
                           <li
-                            class="w-16 border p-1 text-center text-xs"
+                            class="w-16 rounded-md border p-1 text-center text-xs"
                             [class]="
                               $index === t.q.correctIndex
                                 ? 'border-good text-good'
@@ -303,7 +295,7 @@ type TaskFilter = 'wrong' | 'all';
           <a routerLink="/pulpit" class="btn">Wróć na pulpit</a>
         </div>
       } @else {
-        <app-empty art="folder">
+        <app-empty art="folder" class="panel">
           <h1 class="text-xl">Nie ma takiego raportu</h1>
           <p class="text-muted mt-2">
             Aplikacja przechowuje 20 ostatnich podejść w tej przeglądarce.

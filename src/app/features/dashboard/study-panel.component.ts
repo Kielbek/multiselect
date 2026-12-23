@@ -13,7 +13,7 @@ import { plural } from '../../shared/ui/format';
   template: `
     <section class="panel grid gap-8 lg:grid-cols-5" aria-labelledby="study-title">
       <div class="lg:col-span-3">
-        <h2 id="study-title" class="text-2xl">Dzisiejsza nauka</h2>
+        <h2 id="study-title" class="text-xl">Dzisiejsza nauka</h2>
         @if (study.plan().ids.length; as n) {
           <p class="text-muted mt-2">
             {{ tasks(n) }}, około {{ minutes(n) }} min.
@@ -48,15 +48,10 @@ import { plural } from '../../shared/ui/format';
             />
           </label>
           <p class="pb-3">
-            @if (study.daysLeft(); as left) {
-              <strong>{{ days(left) }}</strong> do testu.
-            } @else if (study.daysLeft() === 0) {
+            @if (study.daysLeft() === 0) {
               <strong>Test jest dziś.</strong> Powodzenia!
-            } @else {
+            } @else if (study.daysLeft() === null) {
               Podaj datę, a rozłożymy zadania na dni.
-            }
-            @if (study.streak() > 1) {
-              Nauka z rzędu: <strong>{{ days(study.streak()) }}</strong>.
             }
           </p>
         </div>
@@ -71,7 +66,7 @@ import { plural } from '../../shared/ui/format';
                 <span class="text-muted tabular-nums">{{ p.mastered }} z {{ p.total }}</span>
               </div>
               <div
-                class="bg-sunken relative mt-1.5 h-2"
+                class="bg-sunken relative mt-1.5 h-2 overflow-hidden rounded-full"
                 role="progressbar"
                 [attr.aria-labelledby]="'p-' + p.category"
                 aria-valuemin="0"
@@ -83,7 +78,7 @@ import { plural } from '../../shared/ui/format';
                   [style.width.%]="share(p.seen, p.total)"
                 ></div>
                 <div
-                  class="bg-series absolute inset-y-0 left-0"
+                  class="bg-series absolute inset-y-0 left-0 rounded-full"
                   [style.width.%]="share(p.mastered, p.total)"
                 ></div>
               </div>
@@ -108,7 +103,6 @@ export class StudyPanelComponent {
   }
 
   protected tasks = (n: number) => plural(n, 'zadanie', 'zadania', 'zadań');
-  protected days = (n: number) => plural(n, 'dzień', 'dni', 'dni');
   protected minutes = (n: number) => Math.max(1, Math.round((n * 45) / 60));
   protected share = (n: number, all: number) => (all ? (n / all) * 100 : 0);
   protected setExam(e: Event): void {

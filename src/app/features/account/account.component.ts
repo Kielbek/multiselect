@@ -9,11 +9,11 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
   selector: 'app-account',
   imports: [DatePipe, RouterLink, EmptyStateComponent],
   template: `
-    <div class="page max-w-2xl space-y-10">
-      <h1 class="text-3xl">Konto</h1>
+    <div class="page max-w-3xl space-y-5">
+      <h1 class="text-2xl">Konto</h1>
 
       @if (error(); as text) {
-        <p role="alert" class="bg-bad-soft text-bad p-4">{{ text }}</p>
+        <p role="alert" class="bg-bad-soft text-bad rounded-md p-4">{{ text }}</p>
       }
 
       @if (token()) {
@@ -29,14 +29,14 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
           </button>
         </section>
       } @else if (account.status() === 'loading') {
-        <div class="skeleton border-line border-t-2 pt-5" role="status">
+        <div class="skeleton panel" role="status">
           <span class="sr-only">Sprawdzam konto…</span>
           <div class="sk h-6 w-56"></div>
           <div class="sk mt-4 h-4 w-72 max-w-full"></div>
           <div class="sk mt-6 h-11"></div>
         </div>
       } @else if (account.status() === 'unavailable') {
-        <app-empty art="plug">
+        <app-empty art="plug" class="panel">
           <p>Konta są chwilowo niedostępne. Darmowy trening działa bez nich.</p>
           <div class="mt-4 flex flex-wrap gap-3 max-sm:justify-center">
             <button type="button" class="btn" (click)="account.refresh()">Spróbuj ponownie</button>
@@ -87,7 +87,7 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
       } @else {
         @if (account.user(); as user) {
           @if (platnosc() === 'ok' && !user.active) {
-            <p role="status" class="bg-accent-soft p-4">
+            <p role="status" class="bg-accent-soft rounded-md p-4">
               @if (waiting()) {
                 Czekamy na potwierdzenie płatności. Zwykle trwa to kilka sekund.
               } @else {
@@ -169,7 +169,7 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
                       </p>
                     } @else if (canWithdraw(o)) {
                       @if (confirming() === o.id) {
-                        <div class="bg-sunken mt-3 p-4">
+                        <div class="bg-sunken mt-3 rounded-md p-4">
                           <p>
                             Dostęp PRO z tego zakupu skończy się od razu, a my zwrócimy
                             {{ zl(o.amount) }}. Potwierdzenie wyślemy na {{ user.email }}.

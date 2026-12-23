@@ -44,7 +44,7 @@ import { ReviewItemsComponent } from './review-items.component';
           <span>Pytanie {{ engine.index() + 1 }} z {{ engine.total() }}</span>
           <span>{{ engine.isExam() ? 'Tryb egzaminu' : 'Tryb nauki' }}</span>
         </div>
-        <div class="bg-line mt-2 h-1 overflow-hidden" aria-hidden="true">
+        <div class="bg-line mt-2 h-1.5 overflow-hidden rounded-full" aria-hidden="true">
           <div
             class="bg-accent h-full transition-[width]"
             [style.width.%]="((engine.index() + 1) / engine.total()) * 100"
@@ -53,7 +53,7 @@ import { ReviewItemsComponent } from './review-items.component';
       </div>
 
       @if (!engine.isExam()) {
-        <div class="border-line mt-4 flex border-b" role="group" aria-label="Widok">
+        <div class="tabs mt-4" role="group" aria-label="Widok">
           <button
             type="button"
             class="tab"
@@ -120,7 +120,7 @@ import { ReviewItemsComponent } from './review-items.component';
               <button
                 type="button"
                 data-option
-                class="border-muted bg-surface flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
+                class="border-control bg-surface shadow-(--shadow-soft) flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
                 [class]="optionTone(c.value)"
                 [attr.aria-pressed]="engine.selected() === c.value"
                 [disabled]="engine.answer() !== null"

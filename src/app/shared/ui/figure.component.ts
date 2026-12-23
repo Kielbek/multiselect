@@ -154,7 +154,7 @@ export class FigureCellComponent {
         @if (figure().layout === 'analogy' && $index === 2) {
           <span class="text-muted self-center px-1 text-sm">tak jak</span>
         }
-        <div class="border-muted aspect-square w-full max-w-28 border">
+        <div class="border-control bg-surface aspect-square w-full max-w-28 rounded-md border">
           @if (c) {
             <app-figure-cell [cell]="c" />
           } @else {

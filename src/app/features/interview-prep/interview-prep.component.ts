@@ -100,7 +100,7 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
   selector: 'app-interview-prep',
   imports: [EmptyStateComponent],
   template: `
-    <div class="page max-w-3xl space-y-10">
+    <div class="page max-w-4xl space-y-5">
       <header>
         <h1 class="text-2xl">Rozmowa z psychologiem</h1>
         <p class="text-muted mt-2">
@@ -147,7 +147,9 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
 
       @for (g of groups; track g.title) {
         <fieldset class="panel min-w-0">
-          <legend class="float-left w-full text-lg font-semibold">{{ g.title }}</legend>
+          <legend class="float-left w-full text-lg tracking-tight font-semibold">
+            {{ g.title }}
+          </legend>
           <div class="divide-line clear-both divide-y">
             @for (item of g.items; track item.id) {
               <label class="flex items-start gap-3 py-3">
