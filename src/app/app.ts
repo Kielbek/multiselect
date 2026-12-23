@@ -58,7 +58,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
     <ng-template #logo>
       <a
         routerLink="/"
-        class="flex min-h-11 items-center gap-2.5 font-bold whitespace-nowrap [font-stretch:84%]"
+        class="flex min-h-11 items-center gap-2.5 font-bold tracking-tight whitespace-nowrap"
       >
         <img src="/favicon.svg" alt="" class="size-8 max-[22.4rem]:hidden" />
         MultiSelect Trainer
@@ -68,7 +68,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
     <div class="flex min-h-dvh">
       @if (shell()) {
         <aside
-          class="no-print bg-sunken sticky top-0 flex h-dvh w-56 shrink-0 flex-col overflow-y-auto px-3 py-4 max-lg:hidden"
+          class="no-print bg-surface border-line sticky top-0 flex h-dvh w-60 border-r shrink-0 flex-col overflow-y-auto px-3 py-4 max-lg:hidden"
         >
           <div class="px-2"><ng-container [ngTemplateOutlet]="logo" /></div>
           <nav aria-label="Główna" class="mt-5 space-y-6">
@@ -97,7 +97,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
           </nav>
           <div class="mt-auto space-y-3 pt-6">
             @if (!plan.isPro()) {
-              <div class="border-control/60 border-t px-3 pt-4 text-sm">
+              <div class="border-line border-t px-3 pt-4 text-sm">
                 <p class="font-medium">Masz plan darmowy</p>
                 <p class="text-muted mt-0.5">{{ stats.free }} z {{ stats.all }} pytań</p>
                 <button type="button" class="btn mt-3 w-full" (click)="paywall.open('fullBank')">
@@ -105,7 +105,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
                 </button>
               </div>
             } @else if (plan.isDemo()) {
-              <div class="border-control/60 border-t px-3 pt-4 text-sm">
+              <div class="border-line border-t px-3 pt-4 text-sm">
                 <p class="font-medium">Trwa demo PRO</p>
                 <button type="button" class="btn mt-3 w-full" (click)="plan.endDemo()">
                   Zakończ demo

@@ -26,7 +26,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
     EmptyStateComponent,
   ],
   template: `
-    <div class="page space-y-9">
+    <div class="page space-y-5">
       <h1 class="text-3xl">Pulpit</h1>
       @if (engine.active()) {
         <section
@@ -62,7 +62,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         </section>
       } @else {
         <app-study-panel />
-        <div class="grid gap-x-10 gap-y-9 lg:grid-cols-5">
+        <div class="grid gap-5 lg:grid-cols-5">
           <section class="panel lg:col-span-3" aria-labelledby="radar-title">
             <h2 id="radar-title" class="text-lg">Wskaźnik treningowy</h2>
             <p class="text-muted mt-1 text-sm">
@@ -142,7 +142,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
       }
 
-      <div class="grid gap-x-10 gap-y-9 lg:grid-cols-2">
+      <div class="grid gap-5 lg:grid-cols-2">
         <section class="panel" aria-labelledby="free-title">
           <h2 id="free-title" class="text-lg">Plan FREE</h2>
           <ul class="divide-line mt-2 divide-y">

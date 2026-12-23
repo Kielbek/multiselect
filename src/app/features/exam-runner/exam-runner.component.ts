@@ -120,7 +120,7 @@ import { ReviewItemsComponent } from './review-items.component';
               <button
                 type="button"
                 data-option
-                class="border-control bg-surface flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
+                class="border-control bg-raised flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
                 [class]="optionTone(c.value)"
                 [attr.aria-pressed]="engine.selected() === c.value"
                 [disabled]="engine.answer() !== null"
@@ -138,9 +138,9 @@ import { ReviewItemsComponent } from './review-items.component';
                   {{ c.label }}
                 }
                 @if (engine.answer() && q.correctIndex === c.value) {
-                  <span class="ml-auto text-sm font-medium">✓ Poprawna</span>
+                  <span class="ml-auto shrink-0 text-sm font-medium">✓ Poprawna</span>
                 } @else if (engine.answer() && gradable() && engine.selected() === c.value) {
-                  <span class="ml-auto text-sm font-medium">✕ Twoja</span>
+                  <span class="ml-auto shrink-0 text-sm font-medium">✕ Twoja</span>
                 }
               </button>
             }

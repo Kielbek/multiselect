@@ -19,18 +19,19 @@ import STATS from '../../../content/stats.json';
             <td class="w-[38%] sm:w-2/5"></td>
             <th scope="col" class="px-3 py-4 font-normal sm:px-5">
               <span class="block font-semibold">Darmowy</span>
-              <span class="block text-2xl font-bold [font-stretch:80%] sm:text-4xl">0 zł</span>
+              <span class="block text-2xl font-bold sm:text-4xl">0 zł</span>
               <span class="text-muted block text-sm">bez konta</span>
             </th>
-            <th scope="col" class="block-navy px-3! py-4! font-normal sm:px-5!">
+            <th
+              scope="col"
+              class="bg-primary text-primary-ink rounded-t-lg px-3 py-4 font-normal sm:px-5"
+            >
               <span class="block font-semibold">PRO</span>
               @if (account.status() === 'loading') {
                 <span class="sr-only">Sprawdzam cenę…</span
                 ><span class="sk mt-1 block h-9 max-w-28"></span>
               } @else if (account.price(); as price) {
-                <span class="block text-2xl font-bold [font-stretch:80%] sm:text-4xl">{{
-                  price
-                }}</span>
+                <span class="block text-2xl font-bold sm:text-4xl">{{ price }}</span>
                 <span class="block text-sm">raz, bez limitu czasu</span>
               } @else {
                 <span class="block text-sm">Sprzedaż jeszcze nie ruszyła.</span>

@@ -9,11 +9,11 @@ import { plural } from '../../shared/ui/format';
   selector: 'app-study-panel',
   host: { class: 'block' },
   template: `
-    <section class="block-navy grid gap-8 md:grid-cols-2" aria-labelledby="study-title">
+    <section class="block-lead grid gap-8 md:grid-cols-2" aria-labelledby="study-title">
       <div>
         <h2 id="study-title" class="text-lg">Dzisiejsza nauka</h2>
         @if (study.plan().ids.length; as n) {
-          <p class="mt-1 text-5xl leading-none font-bold [font-stretch:78%] sm:text-6xl">
+          <p class="mt-1 text-5xl leading-none font-bold sm:text-6xl">
             {{ tasks(n) }}
           </p>
           <p class="text-muted mt-3">
@@ -33,12 +33,12 @@ import { plural } from '../../shared/ui/format';
             {{ study.doneToday() ? 'Ucz się dalej' : 'Zacznij naukę' }}
           </button>
         } @else {
-          <p class="mt-1 text-5xl leading-none font-bold [font-stretch:78%]">Na dziś koniec</p>
+          <p class="mt-1 text-5xl leading-none font-bold">Na dziś koniec</p>
           <p class="text-muted mt-3">Wszystko zrobione. Wróć jutro.</p>
         }
       </div>
       <div>
-        <p class="text-lg font-bold [font-stretch:84%]">
+        <p class="text-lg font-bold">
           @if (study.daysLeft(); as left) {
             {{ days(left) }} do testu
           } @else if (study.daysLeft() === 0) {
@@ -50,15 +50,15 @@ import { plural } from '../../shared/ui/format';
         <ol class="mt-3 grid grid-cols-7 gap-1 text-sm tabular-nums">
           @for (d of study.calendar(); track d.day) {
             <li
-              class="border-line grid h-11 place-items-center border"
+              class="border-line grid h-11 place-items-center rounded-md border"
               [class]="
                 (d.done
                   ? 'bg-ink! text-page! font-bold '
                   : d.today || d.exam
-                    ? ''
-                    : 'text-muted ') +
+                    ? 'bg-raised '
+                    : 'text-muted bg-raised/60 ') +
                 (d.today ? 'outline-ink outline-2 outline-offset-1 ' : '') +
-                (d.exam ? 'border-ink! border-2! font-bold' : '')
+                (d.exam ? 'border-bad! text-bad! border-2 font-bold' : '')
               "
             >
               @if (d.exam) {
@@ -92,7 +92,7 @@ import { plural } from '../../shared/ui/format';
       </div>
     </section>
 
-    <section class="mt-9" aria-labelledby="mastered">
+    <section class="panel mt-5" aria-labelledby="mastered">
       <h2 id="mastered" class="text-lg">Opanowane zadania</h2>
       <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
         @for (p of study.progress(); track p.category) {
@@ -117,8 +117,8 @@ import { plural } from '../../shared/ui/format';
         }
       </ul>
       <p class="text-muted mt-4 text-sm">
-        Jedna kratka to jedno zadanie. Połowa oznacza rozpoczęte, pełna trzy poprawne odpowiedzi w
-        odstępach.
+        Jedna kratka to jedno zadanie. Blada jest rozpoczęta, mocna opanowana po trzech poprawnych
+        odpowiedziach.
       </p>
     </section>
   `,

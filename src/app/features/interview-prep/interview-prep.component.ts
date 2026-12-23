@@ -100,7 +100,7 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
   selector: 'app-interview-prep',
   imports: [EmptyStateComponent],
   template: `
-    <div class="page max-w-4xl space-y-9">
+    <div class="page max-w-4xl space-y-5">
       <header>
         <h1 class="text-2xl">Rozmowa z psychologiem</h1>
         <p class="text-muted mt-2">

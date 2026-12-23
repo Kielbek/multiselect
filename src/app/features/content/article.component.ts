@@ -139,7 +139,7 @@ const CTA = {
       </article>
 
       <aside class="space-y-5 lg:sticky lg:top-22">
-        <div class="block-navy">
+        <div class="block-lead">
           <h2 class="text-lg">{{ cta().text }}</h2>
           <p class="text-muted mt-2 text-sm">Bez konta. Wyniki zostają w Twojej przeglądarce.</p>
           <button

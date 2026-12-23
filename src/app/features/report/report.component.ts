@@ -27,7 +27,7 @@ type TaskFilter = 'wrong' | 'all';
     EmptyStateComponent,
   ],
   template: `
-    <div class="page max-w-4xl space-y-9">
+    <div class="page max-w-4xl space-y-5">
       @if (attempt(); as a) {
         <header class="flex flex-wrap items-end gap-4">
           <div class="mr-auto">

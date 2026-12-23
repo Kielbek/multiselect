@@ -8,8 +8,9 @@ import { Inline } from './content';
   // Bez odstępów między znacznikami: spacje pochodzą wyłącznie z treści.
   template: `@for (n of nodes(); track $index) {
     @if (n.ref) {
+      <!-- Łącznik słów: przypis nie spada sam do nowego wiersza. -->
       <sup
-        ><a
+        >&#8288;<a
           class="text-accent px-0.5 no-underline hover:underline"
           [routerLink]="[]"
           [fragment]="'zrodlo-' + n.ref"

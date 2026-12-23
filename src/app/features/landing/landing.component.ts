@@ -13,7 +13,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
   selector: 'app-landing',
   imports: [RouterLink, TryQuestionComponent],
   template: `
-    <section class="block-navy relative overflow-hidden p-0!">
+    <section class="block-lead relative overflow-hidden rounded-none! p-0!">
       <!-- Powiększone figury z zadań. -->
       <svg
         viewBox="0 0 1200 640"
@@ -29,7 +29,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         class="page relative grid items-center gap-10 pt-10 pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-16"
       >
         <div>
-          <h1 class="text-5xl leading-[0.95] [font-stretch:76%] sm:text-7xl lg:text-[5.5rem]">
+          <h1 class="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4rem]">
             Przygotuj się do testów do Policji
           </h1>
           <p class="mt-6 max-w-lg text-lg text-pretty">
@@ -46,13 +46,13 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
             </button>
             <a
               routerLink="/poradniki/jak-dostac-sie-do-policji"
-              class="btn bg-surface px-6 text-base max-sm:w-full"
+              class="btn px-6 text-base max-sm:w-full"
               >Zobacz etapy rekrutacji</a
             >
           </div>
           <p class="mt-4 text-sm">24 pytania na czas, za darmo i bez konta.</p>
         </div>
-        <div class="sheet-white p-5 sm:p-7"><app-try-question [q]="demo" /></div>
+        <div class="sheet-white rounded-lg p-5 sm:p-7"><app-try-question [q]="demo" /></div>
       </div>
     </section>
 

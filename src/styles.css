@@ -1,4 +1,4 @@
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/public-sans';
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -7,119 +7,118 @@
   color-scheme: light;
   --c-page: #ffffff;
   --c-surface: #ffffff;
-  --c-sunken: #eceff0;
-  --c-line: #cbd1d4;
-  --c-control: #7d888e;
-  --c-ink: #121619;
-  --c-muted: #525c63;
-  --c-navy: #0b1f3f;
-  --c-primary: #00508a;
+  --c-sunken: #edf1f5;
+  --c-line: #cfd8e1;
+  --c-control: #7f8e9e;
+  --c-ink: #14243a;
+  --c-muted: #516173;
+  --c-primary: #17365d;
   --c-primary-ink: #ffffff;
-  --c-accent: #00508a;
+  --c-accent: #17365d;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #e1edf5;
-  --c-series: #00508a;
-  --c-good: #0c6236;
-  --c-good-soft: #e9f1ec;
+  --c-accent-soft: #dbe4ed;
+  --c-series: #17365d;
+  --c-good: #17693a;
+  --c-good-soft: #def3e5;
   --c-warn: #7d4a00;
   --c-warn-soft: #f5efe3;
-  --c-bad: #a81e17;
-  --c-bad-soft: #f7eae9;
+  --c-bad: #b3202a;
+  --c-bad-soft: #fde7e4;
+  --c-raised: #ffffff;
+  --c-seen: #9db3ca;
   --sk-light: #ffffffb3;
 }
-/* Arkusz z zadaniem jest biały także na niebieskim polu i w ciemnym motywie. */
-.sheet-white {
-  color-scheme: light;
-  --c-page: #ffffff;
-  --c-surface: #ffffff;
-  --c-sunken: #eceff0;
-  --c-line: #cbd1d4;
-  --c-control: #7d888e;
-  --c-ink: #121619;
-  --c-muted: #525c63;
-  --c-navy: #0b1f3f;
-  --c-primary: #00508a;
-  --c-primary-ink: #ffffff;
-  --c-accent: #00508a;
-  --c-accent-ink: #ffffff;
-  --c-accent-soft: #e1edf5;
-  --c-series: #00508a;
-  --c-good: #0c6236;
-  --c-good-soft: #e9f1ec;
-  --c-warn: #7d4a00;
-  --c-warn-soft: #f5efe3;
-  --c-bad: #a81e17;
-  --c-bad-soft: #f7eae9;
-  --sk-light: #ffffffb3;
-  background: var(--c-page);
-  color: var(--c-ink);
+/* Wyróżnione pole podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
+.block-lead {
+  --c-page: #dbe4ed;
+  --c-surface: #dbe4ed;
+  --c-sunken: #cedae6;
+  --c-line: #b3c3d3;
+  --c-control: #6d8096;
+  --c-muted: #43546a;
+  --c-accent-soft: #cedae6;
 }
 /* Tylko ekran: wydruk zawsze używa jasnych kolorów. */
 @media screen {
   .dark {
     color-scheme: dark;
-    --c-page: #101315;
-    --c-surface: #101315;
-    --c-sunken: #1d2225;
-    --c-line: #363d41;
-    --c-control: #6f7a80;
-    --c-ink: #f0f2f3;
-    --c-muted: #a4aeb4;
-    --c-navy: #0a1a34;
-    --c-primary: #0f6cab;
-    --c-primary-ink: #ffffff;
-    --c-accent: #86c3ec;
-    --c-accent-ink: #0b2433;
-    --c-accent-soft: #173040;
-    --c-series: #4a9fd6;
-    --c-good: #83cfa3;
-    --c-good-soft: #1c2a22;
+    --c-page: #0c1524;
+    --c-surface: #132035;
+    --c-raised: #132035;
+    --c-sunken: #1f304a;
+    --c-line: #273956;
+    --c-control: #667b9c;
+    --c-ink: #eef3f9;
+    --c-muted: #a3b3c9;
+    --c-primary: #8fc4f5;
+    --c-primary-ink: #0c1524;
+    --c-accent: #8fc4f5;
+    --c-accent-ink: #0c1524;
+    --c-accent-soft: #1d3857;
+    --c-series: #8fc4f5;
+    --c-seen: #3f648c;
+    --c-good: #7ddba0;
+    --c-good-soft: #143328;
     --c-warn: #e6b968;
     --c-warn-soft: #2e281c;
-    --c-bad: #f39b94;
-    --c-bad-soft: #331f1e;
+    --c-bad: #ff9d94;
+    --c-bad-soft: #3d2129;
     --sk-light: #ffffff14;
   }
-  /* Niebieskie pole podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
-  .block-navy {
-    color-scheme: dark;
-    --c-page: #00508a;
-    --c-surface: #00508a;
-    --c-sunken: #0a639f;
-    --c-line: #4b8ab5;
-    --c-control: #a9cbe2;
-    --c-ink: #ffffff;
-    --c-muted: #cfe2ef;
-    --c-navy: #0a1a34;
-    --c-primary: #ffffff;
-    --c-primary-ink: #00508a;
-    --c-accent: #ffffff;
-    --c-accent-ink: #00508a;
-    --c-accent-soft: #0a639f;
-    --c-series: #ffffff;
-    --c-good: #83cfa3;
-    --c-good-soft: #1c2a22;
-    --c-warn: #e6b968;
-    --c-warn-soft: #2e281c;
-    --c-bad: #f39b94;
-    --c-bad-soft: #331f1e;
+  .dark .block-lead {
+    --c-page: #1a2d4a;
+    --c-surface: #1a2d4a;
+    --c-raised: #22385a;
+    --c-sunken: #233a5d;
+    --c-line: #3a5379;
+    --c-control: #7990b3;
+    --c-muted: #bccbe0;
+    --c-accent-soft: #233a5d;
   }
+}
+/* Arkusz z zadaniem jest biały także na wyróżnionym polu i w ciemnym motywie. */
+.sheet-white {
+  color-scheme: light;
+  --c-page: #ffffff;
+  --c-surface: #ffffff;
+  --c-sunken: #edf1f5;
+  --c-line: #cfd8e1;
+  --c-control: #7f8e9e;
+  --c-ink: #14243a;
+  --c-muted: #516173;
+  --c-primary: #17365d;
+  --c-primary-ink: #ffffff;
+  --c-accent: #17365d;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #dbe4ed;
+  --c-series: #17365d;
+  --c-good: #17693a;
+  --c-good-soft: #def3e5;
+  --c-warn: #7d4a00;
+  --c-warn-soft: #f5efe3;
+  --c-bad: #b3202a;
+  --c-bad-soft: #fde7e4;
+  --c-raised: #ffffff;
+  --c-seen: #9db3ca;
+  background: var(--c-page);
+  color: var(--c-ink);
 }
 
 @theme inline {
-  --font-sans: 'Archivo Variable', system-ui, sans-serif;
-  --radius-md: 3px;
-  --radius-lg: 3px;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --color-primary: var(--c-primary);
   --color-primary-ink: var(--c-primary-ink);
   --color-page: var(--c-page);
   --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-seen: var(--c-seen);
   --color-sunken: var(--c-sunken);
   --color-control: var(--c-control);
   --color-line: var(--c-line);
   --color-ink: var(--c-ink);
   --color-muted: var(--c-muted);
-  --color-navy: var(--c-navy);
   --color-accent: var(--c-accent);
   --color-accent-ink: var(--c-accent-ink);
   --color-accent-soft: var(--c-accent-soft);
@@ -139,8 +138,7 @@
   h1,
   h2,
   h3 {
-    @apply font-bold text-balance;
-    font-stretch: 84%;
+    @apply font-bold tracking-tight text-balance;
   }
   button:not(:disabled),
   summary,
@@ -155,16 +153,16 @@
 
 @layer components {
   .panel {
-    @apply border-line border-t pt-5;
+    @apply bg-surface border-line rounded-lg border p-4 sm:p-6;
   }
   .btn {
-    @apply border-ink/70 text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50;
+    @apply border-control bg-raised text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50;
   }
   .btn-primary {
     @apply bg-primary text-primary-ink border-primary hover:bg-primary hover:brightness-90;
   }
-  .block-navy {
-    @apply bg-surface text-ink p-5 sm:p-8;
+  .block-lead {
+    @apply bg-surface text-ink rounded-lg p-5 sm:p-8;
   }
   /* Odpowiedzi graficzne: figury obok siebie. */
   .figure-options {
@@ -180,7 +178,7 @@
     @apply border-accent text-ink font-semibold;
   }
   .field {
-    @apply border-control bg-surface text-ink min-h-11 w-full rounded-md border px-3 py-2 text-sm;
+    @apply border-control bg-raised text-ink min-h-11 w-full rounded-md border px-3 py-2 text-sm;
   }
   /* Przełącznik widoków. */
   .tabs {
@@ -188,22 +186,22 @@
   }
   /* Kratki postępu: jedna na zadanie, jak na karcie odpowiedzi. */
   .cells {
-    @apply flex flex-wrap gap-[3px];
+    @apply flex flex-wrap gap-1;
   }
   .cells i {
-    @apply border-control size-3 border;
+    @apply bg-sunken size-4 rounded-[2px];
   }
   .cells .seen {
-    background: linear-gradient(135deg, var(--c-control) 50%, transparent 50%);
+    @apply bg-seen;
   }
   .cells .done {
-    @apply bg-series border-series;
+    @apply bg-series;
   }
   .side-link {
-    @apply text-ink hover:bg-line/50 flex min-h-10 items-center gap-3 rounded-md px-3 text-[0.9375rem] font-medium transition-colors;
+    @apply text-ink hover:bg-sunken flex min-h-10 items-center gap-3 rounded-md px-3 text-[0.9375rem] font-medium transition-colors;
   }
   .side-on {
-    @apply bg-primary text-primary-ink hover:bg-primary;
+    @apply bg-accent-soft hover:bg-accent-soft font-semibold;
   }
   .page {
     @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6;
@@ -218,13 +216,12 @@
   .nav-tab {
     @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium;
   }
-  .nav-on::before {
-    @apply bg-accent absolute inset-x-3 -top-px h-0.5;
-    content: '';
+  .nav-on app-icon {
+    @apply bg-accent-soft;
   }
   /* Menu wysuwane od dołu ekranu. */
   .sheet {
-    @apply mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-lg overflow-y-auto;
+    @apply mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-lg;
   }
   .sheet::backdrop {
     background: rgb(5 12 26 / 0.55);

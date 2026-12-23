@@ -23,11 +23,9 @@ import { UNITS } from './content';
           @for (u of units; track u.path) {
             <tr>
               <th scope="row" class="py-4 pr-6 align-top">
-                <a
-                  [routerLink]="u.path"
-                  class="text-accent text-xl font-bold underline [font-stretch:84%]"
-                  >{{ u.short }}</a
-                >
+                <a [routerLink]="u.path" class="text-accent text-xl font-bold underline">{{
+                  u.short
+                }}</a>
               </th>
               <td class="py-4 pr-6 align-top" data-l="Kto">{{ u.who }}</td>
               <td class="py-4 align-top" data-l="Nabór">{{ u.difference }}</td>

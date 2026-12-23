@@ -51,7 +51,7 @@ export type SkeletonKind = 'dashboard' | 'question' | 'form' | 'list' | 'report'
                 }
               </div>
             }
-            <div class="panel mt-6 pt-1!">
+            <div class="panel mt-6 py-1!">
               @for (i of [1, 2, 3, 4, 5]; track i) {
                 <div class="border-line flex items-center gap-4 border-b py-4 last:border-0">
                   @if (kind() === 'form') {

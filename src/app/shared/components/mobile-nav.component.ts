@@ -23,7 +23,7 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
               ariaCurrentWhenActive="page"
               class="text-muted nav-tab"
             >
-              <app-icon class="size-6" [name]="t.icon" />
+              <app-icon class="h-7 w-14 rounded-full px-4 py-0.5" [name]="t.icon" />
               {{ t.label }}
             </a>
           </li>
@@ -35,7 +35,7 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
             aria-haspopup="dialog"
             (click)="sheet.showModal()"
           >
-            <app-icon class="size-6" name="menu" />
+            <app-icon class="h-7 w-14 rounded-full px-4 py-0.5" name="menu" />
             Menu
           </button>
         </li>

@@ -9,7 +9,7 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
   selector: 'app-account',
   imports: [DatePipe, RouterLink, EmptyStateComponent],
   template: `
-    <div class="page max-w-3xl space-y-9">
+    <div class="page max-w-3xl space-y-5">
       <h1 class="text-2xl">Konto</h1>
 
       @if (error(); as text) {
