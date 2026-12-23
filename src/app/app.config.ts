@@ -1,12 +1,5 @@
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import {
-  ApplicationConfig,
-  PLATFORM_ID,
-  inject,
-  provideAppInitializer,
-  provideBrowserGlobalErrorListeners,
-} from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import {
   TitleStrategy,
@@ -15,7 +8,6 @@ import {
   withInMemoryScrolling,
 } from '@angular/router';
 import { routes } from './app.routes';
-import { BillingService } from './core/services/billing.service';
 import { SeoStrategy } from './core/services/seo.strategy';
 
 export const appConfig: ApplicationConfig = {
@@ -29,8 +21,5 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
     { provide: TitleStrategy, useClass: SeoStrategy },
-    provideAppInitializer(() => {
-      if (isPlatformBrowser(inject(PLATFORM_ID))) void inject(BillingService).refreshEntitlement();
-    }),
   ],
 };

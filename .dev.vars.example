@@ -1,0 +1,7 @@
+# Skopiuj do .dev.vars. Ten plik trafia do repozytorium, .dev.vars nie.
+SITE_URL=http://localhost:4200
+# Linki logowania wypisują się w terminalu zamiast iść mailem.
+MAIL_LOG=1
+# Klucze testowe Stripe, jeśli chcesz sprawdzić płatność:
+# STRIPE_SECRET_KEY=sk_test_...
+# STRIPE_WEBHOOK_SECRET=whsec_...

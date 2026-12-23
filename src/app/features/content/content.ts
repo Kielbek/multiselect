@@ -36,11 +36,9 @@ const data = raw as unknown as {
   guides: Article[];
   units: Article[];
   demo: Question;
-  stats: Record<'all' | 'free' | 'figural' | 'figuralFree', number>;
 };
 export const GUIDES = data.guides;
 export const UNITS = data.units;
-export const STATS = data.stats;
 export const DEMO = data.demo;
 
 export const SECTIONS = {

@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { SessionConfig } from '../models/question.model';
+import { AccountService } from './account.service';
 import { HistoryService } from './history.service';
 import { PaywallService } from './paywall.service';
 import { QuestionBankService } from './question-bank.service';
@@ -13,6 +14,7 @@ export class SessionLauncherService {
   private readonly engine = inject(TestEngineService);
   private readonly history = inject(HistoryService);
   private readonly study = inject(StudyService);
+  private readonly account = inject(AccountService);
   private readonly bank = inject(QuestionBankService);
   private readonly paywall = inject(PaywallService);
   private readonly router = inject(Router);
@@ -21,6 +23,7 @@ export class SessionLauncherService {
   /** Bank wczytujemy dopiero tutaj, gdy sesja rusza ze strony z treścią. */
   async launch(config: SessionConfig | (() => SessionConfig)): Promise<void> {
     this.message.set(null);
+    await this.account.ensure();
     await this.bank.ensure();
     if (this.bank.status() === 'error') {
       void this.router.navigate(['/pulpit']);

@@ -1,7 +1,8 @@
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import STATS from '../../../content/stats.json';
 import { CATEGORIES, CATEGORY_LABELS } from '../../core/models/question.model';
 import { PlanService } from '../../core/services/plan.service';
 import { ImportSummary, QuestionBankService } from '../../core/services/question-bank.service';
@@ -17,7 +18,7 @@ const MAX_BYTES = 3_000_000;
       <header>
         <h1 class="text-2xl">Baza pytań</h1>
         <p class="text-muted mt-2">
-          {{ questions(bank.all().length) }} w bazie, w Twoim planie dostępne:
+          {{ questions(stats.all) }} w bazie. W Twoim planie dostępne:
           {{ bank.accessible().length }}. Wszystkie pytania podstawowe są autorskie i nie pochodzą z
           testu MultiSelect-R.
         </p>
@@ -35,7 +36,7 @@ const MAX_BYTES = 3_000_000;
             </tr>
           </thead>
           <tbody>
-            @for (r of rows(); track r.label) {
+            @for (r of rows; track r.label) {
               <tr class="border-line border-t">
                 <th scope="row" class="py-2 text-left font-normal">{{ r.label }}</th>
                 <td class="text-right tabular-nums">{{ r.free }}</td>
@@ -139,22 +140,15 @@ export class QuestionBankComponent {
   private readonly http = inject(HttpClient);
 
   protected readonly questions = questionsLabel;
+  protected readonly stats = STATS;
   protected readonly result = signal<ImportSummary | null>(null);
   protected readonly prompt = signal<string | null>(null);
   protected readonly copyLabel = signal('Kopiuj szablon');
 
-  protected readonly rows = computed(() =>
-    CATEGORIES.map((c) => {
-      const list = this.bank.filter({ categories: [c] });
-      const free = list.filter((q) => q.tier === 'free').length;
-      return {
-        label: CATEGORY_LABELS[c],
-        free,
-        pro: list.length - free,
-        pairs: new Set(list.flatMap((q) => q.pairId ?? [])).size,
-      };
-    }),
-  );
+  protected readonly rows = CATEGORIES.map((c) => ({
+    label: CATEGORY_LABELS[c],
+    ...STATS.categories[c],
+  }));
 
   protected async onFile(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;

@@ -1,0 +1,98 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { PlanService } from './plan.service';
+
+export interface OrderInfo {
+  id: string;
+  status: 'paid' | 'withdrawn' | 'refunded';
+  amount: number;
+  days: number;
+  paidAt: number;
+  /** Do kiedy można odstąpić od umowy; null, gdy już nie dotyczy. */
+  withdrawUntil: number | null;
+}
+interface Me {
+  price: { amount: number; days: number; open: boolean };
+  user: { email: string; proUntil: number | null; active: boolean; orders: OrderInfo[] } | null;
+}
+
+export const zl = (grosze: number): string =>
+  `${(grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: grosze % 100 ? 2 : 0 })}\u00a0zł`;
+
+/** Konto, zakup i uprawnienia. O planie PRO decyduje wyłącznie serwer. */
+@Injectable({ providedIn: 'root' })
+export class AccountService {
+  private readonly http = inject(HttpClient);
+  private readonly plan = inject(PlanService);
+  private readonly me = signal<Me | null>(null);
+  private loading: Promise<void> | undefined;
+
+  readonly status = signal<'loading' | 'ready' | 'unavailable'>('loading');
+  readonly user = computed(() => this.me()?.user ?? null);
+  readonly salesOpen = computed(() => this.me()?.price.open ?? false);
+  readonly days = computed(() => this.me()?.price.days ?? 0);
+  readonly priceLabel = computed(() => {
+    const p = this.me()?.price;
+    return p?.open ? `${zl(p.amount)} za ${p.days} dni` : null;
+  });
+
+  ensure(): Promise<void> {
+    return (this.loading ??= this.refresh());
+  }
+
+  async refresh(): Promise<void> {
+    try {
+      const me = await firstValueFrom(this.http.get<Me>('/api/me'));
+      if (!me?.price) throw new Error('not an API');
+      this.me.set(me);
+      this.plan.applyEntitlement(me.user?.active === true, me.user?.proUntil ?? null);
+      this.status.set('ready');
+    } catch {
+      // Brak sieci lub serwera: zostaje ostatni znany plan wraz z terminem ważności.
+      this.status.set('unavailable');
+    }
+  }
+
+  requestLink(email: string): Promise<string | null> {
+    return this.post('/api/auth/request', { email });
+  }
+  verify(token: string): Promise<string | null> {
+    return this.post('/api/auth/verify', { token });
+  }
+  logout(): Promise<string | null> {
+    return this.post('/api/auth/logout');
+  }
+  deleteAccount(): Promise<string | null> {
+    return this.post('/api/account/delete');
+  }
+  withdraw(orderId: string): Promise<string | null> {
+    return this.post('/api/withdraw', { orderId });
+  }
+
+  /** Zwraca adres płatności albo komunikat błędu. */
+  async checkout(): Promise<{ url: string } | { error: string }> {
+    try {
+      return await firstValueFrom(
+        this.http.post<{ url: string }>('/api/checkout', { terms: true }),
+      );
+    } catch (e) {
+      return { error: message(e) };
+    }
+  }
+
+  /** null oznacza powodzenie, tekst to komunikat dla użytkownika. */
+  private async post(url: string, body: object = {}): Promise<string | null> {
+    try {
+      await firstValueFrom(this.http.post(url, body));
+      return null;
+    } catch (e) {
+      return message(e);
+    }
+  }
+}
+
+function message(e: unknown): string {
+  const text = e instanceof HttpErrorResponse ? e.error?.error : null;
+  return typeof text === 'string' ? text : 'Brak połączenia z serwerem. Spróbuj ponownie.';
+}

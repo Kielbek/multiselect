@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { SITE } from './core/config/site.config';
 import {
   activeSessionGuard,
   bankGuard,
@@ -113,12 +114,32 @@ export const routes: Routes = [
     path: 'prywatnosc',
     data: seo(
       'Prywatność',
-      'Jakie dane zapisuje trening do testów do Policji, gdzie zostają i jak je usunąć. Bez kont, reklam i śledzenia.',
+      'Jakie dane zapisuje trening do testów do Policji, gdzie zostają i jak je usunąć. Bez reklam i śledzenia.',
       'Prywatność',
       '/prywatnosc',
     ),
     loadComponent: () =>
       import('./features/landing/privacy.component').then((m) => m.PrivacyComponent),
+  },
+  {
+    path: 'regulamin',
+    title: 'Regulamin',
+    // Projekt bez danych sprzedawcy nie powinien trafić do wyszukiwarki.
+    data: SITE.operator
+      ? seo(
+          'Regulamin',
+          'Zasady korzystania z treningu i zakupu planu PRO: płatność, dostęp, odstąpienie od umowy i reklamacje.',
+          'Regulamin',
+          '/regulamin',
+        )
+      : {},
+    loadComponent: () => import('./features/landing/terms.component').then((m) => m.TermsComponent),
+  },
+  {
+    path: 'konto',
+    title: 'Konto',
+    loadComponent: () =>
+      import('./features/account/account.component').then((m) => m.AccountComponent),
   },
   { path: '404', title: 'Nie ma takiej strony', loadComponent: notFound },
   { path: '', canActivate: [bankGuard], children: APP_ROUTES },

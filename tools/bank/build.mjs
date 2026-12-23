@@ -1,5 +1,5 @@
 /**
- * Składa public/assets/questions.json.
+ * Składa public/assets/questions.json (FREE) i server/questions-pro.json (PRO).
  *   npm run bank -- --figural 400 --logic 200 --seed 7
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -109,10 +109,17 @@ const head = JSON.stringify({
   version: 2,
   note: 'Autorski materiał treningowy. Nie pochodzi z testu MultiSelect-R.',
 });
-writeFileSync(
-  new URL('../../public/assets/questions.json', import.meta.url),
-  `${head.slice(0, -1)},"questions":[\n${out.map((q) => JSON.stringify(q)).join(',\n')}\n]}\n`,
-);
+// Pytania FREE są publiczne. PRO trafiają tylko na serwer, który sprawdza uprawnienie.
+for (const [tier, path] of [
+  ['free', '../../public/assets/questions.json'],
+  ['pro', '../../server/questions-pro.json'],
+]) {
+  const rows = out.filter((q) => q.tier === tier).map((q) => JSON.stringify(q));
+  writeFileSync(
+    new URL(path, import.meta.url),
+    `${head.slice(0, -1)},"questions":[\n${rows.join(',\n')}\n]}\n`,
+  );
+}
 const by = Object.groupBy(out, (q) => q.category);
 console.log(
   `Razem: ${out.length}`,

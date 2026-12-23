@@ -1,8 +1,9 @@
-import bank from '../../../../public/assets/questions.json';
+import free from '../../../../public/assets/questions.json';
+import pro from '../../../../server/questions-pro.json';
 import { Question } from '../models/question.model';
 import { Cards, addDays, dailyPlan, newQuota, review, streak } from './study';
 
-const pool = bank.questions as unknown as Question[];
+const pool = [...free.questions, ...pro.questions] as unknown as Question[];
 const T = '2026-03-27';
 
 describe('nauka w odstępach', () => {

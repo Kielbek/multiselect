@@ -1,8 +1,10 @@
 import { Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
 import { Feature } from '../../../core/models/question.model';
-import { BillingService } from '../../../core/services/billing.service';
+import { RouterLink } from '@angular/router';
+import { AccountService } from '../../../core/services/account.service';
+import { PRO_BENEFITS } from '../../ui/format';
 import { PaywallService } from '../../../core/services/paywall.service';
-import { PlanService } from '../../../core/services/plan.service';
+import { DEMO_MINUTES, PlanService } from '../../../core/services/plan.service';
 
 const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
   fullBank: {
@@ -33,6 +35,7 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
 
 @Component({
   selector: 'app-paywall-modal',
+  imports: [RouterLink],
   template: `
     <dialog
       #dialog
@@ -52,36 +55,20 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
           }
         </ul>
 
-        @if (billing.priceLabel) {
-          <p class="mt-5 text-lg font-semibold">{{ billing.priceLabel }}</p>
-        }
-        @if (billing.error(); as error) {
-          <p role="alert" class="bg-bad-soft text-bad mt-4 rounded-md p-3 text-sm">{{ error }}</p>
-        }
         <div class="mt-5 flex flex-col gap-2">
-          @if (billing.configured) {
-            <button
-              type="button"
-              class="btn btn-primary"
-              [disabled]="billing.busy()"
-              (click)="billing.startCheckout()"
-            >
-              {{ billing.busy() ? 'Otwieram płatność…' : 'Przejdź do płatności' }}
-            </button>
+          @if (account.priceLabel(); as price) {
+            <p class="text-lg font-semibold">{{ price }}</p>
+            <a routerLink="/konto" class="btn btn-primary" (click)="dialog.close()">Kup PRO</a>
           } @else {
             <p class="bg-sunken text-muted rounded-md p-3 text-sm">
               Zakup nie jest jeszcze dostępny.
             </p>
           }
-          @if (plan.demoAvailable) {
-            <button
-              type="button"
-              class="btn"
-              [class.btn-primary]="!billing.configured"
-              (click)="startDemo()"
-            >
-              Włącz demo PRO na {{ plan.demoMinutes }} minut
+          @if (plan.demoAvailable()) {
+            <button type="button" class="btn" (click)="startDemo()">
+              Wypróbuj funkcje PRO przez {{ demoMinutes }} minut
             </button>
+            <p class="text-muted mb-2 text-sm">Demo działa na darmowych pytaniach.</p>
           }
           <button type="button" class="btn" (click)="dialog.close()">Zostań przy FREE</button>
         </div>
@@ -92,24 +79,22 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
 export class PaywallModalComponent {
   protected readonly paywall = inject(PaywallService);
   protected readonly plan = inject(PlanService);
-  protected readonly billing = inject(BillingService);
+  protected readonly account = inject(AccountService);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   protected readonly copy = computed(
     () => COPY[this.paywall.feature() ?? 'fullBank'] ?? COPY.fullBank!,
   );
-  protected readonly benefits = [
-    'Cała baza pytań i własne ustawienia treningu',
-    'Symulacje na czas bez cofania',
-    'Pełny raport par kontrolnych i powtórki błędów',
-    'Eksport raportu i przygotowanie do rozmowy',
-  ];
+  protected readonly benefits = PRO_BENEFITS;
+  protected readonly demoMinutes = DEMO_MINUTES;
 
   constructor() {
     effect(() => {
       const el = this.dialog().nativeElement;
-      if (this.paywall.feature() && !el.open) el.showModal();
-      else if (!this.paywall.feature() && el.open) el.close();
+      if (this.paywall.feature() && !el.open) {
+        void this.account.ensure();
+        el.showModal();
+      } else if (!this.paywall.feature() && el.open) el.close();
     });
   }
 

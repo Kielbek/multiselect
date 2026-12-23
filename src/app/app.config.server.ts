@@ -5,7 +5,7 @@ import { appConfig } from './app.config';
 
 /** Strony treści powstają jako gotowy HTML. Trening działa tylko w przeglądarce. */
 const serverRoutes: ServerRoute[] = [
-  ...['', 'poradniki', 'jednostki', 'cennik', 'metodologia', 'prywatnosc', '404'].map(
+  ...['', 'poradniki', 'jednostki', 'cennik', 'metodologia', 'prywatnosc', 'regulamin', '404'].map(
     (path): ServerRoute => ({ path, renderMode: RenderMode.Prerender }),
   ),
   {

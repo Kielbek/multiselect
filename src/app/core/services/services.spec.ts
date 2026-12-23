@@ -8,7 +8,8 @@ import {
   provideRouter,
 } from '@angular/router';
 import { vi } from 'vitest';
-import baseJson from '../../../../public/assets/questions.json';
+import proJson from '../../../../server/questions-pro.json';
+import freeJson from '../../../../public/assets/questions.json';
 import { featureGuard } from '../guards/plan.guard';
 import { SessionConfig } from '../models/question.model';
 import { HistoryService } from './history.service';
@@ -16,6 +17,9 @@ import { PaywallService } from './paywall.service';
 import { PlanService } from './plan.service';
 import { QuestionBankService } from './question-bank.service';
 import { FREE_PRESETS, TestEngineService } from './test-engine.service';
+
+/** Obie części naraz, żeby silnik i bramki sprawdzić na pełnej bazie. */
+const baseJson = { ...freeJson, questions: [...freeJson.questions, ...proJson.questions] };
 
 const EXAM: SessionConfig = {
   preset: 'custom',

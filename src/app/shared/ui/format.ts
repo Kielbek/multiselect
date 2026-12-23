@@ -51,3 +51,10 @@ export const PAIR_STATUS: Record<PairStatus, { label: string; tone: string }> = 
   tension: { label: '~ Napięcie', tone: 'text-warn' },
   contradiction: { label: '✕ Sprzeczność', tone: 'text-bad' },
 };
+
+export const PRO_BENEFITS = [
+  'Cała baza pytań i własne ustawienia treningu',
+  'Symulacje na czas bez cofania',
+  'Pełny raport par kontrolnych i powtórki błędów',
+  'Eksport raportu i przygotowanie do rozmowy',
+];

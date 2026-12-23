@@ -5,7 +5,8 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const sources = JSON.parse(read('src/content/sources.json'));
-const bank = JSON.parse(read('public/assets/questions.json')).questions;
+const free = JSON.parse(read('public/assets/questions.json')).questions;
+const bank = [...free, ...JSON.parse(read('server/questions-pro.json')).questions];
 const CTA = ['diagnostic', 'mini-verbal', 'mini-figural', 'pair-preview'];
 const errors = [];
 const links = [];
@@ -89,8 +90,8 @@ function parse(dir, name) {
       }
     } else if ((hit = line.match(/^> (.+)/))) blocks.push({ k: 'note', text: rich(hit[1]) });
     else if ((hit = line.match(/^!\[pytanie\]\((.+)\)/))) {
-      const q = bank.find((x) => x.id === hit[1]);
-      if (!q) errors.push(`${file}: nie ma pytania ${hit[1]}`);
+      const q = free.find((x) => x.id === hit[1]);
+      if (!q) errors.push(`${file}: nie ma darmowego pytania ${hit[1]}`);
       else blocks.push({ k: 'question', q });
     } else if (paragraph) last().text.push(...rich(' ' + line));
     else {
@@ -133,9 +134,17 @@ const stats = {
   figural: count((q) => q.type === 'figural'),
   figuralFree: count((q) => q.type === 'figural' && q.tier === 'free'),
 };
-const demo = bank.find((q) => q.id === 'grafika-001');
-writeFileSync(
-  new URL('src/content/content.json', root),
-  JSON.stringify({ guides, units, demo, stats }),
+stats.categories = Object.fromEntries(
+  Object.entries(Object.groupBy(bank, (q) => q.category)).map(([category, list]) => [
+    category,
+    {
+      free: list.filter((q) => q.tier === 'free').length,
+      pro: list.filter((q) => q.tier === 'pro').length,
+      pairs: new Set(list.flatMap((q) => q.pairId ?? [])).size,
+    },
+  ]),
 );
+writeFileSync(new URL('src/content/stats.json', root), JSON.stringify(stats));
+const demo = bank.find((q) => q.id === 'grafika-001');
+writeFileSync(new URL('src/content/content.json', root), JSON.stringify({ guides, units, demo }));
 console.log(`Treść: ${guides.length} poradników, ${units.length} jednostek`);

@@ -14,17 +14,45 @@ import { SITE } from '../../core/config/site.config';
         </p>
       </section>
       <section>
-        <h2 class="text-lg">Czego nie robimy</h2>
+        <h2 class="text-lg">Co zapisujemy, gdy masz konto</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            Adres e-mail, żeby Cię zalogować i wysłać potwierdzenia. Trzymamy go do usunięcia konta.
+          </li>
+          <li>
+            Zakupy: kwotę, datę i status. Zostają po usunięciu konta, bez adresu e-mail, na potrzeby
+            rozliczeń i reklamacji.
+          </li>
+          <li>
+            Skrót adresu IP przy prośbie o link do logowania. Chroni przed nadużyciami i jest
+            usuwany przy kolejnych logowaniach po upływie doby.
+          </li>
+          <li>Jeden niezbędny plik cookie, który pamięta logowanie do 60 dni.</li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="text-lg">Komu powierzamy dane</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>Cloudflare: strona, baza kont i standardowe logi, na przykład adres IP.</li>
+          <li>Stripe: płatność. Danych karty nie widzimy.</li>
+          <li>Resend: wysyłka wiadomości e-mail.</li>
+        </ul>
+        <p class="mt-3">Nie ma reklam, analityki ani śledzenia. Danych nie sprzedajemy.</p>
+      </section>
+      <section>
+        <h2 class="text-lg">Podstawa i Twoje prawa</h2>
         <p class="mt-3">
-          Nie ma kont, reklam, analityki ani plików cookie do śledzenia. Serwer, na którym stoi
-          strona, może zapisywać standardowe logi, na przykład adres IP i godzinę wejścia.
+          Dane konta i zakupu są potrzebne do wykonania umowy i obowiązków podatkowych, a ochrona
+          logowania to nasz uzasadniony interes. Możesz poprosić o dostęp do danych, poprawienie,
+          usunięcie, ograniczenie lub przeniesienie, zgłosić sprzeciw i złożyć skargę do Prezesa
+          UODO.
         </p>
       </section>
       <section>
         <h2 class="text-lg">Jak usunąć dane</h2>
         <p class="mt-3">
-          Przycisk „Wyczyść” przy historii podejść usuwa wyniki i postęp. Wszystko naraz usuniesz,
-          czyszcząc dane tej strony w ustawieniach przeglądarki.
+          Konto usuniesz przyciskiem „Usuń konto”. Wyniki i postęp usuwa przycisk „Wyczyść” przy
+          historii podejść. Wszystko z tego urządzenia usuniesz w ustawieniach przeglądarki.
         </p>
       </section>
       @if (site.operator) {

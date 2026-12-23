@@ -1,9 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, afterNextRender, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BillingService } from '../../core/services/billing.service';
-import { PaywallService } from '../../core/services/paywall.service';
+import { AccountService } from '../../core/services/account.service';
 
-import { STATS } from '../content/content';
+import STATS from '../../../content/stats.json';
 
 @Component({
   selector: 'app-pricing',
@@ -36,17 +35,28 @@ import { STATS } from '../content/content';
       </div>
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <a routerLink="/pulpit" class="btn">Zacznij za darmo</a>
-        <button type="button" class="btn btn-primary" (click)="paywall.open('fullBank')">
-          Poznaj PRO
-        </button>
-        <p class="text-muted">{{ billing.priceLabel ?? 'Sprzedaż PRO jeszcze nie ruszyła.' }}</p>
+        <a routerLink="/konto" class="btn btn-primary">{{
+          account.salesOpen() ? 'Kup PRO' : 'Załóż konto'
+        }}</a>
+        <p class="text-muted">
+          {{
+            account.priceLabel() ??
+              (account.status() === 'loading'
+                ? 'Sprawdzam cenę…'
+                : 'Sprzedaż PRO jeszcze nie ruszyła.')
+          }}
+        </p>
       </div>
     </div>
   `,
 })
 export class PricingComponent {
-  protected readonly billing = inject(BillingService);
-  protected readonly paywall = inject(PaywallService);
+  protected readonly account = inject(AccountService);
+  constructor() {
+    // Cena przychodzi z serwera, więc nie ma jej w gotowym HTML-u.
+    afterNextRender(() => void this.account.ensure());
+  }
+
   protected readonly rows = [
     ['Pytania', STATS.free, STATS.all],
     ['Zadania graficzne', STATS.figuralFree, STATS.figural],

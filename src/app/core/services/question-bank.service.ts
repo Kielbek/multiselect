@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { validateQuestions } from '../logic/validation';
@@ -32,7 +32,6 @@ export class QuestionBankService {
   readonly status = signal<'idle' | 'loading' | 'ready' | 'error'>('idle');
 
   readonly all = computed(() => [...this.base(), ...this.packs().flatMap((p) => p.questions)]);
-  readonly baseCount = computed(() => this.base().length);
   /** Pytania dostępne w obecnym planie. */
   readonly accessible = computed(() => this.filter({ tier: this.plan.tier() }));
   private readonly byId = computed(() => new Map(this.all().map((q) => [q.id, q])));
@@ -52,11 +51,25 @@ export class QuestionBankService {
       if (!result.valid.length) throw new Error('empty bank');
       if (result.errors.length || result.warnings.length)
         console.warn('questions.json:', ...result.errors, ...result.warnings);
-      this.base.set(result.valid);
-      this.packs.set(this.restorePacks(result.valid));
+      const base = [...result.valid, ...(await this.loadPro(result.valid))];
+      this.base.set(base);
+      this.packs.set(this.restorePacks(base));
       this.status.set('ready');
     } catch {
       this.status.set('error');
+    }
+  }
+
+  /** Serwer wydaje pytania PRO tylko z aktywnym planem. Odmowa kończy plan także tutaj. */
+  private async loadPro(free: Question[]): Promise<Question[]> {
+    if (this.plan.plan().source !== 'purchase') return [];
+    try {
+      const raw = await firstValueFrom(this.http.get<unknown>('/api/questions'));
+      return validateQuestions(raw, free).valid;
+    } catch (e) {
+      if (!(e instanceof HttpErrorResponse) || (e.status !== 401 && e.status !== 403)) throw e;
+      this.plan.applyEntitlement(false, null);
+      return [];
     }
   }
 

@@ -1,9 +1,10 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { BILLING_CONFIG } from '../config/billing.config';
 import { Feature, Tier, UserPlan } from '../models/question.model';
 import { StorageService } from './storage.service';
 
 const KEY = 'plan';
+const DEMO_KEY = 'demoUsed';
+export const DEMO_MINUTES = 60;
 const FREE: UserPlan = { tier: 'free', source: 'none', expiresAt: null };
 
 export const FEATURE_TIER: Record<Feature, Tier> = {
@@ -36,13 +37,13 @@ function isPlan(v: unknown): boolean {
 /**
  * Stan planu i bramki dostępu.
  *
- * To bramki interfejsu: localStorage można zmienić w przeglądarce. Przy sprzedaży
- * płatne pytania musi wydawać serwer po sprawdzeniu uprawnienia (patrz README).
+ * To bramki interfejsu: localStorage można zmienić w przeglądarce. Pytań PRO pilnuje
+ * serwer, który wydaje je dopiero po sprawdzeniu uprawnienia (server/worker.ts).
  */
 @Injectable({ providedIn: 'root' })
 export class PlanService {
   private readonly storage = inject(StorageService);
-  private readonly billing = inject(BILLING_CONFIG);
+  private readonly demoUsed = signal(this.storage.read(DEMO_KEY, false));
   private readonly now = signal(Date.now());
   private readonly stored = signal<UserPlan>(this.storage.read(KEY, FREE, isPlan));
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -51,14 +52,13 @@ export class PlanService {
   readonly plan = computed<UserPlan>(() => {
     const p = this.stored();
     if (p.tier === 'free') return FREE;
-    if (p.source === 'demo' && !this.billing.demoEnabled) return FREE;
     return p.expiresAt !== null && p.expiresAt <= this.now() ? FREE : p;
   });
   readonly tier = computed<Tier>(() => this.plan().tier);
   readonly isPro = computed(() => this.tier() === 'pro');
   readonly isDemo = computed(() => this.plan().source === 'demo');
-  readonly demoAvailable = this.billing.demoEnabled;
-  readonly demoMinutes = this.billing.demoMinutes;
+  /** Demo jest jednorazowe i nie daje pytań PRO, bo te wydaje tylko serwer. */
+  readonly demoAvailable = computed(() => !this.demoUsed() && !this.isPro());
 
   constructor() {
     this.scheduleExpiry();
@@ -69,11 +69,13 @@ export class PlanService {
   }
 
   startDemo(): void {
-    if (!this.billing.demoEnabled || this.plan().source === 'purchase') return;
+    if (!this.demoAvailable()) return;
+    this.demoUsed.set(true);
+    this.storage.write(DEMO_KEY, true);
     this.save({
       tier: 'pro',
       source: 'demo',
-      expiresAt: Date.now() + this.billing.demoMinutes * 60_000,
+      expiresAt: Date.now() + DEMO_MINUTES * 60_000,
     });
   }
 
@@ -81,7 +83,7 @@ export class PlanService {
     if (this.stored().source === 'demo') this.save(FREE);
   }
 
-  /** Wywołuje wyłącznie BillingService po odpowiedzi serwera. */
+  /** Wywołuje wyłącznie AccountService po odpowiedzi serwera. */
   applyEntitlement(active: boolean, expiresAt: number | null): void {
     if (active) this.save({ tier: 'pro', source: 'purchase', expiresAt });
     else if (this.stored().source === 'purchase') this.save(FREE);

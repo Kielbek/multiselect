@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { CATEGORY_LABELS } from '../../core/models/question.model';
 import { HistoryService } from '../../core/services/history.service';
 import { PlanService } from '../../core/services/plan.service';
-import { QuestionBankService } from '../../core/services/question-bank.service';
+import STATS from '../../../content/stats.json';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { TestEngineService } from '../../core/services/test-engine.service';
@@ -165,7 +165,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
               <div class="mr-auto">
                 <h3>Pełna symulacja</h3>
                 <p class="text-muted text-sm">
-                  Do {{ questions(bank.all().length) }} na czas, bez cofania.
+                  Do {{ questions(stats.all) }} na czas, bez cofania.
                 </p>
               </div>
               <a
@@ -256,7 +256,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 export class DashboardComponent {
   protected readonly history = inject(HistoryService);
   protected readonly engine = inject(TestEngineService);
-  protected readonly bank = inject(QuestionBankService);
+  protected readonly stats = STATS;
   protected readonly launcher = inject(SessionLauncherService);
   private readonly plan = inject(PlanService);
   private readonly study = inject(StudyService);

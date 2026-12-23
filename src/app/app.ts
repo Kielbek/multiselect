@@ -168,6 +168,7 @@ export class App {
     { path: '/jednostki', label: 'Jednostki', pro: false },
     { path: '/cennik', label: 'Cennik', pro: false },
     { path: '/pulpit', label: 'Otwórz trening', pro: false },
+    { path: '/konto', label: 'Konto', pro: false },
   ];
   private readonly trainerLinks = [
     { path: '/pulpit', label: 'Pulpit', pro: false },
@@ -176,6 +177,7 @@ export class App {
     { path: '/rozmowa', label: 'Rozmowa', pro: true },
     { path: '/baza', label: 'Baza pytań', pro: false },
     { path: '/poradniki', label: 'Poradniki', pro: false },
+    { path: '/konto', label: 'Konto', pro: false },
   ];
   protected readonly footer = [
     {
@@ -202,6 +204,7 @@ export class App {
         { path: '/pulpit', label: 'Trening' },
         { path: '/cennik', label: 'Cennik' },
         { path: '/metodologia', label: 'Metodologia i źródła' },
+        { path: '/regulamin', label: 'Regulamin' },
         { path: '/prywatnosc', label: 'Prywatność' },
       ],
     },

@@ -1,9 +1,11 @@
-import baseJson from '../../../../public/assets/questions.json';
+import freeJson from '../../../../public/assets/questions.json';
+import proJson from '../../../../server/questions-pro.json';
 import { Answer, Question } from '../models/question.model';
 import { minPairGap, pickQuestions, spreadPairs, toUnits } from './sampling';
 import { buildReport, comparePair, trainingLevels } from './scoring';
 import { validateQuestions } from './validation';
 
+const baseJson = { ...freeJson, questions: [...freeJson.questions, ...proJson.questions] };
 const bank = validateQuestions(baseJson).valid;
 
 function seeded(seed: number) {

@@ -12,7 +12,10 @@
     "watch": "ng build --watch --configuration development",
     "pretest": "npm run content",
     "test": "ng test",
-    "bank": "node tools/bank/build.mjs"
+    "bank": "node tools/bank/build.mjs",
+    "test:server": "tsc -p server/tsconfig.json && node --test server/worker.test.mjs",
+    "server": "wrangler d1 migrations apply multiselect-trainer --local && wrangler dev --port 8787",
+    "deploy": "node -e \"if(!process.env.SITE_URL){console.error('Podaj SITE_URL=https://domena.pl');process.exit(1)}\" && npm run build && wrangler d1 migrations apply multiselect-trainer --remote && wrangler deploy --var SITE_URL:$SITE_URL"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -27,18 +30,23 @@
     "@angular/ssr": "^22.3.2",
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
     "rxjs": "~7.8.0",
+    "stripe": "^23.4.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@tailwindcss/postcss": "^4.3.5",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.0.0",
+    "miniflare": "^5.20261217.1",
     "postcss": "^8.5.35",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "wrangler": "^4.177.0"
   }
 }

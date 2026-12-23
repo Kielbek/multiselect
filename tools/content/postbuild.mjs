@@ -22,15 +22,14 @@ for (const f of files.filter((f) => f.endsWith('.html'))) {
 if (existsSync(join(out, '404/index.html')))
   copyFileSync(join(out, '404/index.html'), join(out, '404.html'));
 
-const APP = ['pulpit', 'trening', 'sesja', 'powtorki', 'raport', 'rozmowa', 'baza'];
 const robots = ['User-agent: *', 'Allow: /'];
 if (site) {
   const { guides, units } = JSON.parse(readFileSync('src/content/content.json', 'utf8'));
   const updated = new Map([...guides, ...units].map((a) => [a.path, a.updated]));
   const pages = files
-    .filter((f) => f.endsWith('index.html') && !f.startsWith('404'))
+    .filter((f) => f.endsWith('index.html'))
+    .filter((f) => !readFileSync(join(out, f), 'utf8').includes('content="noindex"'))
     .map((f) => '/' + f.replaceAll('\\', '/').replace(/\/?index\.html$/, ''))
-    .filter((p) => !APP.includes(p.split('/')[1]))
     .sort();
   const xml = pages.map((p) => {
     const mod = updated.get(p);

@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, CanDeactivateFn, Router } from '@angular/router';
 import { Feature } from '../models/question.model';
+import { AccountService } from '../services/account.service';
 import { PaywallService } from '../services/paywall.service';
 import { PlanService } from '../services/plan.service';
 import { QuestionBankService } from '../services/question-bank.service';
@@ -8,8 +9,11 @@ import { TestEngineService } from '../services/test-engine.service';
 
 /** Bank i przerwana sesja muszą być gotowe, zanim ruszą pozostałe bramki. */
 export const bankGuard: CanActivateFn = async () => {
+  const account = inject(AccountService);
   const bank = inject(QuestionBankService);
   const engine = inject(TestEngineService);
+  // Najpierw uprawnienie, bo od niego zależy, które pytania wczytać.
+  await account.ensure();
   await bank.ensure();
   if (bank.status() === 'ready') engine.restore();
   return true;

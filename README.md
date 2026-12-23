@@ -13,23 +13,31 @@ npm test           # testy jednostkowe (Vitest)
 npm run build      # dist/multiselect-trainer
 ```
 
-## Publikacja
+## Konta i płatności lokalnie
 
 ```bash
-SITE_URL=https://twoja-domena.pl npm run build
+cp .dev.vars.example .dev.vars
+npm run server     # API na http://localhost:8787, linki logowania wypisuje w terminalu
+npm start          # w drugim terminalu, strona na http://localhost:4200
+npm run test:server
 ```
 
-Wynik w `dist/multiselect-trainer/browser` to statyczne pliki. Bez `SITE_URL` build pomija mapę witryny, adresy kanoniczne i dane strukturalne.
+## Publikacja
 
-- Poradniki, jednostki, cennik i strona główna są gotowym HTML-em.
-- Trening (`/pulpit`, `/trening`, `/sesja`, `/powtorki`, `/raport/*`, `/rozmowa`, `/baza`) działa w przeglądarce i ma `noindex`. Serwer musi dla tych adresów zwrócić `index.csr.html`. Netlify i Cloudflare Pages czytają to z `public/_redirects`, a na innym serwerze ustaw to ręcznie.
-- Pozostałe nieznane adresy powinny dostać `404.html` z kodem 404.
+Strona i API działają razem na Cloudflare Workers, z bazą D1.
 
-Przed publikacją:
+1. Ustaw repozytorium jako prywatne. `server/questions-pro.json` zawiera płatne pytania.
+2. Wpisz dane sprzedawcy i e-mail w `src/app/core/config/site.config.ts`. Bez nich zakup jest zablokowany.
+3. `npx wrangler login`, potem `npx wrangler d1 create multiselect-trainer` i wklej `database_id` do `wrangler.jsonc`.
+4. W `wrangler.jsonc` ustaw `MAIL_FROM`, cenę `PRO_PRICE` (w groszach) i `PRO_DAYS`.
+5. W Resend zweryfikuj domenę i utwórz klucz API.
+6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://twoja-domena.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
+7. Zapisz sekrety, po jednym poleceniu: `npx wrangler secret put STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`. Zacznij od kluczy testowych Stripe.
+8. `SITE_URL=https://twoja-domena.pl npm run deploy` i podłącz domenę w panelu Cloudflare.
+9. Zrób zakup testowy, odstąp od umowy i dopiero wtedy wstaw klucze produkcyjne.
+10. Dodaj domenę w Google Search Console i zgłoś `sitemap.xml`.
 
-1. Wpisz dane sprzedawcy w `src/app/core/config/site.config.ts` i przygotuj regulamin sprzedaży.
-2. Przeczytaj poradniki i porównaj liczby ze źródłami pod każdym z nich.
-3. Dodaj domenę w Google Search Console i zgłoś `sitemap.xml`.
+Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to projekty. Przed sprzedażą powinien je sprawdzić prawnik. Porównaj też liczby w poradnikach ze źródłami pod tekstem.
 
 ## Nowy poradnik
 
@@ -56,17 +64,19 @@ Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najpr
 | `src/app/core/services/question-bank.service.ts` | Baza, import paczek, filtrowanie |
 | `src/app/core/services/test-engine.service.ts` | Przebieg sesji, zegar, blokada cofania, raport |
 | `src/app/core/guards/plan.guard.ts` | Strażnicy tras |
-| `src/app/core/config/billing.config.ts` | Ustawienia płatności i demo |
+| `src/app/core/services/account.service.ts` | Konto, zakup, uprawnienie z serwera |
+| `server/` | API: logowanie, płatności, pytania PRO, testy |
 | `src/app/core/services/seo.strategy.ts` | Tytuły, opisy, adresy kanoniczne, dane strukturalne |
 | `src/app/features/` | Strona główna, poradniki, pulpit, sesja, raport, rozmowa, baza |
 | `src/content/` | Treść poradników i źródła |
-| `public/assets/questions.json` | 726 pytań: 45 FREE, 681 PRO, 115 par kontrolnych, 200 zadań graficznych |
+| `public/assets/questions.json` | 45 darmowych pytań |
+| `server/questions-pro.json` | 681 pytań PRO |
 | `tools/bank/` | Źródła bazy i generator zadań graficznych oraz logicznych |
 | `public/assets/prompt-pytania.md` | Szablon promptu do nowych paczek |
 
 ## Rozbudowa bazy
 
-`questions.json` powstaje ze skryptu, więc nie edytuj go ręcznie:
+Oba pliki z pytaniami powstają ze skryptu, więc nie edytuj ich ręcznie:
 
 ```bash
 npm run bank                                # odtwarza obecną bazę
@@ -79,15 +89,12 @@ npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 
 `npm test` niezależnie sprawdza klucze matryc i obrotów.
 
-## Płatności
+## Jak działa dostęp PRO
 
-Bramki w przeglądarce (`PlanService`, strażnicy, `TestEngineService`) porządkują interfejs, ale **nie chronią treści**: `questions.json` jest publiczny, a localStorage da się zmienić. Przed sprzedażą:
-
-1. Przygotuj logowanie i serwer z trzema adresami:
-   - `POST /api/checkout` tworzy sesję Stripe Checkout z `client_reference_id` użytkownika i zwraca `{ "url": "…" }`,
-   - `POST /api/stripe/webhook` sprawdza podpis (`stripe.webhooks.constructEvent` na surowym body) i zapisuje uprawnienie po `checkout.session.completed`, a cofa je po zwrocie lub końcu subskrypcji,
-   - `GET /api/entitlement` zwraca `{ "active": true, "expiresAt": 1790000000000 }` (milisekundy albo `null`).
-2. Przenieś pytania PRO na serwer i wydawaj je dopiero po sprawdzeniu uprawnienia.
-3. Uzupełnij `billing.config.ts` i ustaw `demoEnabled: false`.
-
-Klucze Stripe trzymaj wyłącznie na serwerze.
+- Darmowe pytania są w publicznym `public/assets/questions.json`. Pytania PRO wydaje tylko `GET /api/questions`, po sprawdzeniu sesji i terminu dostępu.
+- Logowanie to jednorazowy link ważny 15 minut. W bazie są tylko skróty tokenów.
+- Dostęp włącza wyłącznie podpisany webhook Stripe, nigdy sam powrót z płatności. Termin liczy się z opłaconych zamówień, więc powtórzony webhook niczego nie dolicza.
+- Zwrot pełnej kwoty odbiera dostęp. Częściowy zwrot i spór (chargeback) trzeba obsłużyć ręcznie.
+- „Odstąp od umowy tutaj” działa 14 dni i sam zleca zwrot. Gdy Stripe odmówi, wiadomość trafia na e-mail sprzedawcy.
+- Kupujący widzi pytania w swojej przeglądarce, więc może je skopiować. Serwer chroni tylko przed pobraniem bez zakupu.
+- Postęp nauki zostaje w przeglądarce i nie przenosi się między urządzeniami.
