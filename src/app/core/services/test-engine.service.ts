@@ -1,0 +1,353 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { pickQuestions, spreadPairs, standardTime } from '../logic/sampling';
+import { buildReport, comparePair, isCorrect } from '../logic/scoring';
+import {
+  Answer,
+  AnswerValue,
+  Attempt,
+  Feature,
+  PairResult,
+  Question,
+  SessionConfig,
+  SessionPreset,
+  isGradable,
+} from '../models/question.model';
+import { HistoryService } from './history.service';
+import { PlanService } from './plan.service';
+import { QuestionBankService } from './question-bank.service';
+import { StorageService } from './storage.service';
+
+interface SessionState {
+  id: string;
+  config: SessionConfig;
+  questionIds: string[];
+  index: number;
+  answers: Record<string, Answer>;
+  /** Zaznaczenie w egzaminie, jeszcze niezatwierdzone przyciskiem „Dalej”. */
+  pending: AnswerValue | null;
+  startedAt: number;
+  questionStartedAt: number;
+  deadline: number | null;
+  questionDeadline: number | null;
+}
+
+export type StartResult =
+  { ok: true } | { ok: false; reason: 'locked'; feature: Feature } | { ok: false; reason: 'empty' };
+
+const KEY = 'session';
+
+const PRESET_FEATURE: Record<SessionPreset, Feature> = {
+  diagnostic: 'diagnostic',
+  'mini-verbal': 'miniVerbal',
+  'pair-preview': 'pairPreview',
+  custom: 'fullBank',
+  review: 'mistakeReview',
+  weak: 'mistakeReview',
+};
+
+/** Szablony darmowe mają stałe ustawienia, żeby bramki nie dało się obejść dużą liczbą pytań. */
+export const FREE_PRESETS = {
+  diagnostic: {
+    preset: 'diagnostic',
+    title: 'Test diagnostyczny',
+    mode: 'exam',
+    count: 24,
+    timeFactor: 1,
+  },
+  'mini-verbal': {
+    preset: 'mini-verbal',
+    title: 'Mini-trening synonimów i antonimów',
+    mode: 'learn',
+    count: 10,
+    categories: ['verbal'],
+    timeFactor: null,
+  },
+  'pair-preview': {
+    preset: 'pair-preview',
+    title: 'Podgląd par kontrolnych',
+    mode: 'learn',
+    count: 10,
+    pairsOnly: true,
+    timeFactor: null,
+  },
+} satisfies Partial<Record<SessionPreset, SessionConfig>>;
+
+@Injectable({ providedIn: 'root' })
+export class TestEngineService {
+  private readonly bank = inject(QuestionBankService);
+  private readonly plan = inject(PlanService);
+  private readonly history = inject(HistoryService);
+  private readonly storage = inject(StorageService);
+
+  private readonly state = signal<SessionState | null>(null);
+  private readonly now = signal(Date.now());
+  private ticker: ReturnType<typeof setInterval> | undefined;
+
+  readonly active = computed(() => this.state() !== null);
+  readonly config = computed(() => this.state()?.config ?? null);
+  readonly isExam = computed(() => this.config()?.mode === 'exam');
+  readonly index = computed(() => this.state()?.index ?? 0);
+  readonly total = computed(() => this.state()?.questionIds.length ?? 0);
+  readonly answeredCount = computed(() => Object.keys(this.state()?.answers ?? {}).length);
+  readonly current = computed<Question | null>(() => {
+    const s = this.state();
+    return s ? (this.bank.get(s.questionIds[s.index]) ?? null) : null;
+  });
+  /** Zatwierdzona odpowiedź na bieżące pytanie. */
+  readonly answer = computed<Answer | null>(() => {
+    const s = this.state();
+    return s?.answers[s.questionIds[s.index]] ?? null;
+  });
+  readonly selected = computed<AnswerValue | null>(
+    () => this.answer()?.value ?? this.state()?.pending ?? null,
+  );
+  readonly isLast = computed(() => this.index() === this.total() - 1);
+  readonly canGoBack = computed(() => !this.isExam() && this.index() > 0);
+
+  readonly secondsLeft = computed(() => this.left(this.state()?.deadline));
+  readonly questionSecondsLeft = computed(() => this.left(this.state()?.questionDeadline));
+
+  /** Tryb nauki: porównanie z wcześniejszą odpowiedzią z tej samej pary. */
+  readonly currentPair = computed<PairResult | null>(() => {
+    const s = this.state();
+    const q = this.current();
+    const mine = this.answer();
+    if (!s || !q?.pairId || this.isExam() || mine?.value == null) return null;
+    const partner = s.questionIds
+      .map((id) => this.bank.get(id))
+      .find((p) => p && p.pairId === q.pairId && p.id !== q.id);
+    const other = partner && s.answers[partner.id];
+    return partner && other?.value != null
+      ? comparePair(partner, other.value, q, mine.value)
+      : null;
+  });
+
+  /** Bramka działa także tutaj, więc nie da się jej ominąć samym interfejsem. */
+  start(config: SessionConfig): StartResult {
+    const feature = this.requiredFeature(config);
+    if (!this.plan.can(feature)) return { ok: false, reason: 'locked', feature };
+
+    const effective =
+      config.preset in FREE_PRESETS
+        ? FREE_PRESETS[config.preset as keyof typeof FREE_PRESETS]
+        : config;
+    const questions = this.draw(effective);
+    if (!questions.length) return { ok: false, reason: 'empty' };
+
+    const now = Date.now();
+    this.now.set(now);
+    this.state.set({
+      id: `${now.toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      config: effective,
+      questionIds: questions.map((q) => q.id),
+      index: 0,
+      answers: {},
+      pending: null,
+      startedAt: now,
+      questionStartedAt: now,
+      deadline:
+        effective.timeFactor === null
+          ? null
+          : now + standardTime(questions, effective.timeFactor) * 1000,
+      questionDeadline: this.questionDeadline(questions[0], effective, now),
+    });
+    this.persist();
+    this.startTicker();
+    return { ok: true };
+  }
+
+  requiredFeature(config: SessionConfig): Feature {
+    return config.preset === 'custom' && config.mode === 'exam'
+      ? 'examSimulation'
+      : PRESET_FEATURE[config.preset];
+  }
+
+  /** Przywraca sesję przerwaną odświeżeniem strony. Czas egzaminu biegł dalej. */
+  restore(): void {
+    if (this.state()) return;
+    const saved = this.storage.read<SessionState | null>(KEY, null, isSessionState);
+    if (!saved) return;
+    if (!saved.questionIds.every((id) => this.bank.get(id))) {
+      this.storage.remove(KEY);
+      return;
+    }
+    this.now.set(Date.now());
+    this.state.set(saved);
+    this.startTicker();
+  }
+
+  /** Nauka: od razu zatwierdza. Egzamin: zaznacza, a zatwierdza dopiero „Dalej”. */
+  select(value: AnswerValue): void {
+    const s = this.state();
+    if (!s || this.answer()) return;
+    if (this.isExam()) this.state.set({ ...s, pending: value });
+    else this.commit(value, false);
+    this.persist();
+  }
+
+  /** Zwraca zakończone podejście, jeśli to było ostatnie pytanie. */
+  next(): Attempt | null {
+    const s = this.state();
+    if (!s) return null;
+    if (this.isExam()) {
+      if (s.pending === null) return null;
+      this.commit(s.pending, false);
+    }
+    return this.advance();
+  }
+
+  previous(): boolean {
+    const s = this.state();
+    if (!s || !this.canGoBack()) return false;
+    this.state.set({ ...s, index: s.index - 1, pending: null, questionStartedAt: Date.now() });
+    this.persist();
+    return true;
+  }
+
+  finish(): Attempt | null {
+    const s = this.state();
+    if (!s) return null;
+    if (s.pending !== null) this.commit(s.pending, false);
+    return this.complete();
+  }
+
+  abandon(): void {
+    this.stopTicker();
+    this.state.set(null);
+    this.storage.remove(KEY);
+  }
+
+  /** Podejście zapisane na koniec sesji, także po upływie czasu. */
+  readonly finished = signal<Attempt | null>(null);
+
+  /** Wywoływane przez zegar; `now` jest parametrem na potrzeby testów. */
+  tick(now = Date.now()): void {
+    this.now.set(now);
+    const s = this.state();
+    if (!s) return;
+    if (s.deadline !== null && now >= s.deadline) {
+      if (s.pending !== null) this.commit(s.pending, false);
+      this.complete();
+    } else if (s.questionDeadline !== null && now >= s.questionDeadline) {
+      this.commit(s.pending, s.pending === null);
+      this.advance();
+    }
+  }
+
+  private draw(config: SessionConfig): Question[] {
+    let pool = this.bank.filter({
+      tier: this.plan.tier(),
+      categories: config.categories,
+      mode: config.mode,
+    });
+    if (config.questionIds) {
+      const wanted = new Set(config.questionIds);
+      const pairIds = new Set(
+        pool.filter((q) => wanted.has(q.id) && q.pairId).map((q) => q.pairId),
+      );
+      pool = pool.filter((q) => wanted.has(q.id) || (q.pairId && pairIds.has(q.pairId)));
+    }
+    return spreadPairs(pickQuestions(pool, config.count, config.pairsOnly));
+  }
+
+  private questionDeadline(
+    q: Question | undefined,
+    config: SessionConfig,
+    now: number,
+  ): number | null {
+    if (config.mode !== 'exam' || config.timeFactor === null || !q?.timeLimitSec) return null;
+    return now + Math.round(q.timeLimitSec * config.timeFactor * 1000);
+  }
+
+  private commit(value: AnswerValue | null, timedOut: boolean): void {
+    const s = this.state()!;
+    const questionId = s.questionIds[s.index];
+    const answer: Answer = { questionId, value, ms: Date.now() - s.questionStartedAt, timedOut };
+    this.state.set({ ...s, pending: null, answers: { ...s.answers, [questionId]: answer } });
+  }
+
+  private advance(): Attempt | null {
+    const s = this.state()!;
+    if (s.index >= s.questionIds.length - 1) return this.complete();
+    const now = Date.now();
+    const index = s.index + 1;
+    this.now.set(now);
+    this.state.set({
+      ...s,
+      index,
+      pending: null,
+      questionStartedAt: now,
+      questionDeadline: this.questionDeadline(this.bank.get(s.questionIds[index]), s.config, now),
+    });
+    this.persist();
+    return null;
+  }
+
+  private complete(): Attempt | null {
+    const s = this.state()!;
+    const answers = new Map(Object.entries(s.answers));
+    this.abandon();
+    if (!answers.size) return null;
+
+    const questions = s.questionIds.flatMap((id) => this.bank.get(id) ?? []);
+    const report = buildReport(questions, answers);
+    const graded = questions.filter((q) => isGradable(q) && answers.has(q.id));
+    const right = graded.filter((q) => isCorrect(q, answers.get(q.id)!.value)).map((q) => q.id);
+    const pairIds = (bad: boolean) =>
+      report.pairs
+        .filter((p) => (p.status === 'contradiction') === bad)
+        .flatMap((p) => [p.firstId, p.secondId]);
+
+    const attempt: Attempt = {
+      id: s.id,
+      title: s.config.title,
+      preset: s.config.preset,
+      mode: s.config.mode,
+      startedAt: s.startedAt,
+      finishedAt: s.deadline === null ? Date.now() : Math.min(Date.now(), s.deadline),
+      questionIds: s.questionIds,
+      answers: [...answers.values()],
+      correct: right.length,
+      gradable: graded.length,
+      timedOut: [...answers.values()].filter((a) => a.timedOut).length,
+      report,
+    };
+    const wrong = graded.map((q) => q.id).filter((id) => !right.includes(id));
+    this.history.record(attempt, [...wrong, ...pairIds(true)], [...right, ...pairIds(false)]);
+    this.finished.set(attempt);
+    return attempt;
+  }
+
+  private left(deadline: number | null | undefined): number | null {
+    return deadline == null ? null : Math.max(0, Math.ceil((deadline - this.now()) / 1000));
+  }
+
+  private startTicker(): void {
+    this.stopTicker();
+    this.finished.set(null);
+    if (this.state()?.deadline !== null) this.ticker = setInterval(() => this.tick(), 250);
+  }
+
+  private stopTicker(): void {
+    clearInterval(this.ticker);
+    this.ticker = undefined;
+  }
+
+  private persist(): void {
+    this.storage.write(KEY, this.state());
+  }
+}
+
+function isSessionState(v: unknown): boolean {
+  const s = v as SessionState | null;
+  return (
+    !!s &&
+    typeof s.id === 'string' &&
+    Array.isArray(s.questionIds) &&
+    Number.isInteger(s.index) &&
+    s.index >= 0 &&
+    s.index < s.questionIds.length &&
+    typeof s.answers === 'object' &&
+    typeof s.config?.mode === 'string'
+  );
+}

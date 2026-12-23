@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <title>MultiSelect Trainer PRO</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Niezależny trening przed badaniem psychologicznym kandydatów do służby w Policji. Autorskie pytania, pary kontrolne i symulacje na czas."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Motyw ustawiony przed pierwszym rysowaniem, żeby strona nie mrugała.
+      (function () {
+        var saved = null;
+        try {
+          saved = JSON.parse(localStorage.getItem('mst.theme'));
+        } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>
