@@ -5,7 +5,7 @@ import { SITE } from '../../core/config/site.config';
   selector: 'app-privacy',
   template: `
     <div class="page max-w-4xl">
-      <article class="paper space-y-8 leading-relaxed">
+      <article class="space-y-8 leading-relaxed">
         <h1 class="text-3xl">Prywatność</h1>
         <section>
           <h2 class="text-lg">Co zostaje na Twoim urządzeniu</h2>

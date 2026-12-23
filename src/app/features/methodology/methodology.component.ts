@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-methodology',
   template: `
     <div class="page max-w-4xl">
-      <article class="paper space-y-8 leading-relaxed">
+      <article class="space-y-8 leading-relaxed">
         <header>
           <h1 class="text-2xl">Metodologia i źródła</h1>
           <p class="bg-accent-soft mt-4 rounded-lg p-4">

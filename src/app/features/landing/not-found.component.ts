@@ -7,10 +7,10 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
   imports: [RouterLink, EmptyStateComponent],
   template: `
     <div class="page py-10 sm:py-16">
-      <app-empty art="signpost" class="panel">
+      <app-empty art="signpost">
         <h1 class="text-3xl">Nie ma takiej strony</h1>
         <p class="text-muted mt-3">Adres mógł się zmienić albo jest w nim literówka.</p>
-        <div class="mt-6 flex flex-wrap gap-3 max-sm:justify-center">
+        <div class="mt-6 flex flex-wrap gap-3">
           <a routerLink="/poradniki" class="btn btn-primary">Zobacz poradniki</a>
           <a routerLink="/pulpit" class="btn">Otwórz trening</a>
         </div>

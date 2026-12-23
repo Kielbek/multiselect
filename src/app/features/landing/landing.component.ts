@@ -1,80 +1,89 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
-import { ArtComponent } from '../../shared/ui/empty-state.component';
+import { INTERVALS } from '../../core/logic/study';
 import { DEMO, GUIDES, UNITS } from '../content/content';
 import { TryQuestionComponent } from '../content/try-question.component';
 
+const REVIEW_DAYS = INTERVALS.map((_, i) =>
+  INTERVALS.slice(0, i + 1).reduce<number>((a, b) => a + b, 0),
+);
+
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, TryQuestionComponent, ArtComponent],
+  imports: [RouterLink, TryQuestionComponent],
   template: `
-    <section
-      class="page grid gap-10 items-center pt-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20"
-    >
-      <div>
-        <h1 class="text-4xl leading-[1.1] sm:text-5xl lg:text-[3.5rem]">
-          Przygotuj się do testów do Policji
-        </h1>
-        <p class="text-muted mt-5 max-w-xl text-lg">
-          Ćwicz zadania graficzne, logiczne i językowe 15 minut dziennie. Aplikacja pilnuje powtórek
-          i pokazuje, co jeszcze sprawia Ci kłopot.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <button
-            type="button"
-            class="btn btn-primary px-6 text-base max-sm:w-full"
-            (click)="launcher.free('diagnostic')"
-          >
-            Zrób test diagnostyczny
-          </button>
-          <a
-            routerLink="/poradniki/jak-dostac-sie-do-policji"
-            class="btn px-6 text-base max-sm:w-full"
-            >Zobacz etapy rekrutacji</a
-          >
+    <section class="block-navy relative overflow-hidden p-0!">
+      <!-- Powiększone figury z zadań. -->
+      <svg
+        viewBox="0 0 1200 640"
+        preserveAspectRatio="xMinYMax slice"
+        class="fill-sunken absolute inset-0 size-full"
+        aria-hidden="true"
+      >
+        <circle cx="90" cy="600" r="210" />
+        <path d="M330 390h250v250H330zM690 640 850 350l160 290z" />
+        <path d="M1010-60h260v260h-260z" />
+      </svg>
+      <div
+        class="page relative grid items-center gap-10 pt-10 pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-16"
+      >
+        <div>
+          <h1 class="text-5xl leading-[0.95] [font-stretch:76%] sm:text-7xl lg:text-[5.5rem]">
+            Przygotuj się do testów do Policji
+          </h1>
+          <p class="mt-6 max-w-lg text-lg text-pretty">
+            Ćwicz zadania graficzne, logiczne i językowe 15 minut dziennie. Aplikacja pilnuje
+            powtórek i pokazuje, co jeszcze sprawia Ci kłopot.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              class="btn btn-primary px-6 text-base max-sm:w-full"
+              (click)="launcher.free('diagnostic')"
+            >
+              Zrób test diagnostyczny
+            </button>
+            <a
+              routerLink="/poradniki/jak-dostac-sie-do-policji"
+              class="btn bg-surface px-6 text-base max-sm:w-full"
+              >Zobacz etapy rekrutacji</a
+            >
+          </div>
+          <p class="mt-4 text-sm">24 pytania na czas, za darmo i bez konta.</p>
         </div>
-        <p class="text-muted mt-4 text-sm">24 pytania na czas, za darmo i bez konta.</p>
-      </div>
-      <div class="bg-surface border-line rounded-lg border p-5 shadow-(--shadow-lift) sm:p-7">
-        <h2 class="text-muted mb-3 text-sm font-medium">Spróbuj od razu</h2>
-        <app-try-question [q]="demo" />
+        <div class="sheet-white p-5 sm:p-7"><app-try-question [q]="demo" /></div>
       </div>
     </section>
 
-    <section class="page py-0!" aria-labelledby="how">
-      <div class="block-navy sm:p-10!">
-        <h2 id="how" class="text-2xl">Jak tu się uczysz</h2>
-        <dl class="mt-6 grid gap-8 md:grid-cols-3">
-          <div>
-            <dt class="font-semibold">
-              <app-art class="mb-4 -ml-5 w-40" name="calendar" />Podajesz datę testu
-            </dt>
-            <dd class="text-muted mt-2">
-              Nowe zadania rozkładają się na dni, które zostały. Ostatnie trzy są tylko na powtórki.
-            </dd>
-          </div>
-          <div>
-            <dt class="font-semibold">
-              <app-art class="mb-4 -ml-5 w-40" name="sheet" />Odpowiadasz i widzisz dlaczego
-            </dt>
-            <dd class="text-muted mt-2">
-              Po każdym zadaniu w trybie nauki jest wyjaśnienie, a nie sam wynik.
-            </dd>
-          </div>
-          <div>
-            <dt class="font-semibold">
-              <app-art class="mb-4 -ml-5 w-40" name="cards" />Wracasz w dobrym momencie
-            </dt>
-            <dd class="text-muted mt-2">
-              To, co umiesz, wraca po 1, 3, 7, 14 i 30 dniach. Błąd wraca od razu.
-            </dd>
-          </div>
-        </dl>
+    <section class="page grid gap-10 py-14 lg:grid-cols-2 lg:gap-14" aria-labelledby="how">
+      <div>
+        <h2 id="how" class="text-3xl sm:text-4xl">Pięć powtórek zamiast kucia</h2>
+        <p class="mt-4 max-w-lg text-lg text-pretty">
+          To, co umiesz, wraca po 1, 3, 7, 14 i 30 dniach. Błąd wraca od razu, z wyjaśnieniem.
+        </p>
+        <p class="text-muted mt-4 max-w-lg">
+          Podaj datę testu, a nowe zadania rozłożą się na dni, które zostały. Ostatnie trzy dni są
+          tylko na powtórki.
+        </p>
       </div>
+      <figure>
+        <div class="grid max-w-xl grid-flow-col grid-cols-8 grid-rows-7 gap-1" aria-hidden="true">
+          @for (d of weeks; track d.day) {
+            <span
+              class="grid h-8 place-items-center sm:h-10 text-sm font-bold tabular-nums"
+              [class]="d.on ? 'bg-primary text-primary-ink' : 'bg-sunken'"
+              >{{ d.on ? d.day : '' }}</span
+            >
+          }
+        </div>
+        <figcaption class="text-muted mt-3 text-sm">
+          Jedno zadanie przez osiem tygodni. Niebieskie pola to dni, w których je widzisz.
+        </figcaption>
+      </figure>
     </section>
 
-    <div class="page grid gap-5 py-5! lg:grid-cols-2">
+    <div class="page grid gap-x-14 gap-y-10 py-0! lg:grid-cols-2">
       <section class="panel" aria-labelledby="guides">
         <h2 id="guides" class="text-2xl">Poradniki</h2>
         <ul class="divide-line mt-2 divide-y">
@@ -114,8 +123,8 @@ import { TryQuestionComponent } from '../content/try-question.component';
       </section>
     </div>
 
-    <section class="page pt-0!">
-      <p class="bg-sunken rounded-lg p-5 sm:p-6">
+    <section class="page py-12">
+      <p class="max-w-3xl text-lg">
         <strong>Bez udawania.</strong> Nie mamy pytań z prawdziwego testu MultiSelect-R i nikt nie
         powinien ich sprzedawać. Ćwiczysz na zadaniach, które ułożyliśmy sami.
         <a routerLink="/metodologia" class="text-accent underline"
@@ -128,6 +137,11 @@ import { TryQuestionComponent } from '../content/try-question.component';
 export class LandingComponent {
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly demo = DEMO;
+  /** Dzień 1. to pierwsza poprawna odpowiedź, kolejne wynikają z odstępów 1, 3, 7, 14, 30. */
+  protected readonly weeks = Array.from({ length: 56 }, (_, i) => ({
+    day: i + 1,
+    on: REVIEW_DAYS.includes(i),
+  }));
   protected readonly guides = GUIDES.slice(0, 6);
   protected readonly units = UNITS;
 }

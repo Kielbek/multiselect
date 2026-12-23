@@ -1,80 +1,61 @@
 import { Component, afterNextRender, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '../../shared/ui/icon.component';
 import { AccountService } from '../../core/services/account.service';
 
 import STATS from '../../../content/stats.json';
 
 @Component({
   selector: 'app-pricing',
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink],
   template: `
     <div class="page max-w-5xl">
-      <h1 class="text-3xl sm:text-4xl">Darmowy i PRO</h1>
+      <h1 class="text-4xl leading-none sm:text-6xl">Darmowy i PRO</h1>
       <p class="text-muted mt-3 max-w-2xl text-lg">
         Zacznij za darmo. PRO przydaje się, gdy chcesz ćwiczyć na całej bazie.
       </p>
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
-        <section class="panel flex flex-col" aria-labelledby="free">
-          <h2 id="free" class="text-lg">Darmowy</h2>
-          <p class="mt-2 text-3xl font-semibold tracking-tight">0 zł</p>
-          <p class="text-muted mt-1 text-sm">Bez konta i bez limitu czasu.</p>
-          <ul class="mt-5 mb-6 space-y-2.5">
-            @for (item of free; track item) {
-              <li class="flex gap-2.5">
-                <app-icon class="text-accent mt-0.5" name="check" />{{ item }}
-              </li>
-            }
-          </ul>
-          <a routerLink="/pulpit" class="btn mt-auto">Zacznij za darmo</a>
-        </section>
-        <section class="block-navy flex flex-col" aria-labelledby="pro">
-          <h2 id="pro" class="text-lg">PRO</h2>
-          @if (account.status() === 'loading') {
-            <p role="status" class="mt-2">
-              <span class="sr-only">Sprawdzam cenę…</span><span class="sk block h-9 w-44"></span>
-            </p>
-          } @else if (account.priceLabel(); as price) {
-            <p class="mt-2 text-3xl font-semibold tracking-tight">{{ price }}</p>
-          } @else {
-            <p class="mt-2 text-xl font-semibold tracking-tight">
-              Sprzedaż PRO jeszcze nie ruszyła.
-            </p>
-          }
-          <p class="text-muted mt-1 text-sm">Płacisz raz. Nic nie odnawia się samo.</p>
-          <ul class="mt-5 mb-6 space-y-2.5">
-            @for (item of pro; track item) {
-              <li class="flex gap-2.5">
-                <app-icon class="text-accent mt-0.5" name="check" />{{ item }}
-              </li>
-            }
-          </ul>
-          <a routerLink="/konto" class="btn btn-primary mt-auto">{{
-            account.salesOpen() ? 'Kup PRO' : 'Załóż konto'
-          }}</a>
-        </section>
-      </div>
-      <section class="panel mt-5" aria-labelledby="compare">
-        <h2 id="compare" class="text-lg">Porównanie</h2>
-        <table class="mt-2 w-full text-left max-sm:text-sm">
-          <thead class="text-muted text-sm">
-            <tr class="border-line border-b">
-              <th scope="col" class="py-3 pr-4 font-medium">Co dostajesz</th>
-              <th scope="col" class="w-24 px-2 font-medium sm:w-32">Darmowy</th>
-              <th scope="col" class="w-20 px-2 font-medium sm:w-32">PRO</th>
+      <table class="mt-8 w-full table-fixed text-left">
+        <thead>
+          <tr class="align-top">
+            <td class="w-[38%] sm:w-2/5"></td>
+            <th scope="col" class="px-3 py-4 font-normal sm:px-5">
+              <span class="block font-semibold">Darmowy</span>
+              <span class="block text-2xl font-bold [font-stretch:80%] sm:text-4xl">0 zł</span>
+              <span class="text-muted block text-sm">bez konta</span>
+            </th>
+            <th scope="col" class="block-navy px-3! py-4! font-normal sm:px-5!">
+              <span class="block font-semibold">PRO</span>
+              @if (account.status() === 'loading') {
+                <span class="sr-only">Sprawdzam cenę…</span
+                ><span class="sk mt-1 block h-9 max-w-28"></span>
+              } @else if (account.price(); as price) {
+                <span class="block text-2xl font-bold [font-stretch:80%] sm:text-4xl">{{
+                  price
+                }}</span>
+                <span class="block text-sm">za {{ account.days() }} dni, płacisz raz</span>
+              } @else {
+                <span class="block text-sm">Sprzedaż jeszcze nie ruszyła.</span>
+              }
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of rows; track r[0]) {
+            <tr>
+              <th scope="row" class="border-line border-t py-3 pr-3 font-normal">{{ r[0] }}</th>
+              <td class="border-line text-muted border-t px-3 sm:px-5">{{ r[1] }}</td>
+              <td class="border-line bg-accent-soft border-t px-3 font-semibold sm:px-5">
+                {{ r[2] }}
+              </td>
             </tr>
-          </thead>
-          <tbody class="divide-line divide-y">
-            @for (r of rows; track r[0]) {
-              <tr>
-                <th scope="row" class="py-3 pr-4 font-normal">{{ r[0] }}</th>
-                <td class="text-muted px-2">{{ r[1] }}</td>
-                <td class="px-2 font-medium">{{ r[2] }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </section>
+          }
+        </tbody>
+      </table>
+      <div class="mt-8 flex flex-wrap gap-3 sm:justify-end">
+        <a routerLink="/pulpit" class="btn px-6 max-sm:w-full">Zacznij za darmo</a>
+        <a routerLink="/konto" class="btn btn-primary px-6 max-sm:w-full">{{
+          account.salesOpen() ? 'Kup PRO' : 'Załóż konto'
+        }}</a>
+      </div>
     </div>
   `,
 })
@@ -85,17 +66,6 @@ export class PricingComponent {
     afterNextRender(() => void this.account.ensure());
   }
 
-  protected readonly free = [
-    `${STATS.free} pytań, w tym ${STATS.figuralFree} graficznych`,
-    'Codzienna nauka z powtórkami',
-    'Test diagnostyczny na czas',
-  ];
-  protected readonly pro = [
-    `Cała baza: ${STATS.all} pytań, w tym ${STATS.figural} graficznych`,
-    'Symulacja na czas, 400 pytań',
-    'Pełny raport i powtórki błędów',
-    'Przygotowanie do rozmowy z psychologiem',
-  ];
   protected readonly rows = [
     ['Pytania', STATS.free, STATS.all],
     ['Zadania graficzne', STATS.figuralFree, STATS.figural],

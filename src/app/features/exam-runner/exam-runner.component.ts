@@ -120,7 +120,7 @@ import { ReviewItemsComponent } from './review-items.component';
               <button
                 type="button"
                 data-option
-                class="border-control bg-surface shadow-(--shadow-soft) flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
+                class="border-control bg-surface flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
                 [class]="optionTone(c.value)"
                 [attr.aria-pressed]="engine.selected() === c.value"
                 [disabled]="engine.answer() !== null"

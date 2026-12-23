@@ -29,8 +29,8 @@ const CTA = {
   selector: 'app-article',
   imports: [DatePipe, RouterLink, RichTextComponent, TryQuestionComponent],
   template: `
-    <div class="page grid items-start gap-x-6 gap-y-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <article class="paper min-w-0 text-[1.0625rem] leading-relaxed">
+    <div class="page grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,42rem)_1fr]">
+      <article class="min-w-0 text-[1.0625rem] leading-relaxed">
         <nav aria-label="Okruszki" class="text-muted text-sm">
           <a routerLink="/" class="hover:text-ink inline-flex min-h-11 items-center underline"
             >Start</a
@@ -42,7 +42,7 @@ const CTA = {
             >{{ parent().name }}</a
           >
         </nav>
-        <h1 class="mt-2 text-3xl leading-tight sm:text-4xl">{{ article().title }}</h1>
+        <h1 class="mt-2 text-4xl leading-none sm:text-5xl">{{ article().title }}</h1>
         <p class="text-muted mt-3 text-sm">
           Stan na {{ article().updated | date: 'dd.MM.yyyy' }} · {{ article().minutes }} min
           czytania

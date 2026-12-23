@@ -8,7 +8,7 @@ import { SITE } from '../../core/config/site.config';
   imports: [RouterLink],
   template: `
     <div class="page max-w-4xl">
-      <article class="paper space-y-8 leading-relaxed">
+      <article class="space-y-8 leading-relaxed">
         <h1 class="text-3xl">Regulamin</h1>
         @if (!site.operator) {
           <p class="bg-warn-soft text-warn rounded-md p-4">

@@ -27,7 +27,7 @@ type TaskFilter = 'wrong' | 'all';
     EmptyStateComponent,
   ],
   template: `
-    <div class="page max-w-4xl space-y-5">
+    <div class="page max-w-4xl space-y-9">
       @if (attempt(); as a) {
         <header class="flex flex-wrap items-end gap-4">
           <div class="mr-auto">
@@ -295,7 +295,7 @@ type TaskFilter = 'wrong' | 'all';
           <a routerLink="/pulpit" class="btn">Wróć na pulpit</a>
         </div>
       } @else {
-        <app-empty art="folder" class="panel">
+        <app-empty art="folder">
           <h1 class="text-xl">Nie ma takiego raportu</h1>
           <p class="text-muted mt-2">
             Aplikacja przechowuje 20 ostatnich podejść w tej przeglądarce.

@@ -1,26 +1,24 @@
-@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/archivo/wdth.css';
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --c-page: #f5f6f9;
+  --c-page: #ffffff;
   --c-surface: #ffffff;
-  --c-sunken: #eef0f4;
-  --c-line: #e1e5eb;
-  --c-control: #868f9f;
-  --shadow-soft: 0 1px 2px rgb(17 23 32 / 0.05), 0 2px 8px rgb(17 23 32 / 0.04);
-  --shadow-lift: 0 2px 6px rgb(17 23 32 / 0.06), 0 24px 48px -16px rgb(17 23 32 / 0.18);
-  --c-ink: #111720;
-  --c-muted: #566071;
+  --c-sunken: #eceff0;
+  --c-line: #cbd1d4;
+  --c-control: #7d888e;
+  --c-ink: #121619;
+  --c-muted: #525c63;
   --c-navy: #0b1f3f;
-  --c-primary: #1650d0;
+  --c-primary: #00508a;
   --c-primary-ink: #ffffff;
-  --c-accent: #1650d0;
+  --c-accent: #00508a;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #eaf0fd;
-  --c-series: #1650d0;
+  --c-accent-soft: #e1edf5;
+  --c-series: #00508a;
   --c-good: #0c6236;
   --c-good-soft: #e9f1ec;
   --c-warn: #7d4a00;
@@ -28,36 +26,52 @@
   --c-bad: #a81e17;
   --c-bad-soft: #f7eae9;
   --sk-light: #ffffffb3;
-  --il-ground: #e4e9f1;
-  --il-shadow: #c5cedd;
-  --il-paper: #ffffff;
-  --il-paper-2: #cdd6e4;
-  --il-line: #9eabc0;
-  --il-navy: #0b1f3f;
-  --il-navy-2: #2c4f8a;
-  --il-blue: #1650d0;
-  --il-blue-2: #5c8bea;
+}
+/* Arkusz z zadaniem jest biały także na niebieskim polu i w ciemnym motywie. */
+.sheet-white {
+  color-scheme: light;
+  --c-page: #ffffff;
+  --c-surface: #ffffff;
+  --c-sunken: #eceff0;
+  --c-line: #cbd1d4;
+  --c-control: #7d888e;
+  --c-ink: #121619;
+  --c-muted: #525c63;
+  --c-navy: #0b1f3f;
+  --c-primary: #00508a;
+  --c-primary-ink: #ffffff;
+  --c-accent: #00508a;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #e1edf5;
+  --c-series: #00508a;
+  --c-good: #0c6236;
+  --c-good-soft: #e9f1ec;
+  --c-warn: #7d4a00;
+  --c-warn-soft: #f5efe3;
+  --c-bad: #a81e17;
+  --c-bad-soft: #f7eae9;
+  --sk-light: #ffffffb3;
+  background: var(--c-page);
+  color: var(--c-ink);
 }
 /* Tylko ekran: wydruk zawsze używa jasnych kolorów. */
 @media screen {
   .dark {
     color-scheme: dark;
-    --c-page: #0d1015;
-    --c-surface: #151a21;
-    --c-sunken: #212832;
-    --c-line: #2b333f;
-    --c-control: #6d7888;
-    --shadow-soft: none;
-    --shadow-lift: none;
-    --c-ink: #f1f2f3;
-    --c-muted: #a5aebb;
+    --c-page: #101315;
+    --c-surface: #101315;
+    --c-sunken: #1d2225;
+    --c-line: #363d41;
+    --c-control: #6f7a80;
+    --c-ink: #f0f2f3;
+    --c-muted: #a4aeb4;
     --c-navy: #0a1a34;
-    --c-primary: #2a62e0;
+    --c-primary: #0f6cab;
     --c-primary-ink: #ffffff;
-    --c-accent: #8fb8ff;
-    --c-accent-ink: #0a1a34;
-    --c-accent-soft: #1b2740;
-    --c-series: #5f97f2;
+    --c-accent: #86c3ec;
+    --c-accent-ink: #0b2433;
+    --c-accent-soft: #173040;
+    --c-series: #4a9fd6;
     --c-good: #83cfa3;
     --c-good-soft: #1c2a22;
     --c-warn: #e6b968;
@@ -65,55 +79,37 @@
     --c-bad: #f39b94;
     --c-bad-soft: #331f1e;
     --sk-light: #ffffff14;
-    --il-ground: #262a31;
-    --il-shadow: #0b0c0d;
-    --il-paper: #e3e8f0;
-    --il-paper-2: #aab5c8;
-    --il-line: #8391aa;
-    --il-navy: #3f5f98;
-    --il-navy-2: #7093cf;
-    --il-blue: #4d84e6;
-    --il-blue-2: #a3c3ff;
   }
-  /* Granatowy blok podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
+  /* Niebieskie pole podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
   .block-navy {
     color-scheme: dark;
-    --c-page: #0d2247;
-    --c-surface: #0d2247;
-    --c-sunken: #1a3566;
-    --c-line: #2c4675;
-    --c-control: #7f93bb;
+    --c-page: #00508a;
+    --c-surface: #00508a;
+    --c-sunken: #0a639f;
+    --c-line: #4b8ab5;
+    --c-control: #a9cbe2;
     --c-ink: #ffffff;
-    --c-muted: #b9c5da;
+    --c-muted: #cfe2ef;
     --c-navy: #0a1a34;
     --c-primary: #ffffff;
-    --c-primary-ink: #0b1f3f;
-    --c-accent: #8fb8ff;
-    --c-accent-ink: #0a1a34;
-    --c-accent-soft: #1a3566;
-    --c-series: #5f97f2;
+    --c-primary-ink: #00508a;
+    --c-accent: #ffffff;
+    --c-accent-ink: #00508a;
+    --c-accent-soft: #0a639f;
+    --c-series: #ffffff;
     --c-good: #83cfa3;
     --c-good-soft: #1c2a22;
     --c-warn: #e6b968;
     --c-warn-soft: #2e281c;
     --c-bad: #f39b94;
     --c-bad-soft: #331f1e;
-    --il-ground: #1c3866;
-    --il-shadow: #071429;
-    --il-paper: #e3e8f0;
-    --il-paper-2: #aab5c8;
-    --il-line: #8391aa;
-    --il-navy: #3f5f98;
-    --il-navy-2: #7093cf;
-    --il-blue: #4d84e6;
-    --il-blue-2: #a3c3ff;
   }
 }
 
 @theme inline {
-  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --radius-md: 3px;
+  --radius-lg: 3px;
   --color-primary: var(--c-primary);
   --color-primary-ink: var(--c-primary-ink);
   --color-page: var(--c-page);
@@ -143,7 +139,8 @@
   h1,
   h2,
   h3 {
-    @apply font-semibold tracking-tight text-balance;
+    @apply font-bold text-balance;
+    font-stretch: 84%;
   }
   button:not(:disabled),
   summary,
@@ -158,16 +155,16 @@
 
 @layer components {
   .panel {
-    @apply bg-surface border-line rounded-lg border p-4 shadow-(--shadow-soft) sm:p-6;
+    @apply border-line border-t pt-5;
   }
   .btn {
-    @apply border-control/50 bg-surface text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50;
+    @apply border-ink/70 text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-primary text-primary-ink border-transparent hover:bg-primary hover:brightness-110;
+    @apply bg-primary text-primary-ink border-primary hover:bg-primary hover:brightness-90;
   }
   .block-navy {
-    @apply bg-surface text-ink rounded-lg p-5 sm:p-7;
+    @apply bg-surface text-ink p-5 sm:p-8;
   }
   /* Odpowiedzi graficzne: figury obok siebie. */
   .figure-options {
@@ -177,31 +174,36 @@
     @apply flex-wrap justify-center max-sm:gap-1 max-sm:px-1 max-sm:py-2;
   }
   .tab {
-    @apply text-muted hover:text-ink min-h-10 rounded-md px-3 py-1.5 text-sm font-medium;
+    @apply text-muted hover:text-ink -mb-px min-h-11 border-b-3 border-transparent text-sm font-medium;
   }
   .tab[aria-pressed='true'] {
-    @apply bg-surface text-ink shadow-(--shadow-soft);
+    @apply border-accent text-ink font-semibold;
   }
   .field {
     @apply border-control bg-surface text-ink min-h-11 w-full rounded-md border px-3 py-2 text-sm;
   }
   /* Przełącznik widoków. */
   .tabs {
-    @apply bg-sunken flex w-fit max-w-full flex-wrap gap-1 rounded-md p-1;
+    @apply border-line flex flex-wrap gap-x-6 border-b;
   }
-  /* Kafelek, który w całości jest linkiem. */
-  .card-link {
-    @apply bg-surface border-line hover:border-accent/50 flex h-full flex-col rounded-lg border p-5 shadow-(--shadow-soft) transition hover:shadow-(--shadow-lift);
+  /* Kratki postępu: jedna na zadanie, jak na karcie odpowiedzi. */
+  .cells {
+    @apply flex flex-wrap gap-[3px];
   }
-  /* Dłuższy tekst: na telefonie bez ramki, wyżej jako biała kartka. */
-  .paper {
-    @apply sm:bg-surface sm:border-line sm:rounded-lg sm:border sm:p-8 sm:shadow-(--shadow-soft) lg:p-10;
+  .cells i {
+    @apply border-control size-3 border;
+  }
+  .cells .seen {
+    background: linear-gradient(135deg, var(--c-control) 50%, transparent 50%);
+  }
+  .cells .done {
+    @apply bg-series border-series;
   }
   .side-link {
-    @apply text-muted hover:bg-sunken hover:text-ink flex min-h-10 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors;
+    @apply text-ink hover:bg-line/50 flex min-h-10 items-center gap-3 rounded-md px-3 text-[0.9375rem] font-medium transition-colors;
   }
   .side-on {
-    @apply bg-accent-soft text-accent hover:bg-accent-soft hover:text-accent;
+    @apply bg-primary text-primary-ink hover:bg-primary;
   }
   .page {
     @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6;
@@ -222,7 +224,7 @@
   }
   /* Menu wysuwane od dołu ekranu. */
   .sheet {
-    @apply mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-lg;
+    @apply mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-lg overflow-y-auto;
   }
   .sheet::backdrop {
     background: rgb(5 12 26 / 0.55);
@@ -278,7 +280,7 @@
     }
   }
   .tag {
-    @apply inline-flex items-center gap-1 rounded-full border border-current/40 px-2 text-xs leading-5 font-medium whitespace-nowrap;
+    @apply inline-flex items-center gap-1 rounded-md border border-current/50 px-1.5 text-xs leading-5 font-semibold whitespace-nowrap;
   }
 }
 

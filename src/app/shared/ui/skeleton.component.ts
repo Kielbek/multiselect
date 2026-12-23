@@ -13,35 +13,14 @@ export type SkeletonKind = 'dashboard' | 'question' | 'form' | 'list' | 'report'
         @case ('dashboard') {
           <div class="page space-y-5">
             <div class="sk h-8 w-36"></div>
-            <div class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
-              @for (i of [1, 2, 3, 4]; track i) {
-                <div class="panel p-4! sm:p-5!">
-                  <div class="sk h-4 w-20"></div>
-                  <div class="sk mt-3 h-7 w-12"></div>
-                  <div class="sk mt-2 h-4 w-24 max-w-full"></div>
+            <div class="sk h-72"></div>
+            <div class="grid gap-x-10 gap-y-6 md:grid-cols-3">
+              @for (i of [1, 2, 3]; track i) {
+                <div>
+                  <div class="sk h-4 w-32"></div>
+                  <div class="sk mt-3 h-8"></div>
                 </div>
               }
-            </div>
-            <div class="panel grid gap-8 lg:grid-cols-5">
-              <div class="lg:col-span-3">
-                <div class="sk h-7 w-52"></div>
-                <div class="sk mt-4 h-4 w-64"></div>
-                <div class="sk mt-6 h-11 w-full sm:w-40"></div>
-                <div class="sk mt-7 h-11 w-44"></div>
-              </div>
-              <div class="space-y-5 lg:col-span-2">
-                <div class="sk h-5 w-40"></div>
-                @for (i of [1, 2, 3]; track i) {
-                  <div>
-                    <div class="sk h-4 w-32"></div>
-                    <div class="sk mt-2 h-2"></div>
-                  </div>
-                }
-              </div>
-            </div>
-            <div class="panel">
-              <div class="sk h-6 w-48"></div>
-              <div class="sk mt-5 h-44"></div>
             </div>
           </div>
         }
@@ -72,7 +51,7 @@ export type SkeletonKind = 'dashboard' | 'question' | 'form' | 'list' | 'report'
                 }
               </div>
             }
-            <div class="panel mt-6 py-1!">
+            <div class="panel mt-6 pt-1!">
               @for (i of [1, 2, 3, 4, 5]; track i) {
                 <div class="border-line flex items-center gap-4 border-b py-4 last:border-0">
                   @if (kind() === 'form') {

@@ -12,7 +12,7 @@ import { PaywallModalComponent } from './shared/components/paywall-modal/paywall
 import { MobileNavComponent } from './shared/components/mobile-nav.component';
 import { EmptyStateComponent } from './shared/ui/empty-state.component';
 import { SkeletonComponent, SkeletonKind } from './shared/ui/skeleton.component';
-import { IconComponent, IconName } from './shared/ui/icon.component';
+import { IconComponent } from './shared/ui/icon.component';
 import STATS from '../content/stats.json';
 import { ProBadgeComponent } from './shared/ui/pro-badge.component';
 
@@ -58,7 +58,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
     <ng-template #logo>
       <a
         routerLink="/"
-        class="flex min-h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap"
+        class="flex min-h-11 items-center gap-2.5 font-bold whitespace-nowrap [font-stretch:84%]"
       >
         <img src="/favicon.svg" alt="" class="size-8 max-[22.4rem]:hidden" />
         MultiSelect Trainer
@@ -68,7 +68,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
     <div class="flex min-h-dvh">
       @if (shell()) {
         <aside
-          class="no-print bg-surface border-line sticky top-0 flex h-dvh w-60 shrink-0 flex-col overflow-y-auto border-r px-3 py-4 max-lg:hidden"
+          class="no-print bg-sunken sticky top-0 flex h-dvh w-56 shrink-0 flex-col overflow-y-auto px-3 py-4 max-lg:hidden"
         >
           <div class="px-2"><ng-container [ngTemplateOutlet]="logo" /></div>
           <nav aria-label="Główna" class="mt-5 space-y-6">
@@ -84,7 +84,6 @@ const SKELETONS: Record<string, SkeletonKind> = {
                         ariaCurrentWhenActive="page"
                         class="side-link"
                       >
-                        <app-icon [name]="link.icon" />
                         {{ link.label }}
                         @if (link.pro && !plan.isPro()) {
                           <app-pro-badge class="ml-auto" [locked]="true" />
@@ -98,7 +97,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
           </nav>
           <div class="mt-auto space-y-3 pt-6">
             @if (!plan.isPro()) {
-              <div class="bg-sunken rounded-md p-3.5 text-sm">
+              <div class="border-control/60 border-t px-3 pt-4 text-sm">
                 <p class="font-medium">Masz plan darmowy</p>
                 <p class="text-muted mt-0.5">{{ stats.free }} z {{ stats.all }} pytań</p>
                 <button type="button" class="btn mt-3 w-full" (click)="paywall.open('fullBank')">
@@ -106,7 +105,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
                 </button>
               </div>
             } @else if (plan.isDemo()) {
-              <div class="bg-sunken rounded-md p-3.5 text-sm">
+              <div class="border-control/60 border-t px-3 pt-4 text-sm">
                 <p class="font-medium">Trwa demo PRO</p>
                 <button type="button" class="btn mt-3 w-full" (click)="plan.endDemo()">
                   Zakończ demo
@@ -120,7 +119,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
                 ariaCurrentWhenActive="page"
                 class="side-link min-h-11 flex-1"
               >
-                <app-icon name="user" /> Konto
+                Konto
                 @if (plan.isPro() && !plan.isDemo()) {
                   <app-pro-badge class="ml-auto" />
                 }
@@ -189,7 +188,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
         <main class="flex-1">
           @if (bank.status() === 'error' && trainer()) {
             <div class="page">
-              <app-empty art="plug" class="panel" role="alert">
+              <app-empty art="plug" role="alert">
                 <h1 class="text-xl">Nie udało się wczytać bazy pytań</h1>
                 <p class="text-muted mt-2">Sprawdź połączenie i spróbuj ponownie.</p>
                 <button type="button" class="btn btn-primary mt-4" (click)="reload()">
@@ -272,23 +271,23 @@ export class App {
   ];
   protected readonly sideLinks: {
     name: string;
-    links: { path: string; label: string; icon: IconName; pro?: boolean }[];
+    links: { path: string; label: string; pro?: boolean }[];
   }[] = [
     {
       name: 'Nauka',
       links: [
-        { path: '/pulpit', label: 'Pulpit', icon: 'home' },
-        { path: '/trening', label: 'Trening', icon: 'training', pro: true },
-        { path: '/powtorki', label: 'Powtórki', icon: 'repeat' },
-        { path: '/rozmowa', label: 'Rozmowa', icon: 'talk', pro: true },
-        { path: '/baza', label: 'Baza pytań', icon: 'bank' },
+        { path: '/pulpit', label: 'Pulpit' },
+        { path: '/trening', label: 'Trening', pro: true },
+        { path: '/powtorki', label: 'Powtórki' },
+        { path: '/rozmowa', label: 'Rozmowa', pro: true },
+        { path: '/baza', label: 'Baza pytań' },
       ],
     },
     {
       name: 'Rekrutacja',
       links: [
-        { path: '/poradniki', label: 'Poradniki', icon: 'book' },
-        { path: '/jednostki', label: 'Jednostki', icon: 'shield' },
+        { path: '/poradniki', label: 'Poradniki' },
+        { path: '/jednostki', label: 'Jednostki' },
       ],
     },
   ];

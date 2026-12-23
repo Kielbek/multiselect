@@ -8,8 +8,7 @@ import STATS from '../../../content/stats.json';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { TestEngineService } from '../../core/services/test-engine.service';
-import { IconComponent, IconName } from '../../shared/ui/icon.component';
-import { clock, plural, questionsLabel } from '../../shared/ui/format';
+import { clock, questionsLabel } from '../../shared/ui/format';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
 import { ArtComponent, EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { StudyPanelComponent } from './study-panel.component';
@@ -18,7 +17,6 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 @Component({
   selector: 'app-dashboard',
   imports: [
-    IconComponent,
     StudyPanelComponent,
     DatePipe,
     RouterLink,
@@ -28,8 +26,8 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
     EmptyStateComponent,
   ],
   template: `
-    <div class="page space-y-5">
-      <h1 class="text-2xl">Pulpit</h1>
+    <div class="page space-y-9">
+      <h1 class="text-3xl">Pulpit</h1>
       @if (engine.active()) {
         <section
           class="bg-accent-soft flex flex-wrap items-center gap-4 rounded-lg p-4"
@@ -45,18 +43,6 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           <a routerLink="/sesja" class="btn btn-primary">Wróć do sesji</a>
         </section>
       }
-
-      <dl class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
-        @for (k of tiles(); track k.label) {
-          <div class="panel flex flex-col p-4! sm:p-5!">
-            <dt class="text-muted flex items-center justify-between gap-2 text-sm">
-              {{ k.label }}<app-icon class="text-accent" [name]="k.icon" />
-            </dt>
-            <dd class="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{{ k.value }}</dd>
-            <dd class="text-muted text-sm">{{ k.note }}</dd>
-          </div>
-        }
-      </dl>
 
       @if (history.attempts().length === 0) {
         <app-study-panel />
@@ -76,7 +62,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         </section>
       } @else {
         <app-study-panel />
-        <div class="grid gap-5 lg:grid-cols-5">
+        <div class="grid gap-x-10 gap-y-9 lg:grid-cols-5">
           <section class="panel lg:col-span-3" aria-labelledby="radar-title">
             <h2 id="radar-title" class="text-lg">Wskaźnik treningowy</h2>
             <p class="text-muted mt-1 text-sm">
@@ -133,7 +119,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
                 }
               </button>
             } @else {
-              <app-art class="mt-2 w-40" name="sheet" />
+              <app-art class="mt-3 w-48" name="sheet" />
               <p class="text-muted mt-3">
                 Żaden zbadany obszar nie spadł poniżej 75%. To próg treningowy aplikacji, nie
                 kryterium Policji.
@@ -156,7 +142,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
       }
 
-      <div class="grid gap-5 lg:grid-cols-2">
+      <div class="grid gap-x-10 gap-y-9 lg:grid-cols-2">
         <section class="panel" aria-labelledby="free-title">
           <h2 id="free-title" class="text-lg">Plan FREE</h2>
           <ul class="divide-line mt-2 divide-y">
@@ -179,7 +165,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           </ul>
         </section>
 
-        <section class="block-navy" aria-labelledby="pro-title">
+        <section class="panel" aria-labelledby="pro-title">
           <div class="flex items-center gap-2">
             <h2 id="pro-title" class="text-lg">Plan PRO</h2>
             @if (locked()) {
@@ -295,40 +281,6 @@ export class DashboardComponent {
     const n = this.history.reviewIds().length;
     return n ? `${questionsLabel(n)} z błędów i oznaczeń.` : 'Lista jest pusta.';
   });
-
-  protected readonly tiles = computed(
-    (): { label: string; value: string; note: string; icon: IconName }[] => {
-      const left = this.study.daysLeft();
-      const days = this.study.streak();
-      const sum = (k: 'mastered' | 'total') => this.study.progress().reduce((s, p) => s + p[k], 0);
-      return [
-        {
-          label: 'Do testu',
-          value: left === null ? '—' : left === 0 ? 'Dziś' : plural(left, 'dzień', 'dni', 'dni'),
-          note: left === null ? 'Podaj datę niżej' : 'według Twojej daty',
-          icon: 'calendar',
-        },
-        {
-          label: 'Nauka z rzędu',
-          value: plural(days, 'dzień', 'dni', 'dni'),
-          note: this.study.doneToday() ? 'Dziś już zaliczone' : 'Dziś jeszcze nic',
-          icon: 'flame',
-        },
-        {
-          label: 'Opanowane',
-          value: String(sum('mastered')),
-          note: `z ${sum('total')} zadań`,
-          icon: 'check',
-        },
-        {
-          label: 'Do powtórki',
-          value: String(this.history.reviewIds().length),
-          note: 'z błędów i oznaczeń',
-          icon: 'repeat',
-        },
-      ];
-    },
-  );
 
   protected readonly freeItems = [
     {

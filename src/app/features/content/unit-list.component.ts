@@ -1,38 +1,40 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '../../shared/ui/icon.component';
 import { UNITS } from './content';
 
 @Component({
   selector: 'app-unit-list',
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink],
   template: `
     <div class="page">
-      <h1 class="text-3xl sm:text-4xl">Jednostki i formacje</h1>
+      <h1 class="text-4xl leading-none sm:text-6xl">Jednostki i formacje</h1>
       <p class="text-muted mt-3 max-w-2xl text-lg">
         Do jednych zgłosisz się od razu, do innych dopiero po kilku latach w Policji.
       </p>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        @for (u of units; track u.path) {
-          <li>
-            <a [routerLink]="u.path" class="card-link group">
-              <h2 class="text-lg">{{ u.short }}</h2>
-              <p class="mt-3">
-                <span class="text-muted block text-sm">Kto może się zgłosić</span>{{ u.who }}
-              </p>
-              <p class="mt-3">
-                <span class="text-muted block text-sm">Co wyróżnia nabór</span>{{ u.difference }}
-              </p>
-              <span class="text-accent mt-auto flex items-center gap-1.5 pt-4 text-sm font-medium"
-                >Zobacz szczegóły
-                <app-icon
-                  class="size-4 transition-transform group-hover:translate-x-0.5"
-                  name="arrow"
-              /></span>
-            </a>
-          </li>
-        }
-      </ul>
+      <table class="stack mt-8 w-full text-left">
+        <thead class="text-muted text-sm">
+          <tr class="border-line border-b">
+            <th scope="col" class="w-1/5 py-3 pr-6 font-medium">Jednostka</th>
+            <th scope="col" class="w-2/5 pr-6 font-medium">Kto może się zgłosić</th>
+            <th scope="col" class="font-medium">Co wyróżnia nabór</th>
+          </tr>
+        </thead>
+        <tbody class="divide-line divide-y">
+          @for (u of units; track u.path) {
+            <tr>
+              <th scope="row" class="py-4 pr-6 align-top">
+                <a
+                  [routerLink]="u.path"
+                  class="text-accent text-xl font-bold underline [font-stretch:84%]"
+                  >{{ u.short }}</a
+                >
+              </th>
+              <td class="py-4 pr-6 align-top" data-l="Kto">{{ u.who }}</td>
+              <td class="py-4 align-top" data-l="Nabór">{{ u.difference }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
       <p class="mt-8">
         Pierwszy raz w rekrutacji? Zacznij od poradnika
         <a routerLink="/poradniki/jak-dostac-sie-do-policji" class="text-accent underline"

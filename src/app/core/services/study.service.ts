@@ -1,5 +1,14 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Cards, MASTERED, dailyPlan, dayKey, daysBetween, review, streak } from '../logic/study';
+import {
+  Cards,
+  MASTERED,
+  addDays,
+  dailyPlan,
+  dayKey,
+  daysBetween,
+  review,
+  streak,
+} from '../logic/study';
 import { TASK_CATEGORIES } from '../models/question.model';
 import { QuestionBankService } from './question-bank.service';
 import { StorageService } from './storage.service';
@@ -49,6 +58,15 @@ export class StudyService {
     const { cards, exam, started } = this.state();
     const used = started.day === this.today() ? started.count : 0;
     return dailyPlan(this.bank.accessible(), cards, this.today(), exam, used, this.weakFirst());
+  });
+  /** Dwa tygodnie wokół dziś: co zrobione i kiedy test. */
+  readonly calendar = computed(() => {
+    const { days, exam } = this.state();
+    const today = this.today();
+    return Array.from({ length: 14 }, (_, i) => {
+      const day = addDays(today, i - 6);
+      return { day, done: days.includes(day), today: day === today, exam: day === exam };
+    });
   });
   readonly progress = computed(() => {
     const { cards } = this.state();

@@ -3,20 +3,21 @@ import { CATEGORY_LABELS } from '../../core/models/question.model';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { dayKey } from '../../core/logic/study';
-import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { plural } from '../../shared/ui/format';
 
 @Component({
   selector: 'app-study-panel',
-  imports: [EmptyStateComponent],
   host: { class: 'block' },
   template: `
-    <section class="panel grid gap-8 lg:grid-cols-5" aria-labelledby="study-title">
-      <div class="lg:col-span-3">
-        <h2 id="study-title" class="text-xl">Dzisiejsza nauka</h2>
+    <section class="block-navy grid gap-8 md:grid-cols-2" aria-labelledby="study-title">
+      <div>
+        <h2 id="study-title" class="text-lg">Dzisiejsza nauka</h2>
         @if (study.plan().ids.length; as n) {
-          <p class="text-muted mt-2">
-            {{ tasks(n) }}, około {{ minutes(n) }} min.
+          <p class="mt-1 text-5xl leading-none font-bold [font-stretch:78%] sm:text-6xl">
+            {{ tasks(n) }}
+          </p>
+          <p class="text-muted mt-3">
+            Około {{ minutes(n) }} min.
             @if (study.plan().due.length) {
               Powtórki: {{ study.plan().due.length }}.
             }
@@ -26,69 +27,99 @@ import { plural } from '../../shared/ui/format';
           </p>
           <button
             type="button"
-            class="btn btn-primary mt-5 px-6 text-base max-sm:w-full"
+            class="btn btn-primary mt-6 px-6 text-base max-sm:w-full"
             (click)="launcher.daily()"
           >
             {{ study.doneToday() ? 'Ucz się dalej' : 'Zacznij naukę' }}
           </button>
         } @else {
-          <app-empty art="calendar">
-            <p class="text-good font-medium">Na dziś wszystko zrobione. Wróć jutro.</p>
-          </app-empty>
+          <p class="mt-1 text-5xl leading-none font-bold [font-stretch:78%]">Na dziś koniec</p>
+          <p class="text-muted mt-3">Wszystko zrobione. Wróć jutro.</p>
         }
-        <div class="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4 text-sm">
-          <label class="block">
-            <span class="text-muted block">Data testu</span>
+      </div>
+      <div>
+        <p class="text-lg font-bold [font-stretch:84%]">
+          @if (study.daysLeft(); as left) {
+            {{ days(left) }} do testu
+          } @else if (study.daysLeft() === 0) {
+            Test jest dziś. Powodzenia!
+          } @else {
+            Kiedy masz test?
+          }
+        </p>
+        <ol class="mt-3 grid grid-cols-7 gap-1 text-sm tabular-nums">
+          @for (d of study.calendar(); track d.day) {
+            <li
+              class="border-line grid h-11 place-items-center border"
+              [class]="
+                (d.done
+                  ? 'bg-ink! text-page! font-bold '
+                  : d.today || d.exam
+                    ? ''
+                    : 'text-muted ') +
+                (d.today ? 'outline-ink outline-2 outline-offset-1 ' : '') +
+                (d.exam ? 'border-ink! border-2! font-bold' : '')
+              "
+            >
+              @if (d.exam) {
+                <span class="sr-only">{{ +d.day.slice(8) }}</span>test
+              } @else {
+                <span
+                  >{{ +d.day.slice(8)
+                  }}<span class="sr-only"
+                    >{{ d.today ? ', dziś' : '' }}{{ d.done ? ', nauka zrobiona' : '' }}</span
+                  ></span
+                >
+              }
+            </li>
+          }
+        </ol>
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <label class="flex items-center gap-3">
+            Data testu
             <input
               type="date"
-              class="field mt-1 w-44"
+              class="field w-40"
               [min]="today"
               [value]="study.exam() ?? ''"
               (change)="setExam($event)"
             />
           </label>
-          <p class="pb-3">
-            @if (study.daysLeft() === 0) {
-              <strong>Test jest dziś.</strong> Powodzenia!
-            } @else if (study.daysLeft() === null) {
-              Podaj datę, a rozłożymy zadania na dni.
-            }
-          </p>
+          @if (study.streak() > 1) {
+            <p>Nauka z rzędu: {{ days(study.streak()) }}</p>
+          }
         </div>
       </div>
-      <div class="lg:col-span-2">
-        <h3>Opanowane zadania</h3>
-        <ul class="mt-3 space-y-4">
-          @for (p of study.progress(); track p.category) {
-            <li>
-              <div class="flex justify-between gap-3 text-sm">
-                <span [id]="'p-' + p.category">{{ labels[p.category] }}</span>
-                <span class="text-muted tabular-nums">{{ p.mastered }} z {{ p.total }}</span>
-              </div>
-              <div
-                class="bg-sunken relative mt-1.5 h-2 overflow-hidden rounded-full"
-                role="progressbar"
-                [attr.aria-labelledby]="'p-' + p.category"
-                aria-valuemin="0"
-                [attr.aria-valuemax]="p.total"
-                [attr.aria-valuenow]="p.mastered"
-              >
-                <div
-                  class="bg-line absolute inset-y-0 left-0"
-                  [style.width.%]="share(p.seen, p.total)"
-                ></div>
-                <div
-                  class="bg-series absolute inset-y-0 left-0 rounded-full"
-                  [style.width.%]="share(p.mastered, p.total)"
-                ></div>
-              </div>
-            </li>
-          }
-        </ul>
-        <p class="text-muted mt-3 text-sm">
-          Szary pasek to zadania rozpoczęte. Opanowane mają trzy poprawne odpowiedzi w odstępach.
-        </p>
-      </div>
+    </section>
+
+    <section class="mt-9" aria-labelledby="mastered">
+      <h2 id="mastered" class="text-lg">Opanowane zadania</h2>
+      <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
+        @for (p of study.progress(); track p.category) {
+          <li>
+            <div class="flex justify-between gap-3">
+              <span [id]="'p-' + p.category">{{ labels[p.category] }}</span>
+              <span class="text-muted tabular-nums">{{ p.mastered }} z {{ p.total }}</span>
+            </div>
+            <div
+              class="cells mt-2.5"
+              role="progressbar"
+              [attr.aria-labelledby]="'p-' + p.category"
+              aria-valuemin="0"
+              [attr.aria-valuemax]="p.total"
+              [attr.aria-valuenow]="p.mastered"
+            >
+              @for (c of cells(p); track $index) {
+                <i [class]="c"></i>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+      <p class="text-muted mt-4 text-sm">
+        Jedna kratka to jedno zadanie. Połowa oznacza rozpoczęte, pełna trzy poprawne odpowiedzi w
+        odstępach.
+      </p>
     </section>
   `,
 })
@@ -104,7 +135,9 @@ export class StudyPanelComponent {
 
   protected tasks = (n: number) => plural(n, 'zadanie', 'zadania', 'zadań');
   protected minutes = (n: number) => Math.max(1, Math.round((n * 45) / 60));
-  protected share = (n: number, all: number) => (all ? (n / all) * 100 : 0);
+  protected days = (n: number) => plural(n, 'dzień', 'dni', 'dni');
+  protected cells = (p: { total: number; seen: number; mastered: number }) =>
+    Array.from({ length: p.total }, (_, i) => (i < p.mastered ? 'done' : i < p.seen ? 'seen' : ''));
   protected setExam(e: Event): void {
     this.study.setExam((e.target as HTMLInputElement).value || null);
   }

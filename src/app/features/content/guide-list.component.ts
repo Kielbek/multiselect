@@ -1,29 +1,26 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '../../shared/ui/icon.component';
 import { GUIDES } from './content';
 
 @Component({
   selector: 'app-guide-list',
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink],
   template: `
     <div class="page">
-      <h1 class="text-3xl sm:text-4xl">Poradniki dla kandydatów</h1>
+      <h1 class="text-4xl leading-none sm:text-6xl">Poradniki dla kandydatów</h1>
       <p class="text-muted mt-3 max-w-2xl text-lg">
         Każda informacja o naborze ma podane źródło, najczęściej stronę Policji.
       </p>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="border-line mt-8 border-t">
         @for (a of guides; track a.path) {
-          <li>
-            <a [routerLink]="a.path" class="card-link group">
-              <h2 class="text-lg leading-snug">{{ a.title }}</h2>
-              <p class="text-muted mt-2 text-sm leading-relaxed">{{ a.description }}</p>
-              <span class="text-accent mt-auto flex items-center gap-1.5 pt-4 text-sm font-medium"
-                >Czytaj, {{ a.minutes }} min
-                <app-icon
-                  class="size-4 transition-transform group-hover:translate-x-0.5"
-                  name="arrow"
-              /></span>
+          <li class="border-line border-b">
+            <a
+              [routerLink]="a.path"
+              class="hover:bg-sunken grid gap-x-10 gap-y-1 py-5 md:grid-cols-[5fr_6fr_4rem] md:px-3"
+            >
+              <h2 class="text-xl leading-tight">{{ a.title }}</h2>
+              <p class="text-muted">{{ a.description }}</p>
+              <span class="text-muted text-sm md:pt-0.5 md:text-right">{{ a.minutes }} min</span>
             </a>
           </li>
         }

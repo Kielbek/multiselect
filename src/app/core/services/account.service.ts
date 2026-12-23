@@ -32,6 +32,7 @@ export class AccountService {
   readonly user = computed(() => this.me()?.user ?? null);
   readonly salesOpen = computed(() => this.me()?.price.open ?? false);
   readonly days = computed(() => this.me()?.price.days ?? 0);
+  readonly price = computed(() => (this.salesOpen() ? zl(this.me()!.price.amount) : null));
   readonly priceLabel = computed(() => {
     const p = this.me()?.price;
     return p?.open ? `${zl(p.amount)} za ${p.days} dni` : null;

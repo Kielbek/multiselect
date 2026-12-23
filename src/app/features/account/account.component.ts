@@ -9,7 +9,7 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
   selector: 'app-account',
   imports: [DatePipe, RouterLink, EmptyStateComponent],
   template: `
-    <div class="page max-w-3xl space-y-5">
+    <div class="page max-w-3xl space-y-9">
       <h1 class="text-2xl">Konto</h1>
 
       @if (error(); as text) {
@@ -36,9 +36,9 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
           <div class="sk mt-6 h-11"></div>
         </div>
       } @else if (account.status() === 'unavailable') {
-        <app-empty art="plug" class="panel">
+        <app-empty art="plug">
           <p>Konta są chwilowo niedostępne. Darmowy trening działa bez nich.</p>
-          <div class="mt-4 flex flex-wrap gap-3 max-sm:justify-center">
+          <div class="mt-4 flex flex-wrap gap-3">
             <button type="button" class="btn" (click)="account.refresh()">Spróbuj ponownie</button>
             <a routerLink="/pulpit" class="btn btn-primary">Otwórz trening</a>
           </div>
