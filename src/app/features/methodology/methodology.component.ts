@@ -43,6 +43,11 @@ import { Component } from '@angular/core';
           tworzy pary kontrolne. Podział na kategorie, progi i wskaźniki to założenia treningowe,
           nie normy psychologiczne. Nie były badane na grupie kandydatów.
         </p>
+        <p class="mt-3">
+          Zadania graficzne i logiczne mają typowe formaty testów zdolności: matryce, ciągi,
+          analogie i obroty figur. Układa je generator, który zna regułę. Nie znaleźliśmy materiału
+          Policji, który opisuje, czy i jakie grafiki pojawiają się w badaniu.
+        </p>
       </section>
 
       <section>

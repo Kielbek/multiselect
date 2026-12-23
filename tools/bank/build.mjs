@@ -1,0 +1,120 @@
+/**
+ * Składa public/assets/questions.json.
+ *   npm run bank -- --figural 400 --logic 200 --seed 7
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { parseArgs } from 'node:util';
+import { core } from './core.mjs';
+import { figural } from './figural.mjs';
+import { logic } from './logic.mjs';
+import { createRandom } from './random.mjs';
+
+const { values } = parseArgs({
+  options: {
+    figural: { type: 'string', default: '200' },
+    logic: { type: 'string', default: '126' },
+    seed: { type: 'string', default: '2026' },
+  },
+});
+const r = createRandom(Number(values.seed));
+const read = (name) =>
+  readFileSync(new URL(name, import.meta.url), 'utf8')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'));
+const pad = (n) => String(n).padStart(2, '0');
+const out = [...core];
+
+let category = '';
+let pair = 25;
+for (const line of read('statements.txt')) {
+  if (line.startsWith('[')) {
+    category = line.slice(1, -1);
+    continue;
+  }
+  const [code, a, b, topic] = line.split('|');
+  if (!/^[so][yl][+-]$/.test(code) || !topic) throw new Error(`Zły wiersz: ${line}`);
+  const same = code[0] === 's';
+  const keyed = code[2] === '+' ? 1 : -1;
+  const pairId = `para-${pad(++pair)}`;
+  const explanation = same
+    ? `Temat pary: ${topic}. Oba zdania mówią o tym samym innymi słowami, więc odpowiedzi powinny być podobne. Oprzyj je na konkretnych sytuacjach.`
+    : `Temat pary: ${topic}. Zdania opisują przeciwne postawy, więc zgoda z jednym powinna oznaczać niezgodę z drugim. Wybierz to, co u Ciebie przeważa.`;
+  [a, b].forEach((text, i) =>
+    out.push({
+      id: `${pairId}-${'ab'[i]}`,
+      type: code[1] === 'y' ? 'yn' : 'likert',
+      category,
+      traits: [topic],
+      tier: 'pro',
+      text,
+      keyed: i && !same ? -keyed : keyed,
+      pairId,
+      consistencyRule: same ? 'same' : 'opposite',
+      explanation,
+    }),
+  );
+}
+
+let single = 16;
+for (const line of read('singles.txt')) {
+  const [cat, type, kind, text, topic] = line.split('|');
+  const ideal = kind === 'i';
+  out.push({
+    id: `opis-${pad(++single)}`,
+    type: type === 'y' ? 'yn' : 'likert',
+    category: cat,
+    traits: ideal ? [topic, 'aprobata społeczna'] : [topic],
+    tier: 'pro',
+    text,
+    keyed: 1,
+    ...(ideal ? { desirability: true } : {}),
+    explanation: ideal
+      ? 'To zdanie nie dopuszcza żadnych wyjątków, dlatego mało kto może je szczerze potwierdzić. Przeczytaj je dosłownie i odpowiedz zgodnie z prawdą.'
+      : `Temat: ${topic}. To zdanie opisuje zwykłe ludzkie doświadczenie. Odpowiedz tak, jak odpowiesz na to samo pytanie w rozmowie.`,
+  });
+}
+
+let word = 20;
+for (const line of read('verbal.txt')) {
+  if (line.startsWith('[')) {
+    category = line.slice(1, -1);
+    continue;
+  }
+  const [term, ok, ...bad] = line.split('|');
+  if (bad.length !== 3) throw new Error(`Zły wiersz: ${line}`);
+  const options = r.shuffle([ok, ...bad]);
+  out.push({
+    id: `jezyk-${pad(++word)}`,
+    type: 'verbal_syn_ant',
+    category: 'verbal',
+    traits: [category === 'synonim' ? 'synonimy' : 'antonimy'],
+    tier: 'pro',
+    text: `Wskaż ${category} słowa „${term}”.`,
+    options,
+    correctIndex: options.indexOf(ok),
+    explanation:
+      category === 'synonim'
+        ? `„${term}” znaczy tyle co „${ok}”.`
+        : `Przeciwieństwem słowa „${term}” jest „${ok}”.`,
+    timeLimitSec: 20,
+  });
+}
+
+out.push(...logic(r, Number(values.logic), 15, new Set(out.map((q) => q.text))));
+out.push(...figural(r, Number(values.figural), 10));
+
+const head = JSON.stringify({
+  name: 'Baza podstawowa',
+  version: 2,
+  note: 'Autorski materiał treningowy. Nie pochodzi z testu MultiSelect-R.',
+});
+writeFileSync(
+  new URL('../../public/assets/questions.json', import.meta.url),
+  `${head.slice(0, -1)},"questions":[\n${out.map((q) => JSON.stringify(q)).join(',\n')}\n]}\n`,
+);
+const by = Object.groupBy(out, (q) => q.category);
+console.log(
+  `Razem: ${out.length}`,
+  Object.fromEntries(Object.entries(by).map(([k, v]) => [k, v.length])),
+);

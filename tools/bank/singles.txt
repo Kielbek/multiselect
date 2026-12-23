@@ -1,0 +1,21 @@
+# kategoria|typ (y/l)|i = zdanie zbyt idealne, z = zwykłe|zdanie|temat
+stability|y|i|Nigdy nie bywam w złym nastroju.|nastrój
+stability|l|i|Nic i nikt nie jest w stanie mnie zdenerwować.|złość
+stress|l|i|W każdej sytuacji zachowuję całkowity spokój.|spokój
+stress|y|i|Nigdy w życiu nie odczuwałem ani nie odczuwałam strachu.|strach
+social|y|i|Nigdy nie mówię o nikim źle.|obgadywanie
+social|l|i|Zawsze i wszystkim pomagam, bez wyjątku.|pomaganie
+work|y|i|Nigdy nie popełniam błędów w pracy.|błędy
+work|l|i|Zawsze robię wszystko od razu, niczego nie odkładam.|odkładanie
+rules|y|i|Nigdy nie złamałem ani nie złamałam żadnego przepisu.|przepisy
+rules|l|i|Zawsze mówię całą prawdę, w każdej sytuacji.|prawdomówność
+stability|l|z|Zmiana pogody wpływa na moje samopoczucie.|samopoczucie
+stability|l|z|Potrzebuję czasu, żeby oswoić się ze złą wiadomością.|złe wiadomości
+stress|l|z|Przed ważnym wydarzeniem odczuwam napięcie.|trema
+stress|l|z|Wysiłek fizyczny pomaga mi odreagować.|odreagowanie
+social|l|z|W grupie częściej obserwuję, niż zabieram głos.|aktywność w grupie
+social|y|z|Mam kilka osób, na które zawsze mogę liczyć.|wsparcie bliskich
+work|l|z|Zależy mi na pracy, w której każdy dzień jest inny.|różnorodność pracy
+work|l|z|Ważne jest dla mnie stabilne zatrudnienie.|motywacja
+rules|l|z|Zdarza mi się wahać, co jest słuszne.|dylematy
+rules|l|z|Zasady powinny mieć jasne uzasadnienie.|sens zasad

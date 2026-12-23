@@ -33,7 +33,8 @@ describe('baza podstawowa', () => {
     const r = validateQuestions(baseJson);
     expect(r.errors).toEqual([]);
     expect(r.warnings).toEqual([]);
-    expect(r.valid).toHaveLength(100);
+    expect(r.valid).toHaveLength(baseJson.questions.length);
+    expect(r.valid.length).toBeGreaterThanOrEqual(400);
   });
   it('ma w każdej parze zgodne tiery i kierunek punktacji', () => {
     for (const [a, b] of toUnits(bank).pairs) {
@@ -51,8 +52,8 @@ describe('baza podstawowa', () => {
 
 describe('losowanie', () => {
   it('nie dzieli par, nie powtarza pytań i rozrzuca pary', () => {
-    for (let seed = 1; seed <= 100; seed++) {
-      for (const count of [10, 24, 60, 100]) {
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const count of [10, 24, 100, 400]) {
         const seq = spreadPairs(pickQuestions(bank, count, false, seeded(seed)), seeded(seed + 7));
         expect(seq.length).toBe(count);
         expect(new Set(seq.map((x) => x.id)).size).toBe(count);
@@ -137,5 +138,91 @@ describe('walidacja importu', () => {
   it('odrzuca plik o złej strukturze', () => {
     for (const bad of [null, 5, 'x', {}, { questions: 1 }])
       expect(validateQuestions(bad).errors).toHaveLength(1);
+  });
+});
+
+describe('klucze zadań', () => {
+  const figural = bank.filter((x) => x.type === 'figural');
+
+  it('matryce kształtów: poprawna jest jedyna figura, która domyka wiersz i kolumnę', () => {
+    const latin = figural.filter((x) => x.hint?.startsWith('Sprawdź osobno kształt'));
+    expect(latin.length).toBeGreaterThan(10);
+    for (const x of latin) {
+      const cells = x.figure!.cells;
+      const fits = x.optionFigures!.filter((option) =>
+        [
+          [6, 7],
+          [2, 5],
+        ].every((line) =>
+          line.every(
+            (i) => cells[i]![0].kind !== option[0].kind && cells[i]![0].fill !== option[0].fill,
+          ),
+        ),
+      );
+      expect(fits).toEqual([x.optionFigures![x.correctIndex!]]);
+    }
+  });
+
+  it('matryce linii: trzecie pole wynika z dwóch pierwszych', () => {
+    const set = (c: unknown) => new Set((c as object[]).map((l) => JSON.stringify(l)));
+    const lines = figural.filter((x) => x.hint?.startsWith('Nałóż'));
+    expect(lines.length).toBeGreaterThan(10);
+    for (const x of lines) {
+      const c = x.figure!.cells;
+      const same = (a: Set<string>, b: Set<string>) =>
+        a.size === b.size && [...a].every((v) => b.has(v));
+      const union = (a: Set<string>, b: Set<string>) => new Set([...a, ...b]);
+      const xor = (a: Set<string>, b: Set<string>) =>
+        new Set([...union(a, b)].filter((v) => a.has(v) !== b.has(v)));
+      const rules = [union, xor].filter((f) =>
+        [0, 3].every((i) => same(f(set(c[i]), set(c[i + 1])), set(c[i + 2]))),
+      );
+      expect(rules).toHaveLength(1);
+      const hits = x.optionFigures!.filter((o) => same(rules[0](set(c[6]), set(c[7])), set(o)));
+      expect(hits).toEqual([x.optionFigures![x.correctIndex!]]);
+    }
+  });
+
+  it('obroty: dokładnie jedna figura różni się od pozostałych', () => {
+    const turns = (blocks: [number, number][]) => {
+      let cells = blocks;
+      const out: string[] = [];
+      for (let i = 0; i < 4; i++) {
+        cells = cells.map(([a, b]) => [2 - b, a] as [number, number]);
+        const [mx, my] = [Math.min(...cells.map((k) => k[0])), Math.min(...cells.map((k) => k[1]))];
+        cells = cells.map(([a, b]) => [a - mx, b - my] as [number, number]);
+        out.push(JSON.stringify([...cells].sort((p, r) => p[0] - r[0] || p[1] - r[1])));
+      }
+      return out.sort()[0];
+    };
+    const odd = figural.filter((x) => !x.figure);
+    const same = figural.filter((x) => x.figure?.layout === 'single');
+    expect(Math.min(odd.length, same.length)).toBeGreaterThan(10);
+    for (const x of odd) {
+      const ids = x.optionFigures!.map((o) => turns(o[0].blocks!));
+      expect(ids.filter((id) => id === ids[x.correctIndex!])).toHaveLength(1);
+      expect(new Set(ids).size).toBe(2);
+    }
+    for (const x of same) {
+      const model = turns(x.figure!.cells[0]![0].blocks!);
+      const hits = x.optionFigures!.flatMap((o, i) => (turns(o[0].blocks!) === model ? [i] : []));
+      expect(hits).toEqual([x.correctIndex]);
+    }
+  });
+
+  it('odrzuca złą figurę z importu', () => {
+    const good = figural.find((x) => x.figure?.layout === 'matrix')!;
+    const bad = [
+      { ...good, id: 'z1', figure: { layout: 'matrix', cells: good.figure!.cells.slice(1) } },
+      { ...good, id: 'z2', optionFigures: [[{ kind: 'smok' }], [], []] },
+      {
+        ...good,
+        id: 'z3',
+        optionFigures: [good.optionFigures![0], good.optionFigures![0], good.optionFigures![1]],
+      },
+      { ...good, id: 'z4', correctIndex: 9 },
+    ];
+    expect(validateQuestions(bad).errors).toHaveLength(4);
+    expect(validateQuestions([{ ...good, id: 'kopia' }], bank).errors).toHaveLength(1);
   });
 });

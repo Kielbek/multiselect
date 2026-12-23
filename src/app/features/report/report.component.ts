@@ -9,6 +9,7 @@ import { FREE_PAIR_PREVIEW, PlanService } from '../../core/services/plan.service
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { PAIR_STATUS, answerLabel, clock, plural } from '../../shared/ui/format';
+import { FigureCellComponent, FigureComponent } from '../../shared/ui/figure.component';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
 
 type PairFilter = 'all' | 'contradiction' | 'tension' | 'consistent';
@@ -16,7 +17,7 @@ type TaskFilter = 'wrong' | 'all';
 
 @Component({
   selector: 'app-report',
-  imports: [DatePipe, RouterLink, ProBadgeComponent],
+  imports: [DatePipe, RouterLink, ProBadgeComponent, FigureComponent, FigureCellComponent],
   template: `
     <div class="page max-w-4xl space-y-10">
       @if (attempt(); as a) {
@@ -53,7 +54,7 @@ type TaskFilter = 'wrong' | 'all';
             <dd class="text-muted text-sm">{{ pairSummary() }}</dd>
           </div>
           <div>
-            <dt class="text-muted text-sm">Zadania językowe i logiczne</dt>
+            <dt class="text-muted text-sm">Zadania z kluczem</dt>
             <dd class="mt-1 text-3xl font-semibold">
               {{ a.gradable ? a.correct + ' / ' + a.gradable : '—' }}
             </dd>
@@ -229,6 +230,27 @@ type TaskFilter = 'wrong' | 'all';
                 @for (t of visibleTasks(); track t.q.id) {
                   <li class="py-4">
                     <p class="font-medium">{{ t.q.text }}</p>
+                    @if (t.q.figure; as figure) {
+                      <app-figure class="my-3 max-w-64" [figure]="figure" />
+                    }
+                    @if (t.q.optionFigures; as figures) {
+                      <ul class="my-3 flex flex-wrap gap-2">
+                        @for (f of figures; track $index) {
+                          <li
+                            class="w-16 border p-1 text-center text-xs"
+                            [class]="
+                              $index === t.q.correctIndex
+                                ? 'border-good text-good'
+                                : $index === t.value
+                                  ? 'border-bad text-bad'
+                                  : 'border-line'
+                            "
+                          >
+                            <app-figure-cell class="text-ink" [cell]="f" />{{ 'ABCDEF'[$index] }}
+                          </li>
+                        }
+                      </ul>
+                    }
                     <p class="mt-1 text-sm">
                       <span [class]="t.ok ? 'text-good' : 'text-bad'"
                         >{{ t.ok ? '✓' : '✕' }} {{ label(t.q, t.value) }}</span

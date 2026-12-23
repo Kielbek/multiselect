@@ -1,5 +1,5 @@
 export type Tier = 'free' | 'pro';
-export type QuestionType = 'yn' | 'likert' | 'verbal_syn_ant' | 'logic';
+export type QuestionType = 'yn' | 'likert' | 'verbal_syn_ant' | 'logic' | 'figural';
 export type SessionMode = 'learn' | 'exam';
 
 export const CATEGORIES = [
@@ -10,6 +10,7 @@ export const CATEGORIES = [
   'rules',
   'verbal',
   'logic',
+  'figural',
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -21,6 +22,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   rules: 'Normy i uczciwość',
   verbal: 'Zadania językowe',
   logic: 'Zadania logiczne',
+  figural: 'Zadania graficzne',
 };
 
 /** Krótkie etykiety na osie wykresu i ciasne układy. */
@@ -32,7 +34,49 @@ export const CATEGORY_SHORT: Record<Category, string> = {
   rules: 'Normy',
   verbal: 'Język',
   logic: 'Logika',
+  figural: 'Grafika',
 };
+
+/** Kategorie z kluczem odpowiedzi. Pozostałe to samoopis. */
+export const TASK_CATEGORIES: readonly Category[] = ['verbal', 'logic', 'figural'];
+
+export const SHAPE_KINDS = [
+  'circle',
+  'triangle',
+  'square',
+  'pentagon',
+  'hexagon',
+  'star',
+  'cross',
+  'arrow',
+  'line',
+  'blocks',
+] as const;
+export type ShapeKind = (typeof SHAPE_KINDS)[number];
+
+/** Kształt na polu 100 × 100; x i y wskazują środek. */
+export interface FigureShape {
+  kind: ShapeKind;
+  x?: number;
+  y?: number;
+  /** Promień kształtu. */
+  size?: number;
+  /** Obrót w stopniach, zgodnie z ruchem wskazówek zegara. */
+  rotate?: number;
+  fill?: 'none' | 'gray' | 'solid';
+  /** Tylko `line`: drugi koniec. Pierwszy to x, y. */
+  x2?: number;
+  y2?: number;
+  /** Tylko `blocks`: zajęte pola siatki 3 × 3 jako [kolumna, wiersz]. */
+  blocks?: [number, number][];
+}
+export type FigureCell = FigureShape[];
+
+/** matrix: 9 pól, series: 3–7, analogy: 4, single: 1. Pole null to znak zapytania. */
+export interface Figure {
+  layout: 'matrix' | 'series' | 'analogy' | 'single';
+  cells: (FigureCell | null)[];
+}
 
 /**
  * `same`     – oba zdania mówią to samo, odpowiedzi powinny być zbliżone,
@@ -51,6 +95,9 @@ export interface Question {
   /** Tylko verbal_syn_ant i logic. */
   options?: string[];
   correctIndex?: number;
+  /** Tylko figural. Bez `figure` zadanie polega na porównaniu samych odpowiedzi. */
+  figure?: Figure;
+  optionFigures?: FigureCell[];
   /** Tylko yn i likert: 1 = zgoda podnosi wynik cechy, -1 = obniża. */
   keyed?: 1 | -1;
   pairId?: string;
@@ -73,7 +120,7 @@ export interface QuestionPack {
 }
 
 export type SessionPreset =
-  'diagnostic' | 'mini-verbal' | 'pair-preview' | 'custom' | 'review' | 'weak';
+  'diagnostic' | 'mini-verbal' | 'mini-figural' | 'pair-preview' | 'custom' | 'review' | 'weak';
 
 export interface SessionConfig {
   preset: SessionPreset;
@@ -155,6 +202,7 @@ export interface Attempt {
 export type Feature =
   | 'diagnostic'
   | 'miniVerbal'
+  | 'miniFigural'
   | 'pairPreview'
   | 'fullBank'
   | 'examSimulation'

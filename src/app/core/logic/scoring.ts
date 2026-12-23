@@ -9,6 +9,7 @@ import {
   PairResult,
   PairStatus,
   Question,
+  TASK_CATEGORIES,
   isGradable,
   isSelfReport,
 } from '../models/question.model';
@@ -140,7 +141,7 @@ export interface TrainingLevel {
 export function trainingLevels(attempts: readonly Attempt[]): TrainingLevel[] {
   return CATEGORIES.map((category) => {
     const scores = attempts.flatMap((a) => a.report.profile.filter((p) => p.category === category));
-    const basis = category === 'verbal' || category === 'logic' ? 'accuracy' : 'consistency';
+    const basis = TASK_CATEGORIES.includes(category) ? 'accuracy' : 'consistency';
     const sample = scores.reduce((s, p) => s + (basis === 'accuracy' ? p.gradable : p.pairs), 0);
     const points = scores.reduce(
       (s, p) => s + (basis === 'accuracy' ? p.correct : p.pairAgreement),

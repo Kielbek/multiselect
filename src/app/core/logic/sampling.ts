@@ -121,6 +121,7 @@ const SECONDS: Record<Question['type'], number> = {
   likert: 9,
   verbal_syn_ant: 20,
   logic: 60,
+  figural: 45,
 };
 
 /** Standardowy czas sesji w sekundach, zaokrąglony w górę do pełnej minuty. */

@@ -20,6 +20,8 @@ export function choices(q: Question): Choice[] {
       { value: 0, label: 'Nie' },
     ];
   if (q.type === 'likert') return LIKERT.map((label, i) => ({ value: i + 1, label }));
+  if (q.type === 'figural')
+    return q.optionFigures!.map((_, value) => ({ value, label: `Figura ${'ABCDEF'[value]}` }));
   return q.options!.map((label, value) => ({ value, label }));
 }
 

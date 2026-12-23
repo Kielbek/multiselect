@@ -9,6 +9,7 @@ const FREE: UserPlan = { tier: 'free', source: 'none', expiresAt: null };
 export const FEATURE_TIER: Record<Feature, Tier> = {
   diagnostic: 'free',
   miniVerbal: 'free',
+  miniFigural: 'free',
   pairPreview: 'free',
   fullBank: 'pro',
   examSimulation: 'pro',

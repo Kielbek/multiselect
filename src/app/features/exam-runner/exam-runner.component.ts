@@ -15,11 +15,12 @@ import { HistoryService } from '../../core/services/history.service';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { TestEngineService } from '../../core/services/test-engine.service';
 import { PAIR_STATUS, answerLabel, choices, clock } from '../../shared/ui/format';
+import { FigureCellComponent, FigureComponent } from '../../shared/ui/figure.component';
 import { ReviewItemsComponent } from './review-items.component';
 
 @Component({
   selector: 'app-exam-runner',
-  imports: [ReviewItemsComponent],
+  imports: [ReviewItemsComponent, FigureComponent, FigureCellComponent],
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
     <div class="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 py-5 sm:px-6">
@@ -103,9 +104,13 @@ import { ReviewItemsComponent } from './review-items.component';
             {{ q.text }}
           </h1>
 
+          @if (q.figure; as figure) {
+            <app-figure class="mt-6" [figure]="figure" />
+          }
           <div
             class="mt-7 grid gap-2.5"
             [class.sm:grid-cols-2]="q.type === 'yn'"
+            [class.figure-options]="q.type === 'figural'"
             role="group"
             aria-labelledby="question"
           >
@@ -124,7 +129,12 @@ import { ReviewItemsComponent } from './review-items.component';
                   aria-hidden="true"
                   >{{ i + 1 }}</kbd
                 >
-                {{ c.label }}
+                @if (q.optionFigures; as figures) {
+                  <span class="sr-only">{{ c.label }}</span>
+                  <app-figure-cell class="size-20 shrink-0 sm:size-24" [cell]="figures[c.value]" />
+                } @else {
+                  {{ c.label }}
+                }
                 @if (engine.answer() && q.correctIndex === c.value) {
                   <span class="ml-auto text-sm font-medium">✓ Poprawna</span>
                 } @else if (engine.answer() && gradable() && engine.selected() === c.value) {

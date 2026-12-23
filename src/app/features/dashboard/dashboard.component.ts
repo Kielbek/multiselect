@@ -284,6 +284,11 @@ export class DashboardComponent {
       text: '10 zadań z podpowiedzią i wyjaśnieniem.',
     },
     {
+      preset: 'mini-figural',
+      title: 'Zadania graficzne',
+      text: '10 zadań z figurami: matryce, ciągi, obroty.',
+    },
+    {
       preset: 'pair-preview',
       title: 'Pary kontrolne',
       text: '5 par. Zobaczysz, jak test porównuje odpowiedzi.',

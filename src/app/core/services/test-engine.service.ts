@@ -39,6 +39,7 @@ const KEY = 'session';
 const PRESET_FEATURE: Record<SessionPreset, Feature> = {
   diagnostic: 'diagnostic',
   'mini-verbal': 'miniVerbal',
+  'mini-figural': 'miniFigural',
   'pair-preview': 'pairPreview',
   custom: 'fullBank',
   review: 'mistakeReview',
@@ -60,6 +61,14 @@ export const FREE_PRESETS = {
     mode: 'learn',
     count: 10,
     categories: ['verbal'],
+    timeFactor: null,
+  },
+  'mini-figural': {
+    preset: 'mini-figural',
+    title: 'Zadania graficzne',
+    mode: 'learn',
+    count: 10,
+    categories: ['figural'],
     timeFactor: null,
   },
   'pair-preview': {

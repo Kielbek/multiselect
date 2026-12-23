@@ -1,0 +1,97 @@
+# typ pary: s = to samo, o = przeciwne | y = tak/nie, l = skala | + / - kierunek pierwszego zdania
+# kod|zdanie A|zdanie B|temat
+[stability]
+sl+|Potrafię zapanować nad złością.|Kiedy się zdenerwuję, umiem się powstrzymać przed wybuchem.|panowanie nad złością
+ol-|Drobna uwaga potrafi zepsuć mi cały dzień.|Po nieprzyjemnej uwadze szybko wracam do swoich zajęć.|reakcja na uwagi
+sy-|Zdarza mi się płakać lub krzyczeć z bezsilności.|Bywa, że emocje biorą nade mną górę.|siła emocji
+oy+|Zwykle budzę się w dobrym nastroju.|Rano najczęściej jestem w złym humorze.|nastrój
+sl-|Trudno mi zasnąć, gdy mam problemy.|Kłopoty często nie dają mi spać.|sen a zmartwienia
+ol+|Czuję się pewnie w większości sytuacji.|Często brakuje mi wiary w siebie.|pewność siebie
+sy+|Akceptuję siebie razem z wadami.|Na ogół dobrze myślę o sobie.|samoocena
+ol-|Często mam poczucie winy bez wyraźnego powodu.|Rzadko robię sobie wyrzuty bez przyczyny.|poczucie winy
+sl-|Bywają dni, kiedy na nic nie mam ochoty.|Zdarza mi się tracić zainteresowanie wszystkim wokół.|spadki nastroju
+oy-|Łatwo się wzruszam i długo to przeżywam.|Silne przeżycia szybko we mnie mijają.|przeżywanie emocji
+sl+|Potrafię spokojnie czekać na ważną wiadomość.|Niepewność co do wyniku znoszę bez nerwów.|znoszenie niepewności
+ol-|Często żałuję słów wypowiedzianych w złości.|Nawet w złości uważam na to, co mówię.|kontrola słów
+sy-|Czuję niepokój, choć nie potrafię powiedzieć dlaczego.|Miewam lęki, których nie umiem wyjaśnić.|niepokój
+ol+|Problemy rozwiązuję po kolei, bez paniki.|Gdy pojawia się problem, wpadam w panikę.|reakcja na problemy
+sl+|Umiem śmiać się z siebie.|Żarty na mój temat przyjmuję z dystansem.|dystans do siebie
+oy-|Szybko się zniechęcam, gdy coś mi nie wychodzi.|Niepowodzenie zachęca mnie do kolejnej próby.|odporność na niepowodzenia
+sl-|Zazwyczaj spodziewam się najgorszego.|Myśląc o przyszłości, widzę głównie zagrożenia.|pesymizm
+ol+|Moje zachowanie jest przewidywalne dla bliskich.|Inni mówią, że nigdy nie wiadomo, jak zareaguję.|przewidywalność
+[stress]
+sl+|W napiętej sytuacji myślę jasno.|Stres nie przeszkadza mi logicznie rozumować.|jasność myślenia
+ol-|Przed ważnym egzaminem nie mogę się na niczym skupić.|Ważny egzamin pomaga mi się zmobilizować.|egzaminy
+sy-|Hałas szybko mnie rozprasza.|Nie potrafię pracować, gdy wokół jest głośno.|praca w hałasie
+oy+|Dobrze znoszę długie godziny pracy bez przerwy.|Po kilku godzinach pracy bez przerwy robię dużo błędów.|wytrzymałość
+sl+|Gdy ktoś na mnie krzyczy, zachowuję spokój.|Podniesiony głos rozmówcy nie wyprowadza mnie z równowagi.|reakcja na agresję słowną
+ol-|W razie zagrożenia zamieram.|W razie zagrożenia od razu przechodzę do działania.|reakcja na zagrożenie
+sl-|Ręce mi drżą, kiedy się denerwuję.|Zdenerwowanie szybko odczuwam w całym ciele.|objawy napięcia
+oy-|Wystąpienie przed grupą to dla mnie duży stres.|Swobodnie mówię przed większą grupą.|wystąpienia
+sl+|Szybko dostosowuję się do nowych warunków.|Zmiana miejsca lub zasad pracy nie sprawia mi kłopotu.|adaptacja
+ol+|Potrafię działać według planu mimo zamieszania wokół.|Zamieszanie sprawia, że zapominam o planie.|działanie w zamieszaniu
+sy+|Lubię zadania, które wymagają szybkiej reakcji.|Dobrze się czuję, gdy trzeba reagować natychmiast.|szybka reakcja
+ol-|Ryzyko mnie paraliżuje.|Rozsądne ryzyko nie powstrzymuje mnie przed działaniem.|stosunek do ryzyka
+sl-|Kiedy ktoś patrzy mi na ręce, pracuję gorzej.|Obecność obserwatora obniża jakość mojej pracy.|praca pod obserwacją
+oy+|Po stresującym zdarzeniu szybko wracam do zadań.|Po stresującym zdarzeniu długo nie mogę wrócić do pracy.|powrót do zadań
+sl+|W trudnej chwili potrafię uspokoić innych.|Ludzie zwracają się do mnie, gdy robi się nerwowo.|wsparcie w kryzysie
+ol-|Nie znoszę, gdy muszę podjąć decyzję bez pełnych informacji.|Umiem zdecydować, nawet gdy nie wiem wszystkiego.|decyzje przy braku danych
+sy-|Długi stres sprawia, że choruję.|Napięcie szybko odbija się na moim zdrowiu.|stres a zdrowie
+ol+|Późna pora nie obniża mojej czujności.|W nocy trudno mi zachować uwagę.|czujność w nocy
+[social]
+sl+|Uważnie słucham, gdy ktoś mówi o swoich kłopotach.|Ludzie chętnie mi się zwierzają, bo ich słucham.|słuchanie innych
+ol-|Trudno mi zaufać nowo poznanym osobom.|Nowo poznanych ludzi obdarzam zaufaniem.|zaufanie
+sy+|Chętnie biorę udział w spotkaniach towarzyskich.|Lubię spędzać czas w większym gronie.|towarzyskość
+oy-|Unikam rozmów na trudne tematy.|Gdy trzeba, proponuję rozmowę na trudny temat.|trudne rozmowy
+sl-|Szybko oceniam ludzi po wyglądzie.|Pierwszy rzut oka wystarcza mi, żeby kogoś ocenić.|pochopna ocena
+ol+|Szanuję osoby o innych poglądach niż moje.|Trudno mi szanować kogoś, kto myśli inaczej niż ja.|szacunek dla odmiennych poglądów
+sl-|W rozmowie często przerywam.|Zdarza mi się wchodzić innym w słowo.|przerywanie
+oy+|Potrafię przyznać komuś rację w dyskusji.|W dyskusji nigdy nie zmieniam zdania.|otwartość w dyskusji
+sl+|Pomagam innym, nawet jeśli nic z tego nie mam.|Zrobię coś dla drugiej osoby, nie licząc na rewanż.|bezinteresowność
+ol-|Wolę, żeby ktoś inny przejął dowodzenie w grupie.|Chętnie biorę na siebie kierowanie grupą.|przywództwo
+sy-|Długo pamiętam wyrządzone mi krzywdy.|Trudno mi komuś wybaczyć.|wybaczanie
+ol+|Konflikty staram się kończyć kompromisem.|W konflikcie liczy się dla mnie tylko wygrana.|kompromis
+sl-|Czuję się nieswojo wśród ludzi, których nie znam.|Obecność obcych osób mnie krępuje.|nieśmiałość
+oy-|Podniesienie głosu to dobry sposób na przekonanie kogoś.|Krzyk nigdy nie jest dobrym argumentem.|argumentowanie
+sl+|Łatwo zauważam, że ktoś jest smutny.|Potrafię odczytać nastrój drugiej osoby.|rozpoznawanie emocji
+ol+|Cieszą mnie sukcesy kolegów.|Sukces kolegi budzi we mnie niechęć.|stosunek do sukcesu innych
+sy+|W grupie dbam, żeby każdy mógł się wypowiedzieć.|Zależy mi, by w zespole nikt nie był pomijany.|włączanie innych
+ol-|Gdy ktoś mnie prowokuje, odpowiadam tym samym.|Na zaczepki reaguję spokojem.|reakcja na prowokację
+[work]
+sl+|Planuję dzień pracy z wyprzedzeniem.|Zanim zacznę pracę, ustalam kolejność zadań.|planowanie
+ol-|Często gubię dokumenty lub drobne rzeczy.|Mam porządek w swoich rzeczach i dokumentach.|porządek
+sy+|Zależy mi na dobrej opinii przełożonych.|Ocena mojej pracy przez szefa ma dla mnie znaczenie.|ocena przełożonych
+oy-|Pracuję tylko tyle, ile muszę.|Często robię więcej, niż wymaga moje stanowisko.|zaangażowanie
+sl+|Długo potrafię skupić się na jednym zadaniu.|Podczas pracy trudno odciągnąć moją uwagę.|koncentracja
+ol+|Terminy traktuję bardzo poważnie.|Kilka dni opóźnienia to dla mnie żaden problem.|dotrzymywanie terminów
+sl-|Szybko nudzą mnie powtarzalne zadania.|Trudno mi robić codziennie to samo.|rutyna
+oy+|Jasno określone obowiązki ułatwiają mi pracę.|Szczegółowy zakres obowiązków mnie ogranicza.|zakres obowiązków
+sy-|Zdarza mi się spóźniać do pracy lub szkoły.|Punktualność nie jest moją mocną stroną.|punktualność
+ol-|Papierkowa robota mnie przytłacza.|Dobrze radzę sobie z wypełnianiem dokumentów.|dokumentacja
+sl+|Uwagi do mojej pracy traktuję jako pomoc.|Po słusznej krytyce poprawiam swój sposób działania.|przyjmowanie krytyki
+ol+|Biorę odpowiedzialność za wynik całego zespołu.|Interesuje mnie wyłącznie moja część zadania.|odpowiedzialność za zespół
+sy+|Zapisuję ważne ustalenia, żeby o nich nie zapomnieć.|Podczas odprawy robię notatki.|notowanie ustaleń
+ol-|Zaczynam wiele rzeczy naraz i nie kończę żadnej.|Kończę jedno zadanie, zanim zacznę następne.|kończenie zadań
+sl+|Potrafię pracować bez stałego nadzoru.|Wykonuję obowiązki tak samo, gdy szef jest nieobecny.|samodzielność
+oy-|Gdy instrukcja jest długa, zaczynam bez czytania.|Czytam instrukcję do końca, zanim zacznę.|czytanie instrukcji
+sl-|Trudno mi podporządkować się osobie młodszej ode mnie.|Polecenia od kogoś z mniejszym stażem mnie drażnią.|podporządkowanie
+ol+|Chcę związać się z jednym pracodawcą na lata.|Nie wyobrażam sobie pracy w jednym miejscu przez wiele lat.|stałość zatrudnienia
+[rules]
+sl+|Prawo należy szanować nawet wtedy, gdy jest niewygodne.|Niewygodny przepis także mnie obowiązuje.|szacunek dla prawa
+ol-|Cel uświęca środki.|Dobry cel nie usprawiedliwia nieuczciwych metod.|cel i środki
+sy-|Zdarzyło mi się obwinić kogoś za własny błąd.|Bywa, że zrzucam winę na innych.|obwinianie innych
+oy+|Zwracam resztę, jeśli kasjer wyda mi za dużo.|Pomyłka kasjera na moją korzyść to mój zysk.|uczciwość w drobnych sprawach
+sl+|Dochowuję powierzonych mi tajemnic.|Poufnych informacji nie przekazuję nawet bliskim.|poufność
+ol-|Znajomości powinny pomagać w załatwianiu spraw urzędowych.|W urzędzie wszyscy powinni być traktowani tak samo.|równe traktowanie
+sy-|Przechodzę na czerwonym świetle, gdy nic nie jedzie.|Pusta ulica to wystarczający powód, by zignorować czerwone światło.|przepisy drogowe
+ol+|Mówię prawdę, nawet gdy mi to szkodzi.|Kłamię, jeśli prawda mogłaby mi zaszkodzić.|prawdomówność
+sl-|Niektóre przepisy są po to, żeby je omijać.|Spryt polega na znajdowaniu sposobów na obejście zasad.|omijanie zasad
+oy-|Drobny prezent za przysługę służbową jest w porządku.|Za czynności służbowe nie wolno przyjąć nawet drobiazgu.|korzyści majątkowe
+sl+|Siły należy używać tylko w ostateczności.|Najpierw rozmowa, a dopiero potem przymus.|użycie siły
+ol+|Każdy podejrzany zasługuje na godne traktowanie.|Przestępca sam pozbawia się prawa do szacunku.|godność
+sy+|Zgłoszę pomyłkę, choć nikt jej nie zauważył.|Informuję o swoim błędzie z własnej inicjatywy.|zgłaszanie błędów
+ol-|Koledze z pracy trzeba pomóc ukryć wykroczenie.|Lojalność wobec kolegi kończy się tam, gdzie łamie on prawo.|granice lojalności
+sl-|Surowa kara to najlepszy sposób na każdego sprawcę.|Im ostrzejsza kara, tym lepiej, niezależnie od winy.|surowość kar
+oy+|Dotrzymuję słowa, także gdy zmienią się okoliczności.|Obietnica przestaje mnie wiązać, gdy staje się niewygodna.|dotrzymywanie słowa
+sl+|Oddaję pożyczone rzeczy w terminie.|O zwrocie długu pamiętam bez przypominania.|zwracanie długów
+ol+|Trzymam się zasad, nawet jeśli grupa robi inaczej.|Gdy wszyscy łamią zasadę, ja też mogę.|presja grupy

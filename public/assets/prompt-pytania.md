@@ -13,8 +13,8 @@ Format: zwróć sam JSON, bez komentarzy i bez bloku kodu:
 
 Pola każdego pytania:
 - "id": unikalny tekst z przedrostkiem "{PREFIKS}-", np. "{PREFIKS}-001"
-- "type": "yn" | "likert" | "verbal_syn_ant" | "logic"
-- "category": yn/likert: "stability" | "stress" | "social" | "work" | "rules"; verbal_syn_ant: "verbal"; logic: "logic"
+- "type": "yn" | "likert" | "verbal_syn_ant" | "logic" | "figural"
+- "category": yn/likert: "stability" | "stress" | "social" | "work" | "rules"; verbal_syn_ant: "verbal"; logic: "logic"; figural: "figural"
 - "traits": lista 1–2 krótkich tagów, np. ["samokontrola"]
 - "tier": "pro"
 - "text", "explanation": tekst; "hint": tekst (tylko zadania językowe i logiczne)
@@ -26,5 +26,13 @@ Dodatkowo yn i likert:
 Dodatkowo verbal_syn_ant i logic:
 - "options": 4 różne teksty, "correctIndex": indeks od 0; rozłóż poprawne odpowiedzi równo po pozycjach
 - "timeLimitSec": 20 dla zadań językowych, 45–90 dla logicznych
+
+Zadania graficzne (figural). Nie generuj obrazów. Opisz figury danymi, a aplikacja je narysuje:
+- "optionFigures": 4–6 różnych figur do wyboru, "correctIndex": indeks od 0, "timeLimitSec": 40–60; nie dodawaj "options"
+- "figure": { "layout": "matrix" (9 pól) | "series" (3–7 pól) | "analogy" (4 pola) | "single" (1 pole, wzór), "cells": [...] }. W układach innych niż "single" dokładnie jedno pole to null, czyli znak zapytania
+- każde pole i każda odpowiedź to lista kształtów na planszy 100 × 100: { "kind": "circle" | "triangle" | "square" | "pentagon" | "hexagon" | "star" | "cross" | "arrow", "x": 50, "y": 50, "size": 30, "rotate": 0, "fill": "none" | "gray" | "solid" }
+- linia: { "kind": "line", "x": 20, "y": 20, "x2": 80, "y2": 80 }
+- figura z kwadratów w siatce 3 × 3: { "kind": "blocks", "size": 36, "fill": "solid", "blocks": [[kolumna, wiersz], ...] }, liczby od 0 do 2
+- w "explanation" zapisz regułę. Sprawdź, że tylko jedna odpowiedź ją spełnia i że po obrocie dwie odpowiedzi nie wyglądają tak samo (kwadrat obrócony o 90° to ten sam kwadrat)
 
 Nie powtarzaj tych pytań: {LISTA ISTNIEJĄCYCH TREŚCI}

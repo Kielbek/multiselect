@@ -68,7 +68,7 @@ describe('plan, bank i silnik', () => {
   it('demo odblokowuje PRO i samo wygasa, także po odświeżeniu', async () => {
     const { plan, bank, engine } = await setup();
     plan.startDemo();
-    expect(bank.accessible()).toHaveLength(100);
+    expect(bank.accessible()).toHaveLength(baseJson.questions.length);
     expect(engine.start(EXAM)).toEqual({ ok: true });
     expect(engine.total()).toBe(100);
     engine.abandon();
@@ -181,9 +181,9 @@ describe('plan, bank i silnik', () => {
     expect(bank.importPack(JSON.stringify(pack), 'a.json').added).toBe(0);
     expect(bank.importPack('nie json', 'b.json').errors).toHaveLength(1);
     const { bank: again } = await setup();
-    expect(again.all()).toHaveLength(101);
+    expect(again.all()).toHaveLength(baseJson.questions.length + 1);
     again.removePack(again.packs()[0].id);
-    expect(again.all()).toHaveLength(100);
+    expect(again.all()).toHaveLength(baseJson.questions.length);
   });
 
   it('uszkodzone dane w localStorage nie psują startu', async () => {

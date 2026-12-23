@@ -1,0 +1,103 @@
+# słowo|poprawna|błędna|błędna|błędna
+[synonim]
+kompetentny|fachowy|opieszały|surowy|uprzejmy
+sporadyczny|rzadki|ciągły|nagły|umowny
+ewidentny|oczywisty|wątpliwy|urzędowy|ukryty
+ingerencja|wtrącanie się|obserwacja|zaniechanie|zgoda
+redukcja|zmniejszenie|zwiększenie|wymiana|podział
+aprobata|akceptacja|sprzeciw|namysł|obawa
+restrykcja|ograniczenie|ulga|nagroda|zalecenie
+tolerancja|wyrozumiałość|uprzedzenie|ciekawość|stanowczość
+kontynuacja|dalszy ciąg|przerwa|początek|streszczenie
+mediacja|pośredniczenie|ukaranie|przesłuchanie|przewodzenie
+konflikt|spór|ugoda|rozmowa|umowa
+lojalny|wierny|fałszywy|odważny|skromny
+precyzyjny|dokładny|pobieżny|szybki|ostrożny
+ostentacyjny|demonstracyjny|dyskretny|elegancki|złośliwy
+sceptyczny|nieufny|łatwowierny|smutny|zmęczony
+incydent|zdarzenie|śledztwo|zwyczaj|przepis
+monotonny|jednostajny|urozmaicony|cichy|powolny
+stagnacja|zastój|rozwój|zysk|ruch
+hipoteza|przypuszczenie|dowód|wniosek|zasada
+alternatywa|inna możliwość|konieczność|zakaz|przyczyna
+autonomia|niezależność|podporządkowanie|współpraca|samotność
+błahy|nieistotny|doniosły|zabawny|krótki
+bagatelizować|lekceważyć|wyolbrzymiać|wyjaśniać|odkładać
+dyscyplina|karność|swoboda|wysiłek|nagana
+elokwentny|wymowny|małomówny|zadbany|uczynny
+fiasko|niepowodzenie|sukces|przerwa|konkurs
+frustracja|rozczarowanie|zadowolenie|nuda|ciekawość
+gremium|zespół|budynek|regulamin|protokół
+immunitet|nietykalność|odpowiedzialność|wyrok|mandat
+inspekcja|kontrola|naprawa|narada|odprawa
+kamuflaż|maskowanie|ujawnienie|umundurowanie|ucieczka
+konsensus|porozumienie|rozłam|głosowanie|monolog
+kuriozalny|dziwaczny|typowy|cenny|kosztowny
+limit|górna granica|nadmiar|początek|średnia
+nagminny|powszechny|wyjątkowy|naganny|pilny
+notoryczny|uporczywie powtarzany|jednorazowy|zapisany|nieświadomy
+obligatoryjny|obowiązkowy|dobrowolny|zalecany|bezpłatny
+permanentny|stały|chwilowy|powolny|zewnętrzny
+perswazja|przekonywanie|przymus|milczenie|opowiadanie
+priorytet|sprawa najważniejsza|sprawa uboczna|termin|przywilej
+reputacja|opinia|majątek|zawód|stopień
+sankcja|kara|zachęta|skarga|umowa
+sugestia|propozycja|rozkaz|odmowa|pytanie
+symptom|objaw|lek|przyczyna|wyleczenie
+transparentny|przejrzysty|zagmatwany|twardy|lekki
+unikatowy|niepowtarzalny|pospolity|piękny|stary
+weryfikacja|sprawdzenie|domysł|odrzucenie|powielenie
+wiarygodny|godny zaufania|podejrzany|znany|poważny
+zaniechać|zrezygnować|rozpocząć|przyspieszyć|powtórzyć
+zwierzchnik|przełożony|podwładny|kolega|świadek
+[antonim]
+ofensywa|defensywa|natarcie|walka|narada
+optymista|pesymista|marzyciel|realista|entuzjasta
+minimum|maksimum|odrobina|średnia|połowa
+legalny|bezprawny|zgodny z prawem|urzędowy|jawny
+szczodry|skąpy|hojny|bogaty|życzliwy
+zuchwały|nieśmiały|bezczelny|odważny|gwałtowny
+pobłażliwy|surowy|wyrozumiały|leniwy|sprawiedliwy
+chaos|porządek|zamęt|hałas|pośpiech
+spokojny|porywczy|opanowany|cichy|senny
+ekspansja|kurczenie się|rozrost|podbój|podróż
+analiza|synteza|badanie|rozbiór|ocena
+pasywny|aktywny|bierny|spokojny|ostrożny
+entuzjazm|zniechęcenie|zapał|radość|ciekawość
+heterogeniczny|jednorodny|różnorodny|złożony|obcy
+sojusznik|wróg|partner|sąsiad|doradca
+początkujący|doświadczony|młody|niepewny|niewyszkolony
+naturalny|sztuczny|zwyczajny|czysty|surowy
+tymczasowy|stały|chwilowy|szybki|przyszły
+eksport|import|wywóz|handel|transport
+popyt|podaż|zapotrzebowanie|cena|zysk
+teoria|praktyka|hipoteza|nauka|zasada
+zwycięstwo|klęska|triumf|remis|rywalizacja
+wada|zaleta|usterka|cecha|brak
+oskarżyciel|obrońca|prokurator|sędzia|świadek
+potępiać|pochwalać|krytykować|osądzać|obserwować
+scalać|dzielić|łączyć|naprawiać|ważyć
+przyznać się|wyprzeć się|wyznać|przeprosić|zamilknąć
+rozważny|lekkomyślny|przezorny|powolny|mądry
+gwałtowny|łagodny|nagły|silny|groźny
+zbędny|niezbędny|niepotrzebny|drogi|zużyty
+szorstki|gładki|chropowaty|twardy|suchy
+wścibski|dyskretny|ciekawski|złośliwy|gadatliwy
+odwaga|tchórzostwo|męstwo|siła|rozwaga
+wzmacniać|osłabiać|umacniać|naprawiać|budować
+awers|rewers|moneta|brzeg|nominał
+wstęp|zakończenie|prolog|rozdział|tytuł
+uległy|nieugięty|posłuszny|miękki|zmęczony
+harmonia|dysonans|zgodność|muzyka|cisza
+kreatywny|odtwórczy|twórczy|pracowity|zdolny
+nagana|pochwała|upomnienie|kara|rozmowa
+oszczędny|rozrzutny|gospodarny|biedny|skromny
+przeciętny|wybitny|zwyczajny|słaby|średni
+subiektywny|obiektywny|osobisty|stronniczy|błędny
+szczegółowy|ogólnikowy|drobiazgowy|długi|jasny
+wolność|niewola|swoboda|prawo|samotność
+zaufanie|podejrzliwość|wiara|szacunek|przyjaźń
+akceptować|odrzucać|zgadzać się|rozważać|sprawdzać
+zwlekać|śpieszyć się|odwlekać|czekać|planować
+zaostrzyć|złagodzić|zwiększyć|naostrzyć|zmienić
+horyzontalny|wertykalny|poziomy|szeroki|skośny

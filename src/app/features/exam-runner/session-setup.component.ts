@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { standardTime } from '../../core/logic/sampling';
+import { pickQuestions, standardTime } from '../../core/logic/sampling';
 import {
   CATEGORIES,
   CATEGORY_LABELS,
@@ -137,14 +137,9 @@ export class SessionSetupComponent {
     const c = this.counts();
     return c.find((n) => n >= this.count()) ?? c.at(-1) ?? 0;
   });
-  /** Szacunek ze średniej puli; dokładny czas zależy od wylosowanych pytań. */
-  protected readonly minutes = computed(() => {
-    const pool = this.pool();
-    return Math.max(
-      1,
-      Math.round(((standardTime(pool, this.factor()) / 60) * this.effectiveCount()) / pool.length),
-    );
-  });
+  /** Przykładowe losowanie ma te same proporcje kategorii co sesja, więc czas jest bliski rzeczywistemu. */
+  private readonly sample = computed(() => pickQuestions(this.pool(), this.effectiveCount()));
+  protected readonly minutes = computed(() => standardTime(this.sample(), this.factor()) / 60);
 
   protected readonly summary = computed(() => {
     if (!this.pool().length) return 'Wybierz co najmniej jedną kategorię.';
@@ -154,7 +149,10 @@ export class SessionSetupComponent {
 
   constructor() {
     effect(() => {
-      if (this.tryb() === 'exam') this.mode.set('exam');
+      if (this.tryb() !== 'exam') return;
+      this.mode.set('exam');
+      // Orientacyjna długość badania podana przez KWP w Poznaniu.
+      this.count.set(400);
     });
   }
 

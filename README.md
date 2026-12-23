@@ -27,15 +27,24 @@ Aplikacja używa zwykłych adresów, więc serwer produkcyjny musi zwracać `ind
 | `src/app/core/guards/plan.guard.ts` | Strażnicy tras |
 | `src/app/core/config/billing.config.ts` | Ustawienia płatności i demo |
 | `src/app/features/` | Pulpit, sesja, raport, rozmowa, baza, metodologia |
-| `public/assets/questions.json` | 100 pytań: 35 FREE, 65 PRO, 25 par kontrolnych |
+| `public/assets/questions.json` | 726 pytań: 45 FREE, 681 PRO, 115 par kontrolnych, 200 zadań graficznych |
+| `tools/bank/` | Źródła bazy i generator zadań graficznych oraz logicznych |
 | `public/assets/prompt-pytania.md` | Szablon promptu do nowych paczek |
 
-## Rozbudowa bazy do 400+ pytań
+## Rozbudowa bazy
 
-1. Otwórz **Baza pytań**, skopiuj szablon promptu i uzupełnij pola w klamrach.
-2. Generuj po 40–50 pytań. W `{LISTA ISTNIEJĄCYCH TREŚCI}` wklej treści z tej samej kategorii.
-3. Przeczytaj wynik. Walidator sprawdza format, powtórzenia i kompletność par, ale nie poprawność odpowiedzi.
-4. Zaimportuj plik w aplikacji (zapis w tej przeglądarce) albo dopisz rekordy do `questions.json` (dla wszystkich). `npm test` sprawdzi bazę; po zmianie liczby pytań popraw liczbę 100 w testach.
+`questions.json` powstaje ze skryptu, więc nie edytuj go ręcznie:
+
+```bash
+npm run bank                                # odtwarza obecną bazę
+npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
+```
+
+- **Zadania graficzne i logiczne** układa generator. Zna regułę, więc zna też klucz. Większa liczba nie wymaga pisania treści.
+- **Zdania o cechach i słowa** są w `tools/bank/statements.txt`, `singles.txt` i `verbal.txt`. Nowe pytanie to jeden wiersz.
+- **Paczki z ChatGPT lub innego modelu:** skopiuj szablon z zakładki „Baza pytań”, generuj po 40–50 pytań i zaimportuj plik. Walidator sprawdza format, ale nie poprawność klucza, więc przeczytaj wynik. Figury model opisuje danymi, nie obrazem.
+
+`npm test` niezależnie sprawdza klucze matryc i obrotów.
 
 ## Płatności
 

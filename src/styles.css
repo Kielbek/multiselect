@@ -132,6 +132,13 @@
   .block-navy {
     @apply bg-surface text-ink p-6;
   }
+  /* Odpowiedzi graficzne: figury obok siebie. */
+  .figure-options {
+    @apply grid-cols-3;
+  }
+  .figure-options button {
+    @apply flex-wrap justify-center max-sm:gap-1 max-sm:px-1 max-sm:py-2;
+  }
   .tab {
     @apply text-muted hover:text-ink min-h-11 border-b-2 border-transparent px-3 py-2 text-sm font-medium;
   }
