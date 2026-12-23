@@ -13,7 +13,7 @@ const MAX_BYTES = 3_000_000;
   selector: 'app-question-bank',
   imports: [DatePipe],
   template: `
-    <div class="page max-w-3xl space-y-6">
+    <div class="page max-w-3xl space-y-10">
       <header>
         <h1 class="text-2xl">Baza pytań</h1>
         <p class="text-muted mt-2">

@@ -37,7 +37,7 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
     <dialog
       #dialog
       aria-labelledby="paywall-title"
-      class="bg-surface text-ink border-line m-auto w-[min(30rem,calc(100vw-2rem))] rounded-lg border p-0 backdrop:bg-black/50"
+      class="bg-surface text-ink border-ink m-auto w-[min(30rem,calc(100vw-2rem))] rounded-lg border p-0 backdrop:bg-black/50"
       (close)="paywall.close()"
       (click)="onBackdrop($event)"
     >

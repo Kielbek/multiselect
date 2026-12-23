@@ -98,7 +98,7 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
 @Component({
   selector: 'app-interview-prep',
   template: `
-    <div class="page max-w-3xl space-y-6">
+    <div class="page max-w-3xl space-y-10">
       <header>
         <h1 class="text-2xl">Rozmowa z psychologiem</h1>
         <p class="text-muted mt-2">

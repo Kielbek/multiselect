@@ -18,7 +18,7 @@ type TaskFilter = 'wrong' | 'all';
   selector: 'app-report',
   imports: [DatePipe, RouterLink, ProBadgeComponent],
   template: `
-    <div class="page max-w-4xl space-y-6">
+    <div class="page max-w-4xl space-y-10">
       @if (attempt(); as a) {
         <header class="flex flex-wrap items-end gap-4">
           <div class="mr-auto">

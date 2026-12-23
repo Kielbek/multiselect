@@ -5,50 +5,81 @@
 
 :root {
   color-scheme: light;
-  --c-page: #eef1f6;
+  --c-page: #ffffff;
   --c-surface: #ffffff;
-  --c-sunken: #f5f7fa;
-  --c-line: #d3dae4;
-  --c-ink: #17202e;
-  --c-muted: #536074;
-  --c-navy: #14284b;
-  --c-accent: #1f5fbf;
+  --c-sunken: #f0f1f3;
+  --c-line: #c6cacf;
+  --c-ink: #14171b;
+  --c-muted: #545a62;
+  --c-navy: #0b1f3f;
+  --c-primary: #0b1f3f;
+  --c-primary-ink: #ffffff;
+  --c-accent: #0b46b8;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #e4edfb;
-  --c-series: #257de0;
-  --c-good: #0f6b3a;
-  --c-good-soft: #e2f3e9;
-  --c-warn: #8a5300;
-  --c-warn-soft: #fcf0d9;
-  --c-bad: #b3261e;
-  --c-bad-soft: #fbe7e5;
+  --c-accent-soft: #e8ebf0;
+  --c-series: #0b46b8;
+  --c-good: #0c6236;
+  --c-good-soft: #e9f1ec;
+  --c-warn: #7d4a00;
+  --c-warn-soft: #f5efe3;
+  --c-bad: #a81e17;
+  --c-bad-soft: #f7eae9;
 }
 /* Tylko ekran: wydruk zawsze używa jasnych kolorów. */
 @media screen {
   .dark {
     color-scheme: dark;
-    --c-page: #10151d;
-    --c-surface: #19202b;
-    --c-sunken: #212a37;
-    --c-line: #34404f;
-    --c-ink: #e8edf4;
-    --c-muted: #a3afbf;
-    --c-navy: #0d1626;
-    --c-accent: #7fb2f7;
-    --c-accent-ink: #0d1a2e;
-    --c-accent-soft: #1d3250;
-    --c-series: #338ced;
-    --c-good: #7ed3a2;
-    --c-good-soft: #17352a;
-    --c-warn: #f0c070;
-    --c-warn-soft: #3a2d14;
-    --c-bad: #f5a29b;
-    --c-bad-soft: #422321;
+    --c-page: #131416;
+    --c-surface: #131416;
+    --c-sunken: #202225;
+    --c-line: #3f4348;
+    --c-ink: #f1f2f3;
+    --c-muted: #a9adb3;
+    --c-navy: #0a1a34;
+    --c-primary: #f1f2f3;
+    --c-primary-ink: #131416;
+    --c-accent: #8fb8ff;
+    --c-accent-ink: #0a1a34;
+    --c-accent-soft: #26292d;
+    --c-series: #5f97f2;
+    --c-good: #83cfa3;
+    --c-good-soft: #1c2a22;
+    --c-warn: #e6b968;
+    --c-warn-soft: #2e281c;
+    --c-bad: #f39b94;
+    --c-bad-soft: #331f1e;
+  }
+  /* Granatowy blok podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
+  .block-navy {
+    color-scheme: dark;
+    --c-page: #0b1f3f;
+    --c-surface: #0b1f3f;
+    --c-sunken: #17305a;
+    --c-line: #3b5079;
+    --c-ink: #ffffff;
+    --c-muted: #b9c5da;
+    --c-navy: #0a1a34;
+    --c-primary: #ffffff;
+    --c-primary-ink: #0b1f3f;
+    --c-accent: #8fb8ff;
+    --c-accent-ink: #0a1a34;
+    --c-accent-soft: #26292d;
+    --c-series: #5f97f2;
+    --c-good: #83cfa3;
+    --c-good-soft: #1c2a22;
+    --c-warn: #e6b968;
+    --c-warn-soft: #2e281c;
+    --c-bad: #f39b94;
+    --c-bad-soft: #331f1e;
   }
 }
 
 @theme inline {
   --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --color-primary: var(--c-primary);
+  --color-primary-ink: var(--c-primary-ink);
   --color-page: var(--c-page);
   --color-surface: var(--c-surface);
   --color-sunken: var(--c-sunken);
@@ -90,13 +121,16 @@
 
 @layer components {
   .panel {
-    @apply bg-surface border-line rounded-lg border p-5;
+    @apply border-ink border-t-2 pt-4;
   }
   .btn {
-    @apply border-line bg-surface text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50;
+    @apply border-ink bg-transparent text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-accent text-accent-ink hover:bg-accent border-transparent hover:brightness-110;
+    @apply bg-primary text-primary-ink border-primary hover:bg-primary hover:opacity-85;
+  }
+  .block-navy {
+    @apply bg-surface text-ink p-6;
   }
   .tab {
     @apply text-muted hover:text-ink min-h-11 border-b-2 border-transparent px-3 py-2 text-sm font-medium;
@@ -111,7 +145,7 @@
     @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6;
   }
   .tag {
-    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium whitespace-nowrap;
+    @apply inline-flex items-center gap-1 border border-current px-1.5 text-xs leading-5 font-medium whitespace-nowrap;
   }
 }
 

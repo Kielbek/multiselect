@@ -24,12 +24,12 @@ import { ProBadgeComponent } from './shared/ui/pro-badge.component';
               routerLink="/"
               class="mr-auto flex min-h-11 items-center gap-2 font-semibold lg:mr-0"
             >
-              <img src="favicon.svg" alt="" class="size-7 rounded ring-1 ring-white/20" />
+              <img src="favicon.svg" alt="" class="size-7" />
               MultiSelect Trainer PRO
             </a>
             <div class="flex items-center gap-2 lg:order-last">
               @if (plan.isPro()) {
-                <span class="tag bg-white/15 text-white max-sm:sr-only">{{
+                <span class="tag text-white max-sm:sr-only">{{
                   plan.isDemo() ? 'PRO · demo' : 'PRO'
                 }}</span>
                 @if (plan.isDemo()) {
@@ -44,7 +44,7 @@ import { ProBadgeComponent } from './shared/ui/pro-badge.component';
               } @else {
                 <button
                   type="button"
-                  class="min-h-11 rounded-md bg-white px-3 text-sm font-medium text-[#14284b] hover:bg-white/90"
+                  class="min-h-11 bg-white px-3 text-sm font-medium text-[#0b1f3f] hover:bg-white/90"
                   (click)="paywall.open('fullBank')"
                 >
                   <span class="max-sm:sr-only">Poznaj</span> PRO

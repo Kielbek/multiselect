@@ -45,7 +45,7 @@ export function plural(n: number, one: string, few: string, many: string): strin
 export const questionsLabel = (n: number): string => plural(n, 'pytanie', 'pytania', 'pytań');
 
 export const PAIR_STATUS: Record<PairStatus, { label: string; tone: string }> = {
-  consistent: { label: '✓ Spójna', tone: 'bg-good-soft text-good' },
-  tension: { label: '~ Napięcie', tone: 'bg-warn-soft text-warn' },
-  contradiction: { label: '✕ Sprzeczność', tone: 'bg-bad-soft text-bad' },
+  consistent: { label: '✓ Spójna', tone: 'text-good' },
+  tension: { label: '~ Napięcie', tone: 'text-warn' },
+  contradiction: { label: '✕ Sprzeczność', tone: 'text-bad' },
 };

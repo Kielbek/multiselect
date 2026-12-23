@@ -42,9 +42,9 @@ import { ReviewItemsComponent } from './review-items.component';
           <span>Pytanie {{ engine.index() + 1 }} z {{ engine.total() }}</span>
           <span>{{ engine.isExam() ? 'Tryb egzaminu' : 'Tryb nauki' }}</span>
         </div>
-        <div class="bg-line mt-2 h-1.5 overflow-hidden rounded-full" aria-hidden="true">
+        <div class="bg-line mt-2 h-1 overflow-hidden" aria-hidden="true">
           <div
-            class="bg-accent h-full rounded-full transition-[width]"
+            class="bg-accent h-full transition-[width]"
             [style.width.%]="((engine.index() + 1) / engine.total()) * 100"
           ></div>
         </div>
@@ -83,7 +83,7 @@ import { ReviewItemsComponent } from './review-items.component';
           <div class="flex min-h-6 items-center gap-3">
             @if (engine.isExam()) {
               @if (engine.questionSecondsLeft() !== null) {
-                <span class="tag bg-warn-soft text-warn tabular-nums"
+                <span class="tag text-warn tabular-nums"
                   >Limit na to zadanie: {{ clock(engine.questionSecondsLeft()!) }}</span
                 >
               }
@@ -113,14 +113,14 @@ import { ReviewItemsComponent } from './review-items.component';
               <button
                 type="button"
                 data-option
-                class="border-line bg-surface flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
+                class="border-muted bg-surface flex min-h-13 items-center gap-3 rounded-md border px-4 py-3 text-left transition-colors not-disabled:hover:border-accent"
                 [class]="optionTone(c.value)"
                 [attr.aria-pressed]="engine.selected() === c.value"
                 [disabled]="engine.answer() !== null"
                 (click)="engine.select(c.value)"
               >
                 <kbd
-                  class="border-line text-muted hidden size-6 shrink-0 place-items-center rounded border font-sans text-xs sm:grid"
+                  class="hidden size-6 opacity-70 border-current shrink-0 place-items-center rounded border font-sans text-xs sm:grid"
                   aria-hidden="true"
                   >{{ i + 1 }}</kbd
                 >
@@ -288,7 +288,7 @@ export class ExamRunnerComponent {
         return 'border-good! bg-good-soft! text-good';
       return chosen ? 'border-bad! bg-bad-soft! text-bad' : '';
     }
-    return chosen ? 'border-accent! bg-accent-soft! font-medium' : '';
+    return chosen ? 'border-accent! bg-accent! text-accent-ink font-medium' : '';
   }
 
   protected finish(): void {

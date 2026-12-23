@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 @Component({
   selector: 'app-pro-badge',
   template: `
-    <span class="tag bg-accent-soft text-accent">
+    <span class="tag">
       @if (locked()) {
         <svg
           viewBox="0 0 24 24"

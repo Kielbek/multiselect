@@ -15,7 +15,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
   selector: 'app-dashboard',
   imports: [DatePipe, RouterLink, RadarChartComponent, ProBadgeComponent],
   template: `
-    <div class="page space-y-6">
+    <div class="page space-y-10">
       @if (engine.active()) {
         <section
           class="bg-accent-soft flex flex-wrap items-center gap-4 rounded-lg p-4"
@@ -54,7 +54,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         </section>
       } @else {
         <h1 class="text-2xl">Pulpit</h1>
-        <div class="grid gap-6 lg:grid-cols-5">
+        <div class="grid gap-8 lg:grid-cols-5">
           <section class="panel lg:col-span-3" aria-labelledby="radar-title">
             <h2 id="radar-title" class="text-lg">Wskaźnik treningowy</h2>
             <p class="text-muted mt-1 text-sm">
@@ -133,7 +133,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
       }
 
-      <div class="grid gap-6 lg:grid-cols-2">
+      <div class="grid gap-8 lg:grid-cols-2">
         <section class="panel" aria-labelledby="free-title">
           <h2 id="free-title" class="text-lg">Plan FREE</h2>
           <ul class="divide-line mt-2 divide-y">
@@ -156,7 +156,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           </ul>
         </section>
 
-        <section class="panel" aria-labelledby="pro-title">
+        <section class="block-navy" aria-labelledby="pro-title">
           <div class="flex items-center gap-2">
             <h2 id="pro-title" class="text-lg">Plan PRO</h2>
             @if (locked()) {
