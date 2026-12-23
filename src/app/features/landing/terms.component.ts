@@ -42,12 +42,13 @@ import { SITE } from '../../core/config/site.config';
           <h2 class="text-lg">3. Zakup</h2>
           <ul class="mt-3 list-disc space-y-2 pl-5">
             <li>
-              Cenę brutto i długość dostępu widzisz przed zamówieniem. Płatność jest jednorazowa i
-              nie odnawia się sama.
+              Cenę brutto widzisz przed zamówieniem. Płatność jest jednorazowa i nie odnawia się
+              sama.
             </li>
             <li>Płatność obsługuje Stripe. Umowę zawieramy, gdy płatność zostanie potwierdzona.</li>
             <li>
-              Dostęp włącza się od razu po potwierdzeniu. Kolejny zakup wydłuża trwający dostęp.
+              Dostęp włącza się od razu po potwierdzeniu. PRO nie ma daty końca i działa tak długo,
+              jak prowadzimy serwis. O zamknięciu serwisu uprzedzimy mailem.
             </li>
             <li>Konto jest dla jednej osoby. Nie wolno udostępniać ani odsprzedawać bazy zadań.</li>
           </ul>

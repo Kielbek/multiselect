@@ -27,9 +27,8 @@
     "SITE_URL": "https://example.com",
     // Nadawca musi być w domenie zweryfikowanej w Resend.
     "MAIL_FROM": "Trening <logowanie@example.com>",
-    // Cena brutto w groszach i długość dostępu w dniach.
-    "PRO_PRICE": 4900,
-    "PRO_DAYS": 90
+    // Cena brutto w groszach. Płatność jest jedna, a dostęp nie ma daty końca.
+    "PRO_PRICE": 9900
   }
   // Sekrety: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY (npx wrangler secret put NAZWA).
 }

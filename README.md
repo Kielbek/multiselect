@@ -29,7 +29,7 @@ Strona i API działają razem na Cloudflare Workers, z bazą D1.
 1. Ustaw repozytorium jako prywatne. `server/questions-pro.json` zawiera płatne pytania.
 2. Wpisz dane sprzedawcy i e-mail w `src/app/core/config/site.config.ts`. Bez nich zakup jest zablokowany.
 3. `npx wrangler login`, potem `npx wrangler d1 create multiselect-trainer` i wklej `database_id` do `wrangler.jsonc`.
-4. W `wrangler.jsonc` ustaw `MAIL_FROM`, cenę `PRO_PRICE` (w groszach) i `PRO_DAYS`.
+4. W `wrangler.jsonc` ustaw `MAIL_FROM`, i cenę `PRO_PRICE` (w groszach).
 5. W Resend zweryfikuj domenę i utwórz klucz API.
 6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://twoja-domena.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
 7. Zapisz sekrety, po jednym poleceniu: `npx wrangler secret put STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`. Zacznij od kluczy testowych Stripe.
@@ -56,25 +56,25 @@ Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najpr
 
 ## Struktura
 
-| Ścieżka | Zawartość |
-| --- | --- |
-| `src/app/core/models/question.model.ts` | Typy pytań, sesji, raportu i planu |
-| `src/app/core/logic/` | Czyste funkcje: walidacja, losowanie i rozrzucanie par, punktacja |
-| `src/app/core/services/plan.service.ts` | Plan FREE/PRO, demo, mapa funkcji do planów |
-| `src/app/core/services/question-bank.service.ts` | Baza, import paczek, filtrowanie |
-| `src/app/core/services/test-engine.service.ts` | Przebieg sesji, zegar, blokada cofania, raport |
-| `src/app/core/guards/plan.guard.ts` | Strażnicy tras |
-| `src/app/core/services/account.service.ts` | Konto, zakup, uprawnienie z serwera |
-| `src/app/shared/ui/empty-state.component.ts` | Ilustracje i puste stany |
-| `src/app/shared/ui/skeleton.component.ts` | Szkielety wczytywania |
-| `server/` | API: logowanie, płatności, pytania PRO, testy |
-| `src/app/core/services/seo.strategy.ts` | Tytuły, opisy, adresy kanoniczne, dane strukturalne |
-| `src/app/features/` | Strona główna, poradniki, pulpit, sesja, raport, rozmowa, baza |
-| `src/content/` | Treść poradników i źródła |
-| `public/assets/questions.json` | 45 darmowych pytań |
-| `server/questions-pro.json` | 681 pytań PRO |
-| `tools/bank/` | Źródła bazy i generator zadań graficznych oraz logicznych |
-| `public/assets/prompt-pytania.md` | Szablon promptu do nowych paczek |
+| Ścieżka                                          | Zawartość                                                         |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| `src/app/core/models/question.model.ts`          | Typy pytań, sesji, raportu i planu                                |
+| `src/app/core/logic/`                            | Czyste funkcje: walidacja, losowanie i rozrzucanie par, punktacja |
+| `src/app/core/services/plan.service.ts`          | Plan FREE/PRO, demo, mapa funkcji do planów                       |
+| `src/app/core/services/question-bank.service.ts` | Baza, import paczek, filtrowanie                                  |
+| `src/app/core/services/test-engine.service.ts`   | Przebieg sesji, zegar, blokada cofania, raport                    |
+| `src/app/core/guards/plan.guard.ts`              | Strażnicy tras                                                    |
+| `src/app/core/services/account.service.ts`       | Konto, zakup, uprawnienie z serwera                               |
+| `src/app/shared/ui/empty-state.component.ts`     | Ilustracje i puste stany                                          |
+| `src/app/shared/ui/skeleton.component.ts`        | Szkielety wczytywania                                             |
+| `server/`                                        | API: logowanie, płatności, pytania PRO, testy                     |
+| `src/app/core/services/seo.strategy.ts`          | Tytuły, opisy, adresy kanoniczne, dane strukturalne               |
+| `src/app/features/`                              | Strona główna, poradniki, pulpit, sesja, raport, rozmowa, baza    |
+| `src/content/`                                   | Treść poradników i źródła                                         |
+| `public/assets/questions.json`                   | 45 darmowych pytań                                                |
+| `server/questions-pro.json`                      | 681 pytań PRO                                                     |
+| `tools/bank/`                                    | Źródła bazy i generator zadań graficznych oraz logicznych         |
+| `public/assets/prompt-pytania.md`                | Szablon promptu do nowych paczek                                  |
 
 ## Rozbudowa bazy
 
@@ -93,9 +93,9 @@ npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 
 ## Jak działa dostęp PRO
 
-- Darmowe pytania są w publicznym `public/assets/questions.json`. Pytania PRO wydaje tylko `GET /api/questions`, po sprawdzeniu sesji i terminu dostępu.
+- Darmowe pytania są w publicznym `public/assets/questions.json`. Pytania PRO wydaje tylko `GET /api/questions`, po sprawdzeniu sesji i opłaconego zamówienia.
 - Logowanie to jednorazowy link ważny 15 minut. W bazie są tylko skróty tokenów.
-- Dostęp włącza wyłącznie podpisany webhook Stripe, nigdy sam powrót z płatności. Termin liczy się z opłaconych zamówień, więc powtórzony webhook niczego nie dolicza.
+- Dostęp włącza wyłącznie podpisany webhook Stripe, nigdy sam powrót z płatności. PRO nie ma daty końca: konto ma je, dopóki ma opłacone zamówienie bez zwrotu.
 - Zwrot pełnej kwoty odbiera dostęp. Częściowy zwrot i spór (chargeback) trzeba obsłużyć ręcznie.
 - „Odstąp od umowy tutaj” działa 14 dni i sam zleca zwrot. Gdy Stripe odmówi, wiadomość trafia na e-mail sprzedawcy.
 - Kupujący widzi pytania w swojej przeglądarce, więc może je skopiować. Serwer chroni tylko przed pobraniem bez zakupu.

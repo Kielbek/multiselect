@@ -7,14 +7,13 @@ export interface OrderInfo {
   id: string;
   status: 'paid' | 'withdrawn' | 'refunded';
   amount: number;
-  days: number;
   paidAt: number;
   /** Do kiedy można odstąpić od umowy; null, gdy już nie dotyczy. */
   withdrawUntil: number | null;
 }
 interface Me {
-  price: { amount: number; days: number; open: boolean };
-  user: { email: string; proUntil: number | null; active: boolean; orders: OrderInfo[] } | null;
+  price: { amount: number; open: boolean };
+  user: { email: string; active: boolean; orders: OrderInfo[] } | null;
 }
 
 export const zl = (grosze: number): string =>
@@ -31,12 +30,7 @@ export class AccountService {
   readonly status = signal<'loading' | 'ready' | 'unavailable'>('loading');
   readonly user = computed(() => this.me()?.user ?? null);
   readonly salesOpen = computed(() => this.me()?.price.open ?? false);
-  readonly days = computed(() => this.me()?.price.days ?? 0);
   readonly price = computed(() => (this.salesOpen() ? zl(this.me()!.price.amount) : null));
-  readonly priceLabel = computed(() => {
-    const p = this.me()?.price;
-    return p?.open ? `${zl(p.amount)} za ${p.days} dni` : null;
-  });
 
   ensure(): Promise<void> {
     return (this.loading ??= this.refresh());
@@ -47,10 +41,10 @@ export class AccountService {
       const me = await firstValueFrom(this.http.get<Me>('/api/me'));
       if (!me?.price) throw new Error('not an API');
       this.me.set(me);
-      this.plan.applyEntitlement(me.user?.active === true, me.user?.proUntil ?? null);
+      this.plan.applyEntitlement(me.user?.active === true);
       this.status.set('ready');
     } catch {
-      // Brak sieci lub serwera: zostaje ostatni znany plan wraz z terminem ważności.
+      // Brak sieci lub serwera: zostaje ostatni znany plan.
       this.status.set('unavailable');
     }
   }

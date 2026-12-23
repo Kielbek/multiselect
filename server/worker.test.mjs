@@ -74,11 +74,11 @@ test('pytania PRO tylko z opłaconym planem', async () => {
   const sent = s.stripe.sessions.at(-1);
   assert.deepEqual(
     [sent['line_items[0][price_data][unit_amount]'], sent.mode],
-    ['4900', 'payment'],
+    ['9900', 'payment'],
   );
   assert.match(s.mails.at(-1).subject, /Potwierdzenie zakupu/);
-  await s.exec('UPDATE users SET pro_until = 1');
-  assert.equal((await user.get('/api/questions')).status, 403, 'po terminie');
+  await s.exec(`UPDATE orders SET paid_at = paid_at - ${3650 * DAY}`);
+  assert.equal((await user.get('/api/questions')).status, 200, 'dostęp nie wygasa');
 });
 
 test('webhook: zły podpis, powtórka i niepotwierdzony przelew', async () => {
@@ -89,24 +89,26 @@ test('webhook: zły podpis, powtórka i niepotwierdzony przelew', async () => {
   assert.equal((await user.me()).user.active, false);
   const paid = { ...event, status: 'paid', type: 'checkout.session.async_payment_succeeded' };
   await s.paid(paid);
-  const until = (await user.me()).user.proUntil;
+  assert.equal((await user.me()).user.active, true);
   await s.paid(paid);
-  assert.equal((await user.me()).user.proUntil, until, 'powtórka nie wydłuża dostępu');
   assert.equal(s.mails.filter((m) => /zakupu/.test(m.subject)).length, 1);
   assert.equal((await s.paid({ ...paid, id: 'nieznane', intent: 'pi_x' })).status, 200);
   assert.equal((await user.me()).user.orders[0].id, order);
 });
 
-test('drugi zakup wydłuża dostęp, a zwrot jednego go skraca', async () => {
+test('PRO kupuje się raz, a podwójna płatność trafia do sprzedawcy', async () => {
   const user = await s.login('a@b.pl');
+  // Dwie karty z płatnością otwarte, zanim którakolwiek zostanie opłacona.
+  await user.post('/api/checkout', { terms: true });
+  const late = s.stripe.sessions.at(-1).client_reference_id;
   const first = await buy(user);
-  const one = (await user.me()).user.proUntil;
-  await buy(user);
-  const two = (await user.me()).user.proUntil;
-  assert.equal(two - one, 90 * DAY);
+  assert.equal((await user.post('/api/checkout', { terms: true })).status, 409);
+  await s.paid({ id: late, intent: 'pi_late' });
+  assert.ok(s.mails.some((m) => /Podwójna płatność/.test(m.subject)));
+  await s.refunded('pi_late');
+  assert.equal((await user.me()).user.active, true, 'zwrot drugiej płatności nie zabiera PRO');
   await s.refunded(first.event.intent);
-  const left = (await user.me()).user.proUntil;
-  assert.ok(Math.abs(left - one) < 60_000);
+  assert.equal((await user.me()).user.active, false);
 });
 
 test('odstąpienie od umowy: zwrot, koniec dostępu, tylko własne i do 14 dni', async () => {

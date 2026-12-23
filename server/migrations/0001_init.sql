@@ -1,9 +1,7 @@
 CREATE TABLE users (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL UNIQUE,
-  created_at INTEGER NOT NULL,
-  -- Koniec dostępu PRO w ms, liczony z opłaconych zamówień.
-  pro_until INTEGER
+  created_at INTEGER NOT NULL
 );
 CREATE TABLE login_tokens (
   hash TEXT PRIMARY KEY,
@@ -26,7 +24,6 @@ CREATE TABLE orders (
   user_id TEXT REFERENCES users (id) ON DELETE SET NULL,
   status TEXT NOT NULL CHECK (status IN ('open', 'paid', 'withdrawn', 'refunded')),
   amount INTEGER NOT NULL,
-  days INTEGER NOT NULL,
   created_at INTEGER NOT NULL,
   paid_at INTEGER,
   withdrawn_at INTEGER,

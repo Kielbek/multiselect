@@ -4,7 +4,6 @@ export interface Env {
   SITE_URL: string;
   MAIL_FROM: string;
   PRO_PRICE: number;
-  PRO_DAYS: number;
   /** Tylko lokalnie: wypisz mail w konsoli. */
   MAIL_LOG?: string;
   RESEND_API_KEY?: string;
@@ -15,7 +14,8 @@ export interface Env {
 export interface User {
   id: string;
   email: string;
-  pro_until: number | null;
+  /** 1, gdy jest opłacone zamówienie. Dostęp nie ma daty końca. */
+  pro: 0 | 1;
 }
 
 export const DAY = 86_400_000;

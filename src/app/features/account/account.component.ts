@@ -102,52 +102,51 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
             </h2>
             <p class="text-muted mt-1 break-all">{{ user.email }}</p>
             @if (user.active) {
-              <p class="mt-2">
-                Dostęp do {{ user.proUntil | date: 'dd.MM.yyyy, HH:mm' }}. Nic nie odnowi się samo.
-              </p>
+              <p class="mt-2">Dostęp nie ma limitu czasu.</p>
               <a routerLink="/pulpit" class="btn btn-primary mt-4">Otwórz trening</a>
             }
           </section>
 
-          <section class="panel" aria-labelledby="buy">
-            <h2 id="buy" class="text-lg">{{ user.active ? 'Przedłuż PRO' : 'Kup PRO' }}</h2>
-            @if (account.priceLabel(); as price) {
-              <p class="mt-2 text-2xl font-semibold">{{ price }}</p>
-              <p class="text-muted mt-1">Jednorazowa płatność, bez automatycznego odnawiania.</p>
-              @if (!user.active) {
+          @if (!user.active) {
+            <section class="panel" aria-labelledby="buy">
+              <h2 id="buy" class="text-lg">Kup PRO</h2>
+              @if (account.price(); as price) {
+                <p class="mt-2 text-2xl font-semibold">{{ price }}</p>
+                <p class="text-muted mt-1">Płacisz raz i masz dostęp bez limitu czasu.</p>
                 <ul class="mt-4 list-disc space-y-1 pl-5">
                   @for (b of benefits; track b) {
                     <li>{{ b }}</li>
                   }
                 </ul>
-              }
-              <label class="mt-5 flex gap-3">
-                <input
-                  type="checkbox"
-                  class="accent-accent mt-1 size-4 shrink-0"
-                  [checked]="terms()"
-                  (change)="terms.set(!terms())"
-                />
-                <span
-                  >Akceptuję
-                  <a routerLink="/regulamin" target="_blank" class="text-accent underline"
-                    >regulamin</a
+                <label class="mt-5 flex gap-3">
+                  <input
+                    type="checkbox"
+                    class="accent-accent mt-1 size-4 shrink-0"
+                    [checked]="terms()"
+                    (change)="terms.set(!terms())"
+                  />
+                  <span
+                    >Akceptuję
+                    <a routerLink="/regulamin" target="_blank" class="text-accent underline"
+                      >regulamin</a
+                    >
+                    i chcę dostać dostęp od razu, przed upływem 14 dni na odstąpienie od
+                    umowy.</span
                   >
-                  i chcę dostać dostęp od razu, przed upływem 14 dni na odstąpienie od umowy.</span
+                </label>
+                <button
+                  type="button"
+                  class="btn btn-primary mt-4 px-6 text-base"
+                  [disabled]="busy()"
+                  (click)="buy()"
                 >
-              </label>
-              <button
-                type="button"
-                class="btn btn-primary mt-4 px-6 text-base"
-                [disabled]="busy()"
-                (click)="buy()"
-              >
-                {{ busy() ? 'Otwieram płatność…' : 'Zamawiam z obowiązkiem zapłaty' }}
-              </button>
-            } @else {
-              <p class="text-muted mt-2">Sprzedaż PRO jeszcze nie ruszyła.</p>
-            }
-          </section>
+                  {{ busy() ? 'Otwieram płatność…' : 'Zamawiam z obowiązkiem zapłaty' }}
+                </button>
+              } @else {
+                <p class="text-muted mt-2">Sprzedaż PRO jeszcze nie ruszyła.</p>
+              }
+            </section>
+          }
 
           @if (user.orders.length) {
             <section class="panel" aria-labelledby="orders">
@@ -156,7 +155,7 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
                 @for (o of user.orders; track o.id) {
                   <li class="py-4">
                     <p>
-                      PRO na {{ o.days }} dni, {{ zl(o.amount) }},
+                      Plan PRO, {{ zl(o.amount) }},
                       {{ o.paidAt | date: 'dd.MM.yyyy' }}
                     </p>
                     @if (o.status !== 'paid') {

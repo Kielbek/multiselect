@@ -56,8 +56,8 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
         </ul>
 
         <div class="mt-5 flex flex-col gap-2">
-          @if (account.priceLabel(); as price) {
-            <p class="text-lg font-semibold">{{ price }}</p>
+          @if (account.price(); as price) {
+            <p class="text-lg font-semibold">{{ price }} raz, bez limitu czasu</p>
             <a routerLink="/konto" class="btn btn-primary" (click)="dialog.close()">Kup PRO</a>
           } @else {
             <p class="bg-sunken text-muted rounded-md p-3 text-sm">

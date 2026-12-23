@@ -8,11 +8,10 @@ const MAX_BODY = 4096;
 async function me(req: Request, env: Env) {
   const user = await currentUser(req, env);
   return json({
-    price: { amount: Number(env.PRO_PRICE), days: Number(env.PRO_DAYS), open: salesOpen(env) },
+    price: { amount: Number(env.PRO_PRICE), open: salesOpen(env) },
     user: user && {
       email: user.email,
-      proUntil: user.pro_until,
-      active: (user.pro_until ?? 0) > Date.now(),
+      active: !!user.pro,
       orders: await listOrders(env, user.id),
     },
   });
@@ -21,7 +20,7 @@ async function me(req: Request, env: Env) {
 /** Jedyna droga do pytań PRO. */
 async function questions(req: Request, env: Env) {
   const user = await requireUser(req, env);
-  if ((user.pro_until ?? 0) <= Date.now()) throw new ApiError(403, 'Plan PRO nie jest aktywny.');
+  if (!user.pro) throw new ApiError(403, 'Plan PRO nie jest aktywny.');
   return json(proBank);
 }
 

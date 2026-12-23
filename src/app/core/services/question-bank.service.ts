@@ -68,7 +68,7 @@ export class QuestionBankService {
       return validateQuestions(raw, free).valid;
     } catch (e) {
       if (!(e instanceof HttpErrorResponse) || (e.status !== 401 && e.status !== 403)) throw e;
-      this.plan.applyEntitlement(false, null);
+      this.plan.applyEntitlement(false);
       return [];
     }
   }

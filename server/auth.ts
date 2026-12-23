@@ -33,7 +33,9 @@ export async function currentUser(req: Request, env: Env): Promise<User | null> 
   const token = sessionToken(req);
   if (!token) return null;
   return env.DB.prepare(
-    `SELECT u.id, u.email, u.pro_until FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.email,
+       EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id AND o.status = 'paid') AS pro
+     FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.hash = ? AND s.expires_at > ?`,
   )
     .bind(await sha256(token), Date.now())

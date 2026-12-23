@@ -31,7 +31,7 @@ import STATS from '../../../content/stats.json';
                 <span class="block text-2xl font-bold [font-stretch:80%] sm:text-4xl">{{
                   price
                 }}</span>
-                <span class="block text-sm">za {{ account.days() }} dni, płacisz raz</span>
+                <span class="block text-sm">raz, bez limitu czasu</span>
               } @else {
                 <span class="block text-sm">Sprzedaż jeszcze nie ruszyła.</span>
               }

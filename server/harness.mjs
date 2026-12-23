@@ -68,8 +68,7 @@ export async function startServer({
       bindings: {
         SITE_URL: site,
         MAIL_FROM: 'test@test.example',
-        PRO_PRICE: 4900,
-        PRO_DAYS: 90,
+        PRO_PRICE: 9900,
         RESEND_API_KEY: 're_test',
         STRIPE_SECRET_KEY: 'sk_test_x',
         STRIPE_WEBHOOK_SECRET: SECRET,

@@ -84,8 +84,8 @@ export class PlanService {
   }
 
   /** Wywołuje wyłącznie AccountService po odpowiedzi serwera. */
-  applyEntitlement(active: boolean, expiresAt: number | null): void {
-    if (active) this.save({ tier: 'pro', source: 'purchase', expiresAt });
+  applyEntitlement(active: boolean): void {
+    if (active) this.save({ tier: 'pro', source: 'purchase', expiresAt: null });
     else if (this.stored().source === 'purchase') this.save(FREE);
   }
 
