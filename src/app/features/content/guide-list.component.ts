@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { GUIDES } from './content';
+import { TOPICS } from './content';
 
 @Component({
   selector: 'app-guide-list',
@@ -11,23 +11,31 @@ import { GUIDES } from './content';
       <p class="text-muted mt-3 max-w-2xl text-lg">
         Każda informacja o naborze ma podane źródło, najczęściej stronę Policji.
       </p>
-      <ul class="border-line mt-8 border-t">
-        @for (a of guides; track a.path) {
-          <li class="border-line border-b">
-            <a
-              [routerLink]="a.path"
-              class="hover:bg-sunken grid gap-x-10 gap-y-1 py-5 md:grid-cols-[5fr_6fr_4rem] md:px-3"
-            >
-              <h2 class="text-xl leading-tight">{{ a.title }}</h2>
-              <p class="text-muted">{{ a.description }}</p>
-              <span class="text-muted text-sm md:pt-0.5 md:text-right">{{ a.minutes }} min</span>
-            </a>
-          </li>
+      <nav aria-label="Działy" class="mt-6 flex flex-wrap gap-2">
+        @for (t of topics; track t.id) {
+          <a routerLink="." [fragment]="t.id" class="btn">{{ t.name }}</a>
         }
-      </ul>
+      </nav>
+      @for (t of topics; track t.id) {
+        <h2 [id]="t.id" class="mt-10 scroll-mt-20 text-2xl">{{ t.name }}</h2>
+        <ul class="border-line mt-4 border-t">
+          @for (a of t.items; track a.path) {
+            <li class="border-line border-b">
+              <a
+                [routerLink]="a.path"
+                class="hover:bg-sunken grid gap-x-10 gap-y-1 py-5 md:grid-cols-[5fr_6fr_4rem] md:px-3"
+              >
+                <h3 class="text-xl leading-tight">{{ a.title }}</h3>
+                <p class="text-muted">{{ a.description }}</p>
+                <span class="text-muted text-sm md:pt-0.5 md:text-right">{{ a.minutes }} min</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
     </div>
   `,
 })
 export class GuideListComponent {
-  protected readonly guides = GUIDES;
+  protected readonly topics = TOPICS;
 }

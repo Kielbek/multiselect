@@ -134,5 +134,13 @@
   "legitymowanie": {
     "name": "Rozporządzenie Rady Ministrów z 8 listopada 2023 r. o wykonywaniu uprawnień policjantów (Dz.U. 2023 poz. 2535)",
     "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002535"
+  },
+  "komisje": {
+    "name": "Ustawa z 28 listopada 2014 r. o komisjach lekarskich (Dz.U. 2024 poz. 310)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20140001822"
+  },
+  "wykaz-chorob": {
+    "name": "Rozporządzenie MSWiA w sprawie wykazu chorób i ułomności (Dz.U. 2023 poz. 2392, zmienione Dz.U. 2025 poz. 693)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180002035"
   }
 }

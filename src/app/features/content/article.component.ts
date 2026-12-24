@@ -86,7 +86,7 @@ const CTA = {
                 role="region"
                 aria-label="Tabela"
               >
-                <table class="stack w-full text-left text-base">
+                <table class="w-full text-left text-base" [class.stack]="b.head.length > 2">
                   <thead>
                     <tr class="border-line border-b">
                       @for (c of b.head; track $index) {
@@ -185,6 +185,9 @@ export class ArticleComponent {
   protected readonly more = computed(() => {
     const { items } = this.parent();
     const at = items.findIndex((a) => a.path === this.article().path);
-    return [...items.slice(at + 1), ...items.slice(0, at)].slice(0, 4);
+    const next = [...items.slice(at + 1), ...items.slice(0, at)];
+    // Najpierw ten sam dział, bo tam jest dalszy ciąg tematu.
+    const near = next.filter((a) => a.topic === this.article().topic);
+    return [...near, ...next.filter((a) => !near.includes(a))].slice(0, 5);
   });
 }

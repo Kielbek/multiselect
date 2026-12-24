@@ -3,6 +3,7 @@ slug: test-multiselect-policja
 title: Test MultiSelect do Policji: co wiadomo i jak się przygotować
 description: Ile trwa test psychologiczny do Policji, ile ma pytań, co zabrać i co można przećwiczyć. Tylko informacje ze źródeł Policji.
 updated: 2026-12-23
+topic: testy
 cta: diagnostic
 ---
 MultiSelect-R to komputerowy test używany w badaniu psychologicznym kandydatów. Jego pytania i klucz nie są publiczne. Kto obiecuje „prawdziwe pytania z odpowiedziami”, sprzedaje coś, czego nie da się sprawdzić.

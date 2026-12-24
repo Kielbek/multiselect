@@ -3,6 +3,7 @@ slug: ile-zarabia-policjant
 title: Ile zarabia policjant na start w 2026 roku
 description: Stawki kursanta i policjanta po szkoleniu podstawowym, brutto i netto, z dodatkiem stołecznym i bez. Dane z tabeli Policji.
 updated: 2026-12-23
+topic: sluzba
 ---
 Kwoty pochodzą z tabeli Policji z 11 lutego 2026 r. [^zarobki] Dotyczą początku służby.
 

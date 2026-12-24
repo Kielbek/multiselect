@@ -3,6 +3,7 @@ slug: plan-nauki-4-tygodnie
 title: Plan nauki do testów do Policji na 4 tygodnie
 description: Gotowy rozkład na cztery tygodnie: 15 minut zadań dziennie, powtórki w odstępach i dwie próby na czas. Bez zarywania nocy.
 updated: 2026-12-23
+topic: testy
 cta: mini-verbal
 ---
 Najlepiej pamięta się to, co przypominasz sobie w odstępach, a nie to, co czytasz kilka razy z rzędu. Dlatego ten plan jest krótki i codzienny.

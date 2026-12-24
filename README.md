@@ -44,6 +44,7 @@ Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to proj
 Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najprościej skopiować istniejący. Numer w nazwie pliku ustala kolejność.
 
 - Źródło dopisz do `src/content/sources.json`, a w tekście wstaw `[^klucz]`. Numerację i listę źródeł robi skrypt.
+- `topic` wybiera dział na liście: `nabor`, `testy` albo `sluzba`.
 - `cta` wybiera przycisk treningu: `diagnostic`, `mini-knowledge`, `mini-verbal`, `mini-figural` lub `pair-preview`.
 - `![pytanie](grafika-001)` wstawia zadanie graficzne z bazy.
 - Po zmianie treści zaktualizuj `updated`.

@@ -7,6 +7,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const sources = JSON.parse(read('src/content/sources.json'));
 const free = JSON.parse(read('public/assets/questions.json')).questions;
 const bank = [...free, ...JSON.parse(read('server/questions-pro.json')).questions];
+const TOPICS = ['nabor', 'testy', 'sluzba'];
 const CTA = ['diagnostic', 'mini-verbal', 'mini-figural', 'mini-knowledge', 'pair-preview'];
 const errors = [];
 const links = [];
@@ -60,6 +61,9 @@ function parse(dir, name) {
   if (meta.description?.length > 160 || meta.description?.length < 70)
     errors.push(`${file}: opis ma ${meta.description.length} znaków, powinien mieć 70–160`);
   if (meta.cta && !CTA.includes(meta.cta)) errors.push(`${file}: nieznane cta „${meta.cta}”`);
+
+  if (dir === 'poradniki' && !TOPICS.includes(meta.topic))
+    errors.push(`${file}: topic ma być jednym z: ${TOPICS.join(', ')}`);
 
   const blocks = [];
   const last = () => blocks.at(-1);
@@ -121,7 +125,7 @@ const load = (dir) =>
 const guides = load('poradniki');
 const units = load('jednostki');
 const paths = new Set([...guides, ...units].map((a) => a.path));
-const tools = ['/kalkulator-punktow-policja'];
+const tools = ['/kalkulator-punktow-policja', '/rekrutacja'];
 for (const [file, href] of links) if (!paths.has(href) && !tools.includes(href)) errors.push(`${file}: martwy link ${href}`);
 if (paths.size !== guides.length + units.length) errors.push('Powtórzony slug');
 if (errors.length) {

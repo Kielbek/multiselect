@@ -3,6 +3,7 @@ slug: test-sprawnosci-fizycznej-policja
 title: Test sprawności fizycznej do Policji: normy i punkty
 description: Cztery próby, tabela punktów i próg 32 z 60. Sprawdź, ile powtórzeń i sekund daje maksimum, co zabrać i jak trenować.
 updated: 2026-12-24
+topic: testy
 ---
 Od marca 2025 roku kandydaci nie biegają już toru przeszkód na czas. Test to cztery osobne próby jednego dnia. [^lublin-test]
 

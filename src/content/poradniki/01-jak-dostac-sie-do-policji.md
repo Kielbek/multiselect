@@ -3,6 +3,7 @@ slug: jak-dostac-sie-do-policji
 title: Jak dostać się do Policji krok po kroku
 description: Wymagania, etapy rekrutacji i punkty za każdy z nich. Sprawdź, co Cię czeka od złożenia dokumentów do komisji lekarskiej.
 updated: 2026-12-24
+topic: nabor
 cta: diagnostic
 ---
 Rekrutacja do Policji to konkurs z punktami. Część etapów trzeba po prostu zaliczyć, a część decyduje o miejscu na liście. Poniżej cała droga po kolei.
@@ -14,12 +15,12 @@ Rekrutacja do Policji to konkurs z punktami. Część etapów trzeba po prostu z
 - Twój stan zdrowia pozwala na służbę w formacji uzbrojonej. Ocenia to komisja lekarska. [^etapy]
 
 ## Etapy rekrutacji
-1. **Dokumenty.** Składasz podanie, kwestionariusz osobowy i kopie dokumentów o wykształceniu i kwalifikacjach. Oryginały pokazujesz do wglądu. [^etapy]
+1. **Dokumenty.** Składasz podanie, kwestionariusz osobowy i kopie dokumentów o wykształceniu i kwalifikacjach. Oryginały pokazujesz do wglądu. [Lista dokumentów](/poradniki/dokumenty-do-policji). [^etapy]
 2. **Test wiedzy.** 40 pytań w 40 minut. Nie da się go oblać, ale punkty liczą się do rankingu. [Jak się przygotować do testu wiedzy](/poradniki/test-wiedzy-do-policji). [^etapy]
 3. **Test sprawności fizycznej.** Cztery próby jednego dnia. Musisz zaliczyć każdą i zebrać co najmniej 32 z 60 punktów. [Normy testu sprawności](/poradniki/test-sprawnosci-fizycznej-policja). [^rozporzadzenie]
-4. **Rozmowa kwalifikacyjna.** Komisja ocenia motywację, komunikację, postawę wobec ludzi i autoprezentację. Potrzebujesz co najmniej 36 z 60 punktów. [^rozporzadzenie]
+4. **Rozmowa kwalifikacyjna.** Komisja ocenia motywację, komunikację, postawę wobec ludzi i autoprezentację. Potrzebujesz co najmniej 36 z 60 punktów. [Za co są punkty](/poradniki/rozmowa-kwalifikacyjna-policja). [^rozporzadzenie]
 5. **Badanie psychologiczne.** Test komputerowy i rozmowa z psychologiem. Wynik jest pozytywny albo negatywny. [Co wiadomo o teście MultiSelect](/poradniki/test-multiselect-policja). [^etapy]
-6. **Komisja lekarska.** Sprawdza zdolność fizyczną i psychiczną do służby. [^etapy]
+6. **Komisja lekarska.** Sprawdza zdolność fizyczną i psychiczną do służby. [Wzrok, waga i tatuaże](/poradniki/komisja-lekarska-do-policji). [^etapy]
 7. **Sprawdzenie danych.** Policja weryfikuje kwestionariusz, a w razie potrzeby prowadzi postępowanie dotyczące dostępu do informacji niejawnych. [^etapy]
 
 > Kolejność etapów może się różnić między jednostkami. Wiążące jest wezwanie, które dostaniesz ze swojej komendy.
@@ -48,9 +49,10 @@ To najczęstsze pozycje. Pełną listę podaje Policja [^preferencje], a sumę p
 | Badanie psychologiczne | Po 4 miesiącach, a samo badanie po 6 miesiącach od poprzedniego |
 | Komisja lekarska | Po 4 miesiącach |
 
-Terminy liczą się od dnia wskazanego w piśmie z komendy. [^rozporzadzenie]
+Terminy liczą się od dnia wskazanego w piśmie z komendy. [^rozporzadzenie] Resztę przypadków opisuje [ponowna rekrutacja](/poradniki/ponowna-rekrutacja-do-policji).
 
 ## Od czego zacząć
+- Zapisz etapy i terminy w [Mojej rekrutacji](/rekrutacja).
 - Pobierz aktualny kwestionariusz i sprawdź terminy w swojej komendzie wojewódzkiej.
 - Najpierw poćwicz sprawność. Forma rośnie tygodniami, a tego etapu nie da się nadrobić w weekend.
 - Test wiedzy powtarzaj codziennie po trochu. [Plan nauki na 4 tygodnie](/poradniki/plan-nauki-4-tygodnie) podpowie, jak to rozłożyć.

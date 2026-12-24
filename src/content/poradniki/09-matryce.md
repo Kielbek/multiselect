@@ -3,6 +3,7 @@ slug: matryce-i-ciagi-figur
 title: Matryce i ciągi figur: jak je rozwiązywać
 description: Metoda krok po kroku na matryce 3 na 3, ciągi figur i analogie. Trzy zadania z rozwiązaniem i lista najczęstszych pułapek.
 updated: 2026-12-23
+topic: testy
 cta: mini-figural
 ---
 W zadaniach graficznych prawie nigdy nie chodzi o „dobre oko”. Chodzi o to, żeby śledzić jedną cechę naraz.

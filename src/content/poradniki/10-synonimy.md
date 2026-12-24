@@ -3,6 +3,7 @@ slug: synonimy-i-antonimy
 title: Synonimy i antonimy do testu do Policji: jak ćwiczyć
 description: Policja zaleca ćwiczenie synonimów i antonimów przed testem. Zobacz przykłady, metodę na trudne słowa i zacznij krótki trening.
 updated: 2026-12-23
+topic: testy
 cta: mini-verbal
 ---
 Synonimy i antonimy to jedyny typ zadań językowych, który KWP w Poznaniu wprost zaleca przećwiczyć przed testem. [^poznan-test]

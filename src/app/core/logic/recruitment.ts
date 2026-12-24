@@ -40,6 +40,7 @@ export const STEPS: readonly Step[] = [
     id: 'documents',
     name: 'Złożenie dokumentów',
     note: 'Do kopii dołącz oryginały do wglądu. Kopię kwestionariusza zostaw sobie.',
+    guide: { path: '/poradniki/dokumenty-do-policji', label: 'Lista i kwestionariusz' },
   },
   {
     id: 'knowledge',
@@ -69,12 +70,14 @@ export const STEPS: readonly Step[] = [
     name: 'Rozmowa kwalifikacyjna',
     note: 'Do zaliczenia potrzebujesz 36 z 60 punktów.',
     bring: 'dokument tożsamości',
+    guide: { path: '/poradniki/rozmowa-kwalifikacyjna-policja', label: 'Za co są punkty' },
     retry: { days: 14 },
   },
   {
     id: 'medical',
     name: 'Komisja lekarska',
     note: 'Ocenia, czy stan zdrowia pozwala na służbę. Zabierz to, co jest w wezwaniu.',
+    guide: { path: '/poradniki/komisja-lekarska-do-policji', label: 'Wzrok, waga, tatuaże' },
     retry: { months: 4 },
   },
   {

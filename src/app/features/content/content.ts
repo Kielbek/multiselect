@@ -16,6 +16,7 @@ export type Block =
   | { k: 'table'; head: Inline[][]; rows: Inline[][][] }
   | { k: 'question'; q: Question };
 
+export type Topic = 'nabor' | 'testy' | 'sluzba';
 export interface Article {
   slug: string;
   path: string;
@@ -24,6 +25,8 @@ export interface Article {
   updated: string;
   minutes: number;
   cta?: keyof typeof FREE_PRESETS;
+  /** Tylko poradniki. */
+  topic?: Topic;
   /** Tylko jednostki. */
   short?: string;
   who?: string;
@@ -38,6 +41,14 @@ const data = raw as unknown as {
   demo: Question;
 };
 export const GUIDES = data.guides;
+/** Poradniki w działach, w kolejności wyświetlania. */
+export const TOPICS = (
+  [
+    ['nabor', 'Rekrutacja'],
+    ['testy', 'Testy i nauka'],
+    ['sluzba', 'Służba'],
+  ] as const
+).map(([id, name]) => ({ id, name, items: GUIDES.filter((g) => g.topic === id) }));
 export const UNITS = data.units;
 export const DEMO = data.demo;
 
