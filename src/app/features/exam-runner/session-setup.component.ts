@@ -4,6 +4,7 @@ import {
   CATEGORIES,
   CATEGORY_LABELS,
   Category,
+  PSYCH_CATEGORIES,
   SessionMode,
 } from '../../core/models/question.model';
 import { QuestionBankService } from '../../core/services/question-bank.service';
@@ -112,7 +113,7 @@ export class SessionSetupComponent {
     },
   ] as const;
   protected readonly mode = signal<SessionMode>('learn');
-  protected readonly selected = signal<Category[]>([...CATEGORIES]);
+  protected readonly selected = signal<Category[]>([...PSYCH_CATEGORIES]);
   protected readonly count = signal(100);
   protected readonly factor = signal(1);
 

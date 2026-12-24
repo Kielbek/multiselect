@@ -110,5 +110,29 @@
   "sg-rozporzadzenie": {
     "name": "Rozporządzenie MSWiA z 17 stycznia 2025 r. w sprawie naboru do Straży Granicznej",
     "url": "https://www.oss.strazgraniczna.pl/download/5/305788/RozporzadzenieMAWiAzdnia17012025rwsprawiepostepowaniakwalif.pdf"
+  },
+  "ustawa": {
+    "name": "Ustawa z 6 kwietnia 1990 r. o Policji (Dz.U. 2025 poz. 636, ze zmianami)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19900300179"
+  },
+  "spb": {
+    "name": "Ustawa z 24 maja 2013 r. o środkach przymusu bezpośredniego i broni palnej (Dz.U. 2026 poz. 244)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20130000628"
+  },
+  "kpk": {
+    "name": "Kodeks postępowania karnego (Dz.U. 2026 poz. 490)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970890555"
+  },
+  "kpw": {
+    "name": "Kodeks postępowania w sprawach o wykroczenia (Dz.U. 2026 poz. 1336)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20011061148"
+  },
+  "konstytucja": {
+    "name": "Konstytucja Rzeczypospolitej Polskiej",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970780483"
+  },
+  "legitymowanie": {
+    "name": "Rozporządzenie Rady Ministrów z 8 listopada 2023 r. o wykonywaniu uprawnień policjantów (Dz.U. 2023 poz. 2535)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002535"
   }
 }

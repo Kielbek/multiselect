@@ -54,7 +54,7 @@ export const PAIR_STATUS: Record<PairStatus, { label: string; tone: string }> = 
 
 export const PRO_BENEFITS = [
   'Cała baza pytań i własne ustawienia treningu',
-  'Symulacje na czas bez cofania',
+  'Próbne testy wiedzy i symulacje na czas',
   'Pełny raport par kontrolnych i powtórki błędów',
   'Eksport raportu i przygotowanie do rozmowy',
 ];

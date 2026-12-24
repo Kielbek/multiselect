@@ -16,7 +16,7 @@ import { HistoryService } from './history.service';
 import { PaywallService } from './paywall.service';
 import { PlanService } from './plan.service';
 import { QuestionBankService } from './question-bank.service';
-import { FREE_PRESETS, TestEngineService } from './test-engine.service';
+import { FREE_PRESETS, KNOWLEDGE_EXAM, TestEngineService } from './test-engine.service';
 
 /** Obie części naraz, żeby silnik i bramki sprawdzić na pełnej bazie. */
 const baseJson = { ...freeJson, questions: [...freeJson.questions, ...proJson.questions] };
@@ -106,6 +106,41 @@ describe('plan, bank i silnik', () => {
     expect(engine.index()).toBe(1);
     expect(engine.previous()).toBe(false);
     expect(engine.index()).toBe(1);
+  });
+
+  it('próbny test wiedzy: 40 pytań, 40 minut, powrót i zmiana odpowiedzi', async () => {
+    const { engine, plan, history } = await setup();
+    expect(engine.start(KNOWLEDGE_EXAM)).toMatchObject({ reason: 'locked' });
+    plan.startDemo();
+    expect(engine.start(KNOWLEDGE_EXAM).ok).toBe(true);
+    expect(engine.total()).toBe(40);
+    expect(engine.secondsLeft()).toBe(40 * 60);
+    expect(engine.current()?.type).toBe('knowledge');
+
+    const right = engine.current()!.correctIndex!;
+    engine.select((right + 1) % 4);
+    engine.next();
+    engine.next(); // pominięte
+    expect(engine.previous()).toBe(true);
+    engine.goTo(0);
+    expect(engine.selected()).toBe((right + 1) % 4);
+    expect(engine.answer()).toBeNull(); // nie zdradza klucza przed końcem
+    engine.select(right);
+    engine.goTo(5);
+    engine.select((engine.current()!.correctIndex! + 1) % 4);
+    const done = engine.finish()!;
+    // Pominięte liczą się do wyniku, ale do powtórek trafia tylko błąd.
+    expect([done.correct, done.gradable]).toEqual([1, 40]);
+    expect(history.mistakes()).toHaveLength(1);
+  });
+
+  it('test diagnostyczny nie miesza się z testem wiedzy', async () => {
+    const { engine, bank } = await setup();
+    engine.start(FREE_PRESETS.diagnostic);
+    const ids = (engine as unknown as { state: () => { questionIds: string[] } }).state()
+      .questionIds;
+    expect(ids).toHaveLength(24);
+    expect(ids.some((id) => bank.get(id)!.type === 'knowledge')).toBe(false);
   });
 
   it('nauka: odpowiedź zatwierdza się od razu, a cofanie działa', async () => {

@@ -53,151 +53,196 @@ type TaskFilter = 'wrong' | 'all';
           </div>
         </header>
 
-        <dl class="panel max-sm:divide-line grid max-sm:divide-y sm:grid-cols-3 sm:gap-6">
-          <div class="stat">
-            <dt class="text-muted text-sm">Zgodność par kontrolnych</dt>
-            <dd class="mt-1 text-3xl font-semibold">
-              {{ a.report.index === null ? '—' : a.report.index + '%' }}
-            </dd>
-            <dd class="text-muted text-sm">{{ pairSummary() }}</dd>
-          </div>
-          <div class="stat">
-            <dt class="text-muted text-sm">Zadania z kluczem</dt>
-            <dd class="mt-1 text-3xl font-semibold">
-              {{ a.gradable ? a.correct + ' / ' + a.gradable : '—' }}
-            </dd>
-            <dd class="text-muted text-sm">
-              {{
-                a.timedOut
-                  ? 'Bez odpowiedzi w limicie: ' + a.timedOut
-                  : a.gradable
-                    ? 'Wszystkie w limicie czasu'
-                    : 'Brak takich zadań w sesji'
-              }}
-            </dd>
-          </div>
-          <div class="stat">
-            <dt class="text-muted text-sm">Zdania zbyt idealne</dt>
-            <dd class="mt-1 text-3xl font-semibold">
-              {{
-                a.report.desirability.total
-                  ? a.report.desirability.idealized + ' / ' + a.report.desirability.total
-                  : '—'
-              }}
-            </dd>
-            <dd class="text-muted text-sm">
-              {{
-                !a.report.desirability.total
-                  ? 'Brak takich zdań w sesji'
-                  : a.report.desirability.idealized >= 2
-                    ? 'Sporo potwierdzeń, sprawdź je'
-                    : 'Potwierdzone jako prawdziwe'
-              }}
-            </dd>
-          </div>
-        </dl>
+        @if (selfReport()) {
+          <dl class="panel max-sm:divide-line grid max-sm:divide-y sm:grid-cols-3 sm:gap-6">
+            <div class="stat">
+              <dt class="text-muted text-sm">Zgodność par kontrolnych</dt>
+              <dd class="mt-1 text-3xl font-semibold">
+                {{ a.report.index === null ? '—' : a.report.index + '%' }}
+              </dd>
+              <dd class="text-muted text-sm">{{ pairSummary() }}</dd>
+            </div>
+            <div class="stat">
+              <dt class="text-muted text-sm">Zadania z kluczem</dt>
+              <dd class="mt-1 text-3xl font-semibold">
+                {{ a.gradable ? a.correct + ' / ' + a.gradable : '—' }}
+              </dd>
+              <dd class="text-muted text-sm">
+                {{
+                  a.timedOut
+                    ? 'Bez odpowiedzi w limicie: ' + a.timedOut
+                    : a.gradable
+                      ? 'Wszystkie w limicie czasu'
+                      : 'Brak takich zadań w sesji'
+                }}
+              </dd>
+            </div>
+            <div class="stat">
+              <dt class="text-muted text-sm">Zdania zbyt idealne</dt>
+              <dd class="mt-1 text-3xl font-semibold">
+                {{
+                  a.report.desirability.total
+                    ? a.report.desirability.idealized + ' / ' + a.report.desirability.total
+                    : '—'
+                }}
+              </dd>
+              <dd class="text-muted text-sm">
+                {{
+                  !a.report.desirability.total
+                    ? 'Brak takich zdań w sesji'
+                    : a.report.desirability.idealized >= 2
+                      ? 'Sporo potwierdzeń, sprawdź je'
+                      : 'Potwierdzone jako prawdziwe'
+                }}
+              </dd>
+            </div>
+          </dl>
+        } @else {
+          <section class="block-lead grid gap-x-12 gap-y-6 md:grid-cols-[auto_1fr]">
+            <div>
+              <h2 class="text-lg">{{ isKnowledge() ? 'Punkty' : 'Poprawne odpowiedzi' }}</h2>
+              <p class="mt-1 text-6xl leading-none font-bold tabular-nums">
+                {{ a.correct }}<span class="text-3xl"> / {{ a.gradable }}</span>
+              </p>
+              @if (a.preset === 'knowledge-exam') {
+                <p class="mt-3 max-w-60">
+                  Test wiedzy nie ma progu, ale każdy punkt liczy się do rankingu.
+                </p>
+              }
+            </div>
+            @if (topics().length > 1) {
+              <div>
+                <h3>Wynik według tematów</h3>
+                <ul class="mt-3 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+                  @for (t of topics(); track t.name) {
+                    <li>
+                      <span class="flex justify-between gap-3">
+                        <span>{{ t.name }}</span>
+                        <span class="font-bold whitespace-nowrap tabular-nums"
+                          >{{ t.ok }} / {{ t.all }}</span
+                        >
+                      </span>
+                      <span
+                        class="bg-sunken mt-1.5 block h-2 overflow-hidden rounded-full"
+                        aria-hidden="true"
+                        ><span
+                          class="bg-series block h-full rounded-full print:[print-color-adjust:exact]"
+                          [style.width.%]="(t.ok / t.all) * 100"
+                        ></span
+                      ></span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </section>
+        }
         <p class="text-muted text-sm">
           To wynik treningowy. Nie przewiduje rezultatu badania i nie jest diagnozą psychologiczną.
         </p>
 
-        <section class="panel" aria-labelledby="pairs-title">
-          <h2 id="pairs-title" class="text-lg">Pary kontrolne</h2>
-          @if (a.report.pairs.length) {
-            @if (pro()) {
-              <div class="tabs no-print mt-3" role="group" aria-label="Filtr par">
-                @for (f of pairFilters(); track f.id) {
-                  <button
-                    type="button"
-                    class="tab"
-                    [attr.aria-pressed]="pairFilter() === f.id"
-                    (click)="pairFilter.set(f.id)"
-                  >
-                    {{ f.label }} ({{ f.count }})
-                  </button>
-                }
-              </div>
-            }
-            <ul class="divide-line divide-y">
-              @for (p of visiblePairs(); track p.pairId) {
-                <li class="py-4">
-                  <div class="flex flex-wrap items-center gap-2 text-sm">
-                    <span class="tag" [class]="status[p.status].tone">{{
-                      status[p.status].label
-                    }}</span>
-                    <span class="text-muted"
-                      >{{ labels[p.category] }},
-                      {{ p.rule === 'same' ? 'zdania o tym samym' : 'zdania przeciwne' }}</span
+        @if (selfReport()) {
+          <section class="panel" aria-labelledby="pairs-title">
+            <h2 id="pairs-title" class="text-lg">Pary kontrolne</h2>
+            @if (a.report.pairs.length) {
+              @if (pro()) {
+                <div class="tabs no-print mt-3" role="group" aria-label="Filtr par">
+                  @for (f of pairFilters(); track f.id) {
+                    <button
+                      type="button"
+                      class="tab"
+                      [attr.aria-pressed]="pairFilter() === f.id"
+                      (click)="pairFilter.set(f.id)"
                     >
-                  </div>
-                  <dl class="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_auto]">
-                    <dt>{{ text(p.firstId) }}</dt>
-                    <dd class="mb-2 font-medium sm:mb-0 sm:text-right">
-                      {{ label(bank.get(p.firstId), p.firstValue) }}
-                    </dd>
-                    <dt>{{ text(p.secondId) }}</dt>
-                    <dd class="font-medium sm:text-right">
-                      {{ label(bank.get(p.secondId), p.secondValue) }}
-                    </dd>
-                  </dl>
-                  @if (p.status !== 'consistent') {
-                    <p class="text-muted mt-2 text-sm">{{ bank.get(p.firstId)?.explanation }}</p>
+                      {{ f.label }} ({{ f.count }})
+                    </button>
                   }
-                </li>
-              } @empty {
-                <li class="text-muted py-4">Brak par w tej grupie.</li>
+                </div>
               }
-            </ul>
-            @if (hiddenPairs() > 0) {
-              <div class="bg-sunken no-print mt-2 flex flex-wrap items-center gap-4 rounded-md p-4">
-                <p class="mr-auto text-sm">
-                  W pełnym raporcie zobaczysz jeszcze {{ pairsLabel(hiddenPairs()) }}.
-                </p>
-                <button type="button" class="btn" (click)="paywall.open('fullReport')">
-                  Pełny raport <app-pro-badge [locked]="true" />
-                </button>
-              </div>
+              <ul class="divide-line divide-y">
+                @for (p of visiblePairs(); track p.pairId) {
+                  <li class="py-4">
+                    <div class="flex flex-wrap items-center gap-2 text-sm">
+                      <span class="tag" [class]="status[p.status].tone">{{
+                        status[p.status].label
+                      }}</span>
+                      <span class="text-muted"
+                        >{{ labels[p.category] }},
+                        {{ p.rule === 'same' ? 'zdania o tym samym' : 'zdania przeciwne' }}</span
+                      >
+                    </div>
+                    <dl class="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_auto]">
+                      <dt>{{ text(p.firstId) }}</dt>
+                      <dd class="mb-2 font-medium sm:mb-0 sm:text-right">
+                        {{ label(bank.get(p.firstId), p.firstValue) }}
+                      </dd>
+                      <dt>{{ text(p.secondId) }}</dt>
+                      <dd class="font-medium sm:text-right">
+                        {{ label(bank.get(p.secondId), p.secondValue) }}
+                      </dd>
+                    </dl>
+                    @if (p.status !== 'consistent') {
+                      <p class="text-muted mt-2 text-sm">{{ bank.get(p.firstId)?.explanation }}</p>
+                    }
+                  </li>
+                } @empty {
+                  <li class="text-muted py-4">Brak par w tej grupie.</li>
+                }
+              </ul>
+              @if (hiddenPairs() > 0) {
+                <div
+                  class="bg-sunken no-print mt-2 flex flex-wrap items-center gap-4 rounded-md p-4"
+                >
+                  <p class="mr-auto text-sm">
+                    W pełnym raporcie zobaczysz jeszcze {{ pairsLabel(hiddenPairs()) }}.
+                  </p>
+                  <button type="button" class="btn" (click)="paywall.open('fullReport')">
+                    Pełny raport <app-pro-badge [locked]="true" />
+                  </button>
+                </div>
+              }
+            } @else {
+              <p class="text-muted mt-2">
+                W tej sesji nie było kompletnej pary. Żeby ją porównać, odpowiedz na oba pytania.
+              </p>
             }
-          } @else {
-            <p class="text-muted mt-2">
-              W tej sesji nie było kompletnej pary. Żeby ją porównać, odpowiedz na oba pytania.
-            </p>
-          }
-        </section>
+          </section>
 
-        <section class="panel" aria-labelledby="profile-title">
-          <h2 id="profile-title" class="flex items-center gap-2 text-lg">
-            Profil samoopisu
-            @if (!pro()) {
-              <app-pro-badge [locked]="true" />
-            }
-          </h2>
-          @if (pro()) {
-            <p class="text-muted mt-1 text-sm">
-              Jak mocno opisujesz u siebie daną cechę. To opis Twoich odpowiedzi, a nie ocena.
-            </p>
-            <ul class="mt-4 space-y-3">
-              @for (s of profile(); track s.category) {
-                <li class="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[13rem_1fr_3rem]">
-                  <span class="text-sm">{{ labels[s.category] }}</span>
-                  <span class="bg-sunken h-2.5 overflow-hidden rounded-full" aria-hidden="true"
-                    ><span
-                      class="bg-series block h-full rounded-full print:[print-color-adjust:exact]"
-                      [style.width.%]="s.intensity"
-                    ></span
-                  ></span>
-                  <span class="text-sm tabular-nums sm:text-right">{{ s.intensity }}%</span>
-                </li>
-              } @empty {
-                <li class="text-muted">W tej sesji nie było pytań o cechy.</li>
+          <section class="panel" aria-labelledby="profile-title">
+            <h2 id="profile-title" class="flex items-center gap-2 text-lg">
+              Profil samoopisu
+              @if (!pro()) {
+                <app-pro-badge [locked]="true" />
               }
-            </ul>
-          } @else {
-            <p class="text-muted mt-1 text-sm">Zestawienie odpowiedzi w pięciu obszarach.</p>
-            <button type="button" class="btn mt-4" (click)="paywall.open('fullReport')">
-              Zobacz, co obejmuje PRO
-            </button>
-          }
-        </section>
+            </h2>
+            @if (pro()) {
+              <p class="text-muted mt-1 text-sm">
+                Jak mocno opisujesz u siebie daną cechę. To opis Twoich odpowiedzi, a nie ocena.
+              </p>
+              <ul class="mt-4 space-y-3">
+                @for (s of profile(); track s.category) {
+                  <li class="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[13rem_1fr_3rem]">
+                    <span class="text-sm">{{ labels[s.category] }}</span>
+                    <span class="bg-sunken h-2.5 overflow-hidden rounded-full" aria-hidden="true"
+                      ><span
+                        class="bg-series block h-full rounded-full print:[print-color-adjust:exact]"
+                        [style.width.%]="s.intensity"
+                      ></span
+                    ></span>
+                    <span class="text-sm tabular-nums sm:text-right">{{ s.intensity }}%</span>
+                  </li>
+                } @empty {
+                  <li class="text-muted">W tej sesji nie było pytań o cechy.</li>
+                }
+              </ul>
+            } @else {
+              <p class="text-muted mt-1 text-sm">Zestawienie odpowiedzi w pięciu obszarach.</p>
+              <button type="button" class="btn mt-4" (click)="paywall.open('fullReport')">
+                Zobacz, co obejmuje PRO
+              </button>
+            }
+          </section>
+        }
 
         @if (tasks().length) {
           <section class="panel" aria-labelledby="tasks-title">
@@ -366,6 +411,22 @@ export class ReportComponent {
       return q && isGradable(q) ? [{ q, value: a.value, ok: isCorrect(q, a.value) }] : [];
     }),
   );
+  /** Sesje z samych zadań nie mają par ani profilu, więc raport pokazuje tylko wynik. */
+  protected readonly selfReport = computed(() => this.tasks().length < this.given());
+  protected readonly isKnowledge = computed(
+    () => this.tasks().length > 0 && this.tasks().every((t) => t.q.type === 'knowledge'),
+  );
+  /** Od najsłabszego tematu. */
+  protected readonly topics = computed(() => {
+    if (!this.isKnowledge()) return [];
+    const map = new Map<string, { name: string; ok: number; all: number }>();
+    for (const { q, ok } of this.tasks()) {
+      const name = q.traits[0] ?? 'Inne';
+      const t = map.get(name) ?? { name, ok: 0, all: 0 };
+      map.set(name, { name, ok: t.ok + +ok, all: t.all + 1 });
+    }
+    return [...map.values()].sort((a, b) => a.ok / a.all - b.ok / b.all);
+  });
   protected readonly wrongCount = computed(() => this.tasks().filter((t) => !t.ok).length);
   protected readonly visibleTasks = computed(() =>
     this.taskFilter() === 'all' ? this.tasks() : this.tasks().filter((t) => !t.ok),

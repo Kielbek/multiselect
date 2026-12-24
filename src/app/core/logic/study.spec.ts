@@ -35,7 +35,7 @@ describe('nauka w odstępach', () => {
     expect(plan.ids[0]).toBe(task.id);
     expect(plan.fresh).toHaveLength(10);
     const cats = new Set(plan.fresh.map((id) => pool.find((q) => q.id === id)!.category));
-    expect([...cats].sort()).toEqual(['figural', 'logic', 'verbal']);
+    expect([...cats].sort()).toEqual(['figural', 'knowledge', 'logic', 'verbal']);
     expect(dailyPlan(pool, cards, T, null, 10).fresh).toHaveLength(0);
   });
 

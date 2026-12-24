@@ -52,6 +52,21 @@ import { Component } from '@angular/core';
         </section>
 
         <section>
+          <h2 class="text-lg">Pytania do testu wiedzy</h2>
+          <p class="mt-3">
+            Ułożyliśmy je sami na podstawie obowiązujących przepisów. Przy każdej odpowiedzi jest
+            artykuł, w którym możesz ją sprawdzić. Stan prawny: grudzień 2026 r.
+          </p>
+          <p class="mt-3">
+            To nie są pytania z oficjalnej bazy. Tę publikują komendy, bez odpowiedzi, i warto ją
+            przejrzeć przed testem. Korzystamy z ustawy o Policji, ustawy o środkach przymusu
+            bezpośredniego i broni palnej, Kodeksu postępowania karnego, Kodeksu postępowania w
+            sprawach o wykroczenia, Konstytucji RP i rozporządzenia o uprawnieniach policjantów z 8
+            listopada 2023 r.
+          </p>
+        </section>
+
+        <section>
           <h2 class="text-lg">Jak liczymy spójność</h2>
           <ul class="mt-3 list-disc space-y-2 pl-5">
             <li>
@@ -106,6 +121,16 @@ import { Component } from '@angular/core';
 })
 export class MethodologyComponent {
   protected readonly sources = [
+    {
+      name: 'KWP we Wrocławiu: Pytania do testu wiedzy, bez odpowiedzi',
+      url: 'https://dolnoslaska.policja.gov.pl/download/411/254973/PYTANIADOTESTUWIEDZY-NIEZAWIERAJACEODPOWIEDZI.pdf',
+      note: 'Oficjalna lista pytań.',
+    },
+    {
+      name: 'Internetowy System Aktów Prawnych',
+      url: 'https://isap.sejm.gov.pl/',
+      note: 'Aktualne teksty ustaw i rozporządzeń.',
+    },
     {
       name: 'praca.policja.pl',
       url: 'https://praca.policja.pl/',

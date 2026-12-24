@@ -19,6 +19,10 @@ const CTA = {
     text: '10 zadań z figurami i wyjaśnieniem.',
     button: 'Ćwicz zadania graficzne',
   },
+  'mini-knowledge': {
+    text: '10 pytań z testu wiedzy, każde z podstawą prawną.',
+    button: 'Ćwicz test wiedzy',
+  },
   'pair-preview': {
     text: 'Zobacz, jak test porównuje odpowiedzi.',
     button: 'Zobacz pary kontrolne',

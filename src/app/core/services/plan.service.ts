@@ -12,6 +12,8 @@ export const FEATURE_TIER: Record<Feature, Tier> = {
   diagnostic: 'free',
   miniVerbal: 'free',
   miniFigural: 'free',
+  miniKnowledge: 'free',
+  knowledgeExam: 'pro',
   pairPreview: 'free',
   fullBank: 'pro',
   examSimulation: 'pro',

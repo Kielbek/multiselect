@@ -2,7 +2,7 @@
 slug: jak-dostac-sie-do-policji
 title: Jak dostać się do Policji krok po kroku
 description: Wymagania, etapy rekrutacji i punkty za każdy z nich. Sprawdź, co Cię czeka od złożenia dokumentów do komisji lekarskiej.
-updated: 2026-12-23
+updated: 2026-12-24
 cta: diagnostic
 ---
 Rekrutacja do Policji to konkurs z punktami. Część etapów trzeba po prostu zaliczyć, a część decyduje o miejscu na liście. Poniżej cała droga po kolei.
@@ -17,7 +17,7 @@ Rekrutacja do Policji to konkurs z punktami. Część etapów trzeba po prostu z
 1. **Dokumenty.** Składasz podanie, kwestionariusz osobowy i kopie dokumentów o wykształceniu i kwalifikacjach. Oryginały pokazujesz do wglądu. [^etapy]
 2. **Test wiedzy.** 40 pytań w 40 minut. Nie da się go oblać, ale punkty liczą się do rankingu. [Jak się przygotować do testu wiedzy](/poradniki/test-wiedzy-do-policji). [^etapy]
 3. **Test sprawności fizycznej.** Cztery próby jednego dnia. Musisz zaliczyć każdą i zebrać co najmniej 32 z 60 punktów. [Normy testu sprawności](/poradniki/test-sprawnosci-fizycznej-policja). [^rozporzadzenie]
-4. **Rozmowa kwalifikacyjna.** Komisja ocenia między innymi motywację i to, jak się komunikujesz. [^opole]
+4. **Rozmowa kwalifikacyjna.** Komisja ocenia motywację, komunikację, postawę wobec ludzi i autoprezentację. Potrzebujesz co najmniej 36 z 60 punktów. [^rozporzadzenie]
 5. **Badanie psychologiczne.** Test komputerowy i rozmowa z psychologiem. Wynik jest pozytywny albo negatywny. [Co wiadomo o teście MultiSelect](/poradniki/test-multiselect-policja). [^etapy]
 6. **Komisja lekarska.** Sprawdza zdolność fizyczną i psychiczną do służby. [^etapy]
 7. **Sprawdzenie danych.** Policja weryfikuje kwestionariusz, a w razie potrzeby prowadzi postępowanie dotyczące dostępu do informacji niejawnych. [^etapy]
@@ -28,9 +28,27 @@ Rekrutacja do Policji to konkurs z punktami. Część etapów trzeba po prostu z
 | Etap | Maksimum | Czy można odpaść |
 | Test wiedzy | 40 | Nie |
 | Test sprawności | 60 | Tak, poniżej 32 punktów lub bez zaliczenia próby |
-| Rozmowa kwalifikacyjna | 60 | Sprawdź próg w ogłoszeniu |
+| Rozmowa kwalifikacyjna | 60 | Tak, poniżej 36 punktów |
 
-Razem to 160 punktów. [^poznan-2026] Dodatkowe punkty dostaniesz między innymi za wykształcenie: 8 za tytuł magistra, 7 za licencjat lub tytuł inżyniera. [^preferencje]
+Razem to 160 punktów. [^rozporzadzenie] Dodatkowe dostaniesz za wykształcenie i uprawnienia:
+
+| Co masz | Punkty |
+| Studia informatyczne z zakresu wymienionego w przepisach | 10 |
+| Tytuł magistra | 8 |
+| Licencjat, inżynier albo klasa o profilu policyjnym | 7 |
+| Ratownik medyczny lub ratownik | 6 |
+| Prawo jazdy A, C albo C+E | 5 za każdą kategorię |
+| Język obcy na poziomie B2 | 4, a za drugi język 2 |
+
+To najczęstsze pozycje. Pełną listę podaje Policja [^preferencje], a sumę policzysz w [kalkulatorze punktów](/kalkulator-punktow-policja).
+
+## Gdy odpadniesz
+| Etap | Kiedy można zacząć od nowa |
+| Test sprawności lub rozmowa | Po 14 dniach |
+| Badanie psychologiczne | Po 4 miesiącach, a samo badanie po 6 miesiącach od poprzedniego |
+| Komisja lekarska | Po 4 miesiącach |
+
+Terminy liczą się od dnia wskazanego w piśmie z komendy. [^rozporzadzenie]
 
 ## Od czego zacząć
 - Pobierz aktualny kwestionariusz i sprawdź terminy w swojej komendzie wojewódzkiej.

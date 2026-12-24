@@ -146,6 +146,32 @@ import { ReviewItemsComponent } from './review-items.component';
             }
           </div>
 
+          @if (engine.freeOrder()) {
+            <nav class="mt-8" aria-label="Pytania">
+              <ol class="grid grid-cols-8 gap-1.5 sm:grid-cols-10">
+                @for (done of engine.map(); track $index) {
+                  <li>
+                    <button
+                      type="button"
+                      class="border-control grid h-11 w-full place-items-center rounded-md border text-sm tabular-nums"
+                      [class]="
+                        (done ? 'bg-accent-soft font-bold ' : 'bg-raised ') +
+                        ($index === engine.index() ? 'outline-ink outline-2 outline-offset-1' : '')
+                      "
+                      [attr.aria-current]="$index === engine.index() ? 'step' : null"
+                      [attr.aria-label]="
+                        'Pytanie ' + ($index + 1) + (done ? ', jest odpowiedź' : ', bez odpowiedzi')
+                      "
+                      (click)="engine.goTo($index)"
+                    >
+                      {{ $index + 1 }}
+                    </button>
+                  </li>
+                }
+              </ol>
+            </nav>
+          }
+
           @if (!engine.isExam()) {
             @if (!engine.answer() && q.hint) {
               @if (hintFor() === q.id) {
@@ -217,7 +243,7 @@ import { ReviewItemsComponent } from './review-items.component';
         <footer
           class="bg-page border-line sticky bottom-0 -mx-4 mt-8 flex items-center gap-3 border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:mx-0 sm:px-0"
         >
-          @if (!engine.isExam()) {
+          @if (!engine.isExam() || engine.freeOrder()) {
             <button
               type="button"
               class="btn max-sm:min-h-12"
@@ -232,8 +258,8 @@ import { ReviewItemsComponent } from './review-items.component';
           <button
             type="button"
             class="btn btn-primary ml-auto min-w-32 max-sm:min-h-12 max-sm:flex-1"
-            [disabled]="engine.isExam() && engine.selected() === null"
-            (click)="engine.next()"
+            [disabled]="engine.isExam() && !engine.freeOrder() && engine.selected() === null"
+            (click)="next()"
           >
             {{ nextLabel() }}
           </button>
@@ -279,7 +305,8 @@ export class ExamRunnerComponent {
     return !!q && value != null && isIdealized(q, value);
   });
   protected readonly nextLabel = computed(() => {
-    if (this.engine.isLast()) return 'Zobacz raport';
+    if (this.engine.isLast()) return this.engine.freeOrder() ? 'Zakończ test' : 'Zobacz raport';
+    if (this.engine.freeOrder()) return this.engine.selected() === null ? 'Pomiń' : 'Dalej';
     return this.engine.isExam() || this.engine.answer() ? 'Dalej' : 'Pomiń';
   });
 
@@ -310,6 +337,12 @@ export class ExamRunnerComponent {
     return chosen ? 'border-accent! bg-accent! text-accent-ink font-medium' : '';
   }
 
+  /** Na końcu testu wiedzy pytamy, bo można jeszcze wrócić do pominiętych pytań. */
+  protected next(): void {
+    if (this.engine.freeOrder() && this.engine.isLast()) this.finish();
+    else this.engine.next();
+  }
+
   protected finish(): void {
     const left = this.engine.total() - this.engine.answeredCount();
     if (left === 0 || confirm(`Zakończyć sesję? Pytania bez odpowiedzi: ${left}.`))
@@ -336,6 +369,6 @@ export class ExamRunnerComponent {
     if (target.closest('button, a') && !isChosenOption) return;
     if (this.engine.selected() === null) return;
     event.preventDefault();
-    this.engine.next();
+    this.next();
   }
 }

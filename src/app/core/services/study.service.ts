@@ -9,15 +9,20 @@ import {
   review,
   streak,
 } from '../logic/study';
-import { TASK_CATEGORIES } from '../models/question.model';
+import { TASK_CATEGORIES, Category } from '../models/question.model';
 import { QuestionBankService } from './question-bank.service';
 import { StorageService } from './storage.service';
+
+/** Do czego kandydat się teraz uczy. */
+export type Focus = 'all' | 'knowledge' | 'psych';
 
 interface StudyState {
   cards: Cards;
   /** Dni, w których ukończono sesję. */
   days: string[];
   exam: string | null;
+  /** Brak oznacza wszystko. */
+  focus?: Focus;
   /** Nowe zadania zaczęte danego dnia. */
   started: { day: string; count: number };
 }
@@ -34,7 +39,8 @@ function isStudy(v: unknown): boolean {
     Object.values(s.cards).every((c) => Number.isInteger(c?.level) && DAY.test(c?.due)) &&
     Array.isArray(s.days) &&
     (s.exam === null || DAY.test(s.exam)) &&
-    typeof s.started?.count === 'number'
+    typeof s.started?.count === 'number' &&
+    (s.focus === undefined || ['all', 'knowledge', 'psych'].includes(s.focus))
   );
 }
 
@@ -48,6 +54,15 @@ export class StudyService {
   private readonly today = signal(dayKey(new Date()));
 
   readonly exam = computed(() => this.state().exam);
+  readonly focus = computed<Focus>(() => this.state().focus ?? 'all');
+  private readonly categories = computed<Category[]>(() =>
+    TASK_CATEGORIES.filter(
+      (c) => this.focus() === 'all' || (this.focus() === 'knowledge') === (c === 'knowledge'),
+    ),
+  );
+  private readonly pool = computed(() =>
+    this.bank.accessible().filter((q) => this.categories().includes(q.category)),
+  );
   readonly daysLeft = computed(() => {
     const exam = this.exam();
     return exam && exam >= this.today() ? daysBetween(this.today(), exam) : null;
@@ -57,7 +72,7 @@ export class StudyService {
   readonly plan = computed(() => {
     const { cards, exam, started } = this.state();
     const used = started.day === this.today() ? started.count : 0;
-    return dailyPlan(this.bank.accessible(), cards, this.today(), exam, used, this.weakFirst());
+    return dailyPlan(this.pool(), cards, this.today(), exam, used, this.weakFirst());
   });
   /** Dwa tygodnie wokół dziś: co zrobione i kiedy test. */
   readonly calendar = computed(() => {
@@ -70,8 +85,8 @@ export class StudyService {
   });
   readonly progress = computed(() => {
     const { cards } = this.state();
-    return TASK_CATEGORIES.map((category) => {
-      const all = this.bank.accessible().filter((q) => q.category === category);
+    return this.categories().map((category) => {
+      const all = this.pool().filter((q) => q.category === category);
       return {
         category,
         total: all.length,
@@ -84,14 +99,18 @@ export class StudyService {
   private readonly weakFirst = computed(() => {
     const { cards } = this.state();
     const level = (c: string) => {
-      const seen = this.bank.accessible().filter((q) => q.category === c && cards[q.id]);
+      const seen = this.pool().filter((q) => q.category === c && cards[q.id]);
       return seen.length ? seen.reduce((s, q) => s + cards[q.id].level, 0) / seen.length : 0;
     };
-    return [...TASK_CATEGORIES].sort((a, b) => level(a) - level(b));
+    return [...this.categories()].sort((a, b) => level(a) - level(b));
   });
 
   refreshDay(): void {
     this.today.set(dayKey(new Date()));
+  }
+
+  setFocus(focus: Focus): void {
+    this.save({ ...this.state(), focus });
   }
 
   setExam(day: string | null): void {
@@ -119,7 +138,7 @@ export class StudyService {
   }
 
   clear(): void {
-    this.save({ ...EMPTY, exam: this.exam() });
+    this.save({ ...EMPTY, exam: this.exam(), focus: this.focus() });
   }
 
   private save(next: StudyState): void {

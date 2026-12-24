@@ -122,6 +122,8 @@ const SECONDS: Record<Question['type'], number> = {
   verbal_syn_ant: 20,
   logic: 60,
   figural: 45,
+  // Urzędowy limit testu wiedzy: 40 pytań w 40 minut.
+  knowledge: 60,
 };
 
 /** Standardowy czas sesji w sekundach, zaokrąglony w górę do pełnej minuty. */

@@ -16,7 +16,7 @@ export interface ValidationResult {
   warnings: string[];
 }
 
-const TYPES: QuestionType[] = ['yn', 'likert', 'verbal_syn_ant', 'logic', 'figural'];
+const TYPES: QuestionType[] = ['yn', 'likert', 'verbal_syn_ant', 'logic', 'figural', 'knowledge'];
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 const isTextList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isText);
 export const normalizeText = (s: string): string =>
@@ -146,7 +146,7 @@ function parseQuestion(raw: unknown): Question | string {
     q.optionFigures = options as FigureCell[];
     q.correctIndex = ci;
   } else {
-    if (category !== (type === 'logic' ? 'logic' : 'verbal'))
+    if (category !== (type === 'verbal_syn_ant' ? 'verbal' : type))
       return 'kategoria nie pasuje do typu zadania';
     if (!isTextList(r.options) || r.options.length < 2 || r.options.length > 6)
       return 'pole „options” musi mieć od 2 do 6 tekstów';

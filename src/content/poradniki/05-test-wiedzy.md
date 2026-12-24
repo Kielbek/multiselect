@@ -2,7 +2,8 @@
 slug: test-wiedzy-do-policji
 title: Test wiedzy do Policji: zasady, punkty i oficjalne pytania
 description: 40 pytań, 40 minut i brak progu zaliczenia. Sprawdź, skąd wziąć oficjalne pytania do testu wiedzy i jak uczyć się ich skutecznie.
-updated: 2026-12-23
+updated: 2026-12-24
+cta: mini-knowledge
 ---
 Test wiedzy to najłatwiejsze punkty w całej rekrutacji, bo oficjalne pytania są publiczne.
 
@@ -10,12 +11,29 @@ Test wiedzy to najłatwiejsze punkty w całej rekrutacji, bo oficjalne pytania s
 - 40 pytań, 40 minut, cztery odpowiedzi, jedna poprawna. [^etapy]
 - Punkt za każdą poprawną odpowiedź, razem najwyżej 40. [^etapy]
 - Test nie ma progu. Każdy wynik przepuszcza dalej, ale liczy się do rankingu. [^etapy]
+- Brak odpowiedzi to 0 punktów, tak samo jak błąd. Nie ma ujemnych punktów, więc zawsze coś zaznacz. [^rozporzadzenie]
+- Test może być na papierze albo na komputerze. [^rozporzadzenie]
+- Telefon lub pomoc innej osoby oznacza negatywny wynik. [^ustawa]
 - Pytania dotyczą funkcjonowania Policji. Przygotowuje je Akademia Policji w Szczytnie na podstawie listy aktów prawnych. [^wroclaw-uwagi]
+
+## Z czego się uczyć
+Zacznij od ustawy o Policji, bo z niej pochodzi najwięcej tematów na oficjalnej liście. [^wroclaw-pytania]
+
+| Temat | Co warto umieć | Gdzie szukać |
+| Organizacja Policji | Kto kogo powołuje, rodzaje służb | Ustawa o Policji, art. 1–8 [^ustawa] |
+| Uprawnienia | Legitymowanie, zatrzymanie, kontrola osobista | Ustawa o Policji, art. 14–15 [^ustawa] |
+| Służba | Służba przygotowawcza, urlop, zwolnienie | Ustawa o Policji, art. 25–47 i 82 [^ustawa] |
+| Środki przymusu | Zasady, kajdanki, użycie broni | Ustawa o środkach przymusu, art. 6–17 i 45–51 [^spb] |
+| Zatrzymanie | 48 i 24 godziny, zażalenie, ujęcie obywatelskie | Kodeks postępowania karnego, art. 243–248 [^kpk] |
+| Mandaty | Odmowa, terminy, kwoty | Kodeks postępowania w sprawach o wykroczenia, art. 95–101 [^kpw] |
+| Prawa człowieka | Godność, nietykalność, granice ograniczeń | Konstytucja, art. 30–57 [^konstytucja] |
+
+Osobno przeczytaj zasady etyki zawodowej policjanta. Na oficjalnej liście jest o nich sporo pytań, a my ich na razie nie mamy. [^wroclaw-pytania]
 
 ## Skąd wziąć pytania
 Komendy udostępniają bazę pytań w PDF, na przykład KWP we Wrocławiu. [^wroclaw-pytania] Plik nie zawiera odpowiedzi, więc sprawdzasz je w ustawach. To dobrze: pytanie, do którego trzeba było dojść samemu, pamięta się dłużej.
 
-> Baza się zmienia razem z przepisami. Zanim zaczniesz, sprawdź datę pliku i porównaj ją z ogłoszeniem swojej komendy.
+> Przepisy się zmieniają, a stare pliki i fiszki krążą po sieci latami. Dziś ustawa wymienia osiem rodzajów służb, a w starszych pytaniach jest ich mniej. Gdy coś się nie zgadza, wierz ustawie i sprawdź datę pliku. [^ustawa]
 
 ## Jak się uczyć
 1. Przeczytaj cały plik raz i zaznacz to, co już wiesz.
@@ -24,4 +42,7 @@ Komendy udostępniają bazę pytań w PDF, na przykład KWP we Wrocławiu. [^wro
 4. Do pytań z błędem wróć następnego dnia, potem po 3 i po 7 dniach.
 5. Co kilka dni zrób próbę: 40 losowych pytań w 40 minut.
 
-W tym serwisie nie ma bazy testu wiedzy. Ćwiczysz tu zadania językowe, logiczne i graficzne oraz pytania o sobie, które przydają się przed [badaniem psychologicznym](/poradniki/test-multiselect-policja).
+## Pytania w tym serwisie
+Mamy własne pytania ułożone na podstawie aktualnych przepisów. Przy każdej odpowiedzi jest artykuł, w którym możesz ją sprawdzić. To nie jest kopia oficjalnej bazy, dlatego przejrzyj też plik ze swojej komendy.
+
+Ile dają punkty z testu wiedzy na tle całego naboru, pokaże [kalkulator punktów](/kalkulator-punktow-policja).

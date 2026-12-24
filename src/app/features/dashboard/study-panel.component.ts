@@ -11,9 +11,19 @@ import { plural } from '../../shared/ui/format';
   template: `
     <section class="block-lead grid gap-8 md:grid-cols-2" aria-labelledby="study-title">
       <div>
-        <h2 id="study-title" class="text-lg">Dzisiejsza nauka</h2>
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h2 id="study-title" class="text-lg">Dzisiejsza nauka</h2>
+          <label class="flex items-center gap-2 text-sm">
+            <span class="sr-only">Czego się uczę</span>
+            <select class="field w-auto" (change)="study.setFocus($any($event.target).value)">
+              @for (f of focuses; track f.id) {
+                <option [value]="f.id" [selected]="f.id === study.focus()">{{ f.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
         @if (study.plan().ids.length; as n) {
-          <p class="mt-1 text-5xl leading-none font-bold sm:text-6xl">
+          <p class="mt-3 text-5xl leading-none font-bold sm:text-6xl">
             {{ tasks(n) }}
           </p>
           <p class="text-muted mt-3">
@@ -33,7 +43,7 @@ import { plural } from '../../shared/ui/format';
             {{ study.doneToday() ? 'Ucz się dalej' : 'Zacznij naukę' }}
           </button>
         } @else {
-          <p class="mt-1 text-5xl leading-none font-bold">Na dziś koniec</p>
+          <p class="mt-3 text-5xl leading-none font-bold">Na dziś koniec</p>
           <p class="text-muted mt-3">Wszystko zrobione. Wróć jutro.</p>
         }
       </div>
@@ -94,7 +104,7 @@ import { plural } from '../../shared/ui/format';
 
     <section class="panel mt-5" aria-labelledby="mastered">
       <h2 id="mastered" class="text-lg">Opanowane zadania</h2>
-      <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
+      <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
         @for (p of study.progress(); track p.category) {
           <li>
             <div class="flex justify-between gap-3">
@@ -127,6 +137,11 @@ export class StudyPanelComponent {
   protected readonly study = inject(StudyService);
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly labels = CATEGORY_LABELS;
+  protected readonly focuses = [
+    { id: 'all', name: 'Wszystkie testy' },
+    { id: 'knowledge', name: 'Test wiedzy' },
+    { id: 'psych', name: 'Test psychologiczny' },
+  ] as const;
   protected readonly today = dayKey(new Date());
 
   constructor() {

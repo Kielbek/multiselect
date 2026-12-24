@@ -6,7 +6,7 @@ import { HistoryService } from './history.service';
 import { PaywallService } from './paywall.service';
 import { QuestionBankService } from './question-bank.service';
 import { StudyService } from './study.service';
-import { FREE_PRESETS, TestEngineService } from './test-engine.service';
+import { FREE_PRESETS, KNOWLEDGE_EXAM, TestEngineService } from './test-engine.service';
 
 /** Jedno miejsce startu sesji: pyta o przerwanie trwającej, sprawdza bramkę i przechodzi do testu. */
 @Injectable({ providedIn: 'root' })
@@ -47,6 +47,10 @@ export class SessionLauncherService {
 
   free(preset: keyof typeof FREE_PRESETS): void {
     void this.launch(FREE_PRESETS[preset]);
+  }
+
+  knowledgeExam(): void {
+    void this.launch(KNOWLEDGE_EXAM);
   }
 
   daily(): void {

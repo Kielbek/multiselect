@@ -1,5 +1,5 @@
 export type Tier = 'free' | 'pro';
-export type QuestionType = 'yn' | 'likert' | 'verbal_syn_ant' | 'logic' | 'figural';
+export type QuestionType = 'yn' | 'likert' | 'verbal_syn_ant' | 'logic' | 'figural' | 'knowledge';
 export type SessionMode = 'learn' | 'exam';
 
 export const CATEGORIES = [
@@ -11,6 +11,7 @@ export const CATEGORIES = [
   'verbal',
   'logic',
   'figural',
+  'knowledge',
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -23,6 +24,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   verbal: 'Zadania językowe',
   logic: 'Zadania logiczne',
   figural: 'Zadania graficzne',
+  knowledge: 'Test wiedzy',
 };
 
 /** Krótkie etykiety na osie wykresu i ciasne układy. */
@@ -35,10 +37,14 @@ export const CATEGORY_SHORT: Record<Category, string> = {
   verbal: 'Język',
   logic: 'Logika',
   figural: 'Grafika',
+  knowledge: 'Wiedza',
 };
 
 /** Kategorie z kluczem odpowiedzi. Pozostałe to samoopis. */
-export const TASK_CATEGORIES: readonly Category[] = ['verbal', 'logic', 'figural'];
+export const TASK_CATEGORIES: readonly Category[] = ['verbal', 'logic', 'figural', 'knowledge'];
+
+/** Badanie psychologiczne. Test wiedzy to osobny etap naboru, więc nie miesza się z tymi pytaniami. */
+export const PSYCH_CATEGORIES: Category[] = CATEGORIES.filter((c) => c !== 'knowledge');
 
 export const SHAPE_KINDS = [
   'circle',
@@ -123,6 +129,8 @@ export type SessionPreset =
   | 'diagnostic'
   | 'mini-verbal'
   | 'mini-figural'
+  | 'mini-knowledge'
+  | 'knowledge-exam'
   | 'pair-preview'
   | 'custom'
   | 'review'
@@ -139,6 +147,8 @@ export interface SessionConfig {
   /** Gdy podane, sesja używa wyłącznie tych pytań (i partnerów ich par). */
   questionIds?: string[];
   pairsOnly?: boolean;
+  /** Egzamin, w którym można wracać do pytań i zmieniać odpowiedzi aż do końca czasu. */
+  freeOrder?: boolean;
   /** Mnożnik czasu standardowego. null = bez limitu. */
   timeFactor: number | null;
 }
@@ -211,6 +221,8 @@ export type Feature =
   | 'diagnostic'
   | 'miniVerbal'
   | 'miniFigural'
+  | 'miniKnowledge'
+  | 'knowledgeExam'
   | 'pairPreview'
   | 'fullBank'
   | 'examSimulation'

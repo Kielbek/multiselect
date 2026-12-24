@@ -2,6 +2,7 @@
  * Składa public/assets/questions.json (FREE) i server/questions-pro.json (PRO).
  *   npm run bank -- --figural 400 --logic 200 --seed 7
  */
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { core } from './core.mjs';
@@ -103,6 +104,33 @@ for (const line of read('verbal.txt')) {
 
 out.push(...logic(r, Number(values.logic), 15, new Set(out.map((q) => q.text))));
 out.push(...figural(r, Number(values.figural), 10));
+
+// Osobne losowanie, żeby nowe pytania z wiedzy nie zmieniały wylosowanych zadań powyżej.
+const rk = createRandom(Number(values.seed) + 1);
+let topic = '';
+let act = '';
+for (const line of read('knowledge.txt')) {
+  if (line.startsWith('[')) {
+    [topic, act] = line.slice(1, -1).split('|');
+    continue;
+  }
+  const free = line.startsWith('*');
+  const [text, ok, a, b, c, why, basis, ...rest] = line.slice(free ? 1 : 0).split('|');
+  if (!basis || rest.length) throw new Error(`Zły wiersz: ${line}`);
+  const options = rk.shuffle([ok, a, b, c]);
+  out.push({
+    // Id z treści, żeby dopisanie pytania w środku pliku nie pomieszało zapisanych powtórek.
+    id: `wiedza-${createHash('sha256').update(text).digest('hex').slice(0, 8)}`,
+    type: 'knowledge',
+    category: 'knowledge',
+    traits: [topic],
+    tier: free ? 'free' : 'pro',
+    text,
+    options,
+    correctIndex: options.indexOf(ok),
+    explanation: `${why} Podstawa: ${basis} ${act}.`,
+  });
+}
 
 const head = JSON.stringify({
   name: 'Baza podstawowa',

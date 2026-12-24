@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { INTERVALS } from '../../core/logic/study';
 import { DEMO, GUIDES, UNITS } from '../content/content';
+import STATS from '../../../content/stats.json';
 import { TryQuestionComponent } from '../content/try-question.component';
 
 const REVIEW_DAYS = INTERVALS.map((_, i) =>
@@ -33,8 +34,8 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
             Przygotuj się do testów do Policji
           </h1>
           <p class="mt-6 max-w-lg text-lg text-pretty">
-            Ćwicz zadania graficzne, logiczne i językowe 15 minut dziennie. Aplikacja pilnuje
-            powtórek i pokazuje, co jeszcze sprawia Ci kłopot.
+            Test wiedzy i badanie psychologiczne w jednym miejscu. Uczysz się 15 minut dziennie, a
+            aplikacja pilnuje powtórek i pokazuje, co jeszcze sprawia Ci kłopot.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <button
@@ -53,6 +54,31 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
           <p class="mt-4 text-sm">24 pytania na czas, za darmo i bez konta.</p>
         </div>
         <div class="sheet-white rounded-lg p-5 sm:p-7"><app-try-question [q]="demo" /></div>
+      </div>
+    </section>
+
+    <section class="page grid items-start gap-5 pt-14 pb-0! lg:grid-cols-2" aria-label="Narzędzia">
+      <div class="panel flex h-full flex-col items-start">
+        <h2 class="text-2xl">Test wiedzy: 40 punktów do wzięcia</h2>
+        <p class="mt-3 mb-5 text-pretty">
+          {{ stats.knowledge }} pytań o Policji i przepisach. Przy każdej odpowiedzi jest artykuł
+          ustawy, więc od razu wiesz, skąd się wzięła.
+        </p>
+        <button
+          type="button"
+          class="btn btn-primary mt-auto"
+          (click)="launcher.free('mini-knowledge')"
+        >
+          Odpowiedz na 10 pytań
+        </button>
+      </div>
+      <div class="panel flex h-full flex-col items-start">
+        <h2 class="text-2xl">Ile masz już punktów?</h2>
+        <p class="mt-3 mb-5 text-pretty">
+          Wpisz wyniki rzutu, siadów i biegów. Kalkulator poda punkty i powie, ile brakuje do
+          następnego progu.
+        </p>
+        <a routerLink="/kalkulator-punktow-policja" class="btn mt-auto">Policz punkty</a>
       </div>
     </section>
 
@@ -137,6 +163,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
 export class LandingComponent {
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly demo = DEMO;
+  protected readonly stats = STATS;
   /** Dzień 1. to pierwsza poprawna odpowiedź, kolejne wynikają z odstępów 1, 3, 7, 14, 30. */
   protected readonly weeks = Array.from({ length: 56 }, (_, i) => ({
     day: i + 1,

@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { pickQuestions, spreadPairs, standardTime } from '../logic/sampling';
 import { buildReport, comparePair, isCorrect } from '../logic/scoring';
 import {
+  PSYCH_CATEGORIES,
   Answer,
   AnswerValue,
   Attempt,
@@ -41,6 +42,8 @@ const PRESET_FEATURE: Record<SessionPreset, Feature> = {
   diagnostic: 'diagnostic',
   'mini-verbal': 'miniVerbal',
   'mini-figural': 'miniFigural',
+  'mini-knowledge': 'miniKnowledge',
+  'knowledge-exam': 'knowledgeExam',
   'pair-preview': 'pairPreview',
   custom: 'fullBank',
   review: 'mistakeReview',
@@ -55,6 +58,7 @@ export const FREE_PRESETS = {
     title: 'Test diagnostyczny',
     mode: 'exam',
     count: 24,
+    categories: PSYCH_CATEGORIES,
     timeFactor: 1,
   },
   'mini-verbal': {
@@ -73,6 +77,14 @@ export const FREE_PRESETS = {
     categories: ['figural'],
     timeFactor: null,
   },
+  'mini-knowledge': {
+    preset: 'mini-knowledge',
+    title: 'Test wiedzy, próbka',
+    mode: 'learn',
+    count: 10,
+    categories: ['knowledge'],
+    timeFactor: null,
+  },
   'pair-preview': {
     preset: 'pair-preview',
     title: 'Podgląd par kontrolnych',
@@ -82,6 +94,17 @@ export const FREE_PRESETS = {
     timeFactor: null,
   },
 } satisfies Partial<Record<SessionPreset, SessionConfig>>;
+
+/** Warunki jak w naborze: 40 pytań, 40 minut, dowolna kolejność. */
+export const KNOWLEDGE_EXAM: SessionConfig = {
+  preset: 'knowledge-exam',
+  title: 'Próbny test wiedzy',
+  mode: 'exam',
+  count: 40,
+  categories: ['knowledge'],
+  freeOrder: true,
+  timeFactor: 1,
+};
 
 @Injectable({ providedIn: 'root' })
 export class TestEngineService {
@@ -98,6 +121,7 @@ export class TestEngineService {
   readonly active = computed(() => this.state() !== null);
   readonly config = computed(() => this.state()?.config ?? null);
   readonly isExam = computed(() => this.config()?.mode === 'exam');
+  readonly freeOrder = computed(() => !!this.config()?.freeOrder);
   readonly index = computed(() => this.state()?.index ?? 0);
   readonly total = computed(() => this.state()?.questionIds.length ?? 0);
   readonly answeredCount = computed(() => Object.keys(this.state()?.answers ?? {}).length);
@@ -105,16 +129,22 @@ export class TestEngineService {
     const s = this.state();
     return s ? (this.bank.get(s.questionIds[s.index]) ?? null) : null;
   });
-  /** Zatwierdzona odpowiedź na bieżące pytanie. */
-  readonly answer = computed<Answer | null>(() => {
+  private readonly saved = computed<Answer | null>(() => {
     const s = this.state();
     return s?.answers[s.questionIds[s.index]] ?? null;
   });
+  /** Ostateczna odpowiedź na bieżące pytanie. Przy dowolnej kolejności można ją zmieniać do końca. */
+  readonly answer = computed<Answer | null>(() => (this.freeOrder() ? null : this.saved()));
   readonly selected = computed<AnswerValue | null>(
-    () => this.answer()?.value ?? this.state()?.pending ?? null,
+    () => this.saved()?.value ?? this.state()?.pending ?? null,
   );
+  /** Pytania egzaminu z zaznaczeniem, które mają już odpowiedź. */
+  readonly map = computed(() => {
+    const s = this.state();
+    return s ? s.questionIds.map((id) => !!s.answers[id]) : [];
+  });
   readonly isLast = computed(() => this.index() === this.total() - 1);
-  readonly canGoBack = computed(() => !this.isExam() && this.index() > 0);
+  readonly canGoBack = computed(() => (!this.isExam() || this.freeOrder()) && this.index() > 0);
 
   readonly secondsLeft = computed(() => this.left(this.state()?.deadline));
   readonly questionSecondsLeft = computed(() => this.left(this.state()?.questionDeadline));
@@ -192,7 +222,7 @@ export class TestEngineService {
   select(value: AnswerValue): void {
     const s = this.state();
     if (!s || this.answer()) return;
-    if (this.isExam()) this.state.set({ ...s, pending: value });
+    if (this.isExam() && !this.freeOrder()) this.state.set({ ...s, pending: value });
     else this.commit(value, false);
     this.persist();
   }
@@ -201,7 +231,7 @@ export class TestEngineService {
   next(): Attempt | null {
     const s = this.state();
     if (!s) return null;
-    if (this.isExam()) {
+    if (this.isExam() && !this.freeOrder()) {
       if (s.pending === null) return null;
       this.commit(s.pending, false);
     }
@@ -214,6 +244,14 @@ export class TestEngineService {
     this.state.set({ ...s, index: s.index - 1, pending: null, questionStartedAt: Date.now() });
     this.persist();
     return true;
+  }
+
+  /** Skok do pytania, tylko przy dowolnej kolejności. */
+  goTo(index: number): void {
+    const s = this.state();
+    if (!s || !this.freeOrder() || !(index >= 0 && index < s.questionIds.length)) return;
+    this.state.set({ ...s, index, questionStartedAt: Date.now() });
+    this.persist();
   }
 
   finish(): Attempt | null {
@@ -300,6 +338,10 @@ export class TestEngineService {
     const answers = new Map(Object.entries(s.answers));
     this.abandon();
     if (!answers.size) return null;
+    // Pytania bez odpowiedzi też liczą się do wyniku, tak jak na prawdziwym teście wiedzy.
+    const skipped = s.config.freeOrder ? s.questionIds.filter((id) => !answers.has(id)) : [];
+    for (const questionId of skipped)
+      answers.set(questionId, { questionId, value: null, ms: 0, timedOut: false });
 
     const questions = s.questionIds.flatMap((id) => this.bank.get(id) ?? []);
     const report = buildReport(questions, answers);
@@ -324,7 +366,10 @@ export class TestEngineService {
       timedOut: [...answers.values()].filter((a) => a.timedOut).length,
       report,
     };
-    const wrong = graded.map((q) => q.id).filter((id) => !right.includes(id));
+    // Pominięte nie trafiają do powtórek, bo nie wiadomo, czy kandydat je zna.
+    const wrong = graded
+      .map((q) => q.id)
+      .filter((id) => !right.includes(id) && !skipped.includes(id));
     this.history.record(attempt, [...wrong, ...pairIds(true)], [...right, ...pairIds(false)]);
     this.study.record(right, wrong);
     this.finished.set(attempt);

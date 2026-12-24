@@ -277,6 +277,7 @@ export class App {
   protected readonly siteLinks = [
     { path: '/poradniki', label: 'Poradniki' },
     { path: '/jednostki', label: 'Jednostki' },
+    { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
     { path: '/cennik', label: 'Cennik' },
   ];
   protected readonly sideLinks: {
@@ -298,6 +299,7 @@ export class App {
       links: [
         { path: '/poradniki', label: 'Poradniki' },
         { path: '/jednostki', label: 'Jednostki' },
+        { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
       ],
     },
   ];
@@ -306,8 +308,10 @@ export class App {
       name: 'Rekrutacja',
       links: [
         { path: '/poradniki/jak-dostac-sie-do-policji', label: 'Krok po kroku' },
+        { path: '/poradniki/test-wiedzy-do-policji', label: 'Test wiedzy' },
         { path: '/poradniki/test-multiselect-policja', label: 'Test MultiSelect' },
         { path: '/poradniki/test-sprawnosci-fizycznej-policja', label: 'Test sprawności' },
+        { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
         { path: '/poradniki', label: 'Wszystkie poradniki' },
       ],
     },

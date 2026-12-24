@@ -19,8 +19,8 @@ const MAX_BYTES = 3_000_000;
         <h1 class="text-2xl">Baza pytań</h1>
         <p class="text-muted mt-2">
           {{ questions(stats.all) }} w bazie. W Twoim planie dostępne:
-          {{ bank.accessible().length }}. Wszystkie pytania podstawowe są autorskie i nie pochodzą z
-          testu MultiSelect-R.
+          {{ bank.accessible().length }}. Wszystkie pytania podstawowe są autorskie. Nie pochodzą z
+          testu MultiSelect-R ani z oficjalnej bazy testu wiedzy.
         </p>
       </header>
 

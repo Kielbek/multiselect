@@ -142,6 +142,36 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
       }
 
+      <section class="panel flex flex-wrap items-center gap-x-8 gap-y-4" aria-labelledby="know">
+        <div class="mr-auto max-w-xl">
+          <h2 id="know" class="text-lg">Test wiedzy</h2>
+          <p class="text-muted mt-1">
+            {{ questions(stats.knowledge) }} o Policji i przepisach, każde z podstawą prawną. Próbny
+            test ma 40 pytań i 40 minut, tak jak w naborze.
+          </p>
+          @if (best(); as b) {
+            <p class="mt-1">
+              Najlepszy próbny wynik: <strong>{{ b }} / 40</strong>
+            </p>
+          }
+        </div>
+        <div class="flex flex-wrap gap-3 max-sm:w-full">
+          <button type="button" class="btn max-sm:w-full" (click)="launcher.free('mini-knowledge')">
+            10 pytań na próbę
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary max-sm:w-full"
+            (click)="launcher.knowledgeExam()"
+          >
+            Próbny test
+            @if (locked()) {
+              <app-pro-badge [locked]="true" />
+            }
+          </button>
+        </div>
+      </section>
+
       <div class="grid gap-5 lg:grid-cols-2">
         <section class="panel" aria-labelledby="free-title">
           <h2 id="free-title" class="text-lg">Plan FREE</h2>
@@ -177,7 +207,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
               <div class="mr-auto">
                 <h3>Pełna symulacja</h3>
                 <p class="text-muted text-sm">
-                  Do {{ questions(stats.all) }} na czas, bez cofania.
+                  Do {{ questions(stats.psych) }} na czas, bez cofania.
                 </p>
               </div>
               <a
@@ -276,6 +306,15 @@ export class DashboardComponent {
   protected readonly labels = CATEGORY_LABELS;
   protected readonly clock = clock;
   protected readonly questions = questionsLabel;
+  protected readonly best = computed(() =>
+    Math.max(
+      0,
+      ...this.history
+        .attempts()
+        .filter((a) => a.preset === 'knowledge-exam')
+        .map((a) => a.correct),
+    ),
+  );
   protected readonly locked = computed(() => !this.plan.isPro());
   protected readonly reviewLabel = computed(() => {
     const n = this.history.reviewIds().length;

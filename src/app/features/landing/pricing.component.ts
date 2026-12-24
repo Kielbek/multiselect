@@ -68,7 +68,9 @@ export class PricingComponent {
   }
 
   protected readonly rows = [
-    ['Pytania', STATS.free, STATS.all],
+    ['Wszystkie pytania', STATS.free, STATS.all],
+    ['Test wiedzy', STATS.knowledgeFree, STATS.knowledge],
+    ['Próbny test wiedzy, 40 pytań w 40 minut', 'nie', 'tak'],
     ['Zadania graficzne', STATS.figuralFree, STATS.figural],
     ['Codzienna nauka z powtórkami', 'tak', 'tak'],
     ['Test diagnostyczny', 'tak', 'tak'],

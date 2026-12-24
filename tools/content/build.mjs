@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const sources = JSON.parse(read('src/content/sources.json'));
 const free = JSON.parse(read('public/assets/questions.json')).questions;
 const bank = [...free, ...JSON.parse(read('server/questions-pro.json')).questions];
-const CTA = ['diagnostic', 'mini-verbal', 'mini-figural', 'pair-preview'];
+const CTA = ['diagnostic', 'mini-verbal', 'mini-figural', 'mini-knowledge', 'pair-preview'];
 const errors = [];
 const links = [];
 
@@ -121,7 +121,8 @@ const load = (dir) =>
 const guides = load('poradniki');
 const units = load('jednostki');
 const paths = new Set([...guides, ...units].map((a) => a.path));
-for (const [file, href] of links) if (!paths.has(href)) errors.push(`${file}: martwy link ${href}`);
+const tools = ['/kalkulator-punktow-policja'];
+for (const [file, href] of links) if (!paths.has(href) && !tools.includes(href)) errors.push(`${file}: martwy link ${href}`);
 if (paths.size !== guides.length + units.length) errors.push('Powtórzony slug');
 if (errors.length) {
   console.error(errors.join('\n'));
@@ -131,6 +132,10 @@ const count = (f) => bank.filter(f).length;
 const stats = {
   all: bank.length,
   free: count((q) => q.tier === 'free'),
+  // Bez testu wiedzy, bo to osobny etap naboru.
+  psych: count((q) => q.type !== 'knowledge'),
+  knowledge: count((q) => q.type === 'knowledge'),
+  knowledgeFree: count((q) => q.type === 'knowledge' && q.tier === 'free'),
   figural: count((q) => q.type === 'figural'),
   figuralFree: count((q) => q.type === 'figural' && q.tier === 'free'),
 };

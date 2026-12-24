@@ -75,7 +75,7 @@ export const routes: Routes = [
     pathMatch: 'full',
     data: seo(
       'Testy do Policji: trening, poradniki i plan nauki',
-      'Ćwicz zadania graficzne, logiczne i językowe przed testem psychologicznym do Policji. Darmowy test diagnostyczny, powtórki i poradniki ze źródłami.',
+      'Test wiedzy z podstawą prawną i zadania przed testem psychologicznym do Policji. Codzienne powtórki, kalkulator punktów i poradniki ze źródłami.',
     ),
     loadComponent: () =>
       import('./features/landing/landing.component').then((m) => m.LandingComponent),
@@ -87,6 +87,17 @@ export const routes: Routes = [
   {
     path: 'jednostki',
     loadChildren: () => import('./features/content/content.routes').then((m) => m.UNIT_ROUTES),
+  },
+  {
+    path: 'kalkulator-punktow-policja',
+    data: seo(
+      'Kalkulator punktów do Policji: test sprawności i ranking',
+      'Wpisz wyniki czterech prób i sprawdź, ile to punktów. Kalkulator liczy też test wiedzy, rozmowę i punkty za wykształcenie. Z tabelą norm.',
+      'Kalkulator punktów',
+      '/kalkulator-punktow-policja',
+    ),
+    loadComponent: () =>
+      import('./features/tools/calculator.component').then((m) => m.CalculatorComponent),
   },
   {
     path: 'cennik',
