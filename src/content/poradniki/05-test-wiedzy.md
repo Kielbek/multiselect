@@ -33,6 +33,9 @@ Zacznij od ustawy o Policji, bo z niej pochodzi najwięcej tematów na oficjalne
 | Kontrola drogowa | Legitymacja, sygnały, zachowanie kierowcy | [Rozporządzenie, § 2–4 i 24](/poradniki/kontrola-drogowa-prawa-i-obowiazki) [^kontrola] |
 | Czas służby | Zmiany, przerwy, dyżury domowe | Rozporządzenie, § 4–16 [^czas-sluzby] |
 | Sprawy osobowe | Droga służbowa, raport w 7 dni | Rozporządzenie, § 1–18 [^przebieg] |
+| Hierarchia | Droga służbowa, starszy stopniem | [Zarządzenie nr 30, § 1–25](/poradniki/droga-sluzbowa-i-hierarchia-w-policji) [^hierarchia] |
+| Wykroczenia | Kary, środki wychowawcze, wiek | [Kodeks wykroczeń, art. 1–46](/poradniki/wykroczenia-kary-i-srodki-wychowawcze) [^kw] |
+| Mundur | Dystynkcje i znaki identyfikacyjne | Rozporządzenie, § 24–28 [^mundur] |
 
 Etyki nie pomijaj. Na oficjalnej liście jest o niej sporo pytań. [^wroclaw-pytania]
 

@@ -128,7 +128,7 @@ for (const line of read('knowledge.txt')) {
     text,
     options,
     correctIndex: options.indexOf(ok),
-    explanation: `${why} Podstawa: ${basis} ${act}.`,
+    explanation: `${why} Podstawa: ${basis.startsWith('=') ? basis.slice(1) : `${basis} ${act}`}.`,
   });
 }
 

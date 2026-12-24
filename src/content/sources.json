@@ -186,5 +186,17 @@
   "przebieg": {
     "name": "Rozporządzenie w sprawie praw i obowiązków oraz przebiegu służby policjantów (Dz.U. 2023 poz. 2269)",
     "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002269"
+  },
+  "kw": {
+    "name": "Kodeks wykroczeń (tekst jednolity, Dz.U. 2026 poz. 1372)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19710120114"
+  },
+  "hierarchia": {
+    "name": "Zarządzenie nr 30 Komendanta Głównego Policji w sprawie funkcjonowania organizacji hierarchicznej w Policji (Dz.Urz. KGP 2018 poz. 89, ze zmianami)",
+    "url": "https://spslupsk.policja.gov.pl/download/304/237608/Funkcjonowanie-organizacji-hierarchicznej-w-Policji.pdf"
+  },
+  "mundur": {
+    "name": "Rozporządzenie MSWiA w sprawie umundurowania policjantów (Dz.U. 2009 poz. 738, ze zmianami)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20090900738"
   }
 }
