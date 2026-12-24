@@ -134,6 +134,29 @@ describe('plan, bank i silnik', () => {
     expect(history.mistakes()).toHaveLength(1);
   });
 
+  it('sesja z jednego tematu bierze tylko wskazane pytania i wymaga PRO', async () => {
+    const { engine, plan, bank } = await setup();
+    const ids = bank
+      .accessible()
+      .filter((q) => q.traits[0] === 'Etyka zawodowa')
+      .map((q) => q.id);
+    expect(ids.length).toBeGreaterThan(0);
+    const config: SessionConfig = {
+      preset: 'custom',
+      title: 'Temat',
+      mode: 'learn',
+      count: ids.length,
+      categories: ['knowledge'],
+      questionIds: ids,
+      timeFactor: null,
+    };
+    expect(engine.start(config)).toMatchObject({ reason: 'locked' });
+    plan.startDemo();
+    expect(engine.start(config).ok).toBe(true);
+    expect(engine.total()).toBe(ids.length);
+    expect(engine.current()?.traits[0]).toBe('Etyka zawodowa');
+  });
+
   it('test diagnostyczny nie miesza się z testem wiedzy', async () => {
     const { engine, bank } = await setup();
     engine.start(FREE_PRESETS.diagnostic);

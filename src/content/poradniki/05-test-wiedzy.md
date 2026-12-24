@@ -29,8 +29,12 @@ Zacznij od ustawy o Policji, bo z niej pochodzi najwięcej tematów na oficjalne
 | Zatrzymanie | 48 i 24 godziny, zażalenie, ujęcie obywatelskie | Kodeks postępowania karnego, art. 243–248 [^kpk] |
 | Mandaty | Odmowa, terminy, kwoty | Kodeks postępowania w sprawach o wykroczenia, art. 95–101 [^kpw] |
 | Prawa człowieka | Godność, nietykalność, granice ograniczeń | Konstytucja, art. 30–57 [^konstytucja] |
+| Etyka zawodowa | Takt, bezstronność, korupcja, rola przełożonego | [Zasady etyki, § 1–24](/poradniki/zasady-etyki-zawodowej-policjanta) [^etyka] |
+| Kontrola drogowa | Legitymacja, sygnały, zachowanie kierowcy | [Rozporządzenie, § 2–4 i 24](/poradniki/kontrola-drogowa-prawa-i-obowiazki) [^kontrola] |
+| Czas służby | Zmiany, przerwy, dyżury domowe | Rozporządzenie, § 4–16 [^czas-sluzby] |
+| Sprawy osobowe | Droga służbowa, raport w 7 dni | Rozporządzenie, § 1–18 [^przebieg] |
 
-Osobno przeczytaj zasady etyki zawodowej policjanta. Na oficjalnej liście jest o nich sporo pytań, a my ich na razie nie mamy. [^wroclaw-pytania]
+Etyki nie pomijaj. Na oficjalnej liście jest o niej sporo pytań. [^wroclaw-pytania]
 
 ## Skąd wziąć pytania
 Komendy udostępniają bazę pytań w PDF, na przykład KWP we Wrocławiu. [^wroclaw-pytania] Plik nie zawiera odpowiedzi, więc sprawdzasz je w ustawach. To dobrze: pytanie, do którego trzeba było dojść samemu, pamięta się dłużej.

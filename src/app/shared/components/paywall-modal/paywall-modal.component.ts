@@ -9,7 +9,7 @@ import { DEMO_MINUTES, PlanService } from '../../../core/services/plan.service';
 const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
   fullBank: {
     title: 'Cała baza pytań jest w planie PRO',
-    text: 'Wybierasz kategorie, tryb i długość treningu, a sesja korzysta ze wszystkich pytań.',
+    text: 'Wybierasz kategorie i tematy, tryb i długość treningu, a sesja korzysta ze wszystkich pytań.',
   },
   knowledgeExam: {
     title: 'Próbny test wiedzy jest w planie PRO',

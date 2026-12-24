@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { CATEGORY_LABELS } from '../../core/models/question.model';
 import { HistoryService } from '../../core/services/history.service';
 import { PlanService } from '../../core/services/plan.service';
+import { TopicsComponent } from './topics.component';
 import STATS from '../../../content/stats.json';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
@@ -26,6 +27,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
     ProBadgeComponent,
     ArtComponent,
     EmptyStateComponent,
+    TopicsComponent,
   ],
   template: `
     <div class="page space-y-5">
@@ -174,6 +176,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
             }
           </button>
         </div>
+        <app-topics />
       </section>
 
       <div class="grid gap-5 lg:grid-cols-2">

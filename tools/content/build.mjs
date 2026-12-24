@@ -136,7 +136,8 @@ const guides = load('poradniki');
 const units = load('jednostki');
 const paths = new Set([...guides, ...units].map((a) => a.path));
 const tools = ['/kalkulator-punktow-policja', '/rekrutacja'];
-for (const [file, href] of links) if (!paths.has(href) && !tools.includes(href)) errors.push(`${file}: martwy link ${href}`);
+for (const [file, href] of links)
+  if (!paths.has(href) && !tools.includes(href)) errors.push(`${file}: martwy link ${href}`);
 if (paths.size !== guides.length + units.length) errors.push('Powtórzony slug');
 if (errors.length) {
   console.error(errors.join('\n'));
@@ -163,6 +164,9 @@ stats.categories = Object.fromEntries(
     },
   ]),
 );
+stats.topics = {};
+for (const q of bank)
+  if (q.type === 'knowledge') stats.topics[q.traits[0]] = (stats.topics[q.traits[0]] ?? 0) + 1;
 writeFileSync(new URL('src/content/stats.json', root), JSON.stringify(stats));
 const demo = bank.find((q) => q.id === 'grafika-001');
 writeFileSync(new URL('src/content/content.json', root), JSON.stringify({ guides, units, demo }));

@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { shuffle } from '../logic/sampling';
 import { SessionConfig } from '../models/question.model';
 import { AccountService } from './account.service';
 import { HistoryService } from './history.service';
@@ -7,6 +8,8 @@ import { PaywallService } from './paywall.service';
 import { QuestionBankService } from './question-bank.service';
 import { StudyService } from './study.service';
 import { FREE_PRESETS, KNOWLEDGE_EXAM, TestEngineService } from './test-engine.service';
+
+const TOPIC_SIZE = 15;
 
 /** Jedno miejsce startu sesji: pyta o przerwanie trwającej, sprawdza bramkę i przechodzi do testu. */
 @Injectable({ providedIn: 'root' })
@@ -51,6 +54,28 @@ export class SessionLauncherService {
 
   knowledgeExam(): void {
     void this.launch(KNOWLEDGE_EXAM);
+  }
+
+  /** Jeden temat testu wiedzy. Najpierw pytania, które idą najgorzej lub są nowe. */
+  topic(name: string): void {
+    void this.launch(() => {
+      const { cards } = this.study.snapshot();
+      const questionIds = shuffle(
+        this.bank.accessible().filter((q) => q.type === 'knowledge' && q.traits[0] === name),
+      )
+        .sort((a, b) => (cards[a.id]?.level ?? 0) - (cards[b.id]?.level ?? 0))
+        .slice(0, TOPIC_SIZE)
+        .map((q) => q.id);
+      return {
+        preset: 'custom',
+        title: `Test wiedzy: ${name}`,
+        mode: 'learn',
+        count: questionIds.length,
+        categories: ['knowledge'],
+        questionIds,
+        timeFactor: null,
+      };
+    });
   }
 
   daily(): void {

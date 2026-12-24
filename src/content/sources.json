@@ -170,5 +170,21 @@
   "powrot": {
     "name": "Policja: Powrót do służby",
     "url": "https://praca.policja.pl/rdp/powrot-do-sluzby"
+  },
+  "etyka": {
+    "name": "Zasady etyki zawodowej policjanta, zarządzenie nr 805 Komendanta Głównego Policji",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/o-policji/prawa-czlowieka/doradcy-ds-etyki-w-kwp-w-szcze"
+  },
+  "kontrola": {
+    "name": "Rozporządzenie MSWiA z 5 listopada 2019 r. w sprawie kontroli ruchu drogowego (Dz.U. 2019 poz. 2141)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20190002141"
+  },
+  "kontrola-2022": {
+    "name": "Zmiana rozporządzenia o kontroli drogowej: obowiązki kierującego (Dz.U. 2022 poz. 163)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20220000163"
+  },
+  "przebieg": {
+    "name": "Rozporządzenie w sprawie praw i obowiązków oraz przebiegu służby policjantów (Dz.U. 2023 poz. 2269)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002269"
   }
 }
