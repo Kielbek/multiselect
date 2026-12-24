@@ -1,5 +1,6 @@
 // Po buildzie: wstawia adres strony, tworzy mapę witryny, robots.txt i 404.html.
 import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
 const out = 'dist/naboro/browser';
@@ -46,3 +47,23 @@ if (site) {
     'SEO: brak SITE_URL, więc pomijam mapę witryny i adresy kanoniczne. Przed publikacją: SITE_URL=https://domena.pl npm run build',
   );
 writeFileSync(join(out, 'robots.txt'), robots.join('\n') + '\n');
+
+// Service worker: lista plików do pracy bez internetu i wersja z ich treści.
+const offline = files
+  .map((f) => f.replaceAll('\\', '/'))
+  .filter((f) =>
+    /^([^/]+\.(js|css)|media\/.+|icons\/192\.png|index\.csr\.html|favicon\.svg|manifest\.webmanifest|assets\/questions\.json)$/.test(
+      f,
+    ),
+  )
+  .filter((f) => f !== 'sw.js')
+  .sort();
+const hash = createHash('sha256');
+for (const f of offline) hash.update(f).update(readFileSync(join(out, f)));
+writeFileSync(
+  join(out, 'sw.js'),
+  readFileSync('tools/pwa/sw.js', 'utf8')
+    .replace('__VERSION__', hash.digest('hex').slice(0, 12))
+    .replace('__FILES__', JSON.stringify(offline.map((f) => `/${f}`))),
+);
+console.log(`Offline: ${offline.length} plików`);

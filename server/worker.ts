@@ -1,6 +1,7 @@
 import { currentUser, deleteAccount, logout, requestLink, requireUser, verify } from './auth';
 import { checkout, listOrders, salesOpen, webhook, withdraw } from './billing';
 import { ApiError, Env, json } from './env';
+import { getReminder, saveReminder, sendReminders, stopReminder } from './reminders';
 import proBank from './questions-pro.json';
 
 const MAX_BODY = 4096;
@@ -13,6 +14,7 @@ async function me(req: Request, env: Env) {
       email: user.email,
       active: !!user.pro,
       orders: await listOrders(env, user.id),
+      reminder: await getReminder(env, user.id),
     },
   });
 }
@@ -29,6 +31,8 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
   if (route === 'GET /api/me') return me(req, env);
   if (route === 'GET /api/questions') return questions(req, env);
   if (route === 'POST /api/stripe/webhook') return webhook(req, env);
+  // Wypisanie z maila przychodzi spoza strony i działa na tokenie z linku.
+  if (path === '/api/reminders/stop') return stopReminder(req, env);
   if (req.method !== 'POST') throw new ApiError(404, 'Nie ma takiego adresu.');
 
   // Obca strona nie może działać w imieniu zalogowanej osoby.
@@ -53,6 +57,8 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
       return checkout(req, env, body);
     case '/api/withdraw':
       return withdraw(req, env, body);
+    case '/api/reminders':
+      return saveReminder(req, env, body);
     case '/api/account/delete':
       return deleteAccount(req, env);
   }
@@ -73,5 +79,8 @@ export default {
     }
     // Trening i konto: jedna powłoka, resztę robi przeglądarka.
     return env.ASSETS.fetch(new Request(new URL('/index.csr', url), { headers: req.headers }));
+  },
+  async scheduled(event: ScheduledController, env: Env): Promise<void> {
+    await sendReminders(env, event.scheduledTime);
   },
 } satisfies ExportedHandler<Env>;

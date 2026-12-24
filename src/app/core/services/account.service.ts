@@ -11,9 +11,14 @@ export interface OrderInfo {
   /** Do kiedy można odstąpić od umowy; null, gdy już nie dotyczy. */
   withdrawUntil: number | null;
 }
+export interface Reminder {
+  freq: 'daily' | 'workdays' | 'three';
+  hour: number;
+  exam: string | null;
+}
 interface Me {
   price: { amount: number; open: boolean };
-  user: { email: string; active: boolean; orders: OrderInfo[] } | null;
+  user: { email: string; active: boolean; orders: OrderInfo[]; reminder: Reminder | null } | null;
 }
 
 export const zl = (grosze: number): string =>
@@ -63,6 +68,13 @@ export class AccountService {
   }
   withdraw(orderId: string): Promise<string | null> {
     return this.post('/api/withdraw', { orderId });
+  }
+
+  /** null wyłącza przypomnienia. */
+  async saveReminder(reminder: Reminder | null): Promise<string | null> {
+    const error = await this.post('/api/reminders', reminder ?? { freq: null });
+    if (!error) await this.refresh();
+    return error;
   }
 
   /** Zwraca adres płatności albo komunikat błędu. */

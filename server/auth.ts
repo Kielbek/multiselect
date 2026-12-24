@@ -6,7 +6,7 @@ const SESSION_DAYS = 60;
 const TOKEN_MINUTES = 15;
 const EMAIL = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\]{2,}$/;
 
-function randomToken(): string {
+export function randomToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   return btoa(String.fromCharCode(...bytes)).replace(/[+/=]/g, (c) =>
     c === '+' ? '-' : c === '/' ? '_' : '',
@@ -128,6 +128,7 @@ export async function deleteAccount(req: Request, env: Env) {
   const user = await requireUser(req, env);
   await env.DB.batch([
     env.DB.prepare('UPDATE orders SET user_id = NULL WHERE user_id = ?').bind(user.id),
+    env.DB.prepare('DELETE FROM reminders WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM login_tokens WHERE email = ?').bind(user.email),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.id),

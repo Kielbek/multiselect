@@ -1,6 +1,7 @@
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { InstallService } from '../../core/services/install.service';
 import { PlanService } from '../../core/services/plan.service';
 import { IconComponent } from '../ui/icon.component';
 import { ProBadgeComponent } from '../ui/pro-badge.component';
@@ -77,12 +78,27 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
             </li>
           }
         </ul>
+        @if (install.mode() === 'button') {
+          <button
+            type="button"
+            class="btn btn-primary mt-4 w-full"
+            (click)="sheet.close(); install.install()"
+          >
+            Zainstaluj aplikację
+          </button>
+        } @else if (install.mode() === 'ios') {
+          <p class="bg-sunken mt-4 rounded-md p-3 text-sm">
+            Aplikacja na ekranie głównym: wybierz w Safari „Udostępnij”, a potem „Do ekranu
+            początkowego”.
+          </p>
+        }
       </div>
     </dialog>
   `,
 })
 export class MobileNavComponent {
   protected readonly plan = inject(PlanService);
+  protected readonly install = inject(InstallService);
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('sheet');
 
   protected readonly tabs = [

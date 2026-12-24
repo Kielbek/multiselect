@@ -23,6 +23,8 @@
       "migrations_dir": "server/migrations"
     }
   ],
+  // Przypomnienia o nauce, co godzinę.
+  "triggers": { "crons": ["0 * * * *"] },
   "vars": {
     "SITE_URL": "https://example.com",
     // Nadawca musi być w domenie zweryfikowanej w Resend.

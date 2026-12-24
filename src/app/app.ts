@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, DOCUMENT, computed, inject } from '@angular/core';
+import { Component, DOCUMENT, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -7,6 +7,7 @@ import { PlanService } from './core/services/plan.service';
 import { PaywallService } from './core/services/paywall.service';
 import { QuestionBankService } from './core/services/question-bank.service';
 import { StorageService } from './core/services/storage.service';
+import { InstallService } from './core/services/install.service';
 import { ThemeService } from './core/services/theme.service';
 import { PaywallModalComponent } from './shared/components/paywall-modal/paywall-modal.component';
 import { MobileNavComponent } from './shared/components/mobile-nav.component';
@@ -123,6 +124,11 @@ const SKELETONS: Record<string, SkeletonKind> = {
                 </button>
               </div>
             }
+            @if (install.mode() === 'button') {
+              <button type="button" class="side-link w-full" (click)="install.install()">
+                Zainstaluj aplikację
+              </button>
+            }
             <div class="flex items-center gap-1">
               <a
                 routerLink="/konto"
@@ -190,6 +196,11 @@ const SKELETONS: Record<string, SkeletonKind> = {
           </header>
         }
 
+        @if (install.offline() && shell()) {
+          <p role="status" class="no-print bg-sunken px-4 py-2 text-center text-sm">
+            Brak internetu. Nauka działa dalej na zapisanych pytaniach.
+          </p>
+        }
         @if (storage.failed()) {
           <p role="alert" class="no-print bg-warn-soft text-warn px-4 py-2 text-center text-sm">
             Przeglądarka nie zapisuje danych. Wyniki znikną po zamknięciu karty.
@@ -271,6 +282,7 @@ export class App {
   protected readonly bank = inject(QuestionBankService);
   protected readonly storage = inject(StorageService);
   protected readonly theme = inject(ThemeService);
+  protected readonly install = inject(InstallService);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
 
@@ -372,6 +384,12 @@ export class App {
   );
   /** W trakcie sesji ukrywamy nawigację, żeby nic nie rozpraszało. */
   protected readonly focused = computed(() => this.url().startsWith('/sesja'));
+
+  constructor() {
+    effect(() => {
+      if (this.shell()) this.install.start();
+    });
+  }
 
   protected reload(): void {
     this.document.location.reload();

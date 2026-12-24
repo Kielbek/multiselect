@@ -1,4 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ReminderService } from '../../core/services/reminder.service';
 import { CATEGORY_LABELS } from '../../core/models/question.model';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
@@ -8,6 +10,7 @@ import { plural } from '../../shared/ui/format';
 @Component({
   selector: 'app-study-panel',
   host: { class: 'block' },
+  imports: [RouterLink],
   template: `
     <section class="block-lead grid gap-8 md:grid-cols-2" aria-labelledby="study-title">
       <div>
@@ -95,6 +98,11 @@ import { plural } from '../../shared/ui/format';
               (change)="setExam($event)"
             />
           </label>
+          @if (!reminders.current()) {
+            <a routerLink="/konto" class="text-accent inline-flex min-h-11 items-center underline"
+              >Przypominaj mi mailem</a
+            >
+          }
           @if (study.streak() > 1) {
             <p>Nauka z rzędu: {{ days(study.streak()) }}</p>
           }
@@ -135,6 +143,7 @@ import { plural } from '../../shared/ui/format';
 })
 export class StudyPanelComponent {
   protected readonly study = inject(StudyService);
+  protected readonly reminders = inject(ReminderService);
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly labels = CATEGORY_LABELS;
   protected readonly focuses = [
@@ -146,6 +155,10 @@ export class StudyPanelComponent {
 
   constructor() {
     this.study.refreshDay();
+    // Zmiana daty testu ma trafić do włączonych przypomnień.
+    effect(() => {
+      if (this.reminders.outdated()) void this.reminders.sync();
+    });
   }
 
   protected tasks = (n: number) => plural(n, 'zadanie', 'zadania', 'zadań');

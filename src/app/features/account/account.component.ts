@@ -3,11 +3,12 @@ import { Component, DOCUMENT, OnInit, inject, input, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { AccountService, OrderInfo, zl } from '../../core/services/account.service';
 import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
+import { RemindersComponent } from './reminders.component';
 import { PRO_BENEFITS } from '../../shared/ui/format';
 
 @Component({
   selector: 'app-account',
-  imports: [DatePipe, RouterLink, EmptyStateComponent],
+  imports: [DatePipe, RouterLink, EmptyStateComponent, RemindersComponent],
   template: `
     <div class="page max-w-3xl space-y-5">
       <h1 class="text-2xl">Konto</h1>
@@ -57,7 +58,7 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
           } @else {
             <h2 id="login" class="text-lg">Zaloguj się lub załóż konto</h2>
             <p class="text-muted mt-2">
-              Wyślemy link, bez hasła. Konto jest potrzebne tylko do planu PRO.
+              Wyślemy link, bez hasła. Konto jest potrzebne do planu PRO i przypomnień o nauce.
             </p>
             <form
               class="mt-4 flex flex-wrap items-end gap-3"
@@ -147,6 +148,8 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
               }
             </section>
           }
+
+          <app-reminders />
 
           @if (user.orders.length) {
             <section class="panel" aria-labelledby="orders">

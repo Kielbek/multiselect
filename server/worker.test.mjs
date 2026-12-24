@@ -142,6 +142,73 @@ test('usunięcie konta kasuje dane osobowe, a zamówienie zostaje', async () => 
   assert.equal(orders[0].user_id, null);
 });
 
+const HOUR = 3_600_000;
+/** Najbliższy dzień o danej nazwie, godzina UTC. */
+const at = (weekday, hour) => {
+  const d = new Date(Date.now() + DAY);
+  while (d.getUTCDay() !== weekday) d.setTime(d.getTime() + DAY);
+  return d.setUTCHours(hour, 0, 0, 0);
+};
+const iso = (t) => new Date(t).toISOString().slice(0, 10);
+
+test('przypomnienia: w wybrane dni, po godzinie, raz dziennie', async () => {
+  const user = await s.login('a@b.pl');
+  const monday = at(1, 20);
+  const save = { freq: 'workdays', hour: 17, exam: iso(monday + 10 * DAY) };
+  assert.equal((await user.post('/api/reminders', save)).status, 200);
+  assert.deepEqual((await user.me()).user.reminder, {
+    ...save,
+    until: iso(monday + 9 * DAY),
+  });
+  s.mails.length = 0;
+
+  await s.cron(monday - 12 * HOUR); // 8:00 UTC to w Polsce 9:00 albo 10:00
+  assert.equal(s.mails.length, 0, 'za wcześnie');
+  await Promise.all([s.cron(monday), s.cron(monday)]);
+  assert.equal(s.mails.length, 1, 'równoległe uruchomienia nie dublują');
+  assert.equal(s.mails[0].to, 'a@b.pl');
+  assert.match(s.mails[0].text, /Do testu zostało 10 dni/);
+  assert.match(s.mails[0].headers['List-Unsubscribe'], /reminders\/stop\?t=/);
+  await s.cron(monday + 5 * DAY);
+  assert.equal(s.mails.length, 1, 'w sobotę cisza');
+  await s.cron(monday + 9 * DAY);
+  assert.equal(s.mails.at(-1).subject, 'Jutro test');
+  await s.cron(monday + 10 * DAY);
+  assert.equal(s.mails.length, 2);
+  assert.equal((await s.rows('reminders')).length, 0, 'po teście nic nie zostaje');
+});
+
+test('przypomnienia: awaria poczty, wypisanie i złe dane', async () => {
+  const user = await s.login('a@b.pl');
+  for (const bad of [{}, { freq: 'daily', hour: 3 }, { freq: 'x', hour: 7 }])
+    assert.equal((await user.post('/api/reminders', bad)).status, 400);
+  assert.equal((await s.client().post('/api/reminders', { freq: 'daily', hour: 7 })).status, 401);
+  await user.post('/api/reminders', { freq: 'daily', hour: 7, exam: '2099-02-31' });
+  assert.equal((await user.me()).user.reminder.exam, null, 'nie ma takiego dnia');
+  s.mails.length = 0;
+
+  const t = at(2, 9);
+  s.down.mail = true;
+  await s.cron(t);
+  s.down.mail = false;
+  await s.cron(t + HOUR);
+  assert.equal(s.mails.length, 1, 'po awarii idzie godzinę później');
+
+  const link = s.mails[0].text.match(/https:\S+stop\S+/)[0];
+  const path = link.replace('https://test.example', '');
+  assert.match(await (await s.client().get(path)).text(), /Wyłączyć przypomnienia/);
+  assert.ok((await user.me()).user.reminder, 'samo otwarcie linku nic nie zmienia');
+  assert.equal((await s.client().post(path, {}, { Origin: undefined })).status, 200);
+  assert.equal((await user.me()).user.reminder, null);
+
+  await user.post('/api/reminders', { freq: 'daily', hour: 7 });
+  await user.post('/api/reminders', { freq: null });
+  assert.equal((await s.rows('reminders')).length, 0);
+  await user.post('/api/reminders', { freq: 'daily', hour: 7 });
+  await user.post('/api/account/delete');
+  assert.equal((await s.rows('reminders')).length, 0);
+});
+
 test('awaria Stripe i poczty daje czytelny błąd i nie zostawia śmieci', async () => {
   const user = await s.login('a@b.pl');
   s.down.stripe = true;

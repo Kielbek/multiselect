@@ -1,6 +1,6 @@
 # Naboro
 
-Serwis dla kandydatów do Policji: trening przed badaniem psychologicznym, nauka z powtórkami i poradniki ze źródłami. Angular (standalone, Signals, prerendering), TypeScript, Tailwind CSS 4.
+Serwis dla kandydatów do Policji: test wiedzy, trening przed badaniem psychologicznym, nauka z powtórkami, kalkulator punktów, terminy rekrutacji i poradniki ze źródłami. Działa też bez internetu. Angular (standalone, Signals, prerendering), TypeScript, Tailwind CSS 4.
 
 **To niezależny materiał treningowy.** Pytania są autorskie, nie pochodzą z testu MultiSelect-R, a aplikacja nie jest powiązana z Policją ani z wydawcą testu.
 
@@ -29,8 +29,8 @@ Strona i API działają razem na Cloudflare Workers, z bazą D1.
 1. Ustaw repozytorium jako prywatne. `server/questions-pro.json` zawiera płatne pytania.
 2. Wpisz dane sprzedawcy i e-mail w `src/app/core/config/site.config.ts`. Bez nich zakup jest zablokowany.
 3. `npx wrangler login`, potem `npx wrangler d1 create naboro` i wklej `database_id` do `wrangler.jsonc`.
-4. W `wrangler.jsonc` ustaw `MAIL_FROM`, i cenę `PRO_PRICE` (w groszach).
-5. W Resend zweryfikuj domenę i utwórz klucz API.
+4. W `wrangler.jsonc` ustaw `MAIL_FROM` i cenę `PRO_PRICE` (w groszach).
+5. W Resend zweryfikuj domenę i utwórz klucz API. Sprawdź dzienny limit planu, bo przypomnienia o nauce to do jednej wiadomości dziennie na osobę.
 6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://twoja-domena.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
 7. Zapisz sekrety, po jednym poleceniu: `npx wrangler secret put STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`. Zacznij od kluczy testowych Stripe.
 8. `SITE_URL=https://twoja-domena.pl npm run deploy` i podłącz domenę w panelu Cloudflare.
@@ -44,7 +44,7 @@ Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to proj
 Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najprościej skopiować istniejący. Numer w nazwie pliku ustala kolejność.
 
 - Źródło dopisz do `src/content/sources.json`, a w tekście wstaw `[^klucz]`. Numerację i listę źródeł robi skrypt.
-- `cta` wybiera przycisk treningu: `diagnostic`, `mini-verbal`, `mini-figural` lub `pair-preview`.
+- `cta` wybiera przycisk treningu: `diagnostic`, `mini-knowledge`, `mini-verbal`, `mini-figural` lub `pair-preview`.
 - `![pytanie](grafika-001)` wstawia zadanie graficzne z bazy.
 - Po zmianie treści zaktualizuj `updated`.
 
@@ -56,25 +56,29 @@ Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najpr
 
 ## Struktura
 
-| Ścieżka                                          | Zawartość                                                         |
-| ------------------------------------------------ | ----------------------------------------------------------------- |
-| `src/app/core/models/question.model.ts`          | Typy pytań, sesji, raportu i planu                                |
-| `src/app/core/logic/`                            | Czyste funkcje: walidacja, losowanie i rozrzucanie par, punktacja |
-| `src/app/core/services/plan.service.ts`          | Plan FREE/PRO, demo, mapa funkcji do planów                       |
-| `src/app/core/services/question-bank.service.ts` | Baza, import paczek, filtrowanie                                  |
-| `src/app/core/services/test-engine.service.ts`   | Przebieg sesji, zegar, blokada cofania, raport                    |
-| `src/app/core/guards/plan.guard.ts`              | Strażnicy tras                                                    |
-| `src/app/core/services/account.service.ts`       | Konto, zakup, uprawnienie z serwera                               |
-| `src/app/shared/ui/empty-state.component.ts`     | Ilustracje i puste stany                                          |
-| `src/app/shared/ui/skeleton.component.ts`        | Szkielety wczytywania                                             |
-| `server/`                                        | API: logowanie, płatności, pytania PRO, testy                     |
-| `src/app/core/services/seo.strategy.ts`          | Tytuły, opisy, adresy kanoniczne, dane strukturalne               |
-| `src/app/features/`                              | Strona główna, poradniki, pulpit, sesja, raport, rozmowa, baza    |
-| `src/content/`                                   | Treść poradników i źródła                                         |
-| `public/assets/questions.json`                   | 45 darmowych pytań                                                |
-| `server/questions-pro.json`                      | 681 pytań PRO                                                     |
-| `tools/bank/`                                    | Źródła bazy i generator zadań graficznych oraz logicznych         |
-| `public/assets/prompt-pytania.md`                | Szablon promptu do nowych paczek                                  |
+| Ścieżka                                          | Zawartość                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------------ |
+| `src/app/core/models/question.model.ts`          | Typy pytań, sesji, raportu i planu                                 |
+| `src/app/core/logic/`                            | Czyste funkcje: walidacja, losowanie i rozrzucanie par, punktacja  |
+| `src/app/core/services/plan.service.ts`          | Plan FREE/PRO, demo, mapa funkcji do planów                        |
+| `src/app/core/services/question-bank.service.ts` | Baza, import paczek, filtrowanie                                   |
+| `src/app/core/services/test-engine.service.ts`   | Przebieg sesji, zegar, blokada cofania, raport                     |
+| `src/app/core/guards/plan.guard.ts`              | Strażnicy tras                                                     |
+| `src/app/core/services/account.service.ts`       | Konto, zakup, uprawnienie z serwera                                |
+| `src/app/shared/ui/empty-state.component.ts`     | Ilustracje i puste stany                                           |
+| `src/app/shared/ui/skeleton.component.ts`        | Szkielety wczytywania                                              |
+| `server/`                                        | API: logowanie, płatności, pytania PRO, testy                      |
+| `src/app/core/services/seo.strategy.ts`          | Tytuły, opisy, adresy kanoniczne, dane strukturalne                |
+| `src/app/features/`                              | Strona główna, poradniki, pulpit, sesja, raport, rekrutacja, konto |
+| `src/app/core/logic/recruitment.ts`              | Etapy naboru, dokumenty, terminy ponownego podejścia, kalendarz    |
+| `src/app/core/logic/points.ts`                   | Normy sprawności i punkty z rozporządzenia                         |
+| `server/reminders.ts`                            | Przypomnienia mailem: ustawienia, wysyłka co godzinę, wypisanie    |
+| `tools/pwa/sw.js`                                | Praca bez internetu; wersję i listę plików wstawia build           |
+| `src/content/`                                   | Treść poradników i źródła                                          |
+| `public/assets/questions.json`                   | 67 darmowych pytań                                                 |
+| `server/questions-pro.json`                      | 829 pytań PRO                                                      |
+| `tools/bank/`                                    | Źródła bazy i generator zadań graficznych oraz logicznych          |
+| `public/assets/prompt-pytania.md`                | Szablon promptu do nowych paczek                                   |
 
 ## Rozbudowa bazy
 
@@ -87,6 +91,7 @@ npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 
 - **Zadania graficzne i logiczne** układa generator. Zna regułę, więc zna też klucz. Większa liczba nie wymaga pisania treści.
 - **Zdania o cechach i słowa** są w `tools/bank/statements.txt`, `singles.txt` i `verbal.txt`. Nowe pytanie to jeden wiersz.
+- **Test wiedzy** jest w `tools/bank/knowledge.txt`, razem z podstawą prawną. Opiera się na przepisach z grudnia 2026, więc po zmianie ustawy lub rozporządzenia trzeba go sprawdzić.
 - **Paczki z ChatGPT lub innego modelu:** skopiuj szablon z zakładki „Baza pytań”, generuj po 40–50 pytań i zaimportuj plik. Walidator sprawdza format, ale nie poprawność klucza, więc przeczytaj wynik. Figury model opisuje danymi, nie obrazem.
 
 `npm test` niezależnie sprawdza klucze matryc i obrotów.
@@ -99,4 +104,5 @@ npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 - Zwrot pełnej kwoty odbiera dostęp. Częściowy zwrot i spór (chargeback) trzeba obsłużyć ręcznie.
 - „Odstąp od umowy tutaj” działa 14 dni i sam zleca zwrot. Gdy Stripe odmówi, wiadomość trafia na e-mail sprzedawcy.
 - Kupujący widzi pytania w swojej przeglądarce, więc może je skopiować. Serwer chroni tylko przed pobraniem bez zakupu.
+- Pytania PRO są też zapisane w przeglądarce do pracy bez internetu. Znikają po wylogowaniu, zwrocie i odmowie serwera.
 - Postęp nauki zostaje w przeglądarce i nie przenosi się między urządzeniami.

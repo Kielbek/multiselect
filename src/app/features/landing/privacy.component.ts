@@ -12,7 +12,7 @@ import { SITE } from '../../core/config/site.config';
           <p class="mt-3">
             Odpowiedzi, wyniki, postęp nauki, daty i wyniki etapów rekrutacji, zaimportowane pytania
             i wybrany motyw zapisują się w pamięci tej przeglądarki. Aplikacja nie wysyła ich na
-            serwer.
+            serwer. Wyjątkiem jest data testu, gdy włączysz przypomnienia mailem.
           </p>
         </section>
         <section>
@@ -25,6 +25,10 @@ import { SITE } from '../../core/config/site.config';
             <li>
               Zakupy: kwotę, datę i status. Zostają po usunięciu konta, bez adresu e-mail, na
               potrzeby rozliczeń i reklamacji.
+            </li>
+            <li>
+              Ustawienia przypomnień, jeśli je włączysz: dni, godzinę i datę testu. Znikają po
+              wyłączeniu, przed testem albo po 90 dniach.
             </li>
             <li>
               Skrót adresu IP przy prośbie o link do logowania. Chroni przed nadużyciami i jest
@@ -46,7 +50,8 @@ import { SITE } from '../../core/config/site.config';
           <h2 class="text-lg">Podstawa i Twoje prawa</h2>
           <p class="mt-3">
             Dane konta i zakupu są potrzebne do wykonania umowy i obowiązków podatkowych, a ochrona
-            logowania to nasz uzasadniony interes. Możesz poprosić o dostęp do danych, poprawienie,
+            logowania to nasz uzasadniony interes. Przypomnienia wysyłamy za Twoją zgodą. Cofniesz
+            ją linkiem w każdej wiadomości. Możesz poprosić o dostęp do danych, poprawienie,
             usunięcie, ograniczenie lub przeniesienie, zgłosić sprzeciw i złożyć skargę do Prezesa
             UODO.
           </p>
