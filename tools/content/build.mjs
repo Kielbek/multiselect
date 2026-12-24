@@ -107,6 +107,17 @@ function parse(dir, name) {
       const q = free.find((x) => x.id === hit[1]);
       if (!q) errors.push(`${file}: nie ma darmowego pytania ${hit[1]}`);
       else blocks.push({ k: 'question', q });
+    } else if ((hit = line.match(/^!\[pytania\]\((.+)\)/))) {
+      const items = free
+        .filter((q) => q.traits[0] === hit[1] && q.type === 'knowledge')
+        .map((q) => ({
+          text: q.text,
+          options: q.options,
+          correct: q.correctIndex,
+          why: q.explanation,
+        }));
+      if (!items.length) errors.push(`${file}: brak darmowych pytań z tematu „${hit[1]}”`);
+      blocks.push({ k: 'questions', items });
     } else if (paragraph) last().text.push(...rich(' ' + line));
     else {
       blocks.push({ k: 'p', text: rich(line) });
@@ -116,7 +127,11 @@ function parse(dir, name) {
     paragraph = false;
   }
   if (!page.refs.length && !meta.slug.startsWith('matryce')) errors.push(`${file}: brak źródeł`);
-  const words = m[2].split(/\s+/).length;
+  // Pytania dochodzą z banku, więc liczymy też ich słowa.
+  const asked = blocks.flatMap((b) =>
+    b.k === 'questions' ? b.items.flatMap((q) => [q.text, ...q.options, q.why]) : [],
+  );
+  const words = [m[2], ...asked].join(' ').split(/\s+/).length;
   return {
     ...meta,
     path: `/${dir}/${meta.slug}`,

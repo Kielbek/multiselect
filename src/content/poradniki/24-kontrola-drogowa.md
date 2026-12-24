@@ -58,3 +58,5 @@ Tylko w razie konieczności. Lista z § 4 jest zamknięta i obejmuje: [^kontrola
 > To materiał do nauki przed testem, a nie porada prawna.
 
 Dalej: [legitymowanie i zatrzymanie](/poradniki/legitymowanie-i-zatrzymanie) albo [zasady testu wiedzy](/poradniki/test-wiedzy-do-policji).
+
+Zobacz też, [kiedy Policja zatrzymuje prawo jazdy](/poradniki/kiedy-policja-zatrzymuje-prawo-jazdy).

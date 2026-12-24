@@ -1,0 +1,48 @@
+---
+slug: kiedy-policja-zatrzymuje-prawo-jazdy
+title: Kiedy Policja zatrzymuje prawo jazdy: zasady od 2026 roku
+description: Prędkość, alkohol, przejazd kolejowy, drift. Kiedy policjant zatrzymuje prawo jazdy i ile można jeździć na pokwitowaniu. Stan na 2026 rok.
+updated: 2026-12-24
+art: prawoJazdy
+topic: testy
+cta: mini-knowledge
+---
+Zatrzymanie prawa jazdy jest na oficjalnej liście tematów do testu wiedzy. [^wroclaw-pytania] W 2026 roku przepisy się zmieniły, więc stare notatki mogą być błędne.
+
+## Kiedy policjant musi zatrzymać prawo jazdy
+- Podejrzewa, że kierowca jest nietrzeźwy albo po użyciu alkoholu lub podobnego środka.
+- Skończyła się ważność prawa jazdy.
+- Kierowca jechał za szybko o **ponad 50 km/h** w obszarze zabudowanym.
+- Tak samo jechał poza nim, na drodze dwukierunkowej z jedną jezdnią. To nowość z 2026 roku.
+- W aucie osobowym jechały więcej niż 2 osoby ponad liczbę miejsc.
+- Kierowca wjechał na przejazd kolejowy na czerwonym świetle, przy opuszczających się zaporach albo je objechał.
+- Kierowca celowo wprowadził auto w poślizg lub jechał na jednym kole.
+
+To najważniejsze przypadki, a nie cała lista. Podstawa: art. 135. [^prd]
+
+## Kiedy może, ale nie musi
+Gdy podejrzewa przestępstwo lub wykroczenie, za które może być orzeczony zakaz prowadzenia pojazdów. Podstawa: art. 135 ust. 1 pkt 3. [^prd]
+
+## Ile można jeździć na pokwitowaniu
+| Powód zatrzymania | Jazda na pokwitowaniu |
+| Alkohol lub podobny środek | Nie wolno |
+| Prędkość, przejazd kolejowy, za dużo osób, drift | 24 godziny |
+| Koniec ważności prawa jazdy | 7 dni |
+| Możliwy zakaz prowadzenia pojazdów | 7 dni |
+
+Podstawa: art. 135 ust. 4 i 5. [^prd]
+
+## Co dzieje się potem
+1. Policjant wpisuje zatrzymanie do centralnej ewidencji kierowców. Polskiego dokumentu nie trzeba odbierać.
+2. Starosta dostaje informację najpóźniej tego samego dnia.
+3. Za prędkość, przejazd, nadmiar osób lub drift starosta zatrzymuje prawo jazdy na **3 miesiące**. [^kierujacy]
+4. Przy alkoholu o zatrzymaniu decyduje prokurator albo sąd. Na postanowienie można złożyć zażalenie.
+
+Podstawa: art. 135b–137. [^prd]
+
+## Dowód rejestracyjny to inna sprawa
+Policjant zatrzymuje go na przykład wtedy, gdy auto nie ma ważnego badania technicznego albo zagraża bezpieczeństwu. Może pozwolić używać auta najwyżej przez 7 dni. Nie zrobi tego, gdy auto zagraża bezpieczeństwu lub narusza wymagania ochrony środowiska. Podstawa: art. 132. [^prd]
+
+> To materiał do nauki przed testem, a nie porada prawna.
+
+Dalej: [kontrola drogowa](/poradniki/kontrola-drogowa-prawa-i-obowiazki) albo [wykroczenia i kary](/poradniki/wykroczenia-kary-i-srodki-wychowawcze).

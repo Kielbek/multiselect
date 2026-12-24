@@ -202,5 +202,13 @@
   "wytyczne-wykroczenia": {
     "name": "Wytyczne nr 3 Komendanta Głównego Policji z 13 lipca 2020 r. o wykrywaniu wykroczeń i ściganiu ich sprawców (Dz.Urz. KGP poz. 37, ze zmianami)",
     "url": "https://edziennik.policja.gov.pl/DU_KGP/2020/37/akt.pdf"
+  },
+  "prd": {
+    "name": "Prawo o ruchu drogowym (tekst jednolity Dz.U. 2024 poz. 1251, ze zmianami)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970980602"
+  },
+  "kierujacy": {
+    "name": "Ustawa o kierujących pojazdami",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20110300151"
   }
 }

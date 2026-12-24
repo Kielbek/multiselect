@@ -131,6 +131,29 @@ const CTA = {
                 [q]="b.q"
               />
             }
+            @case ('questions') {
+              @for (q of b.items; track q.text) {
+                <div class="border-line mt-5 rounded-md border p-4 sm:p-5">
+                  <p class="font-semibold">{{ q.text }}</p>
+                  <ol class="mt-3 list-[upper-alpha] space-y-1.5 pl-6">
+                    @for (o of q.options; track o) {
+                      <li>{{ o }}</li>
+                    }
+                  </ol>
+                  <details class="mt-3">
+                    <summary class="text-accent w-fit cursor-pointer py-2 font-medium">
+                      Pokaż odpowiedź
+                    </summary>
+                    <p class="mt-1">
+                      <strong class="text-good"
+                        >{{ 'ABCD'[q.correct] }}. {{ q.options[q.correct] }}.</strong
+                      >
+                      {{ q.why }}
+                    </p>
+                  </details>
+                </div>
+              }
+            }
           }
         }
 

@@ -31,6 +31,7 @@ Zacznij od ustawy o Policji, bo z niej pochodzi najwięcej tematów na oficjalne
 | Prawa człowieka | Godność, nietykalność, granice ograniczeń | Konstytucja, art. 30–57 [^konstytucja] |
 | Etyka zawodowa | Takt, bezstronność, korupcja, rola przełożonego | [Zasady etyki, § 1–24](/poradniki/zasady-etyki-zawodowej-policjanta) [^etyka] |
 | Kontrola drogowa | Legitymacja, sygnały, zachowanie kierowcy | [Rozporządzenie, § 2–4 i 24](/poradniki/kontrola-drogowa-prawa-i-obowiazki) [^kontrola] |
+| Prawo jazdy i pojazd | Zatrzymanie prawa jazdy, pokwitowanie | [Prawo o ruchu drogowym, art. 130a–137](/poradniki/kiedy-policja-zatrzymuje-prawo-jazdy) [^prd] |
 | Czas służby | Zmiany, przerwy, dyżury domowe | Rozporządzenie, § 4–16 [^czas-sluzby] |
 | Sprawy osobowe | Droga służbowa, raport w 7 dni | Rozporządzenie, § 1–18 [^przebieg] |
 | Hierarchia | Droga służbowa, starszy stopniem | [Zarządzenie nr 30, § 1–25](/poradniki/droga-sluzbowa-i-hierarchia-w-policji) [^hierarchia] |
@@ -53,5 +54,7 @@ Komendy udostępniają bazę pytań w PDF, na przykład KWP we Wrocławiu. [^wro
 
 ## Pytania w tym serwisie
 Mamy własne pytania ułożone na podstawie aktualnych przepisów. Przy każdej odpowiedzi jest artykuł, w którym możesz ją sprawdzić. To nie jest kopia oficjalnej bazy, dlatego przejrzyj też plik ze swojej komendy.
+
+Zacznij od [przykładowych pytań z odpowiedziami](/poradniki/pytania-do-testu-wiedzy-z-odpowiedziami).
 
 Ile dają punkty z testu wiedzy na tle całego naboru, pokaże [kalkulator punktów](/kalkulator-punktow-policja).

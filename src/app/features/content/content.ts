@@ -17,7 +17,16 @@ export type Block =
   | { k: 'p' | 'note'; text: Inline[] }
   | { k: 'ul' | 'ol'; items: Inline[][] }
   | { k: 'table'; head: Inline[][]; rows: Inline[][][] }
-  | { k: 'question'; q: Question };
+  | { k: 'question'; q: Question }
+  | { k: 'questions'; items: AnsweredQuestion[] };
+
+/** Darmowe pytanie z testu wiedzy razem z odpowiedzią w treści strony. */
+export interface AnsweredQuestion {
+  text: string;
+  options: string[];
+  correct: number;
+  why: string;
+}
 
 export type Topic = 'nabor' | 'testy' | 'sluzba';
 export interface Article {
