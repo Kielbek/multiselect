@@ -12,7 +12,7 @@ import { SITE } from '../../core/config/site.config';
           <p class="mt-3">
             Odpowiedzi, wyniki, postęp nauki, daty i wyniki etapów rekrutacji, zaimportowane pytania
             i wybrany motyw zapisują się w pamięci tej przeglądarki. Aplikacja nie wysyła ich na
-            serwer. Wyjątkiem jest data testu, gdy włączysz przypomnienia mailem.
+            serwer. Dwa wyjątki włączasz na stronie konta i są opisane niżej.
           </p>
         </section>
         <section>
@@ -29,6 +29,11 @@ import { SITE } from '../../core/config/site.config';
             <li>
               Ustawienia przypomnień, jeśli je włączysz: dni, godzinę i datę testu. Znikają po
               wyłączeniu, przed testem albo po 90 dniach.
+            </li>
+            <li>
+              Postęp nauki, jeśli włączysz jego zapis: poziom i termin powtórki każdego zadania, dni
+              nauki, zakres nauki i datę testu. Bez odpowiedzi na pytania o Ciebie, raportów i
+              etapów rekrutacji. Znika po wyłączeniu albo z kontem.
             </li>
             <li>
               Skrót adresu IP przy prośbie o link do logowania. Chroni przed nadużyciami i jest

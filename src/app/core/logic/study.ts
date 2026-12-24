@@ -12,6 +12,8 @@ export interface Card {
   level: number;
   /** Dzień powtórki, RRRR-MM-DD czasu lokalnego. */
   due: string;
+  /** Kiedy ostatnio oceniono, w milisekundach. Potrzebne przy łączeniu urządzeń. */
+  t?: number;
 }
 export type Cards = Record<string, Card>;
 

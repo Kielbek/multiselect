@@ -209,6 +209,45 @@ test('przypomnienia: awaria poczty, wypisanie i złe dane', async () => {
   assert.equal((await s.rows('reminders')).length, 0);
 });
 
+test('postęp na koncie: wersje, konflikt, tylko własny i do usunięcia', async () => {
+  const user = await s.login('a@b.pl');
+  const state = (id) => ({
+    cards: { [id]: { level: 1, due: '2027-01-02', t: 5 } },
+    days: ['2027-01-01'],
+    exam: null,
+    started: { day: '2027-01-01', count: 1 },
+  });
+  assert.equal((await user.me()).user.sync, false);
+  assert.equal((await (await user.get('/api/progress')).json()).data, null);
+
+  const first = await user.post('/api/progress', { version: 0, data: state('a') });
+  const { id, version } = await first.json();
+  assert.equal(version, 1);
+  assert.equal((await user.me()).user.sync, true);
+  const both = await Promise.all(
+    ['b', 'c'].map((x) => user.post('/api/progress', { version, data: state(x) })),
+  );
+  assert.deepEqual(both.map((r) => r.status).sort(), [200, 409], 'drugi zapis nie nadpisuje');
+  const current = await both.find((r) => r.status === 409).json();
+  assert.equal(current.version, 2);
+  assert.equal(current.id, id);
+  assert.equal((await user.post('/api/progress', { version: 0, data: state('z') })).status, 409);
+
+  const other = await s.login('c@d.pl');
+  assert.equal((await (await other.get('/api/progress')).json()).data, null);
+  assert.equal((await s.client().get('/api/progress')).status, 401);
+  for (const data of [null, 'x', { ...state('a'), days: ['x'] }, { ...state('a'), cards: null }])
+    assert.equal((await user.post('/api/progress', { version: 2, data })).status, 400);
+  const huge = { version: 2, data: { ...state('a'), x: 'y'.repeat(500_000) } };
+  assert.equal((await user.post('/api/progress', huge)).status, 413);
+
+  await user.post('/api/progress/delete');
+  assert.equal((await user.me()).user.sync, false);
+  await user.post('/api/progress', { version: 0, data: state('a') });
+  await user.post('/api/account/delete');
+  assert.equal((await s.rows('progress')).length, 0);
+});
+
 test('awaria Stripe i poczty daje czytelny błąd i nie zostawia śmieci', async () => {
   const user = await s.login('a@b.pl');
   s.down.stripe = true;

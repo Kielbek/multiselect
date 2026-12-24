@@ -104,8 +104,22 @@
   color: var(--c-ink);
 }
 
+/* Zastępczy krój o szerokości Public Sans, żeby tekst nie przeskakiwał przed jej wczytaniem. */
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 101.9%;
+}
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  font-weight: 600 900;
+  size-adjust: 98%;
+}
+
 @theme inline {
-  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Public Sans Variable', 'Public Sans Fallback', system-ui, sans-serif;
   --radius-md: 6px;
   --radius-lg: 8px;
   --color-primary: var(--c-primary);

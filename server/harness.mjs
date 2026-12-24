@@ -156,7 +156,7 @@ export async function startServer({
     refunded: (intent) =>
       hook('charge.refunded', { object: 'charge', payment_intent: intent, refunded: true }),
     async reset() {
-      for (const t of ['reminders', 'sessions', 'login_tokens', 'orders', 'users'])
+      for (const t of ['progress', 'reminders', 'sessions', 'login_tokens', 'orders', 'users'])
         await db.prepare(`DELETE FROM ${t}`).run();
       mails.length = stripe.sessions.length = stripe.refunds.length = 0;
       down.stripe = down.mail = false;

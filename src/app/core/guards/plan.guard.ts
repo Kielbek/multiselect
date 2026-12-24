@@ -5,6 +5,7 @@ import { AccountService } from '../services/account.service';
 import { PaywallService } from '../services/paywall.service';
 import { PlanService } from '../services/plan.service';
 import { QuestionBankService } from '../services/question-bank.service';
+import { SyncService } from '../services/sync.service';
 import { TestEngineService } from '../services/test-engine.service';
 
 /** Bank i przerwana sesja muszą być gotowe, zanim ruszą pozostałe bramki. */
@@ -12,8 +13,10 @@ export const bankGuard: CanActivateFn = async () => {
   const account = inject(AccountService);
   const bank = inject(QuestionBankService);
   const engine = inject(TestEngineService);
+  const sync = inject(SyncService);
   // Najpierw uprawnienie, bo od niego zależy, które pytania wczytać.
   await account.ensure();
+  sync.start();
   await bank.ensure();
   if (bank.status() === 'ready') engine.restore();
   return true;

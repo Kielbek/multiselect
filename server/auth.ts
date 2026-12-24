@@ -34,7 +34,8 @@ export async function currentUser(req: Request, env: Env): Promise<User | null> 
   if (!token) return null;
   return env.DB.prepare(
     `SELECT u.id, u.email,
-       EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id AND o.status = 'paid') AS pro
+       EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id AND o.status = 'paid') AS pro,
+       EXISTS (SELECT 1 FROM progress p WHERE p.user_id = u.id) AS sync
      FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.hash = ? AND s.expires_at > ?`,
   )
@@ -128,6 +129,7 @@ export async function deleteAccount(req: Request, env: Env) {
   const user = await requireUser(req, env);
   await env.DB.batch([
     env.DB.prepare('UPDATE orders SET user_id = NULL WHERE user_id = ?').bind(user.id),
+    env.DB.prepare('DELETE FROM progress WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM reminders WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM login_tokens WHERE email = ?').bind(user.email),

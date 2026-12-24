@@ -35,7 +35,10 @@ import { SITE } from '../../core/config/site.config';
               wyniku rekrutacji.
             </li>
             <li>Potrzebujesz aktualnej przeglądarki, internetu i adresu e-mail do konta PRO.</li>
-            <li>Wyniki i postęp zapisują się w przeglądarce, na jednym urządzeniu.</li>
+            <li>
+              Wyniki zapisują się w przeglądarce, na jednym urządzeniu. Postęp nauki możesz też
+              zapisywać na koncie.
+            </li>
           </ul>
         </section>
         <section>

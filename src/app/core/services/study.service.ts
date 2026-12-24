@@ -1,58 +1,32 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { MASTERED, addDays, dailyPlan, dayKey, daysBetween, review, streak } from '../logic/study';
 import {
-  Cards,
-  MASTERED,
-  addDays,
-  dailyPlan,
-  dayKey,
-  daysBetween,
-  review,
-  streak,
-} from '../logic/study';
+  EMPTY_STUDY,
+  Focus,
+  StudyState,
+  addDay,
+  isDay,
+  isStudy,
+  mergeStudy,
+} from '../logic/study-state';
 import { TASK_CATEGORIES, Category } from '../models/question.model';
 import { QuestionBankService } from './question-bank.service';
 import { StorageService } from './storage.service';
 
-/** Do czego kandydat się teraz uczy. */
-export type Focus = 'all' | 'knowledge' | 'psych';
+export type { Focus } from '../logic/study-state';
 
-interface StudyState {
-  cards: Cards;
-  /** Dni, w których ukończono sesję. */
-  days: string[];
-  exam: string | null;
-  /** Brak oznacza wszystko. */
-  focus?: Focus;
-  /** Nowe zadania zaczęte danego dnia. */
-  started: { day: string; count: number };
-}
 const KEY = 'study';
-const EMPTY: StudyState = { cards: {}, days: [], exam: null, started: { day: '', count: 0 } };
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
-
-function isStudy(v: unknown): boolean {
-  const s = v as StudyState | null;
-  return (
-    !!s &&
-    typeof s.cards === 'object' &&
-    s.cards !== null &&
-    Object.values(s.cards).every((c) => Number.isInteger(c?.level) && DAY.test(c?.due)) &&
-    Array.isArray(s.days) &&
-    (s.exam === null || DAY.test(s.exam)) &&
-    typeof s.started?.count === 'number' &&
-    (s.focus === undefined || ['all', 'knowledge', 'psych'].includes(s.focus))
-  );
-}
 
 /** Powtórki w odstępach, plan dnia i data testu. */
 @Injectable({ providedIn: 'root' })
 export class StudyService {
   private readonly storage = inject(StorageService);
   private readonly bank = inject(QuestionBankService);
-  private readonly state = signal<StudyState>(this.storage.read(KEY, EMPTY, isStudy));
+  private readonly state = signal<StudyState>(this.storage.read(KEY, EMPTY_STUDY, isStudy));
   /** Odświeżany przy wejściu na pulpit, żeby karta otwarta przez noc pokazała nowy dzień. */
   private readonly today = signal(dayKey(new Date()));
 
+  readonly snapshot = this.state.asReadonly();
   readonly exam = computed(() => this.state().exam);
   readonly focus = computed<Focus>(() => this.state().focus ?? 'all');
   private readonly categories = computed<Category[]>(() =>
@@ -110,11 +84,12 @@ export class StudyService {
   }
 
   setFocus(focus: Focus): void {
-    this.save({ ...this.state(), focus });
+    this.save({ ...this.state(), focus, setAt: Date.now() });
   }
 
   setExam(day: string | null): void {
-    this.save({ ...this.state(), exam: day && DAY.test(day) ? day : null });
+    const exam = isDay(day) ? day : null;
+    if (exam !== this.exam()) this.save({ ...this.state(), exam, setAt: Date.now() });
   }
 
   /** Wywołuje silnik po każdej sesji, z wynikami zadań, które mają klucz. */
@@ -124,12 +99,17 @@ export class StudyService {
     const s = this.state();
     const cards = { ...s.cards };
     const fresh = [...right, ...wrong].filter((id) => !cards[id]).length;
-    for (const id of right) cards[id] = review(cards[id], true, today, s.exam);
-    for (const id of wrong) cards[id] = review(cards[id], false, today, s.exam);
+    const t = Date.now();
+    const rate = (id: string, ok: boolean) => {
+      const next = review(cards[id], ok, today, s.exam);
+      if (next !== cards[id]) cards[id] = { ...next, t };
+    };
+    for (const id of right) rate(id, true);
+    for (const id of wrong) rate(id, false);
     this.save({
       ...s,
       cards,
-      days: s.days.includes(today) ? s.days : [...s.days, today].slice(-400),
+      days: addDay(s.days, today),
       started: {
         day: today,
         count: (s.started.day === today ? s.started.count : 0) + fresh,
@@ -138,7 +118,16 @@ export class StudyService {
   }
 
   clear(): void {
-    this.save({ ...EMPTY, exam: this.exam(), focus: this.focus() });
+    const { exam, focus, setAt } = this.state();
+    this.save({ ...EMPTY_STUDY, exam, focus, setAt, clearedAt: Date.now() });
+  }
+
+  /** Dołącza postęp z innego urządzenia. */
+  merge(other: StudyState): void {
+    this.replace(mergeStudy(this.state(), other));
+  }
+  replace(next: StudyState): void {
+    if (JSON.stringify(next) !== JSON.stringify(this.state())) this.save(next);
   }
 
   private save(next: StudyState): void {

@@ -1,6 +1,7 @@
 import { currentUser, deleteAccount, logout, requestLink, requireUser, verify } from './auth';
 import { checkout, listOrders, salesOpen, webhook, withdraw } from './billing';
 import { ApiError, Env, json } from './env';
+import { MAX_PROGRESS, deleteProgress, getProgress, saveProgress } from './progress';
 import { getReminder, saveReminder, sendReminders, stopReminder } from './reminders';
 import proBank from './questions-pro.json';
 
@@ -14,6 +15,7 @@ async function me(req: Request, env: Env) {
       email: user.email,
       active: !!user.pro,
       orders: await listOrders(env, user.id),
+      sync: !!user.sync,
       reminder: await getReminder(env, user.id),
     },
   });
@@ -30,6 +32,7 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
   const route = `${req.method} ${path}`;
   if (route === 'GET /api/me') return me(req, env);
   if (route === 'GET /api/questions') return questions(req, env);
+  if (route === 'GET /api/progress') return getProgress(req, env);
   if (route === 'POST /api/stripe/webhook') return webhook(req, env);
   // Wypisanie z maila przychodzi spoza strony i działa na tokenie z linku.
   if (path === '/api/reminders/stop') return stopReminder(req, env);
@@ -39,7 +42,8 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
   if (req.headers.get('Origin') !== new URL(env.SITE_URL).origin)
     throw new ApiError(403, 'Niedozwolone żądanie.');
   const text = await req.text();
-  if (text.length > MAX_BODY) throw new ApiError(413, 'Za duże żądanie.');
+  if (text.length > (path === '/api/progress' ? MAX_PROGRESS : MAX_BODY))
+    throw new ApiError(413, 'Za duże żądanie.');
   let body: Record<string, unknown>;
   try {
     body = JSON.parse(text || '{}') ?? {};
@@ -59,6 +63,10 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
       return withdraw(req, env, body);
     case '/api/reminders':
       return saveReminder(req, env, body);
+    case '/api/progress':
+      return saveProgress(req, env, body);
+    case '/api/progress/delete':
+      return deleteProgress(req, env);
     case '/api/account/delete':
       return deleteAccount(req, env);
   }

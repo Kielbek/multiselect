@@ -16,6 +16,8 @@ export interface User {
   email: string;
   /** 1, gdy jest opłacone zamówienie. Dostęp nie ma daty końca. */
   pro: 0 | 1;
+  /** 1, gdy postęp nauki jest zapisywany na koncie. */
+  sync: 0 | 1;
 }
 
 export const DAY = 86_400_000;

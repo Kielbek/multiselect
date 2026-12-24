@@ -18,7 +18,13 @@ export interface Reminder {
 }
 interface Me {
   price: { amount: number; open: boolean };
-  user: { email: string; active: boolean; orders: OrderInfo[]; reminder: Reminder | null } | null;
+  user: {
+    email: string;
+    active: boolean;
+    orders: OrderInfo[];
+    reminder: Reminder | null;
+    sync: boolean;
+  } | null;
 }
 
 export const zl = (grosze: number): string =>
@@ -73,6 +79,12 @@ export class AccountService {
   /** null wyłącza przypomnienia. */
   async saveReminder(reminder: Reminder | null): Promise<string | null> {
     const error = await this.post('/api/reminders', reminder ?? { freq: null });
+    if (!error) await this.refresh();
+    return error;
+  }
+
+  async stopSync(): Promise<string | null> {
+    const error = await this.post('/api/progress/delete');
     if (!error) await this.refresh();
     return error;
   }

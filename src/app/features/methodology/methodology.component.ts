@@ -94,7 +94,10 @@ import { Component } from '@angular/core';
               spójności jest szczerość.
             </li>
             <li>Nie przewiduje wyniku badania i nie zastępuje opinii psychologa.</li>
-            <li>Nie wysyła Twoich odpowiedzi. Zostają w pamięci tej przeglądarki.</li>
+            <li>
+              Nie wysyła Twoich odpowiedzi. Zostają w pamięci tej przeglądarki. Na koncie możesz
+              zapisać tylko postęp nauki.
+            </li>
           </ul>
         </section>
 

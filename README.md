@@ -106,4 +106,4 @@ npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 - „Odstąp od umowy tutaj” działa 14 dni i sam zleca zwrot. Gdy Stripe odmówi, wiadomość trafia na e-mail sprzedawcy.
 - Kupujący widzi pytania w swojej przeglądarce, więc może je skopiować. Serwer chroni tylko przed pobraniem bez zakupu.
 - Pytania PRO są też zapisane w przeglądarce do pracy bez internetu. Znikają po wylogowaniu, zwrocie i odmowie serwera.
-- Postęp nauki zostaje w przeglądarce i nie przenosi się między urządzeniami.
+- Postęp nauki zostaje w przeglądarce. Po włączeniu na stronie konta powtórki, dni nauki i data testu zapisują się też na serwerze (`server/progress.ts`), a urządzenia łączą zmiany funkcją `mergeStudy`. Odpowiedzi na pytania o cechy, raporty i etapy rekrutacji nigdy nie trafiają na serwer.
