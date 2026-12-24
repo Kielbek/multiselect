@@ -12,12 +12,12 @@
   --c-control: #7f8e9e;
   --c-ink: #14243a;
   --c-muted: #516173;
-  --c-primary: #17365d;
+  --c-primary: #1a4fa3;
   --c-primary-ink: #ffffff;
-  --c-accent: #17365d;
+  --c-accent: #1a4fa3;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #dbe4ed;
-  --c-series: #17365d;
+  --c-accent-soft: #d3e5fb;
+  --c-series: #1a4fa3;
   --c-good: #17693a;
   --c-good-soft: #def3e5;
   --c-warn: #7d4a00;
@@ -25,18 +25,18 @@
   --c-bad: #b3202a;
   --c-bad-soft: #fde7e4;
   --c-raised: #ffffff;
-  --c-seen: #9db3ca;
+  --c-seen: #8db8ec;
   --sk-light: #ffffffb3;
 }
 /* Wyróżnione pole podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
 .block-lead {
-  --c-page: #dbe4ed;
-  --c-surface: #dbe4ed;
-  --c-sunken: #cedae6;
-  --c-line: #b3c3d3;
-  --c-control: #6d8096;
-  --c-muted: #43546a;
-  --c-accent-soft: #cedae6;
+  --c-page: #cfe3fb;
+  --c-surface: #cfe3fb;
+  --c-sunken: #bcd7f6;
+  --c-line: #9cbfe6;
+  --c-control: #5b7fa8;
+  --c-muted: #33496a;
+  --c-accent-soft: #bcd7f6;
 }
 /* Tylko ekran: wydruk zawsze używa jasnych kolorów. */
 @media screen {
@@ -76,6 +76,53 @@
     --c-accent-soft: #233a5d;
   }
 }
+/*
+ * Cztery kolory działów. Tło rysunku lub pola, drugi kolor rysunku i mocny kolor postępu.
+ * W nauce: niebieski to test wiedzy, żółty logika, zielony grafika, koralowy język.
+ * Rysunki mają kolory przypisane w scene.component.ts.
+ */
+.tone-blue {
+  --t-bg: #a9d0f9;
+  --t-mid: #2f78cf;
+  --t-strong: #1a4fa3;
+}
+.tone-yellow {
+  --t-bg: #ffd75e;
+  --t-mid: #e08a00;
+  --t-strong: #a85f00;
+}
+.tone-green {
+  --t-bg: #a5dcb9;
+  --t-mid: #2c9160;
+  --t-strong: #1f7549;
+}
+.tone-coral {
+  --t-bg: #ffb8a1;
+  --t-mid: #d8502d;
+  --t-strong: #b93d1d;
+}
+@media screen {
+  .dark .tone-blue {
+    --t-bg: #1c4372;
+    --t-mid: #5a9fe6;
+    --t-strong: #8fc4f5;
+  }
+  .dark .tone-yellow {
+    --t-bg: #5b4510;
+    --t-mid: #dfa02c;
+    --t-strong: #f0bf55;
+  }
+  .dark .tone-green {
+    --t-bg: #1d4f37;
+    --t-mid: #4fb584;
+    --t-strong: #7ddba0;
+  }
+  .dark .tone-coral {
+    --t-bg: #6a2f1f;
+    --t-mid: #ea7c5c;
+    --t-strong: #ff9d80;
+  }
+}
 /* Arkusz z zadaniem jest biały także na wyróżnionym polu i w ciemnym motywie. */
 .sheet-white {
   color-scheme: light;
@@ -86,12 +133,12 @@
   --c-control: #7f8e9e;
   --c-ink: #14243a;
   --c-muted: #516173;
-  --c-primary: #17365d;
+  --c-primary: #1a4fa3;
   --c-primary-ink: #ffffff;
-  --c-accent: #17365d;
+  --c-accent: #1a4fa3;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #dbe4ed;
-  --c-series: #17365d;
+  --c-accent-soft: #d3e5fb;
+  --c-series: #1a4fa3;
   --c-good: #17693a;
   --c-good-soft: #def3e5;
   --c-warn: #7d4a00;
@@ -99,7 +146,7 @@
   --c-bad: #b3202a;
   --c-bad-soft: #fde7e4;
   --c-raised: #ffffff;
-  --c-seen: #9db3ca;
+  --c-seen: #8db8ec;
   background: var(--c-page);
   color: var(--c-ink);
 }
@@ -169,6 +216,11 @@
   .panel {
     @apply bg-surface border-line rounded-lg border p-4 sm:p-6;
   }
+  /* Pole w kolorze działu. */
+  .tone-panel {
+    @apply rounded-lg p-5 sm:p-7;
+    background: var(--t-bg);
+  }
   .btn {
     @apply border-control bg-raised text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50;
   }
@@ -203,13 +255,14 @@
     @apply flex flex-wrap gap-1;
   }
   .cells i {
-    @apply bg-sunken size-4 rounded-[2px];
+    @apply size-4 rounded-[2px];
+    background: color-mix(in srgb, var(--t-bg) 45%, var(--c-surface));
   }
   .cells .seen {
-    @apply bg-seen;
+    background: color-mix(in srgb, var(--t-mid) 60%, var(--t-bg));
   }
   .cells .done {
-    @apply bg-series;
+    background: var(--t-strong);
   }
   .side-link {
     @apply text-ink hover:bg-sunken flex min-h-10 items-center gap-3 rounded-md px-3 text-[0.9375rem] font-medium transition-colors;
@@ -324,18 +377,19 @@
 
 /* Rysunki z app-scene. */
 .scene {
+  --s-paper: #ffffff;
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--c-accent-soft);
+  background: var(--t-bg);
   .a {
-    fill: var(--c-primary);
+    fill: var(--c-ink);
   }
   .b {
-    fill: var(--c-seen);
+    fill: var(--t-mid);
   }
   .c {
-    fill: var(--c-page);
+    fill: var(--s-paper);
   }
   .l,
   .m,
@@ -344,7 +398,7 @@
   .d,
   .q {
     fill: none;
-    stroke: var(--c-primary);
+    stroke: var(--c-ink);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -364,12 +418,12 @@
     stroke-width: 5;
   }
   .w {
-    stroke: var(--c-page);
+    stroke: var(--s-paper);
   }
   .e,
   .q,
   .d {
-    stroke: var(--c-seen);
+    stroke: var(--t-mid);
   }
   .q {
     stroke-width: 9;
@@ -385,6 +439,11 @@
   .t text {
     font-size: 9px;
     text-anchor: middle;
+  }
+}
+@media screen {
+  .dark .scene {
+    --s-paper: #0c1524;
   }
 }
 .scene-small .t {

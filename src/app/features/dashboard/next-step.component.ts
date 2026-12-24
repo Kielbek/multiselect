@@ -10,10 +10,13 @@ import { daysTo } from '../../shared/ui/format';
   imports: [DatePipe, RouterLink],
   host: { class: 'block' },
   template: `
-    <section class="panel flex flex-wrap items-center gap-x-6 gap-y-3" aria-labelledby="next-step">
+    <section
+      class="tone-panel tone-yellow flex flex-wrap items-center gap-x-6 gap-y-3"
+      aria-labelledby="next-step"
+    >
       <div class="mr-auto">
         <h2 id="next-step" class="text-lg">Moja rekrutacja</h2>
-        <p class="text-muted mt-1">
+        <p class="mt-1">
           @if (service.upcoming()[0]; as e) {
             {{ daysTo(e.days) }}: {{ e.step.name }}, {{ e.date | date: 'dd.MM.yyyy' }}
           } @else {

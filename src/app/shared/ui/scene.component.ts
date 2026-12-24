@@ -19,7 +19,7 @@ const bust = (x: number, y: number, tone = 'a') =>
   `<circle class="${tone}" cx="${x}" cy="${y}" r="10"/><path class="${tone}" d="M${x - 17} ${y + 36}v-10a13 13 0 0 1 13-13h8a13 13 0 0 1 13 13v10z"/>`;
 
 /**
- * Rysunki 160 na 120. Klasy: `a` kolor główny, `b` średni, `c` papier, `l` gruba linia,
+ * Rysunki 160 na 120. Klasy: `a` granat, `b` kolor działu, `c` papier, `l` gruba linia,
  * `m` linia średnia, `d` linia przerywana, `t` napis (znika na miniaturze).
  */
 const SCENES = {
@@ -103,12 +103,25 @@ const SCENES = {
 };
 export type Scene = keyof typeof SCENES;
 
+/** Kolory działów są w styles.css (`tone-…`). Każdy rysunek ma jeden. */
+export type Tone = 'blue' | 'yellow' | 'green' | 'coral';
+const TONES: Record<Tone, string> = {
+  blue: 'wiedza pytania dowod kajdanki wykroczenia prawoJazdy szkola cyber droga granica stopnie',
+  yellow: 'dokumenty zarobki rozmowa plan lata kontrola list drzwi kontrolaDrogowa',
+  green: 'bieg rzut siady zmiana stojaki lekarz ponownie zmiany hierarchia lina matryca',
+  coral: 'test psycholog wariograf slowa siec etyka',
+};
+const TONE_OF = Object.fromEntries(
+  Object.entries(TONES).flatMap(([tone, names]) => names.split(' ').map((n) => [n, tone])),
+) as Record<Scene, Tone>;
+
 /** Rysunek z zestawu. Bez `alt` jest ozdobą i czytnik ekranu go pomija. */
 @Component({
   selector: 'app-scene',
   // Cały znacznik svg jako tekst, bo przy budowaniu stron serwer nie wypełni samego środka svg.
   host: {
     class: 'block',
+    '[class]': "'tone-' + tone()",
     '[class.scene-small]': 'small()',
     '[attr.role]': "alt() ? 'img' : null",
     '[attr.aria-label]': 'alt() || null',
@@ -121,6 +134,7 @@ export class SceneComponent {
   readonly name = input.required<Scene>();
   readonly alt = input('');
   readonly small = input(false);
+  protected readonly tone = computed(() => TONE_OF[this.name()]);
   private readonly sanitizer = inject(DomSanitizer);
   /** Rysunki są stałe i napisane w tym pliku, więc można im ufać. */
   protected readonly body = computed(() =>

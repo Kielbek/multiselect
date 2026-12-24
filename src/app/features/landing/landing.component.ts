@@ -21,12 +21,12 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
       <svg
         viewBox="0 0 1200 640"
         preserveAspectRatio="xMinYMax slice"
-        class="fill-sunken absolute inset-0 size-full"
+        class="absolute inset-0 size-full max-lg:hidden"
         aria-hidden="true"
       >
-        <circle cx="90" cy="600" r="210" />
-        <path d="M330 390h250v250H330zM690 640 850 350l160 290z" />
-        <path d="M1010-60h260v260h-260z" />
+        <circle class="tone-coral fill-(--t-bg)" cx="640" cy="60" r="110" />
+        <path class="tone-green fill-(--t-bg)" d="M560 640 720 350l160 290z" />
+        <path class="tone-yellow fill-(--t-bg)" d="M1000-60h260v330h-260z" />
       </svg>
       <div
         class="page relative grid items-center gap-10 pt-10 pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-16"
@@ -60,7 +60,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
     </section>
 
     <section class="page grid items-start gap-5 pt-14 pb-0! lg:grid-cols-2" aria-label="Narzędzia">
-      <div class="panel flex h-full flex-col items-start">
+      <div class="tone-panel tone-blue flex h-full flex-col items-start">
         <h2 class="text-2xl">Test wiedzy: 40 punktów do wzięcia</h2>
         <p class="mt-3 mb-5 text-pretty">
           {{ knowledge }} o Policji i przepisach. Przy każdej odpowiedzi jest artykuł ustawy.
@@ -79,7 +79,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
           </button>
         </div>
       </div>
-      <div class="panel flex h-full flex-col items-start">
+      <div class="tone-panel tone-yellow flex h-full flex-col items-start">
         <h2 class="text-2xl">Ile masz już punktów?</h2>
         <p class="mt-3 mb-5 text-pretty">
           Wpisz wyniki rzutu, siadów i biegów. Kalkulator poda punkty i powie, ile brakuje do

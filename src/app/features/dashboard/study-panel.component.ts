@@ -1,7 +1,7 @@
 import { Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReminderService } from '../../core/services/reminder.service';
-import { CATEGORY_LABELS } from '../../core/models/question.model';
+import { CATEGORY_LABELS, Category } from '../../core/models/question.model';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { dayKey } from '../../core/logic/study';
@@ -114,7 +114,7 @@ import { plural } from '../../shared/ui/format';
       <h2 id="mastered" class="text-lg">Opanowane zadania</h2>
       <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
         @for (p of study.progress(); track p.category) {
-          <li>
+          <li [class]="tones[p.category]">
             <div class="flex justify-between gap-3">
               <span [id]="'p-' + p.category">{{ labels[p.category] }}</span>
               <span class="text-muted tabular-nums">{{ p.mastered }} z {{ p.total }}</span>
@@ -135,8 +135,8 @@ import { plural } from '../../shared/ui/format';
         }
       </ul>
       <p class="text-muted mt-4 text-sm">
-        Jedna kratka to jedno zadanie. Blada jest rozpoczęta, mocna opanowana po trzech poprawnych
-        odpowiedziach.
+        Jedna kratka to jedno zadanie. Najjaśniejsza czeka, średnia jest rozpoczęta, a
+        najciemniejsza opanowana po trzech poprawnych odpowiedziach.
       </p>
     </section>
   `,
@@ -146,6 +146,12 @@ export class StudyPanelComponent {
   protected readonly reminders = inject(ReminderService);
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly labels = CATEGORY_LABELS;
+  protected readonly tones: Partial<Record<Category, string>> = {
+    knowledge: 'tone-blue',
+    logic: 'tone-yellow',
+    figural: 'tone-green',
+    verbal: 'tone-coral',
+  };
   protected readonly focuses = [
     { id: 'all', name: 'Wszystkie testy' },
     { id: 'knowledge', name: 'Test wiedzy' },

@@ -12,6 +12,7 @@ import { TestEngineService } from '../../core/services/test-engine.service';
 import { clock, questionsLabel } from '../../shared/ui/format';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
 import { ArtComponent, EmptyStateComponent } from '../../shared/ui/empty-state.component';
+import { SceneComponent } from '../../shared/ui/scene.component';
 import { StudyPanelComponent } from './study-panel.component';
 import { NextStepComponent } from './next-step.component';
 import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
@@ -28,6 +29,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
     ArtComponent,
     EmptyStateComponent,
     TopicsComponent,
+    SceneComponent,
   ],
   template: `
     <div class="page space-y-5">
@@ -187,6 +189,11 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           <ul class="divide-line mt-2 divide-y">
             @for (item of freeItems; track item.preset) {
               <li class="flex items-center gap-4 py-4">
+                <app-scene
+                  class="h-12 w-16 max-sm:hidden shrink-0 overflow-hidden rounded-md"
+                  [name]="item.art"
+                  [small]="true"
+                />
                 <div class="mr-auto">
                   <h3>{{ item.title }}</h3>
                   <p class="text-muted text-sm">{{ item.text }}</p>
@@ -333,21 +340,25 @@ export class DashboardComponent {
   protected readonly freeItems = [
     {
       preset: 'diagnostic',
+      art: 'pytania',
       title: 'Test diagnostyczny',
       text: '24 pytania na czas, tryb egzaminu.',
     },
     {
       preset: 'mini-verbal',
+      art: 'slowa',
       title: 'Synonimy i antonimy',
       text: '10 zadań z podpowiedzią i wyjaśnieniem.',
     },
     {
       preset: 'mini-figural',
+      art: 'matryca',
       title: 'Zadania graficzne',
       text: '10 zadań z figurami: matryce, ciągi, obroty.',
     },
     {
       preset: 'pair-preview',
+      art: 'psycholog',
       title: 'Pary kontrolne',
       text: '5 par. Zobaczysz, jak test porównuje odpowiedzi.',
     },
