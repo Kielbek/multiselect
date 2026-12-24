@@ -17,6 +17,10 @@ Policjant nie musi kończyć każdej sprawy mandatem. Art. 41 pozwala poprzesta�
 - ostrzeżeniu,
 - innym środku oddziaływania wychowawczego.
 
+Zaraz po ujawnieniu wykroczenia decyduje o tym policjant, który je ujawnił. Na korzyść sprawcy działa na przykład naprawienie szkody albo przeproszenie pokrzywdzonego. Pouczenia nie stosuje się, gdy za wykroczenie orzeka się środek karny, na przykład zakaz prowadzenia pojazdów. [^wytyczne-wykroczenia]
+
+**Pouczenie nie zamyka sprawy na zawsze.** Nadal można nałożyć mandat albo skierować wniosek do sądu. [^wytyczne-wykroczenia]
+
 **Kary są cztery** i pouczenia wśród nich nie ma. To częsta pułapka w pytaniach.
 
 | Kara | Wymiar | Przepis |
