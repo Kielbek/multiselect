@@ -2,6 +2,7 @@ import { currentUser, deleteAccount, logout, requestLink, requireUser, verify } 
 import { checkout, listOrders, salesOpen, webhook, withdraw } from './billing';
 import { ApiError, Env, json } from './env';
 import { MAX_PROGRESS, deleteProgress, getProgress, saveProgress } from './progress';
+import { sendWeeklyReport } from './report';
 import { getReminder, saveReminder, sendReminders, stopReminder } from './reminders';
 import proBank from './questions-pro.json';
 
@@ -89,6 +90,9 @@ export default {
     return env.ASSETS.fetch(new Request(new URL('/index.csr', url), { headers: req.headers }));
   },
   async scheduled(event: ScheduledController, env: Env): Promise<void> {
-    await sendReminders(env, event.scheduledTime);
+    // Osobno, żeby awaria jednego nie zatrzymała drugiego.
+    const jobs = [sendReminders, sendWeeklyReport].map((job) => job(env, event.scheduledTime));
+    for (const r of await Promise.allSettled(jobs))
+      if (r.status === 'rejected') console.error(r.reason);
   },
 } satisfies ExportedHandler<Env>;

@@ -107,3 +107,7 @@ npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 - Kupujący widzi pytania w swojej przeglądarce, więc może je skopiować. Serwer chroni tylko przed pobraniem bez zakupu.
 - Pytania PRO są też zapisane w przeglądarce do pracy bez internetu. Znikają po wylogowaniu, zwrocie i odmowie serwera.
 - Postęp nauki zostaje w przeglądarce. Po włączeniu na stronie konta powtórki, dni nauki i data testu zapisują się też na serwerze (`server/progress.ts`), a urządzenia łączą zmiany funkcją `mergeStudy`. Odpowiedzi na pytania o cechy, raporty i etapy rekrutacji nigdy nie trafiają na serwer.
+
+## Raport dla właściciela
+
+W poniedziałek o 7:00 serwer wysyła na `email` z `site.config.ts` liczbę nowych kont, sprzedaż, odstąpienia i zwroty w toku (`server/report.ts`). Bez danych osób. Gdy `email` jest pusty, raport nie wychodzi.

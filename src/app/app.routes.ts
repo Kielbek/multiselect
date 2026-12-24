@@ -111,6 +111,16 @@ export const routes: Routes = [
       import('./features/landing/pricing.component').then((m) => m.PricingComponent),
   },
   {
+    path: 'pomoc',
+    data: seo(
+      'Pomoc: logowanie, płatność i nauka',
+      'Nie przyszedł link, PRO się nie włączyło albo znikły wyniki? Odpowiedzi na najczęstsze pytania o Naboro i kontakt.',
+      'Pomoc',
+      '/pomoc',
+    ),
+    loadComponent: () => import('./features/landing/help.component').then((m) => m.HelpComponent),
+  },
+  {
     path: 'metodologia',
     data: seo(
       'Metodologia i źródła',

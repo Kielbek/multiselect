@@ -142,5 +142,33 @@
   "wykaz-chorob": {
     "name": "Rozporządzenie MSWiA w sprawie wykazu chorób i ułomności (Dz.U. 2023 poz. 2392, zmienione Dz.U. 2025 poz. 693)",
     "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180002035"
+  },
+  "szkolenia": {
+    "name": "Rozporządzenie MSWiA z 30 października 2025 r. w sprawie szkoleń zawodowych w Policji (Dz.U. 2025 poz. 1517)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001517"
+  },
+  "czas-sluzby": {
+    "name": "Rozporządzenie MSWiA w sprawie czasu służby policjantów (Dz.U. 2024 poz. 401)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240000401"
+  },
+  "emerytury": {
+    "name": "Ustawa o zaopatrzeniu emerytalnym funkcjonariuszy Policji i innych służb (Dz.U. 2026 poz. 505)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000505"
+  },
+  "rozwoj": {
+    "name": "Policja: Wykształcenie i nowe umiejętności",
+    "url": "https://praca.policja.pl/rdp/rozwoj"
+  },
+  "benefity": {
+    "name": "Policja: Dodatkowe benefity",
+    "url": "https://praca.policja.pl/rdp/dodatkowe-benefity"
+  },
+  "szczytno": {
+    "name": "Policja: Studia w Akademii Policji w Szczytnie",
+    "url": "https://praca.policja.pl/rdp/akademia-policji"
+  },
+  "powrot": {
+    "name": "Policja: Powrót do służby",
+    "url": "https://praca.policja.pl/rdp/powrot-do-sluzby"
   }
 }

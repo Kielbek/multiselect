@@ -86,6 +86,28 @@ import { PRO_BENEFITS } from '../../shared/ui/format';
               <a routerLink="/prywatnosc" class="text-accent underline">Prywatność</a>.
             </p>
           }
+          <details class="border-line mt-5 border-t pt-1">
+            <summary class="text-accent min-h-11 cursor-pointer py-3 text-sm">
+              Wklej link z maila
+            </summary>
+            <p class="text-muted text-sm">
+              Gdy link otwiera się w Safari zamiast w aplikacji z ekranu telefonu.
+            </p>
+            <form class="mt-3 flex flex-wrap items-end gap-3" (submit)="paste($event, link.value)">
+              <label class="block min-w-60 flex-1">
+                <span class="text-sm">Link do logowania</span>
+                <input
+                  #link
+                  type="text"
+                  name="link"
+                  autocomplete="off"
+                  required
+                  class="field mt-1 text-base"
+                />
+              </label>
+              <button type="submit" class="btn" [disabled]="busy()">Zaloguj</button>
+            </form>
+          </details>
         </section>
       } @else {
         @if (account.user(); as user) {
@@ -268,6 +290,18 @@ export class AccountComponent implements OnInit {
       () => this.account.requestLink(email),
       () => this.sentTo.set(email.trim()),
     );
+  }
+
+  /** Aplikacja z ekranu iPhone'a nie dzieli logowania z Safari, a tam otwiera się link z maila. */
+  protected paste(event: Event, link: string): void {
+    event.preventDefault();
+    const token = /#token=([\w-]+)/.exec(link)?.[1];
+    if (!token) {
+      this.error.set('To nie jest link do logowania. Skopiuj cały link z ostatniego maila.');
+      return;
+    }
+    this.token.set(token);
+    this.verify();
   }
 
   protected verify(): void {

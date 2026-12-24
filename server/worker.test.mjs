@@ -248,6 +248,23 @@ test('postęp na koncie: wersje, konflikt, tylko własny i do usunięcia', async
   assert.equal((await s.rows('progress')).length, 0);
 });
 
+test('raport tygodniowy: raz w poniedziałek o 7, same liczby', async () => {
+  const user = await s.login('klient@b.pl');
+  await user.post('/api/checkout', { terms: true });
+  const id = s.stripe.sessions.at(-1).client_reference_id;
+  await s.paid({ id, intent: 'pi_raport' });
+  await s.login('drugi@b.pl');
+  s.mails.length = 0;
+  const monday = at(1, 0);
+  for (let h = 0; h < 48; h++) await s.cron(monday + h * HOUR);
+  assert.equal(s.mails.length, 1);
+  const [mail] = s.mails;
+  assert.equal(mail.to, 'biuro@test.example');
+  assert.match(mail.text, /Nowe konta: 2\n/);
+  assert.match(mail.text, /Sprzedane PRO: 1, razem 99,00 zł/);
+  assert.doesNotMatch(mail.text, /@b\.pl/);
+});
+
 test('awaria Stripe i poczty daje czytelny błąd i nie zostawia śmieci', async () => {
   const user = await s.login('a@b.pl');
   s.down.stripe = true;

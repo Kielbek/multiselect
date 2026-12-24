@@ -30,6 +30,8 @@ Wzrok po zabiegu ocenia się tak samo jak u innych, ale dopiero po co najmniej 6
 ## Tatuaż
 Tatuaż nie jest chorobą i komisja go nie ocenia. Zapisuje tylko jego miejsce, wielkość, wygląd i treść. [^wykaz-chorob] Opisujesz go też w [kwestionariuszu osobowym](/poradniki/dokumenty-do-policji).
 
+O tym, czy tatuaż przeszkadza w służbie, decyduje komendant. W mundurze nie wolno pokazywać tatuażu na głowie, szyi i dłoniach. [^faq]
+
 ## Jak przebiega badanie
 - Komisja bada Cię i przegląda dokumentację medyczną. Może wysłać Cię do specjalisty albo zlecić badania. [^komisje]
 - Jeśli zażąda dokumentów, masz 14 dni na ich dostarczenie. [^komisje]

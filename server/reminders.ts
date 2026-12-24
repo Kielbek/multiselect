@@ -17,7 +17,7 @@ const warsaw = new Intl.DateTimeFormat('sv-SE', {
   hour: '2-digit',
   hourCycle: 'h23',
 });
-function polishTime(now: number) {
+export function polishTime(now: number) {
   const part = Object.fromEntries(warsaw.formatToParts(now).map((p) => [p.type, p.value]));
   return { day: `${part['year']}-${part['month']}-${part['day']}`, hour: Number(part['hour']) };
 }

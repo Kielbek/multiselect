@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import { Component, DOCUMENT, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -343,6 +343,7 @@ export class App {
       links: [
         { path: '/pulpit', label: 'Trening' },
         { path: '/cennik', label: 'Cennik' },
+        { path: '/pomoc', label: 'Pomoc' },
         { path: '/metodologia', label: 'Metodologia i źródła' },
         { path: '/regulamin', label: 'Regulamin' },
         { path: '/prywatnosc', label: 'Prywatność' },
@@ -386,6 +387,8 @@ export class App {
   protected readonly focused = computed(() => this.url().startsWith('/sesja'));
 
   constructor() {
+    // Nagłówek strony jest przyklejony, więc cel linku „#” musi stanąć pod nim.
+    inject(ViewportScroller).setOffset([0, 80]);
     effect(() => {
       if (this.shell()) this.install.start();
     });

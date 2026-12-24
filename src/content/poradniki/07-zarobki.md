@@ -2,7 +2,7 @@
 slug: ile-zarabia-policjant
 title: Ile zarabia policjant na start w 2026 roku
 description: Stawki kursanta i policjanta po szkoleniu podstawowym, brutto i netto, z dodatkiem stołecznym i bez. Dane z tabeli Policji.
-updated: 2026-12-23
+updated: 2026-12-24
 topic: sluzba
 ---
 Kwoty pochodzą z tabeli Policji z 11 lutego 2026 r. [^zarobki] Dotyczą początku służby.
@@ -20,8 +20,13 @@ Młodsi policjanci dostają więcej na rękę, bo korzystają ze zwolnienia z po
 
 ## Co dochodzi do pensji
 - Dodatek za wysługę lat po co najmniej dwóch latach, od 2 do 25 procent uposażenia zasadniczego. [^forsal]
-- Świadczenie mieszkaniowe. Jego wysokość zależy od miejsca. [^forsal]
+- Świadczenie mieszkaniowe. Jego wysokość zależy od miejsca. [^forsal] Prawo do niego masz dopiero po szkoleniu podstawowym. [^ustawa]
+- Nagroda roczna, czyli „trzynastka”: 1/12 rocznego uposażenia, gdy służba w danym roku trwała co najmniej 6 miesięcy. [^ustawa]
+- Pieniądze na umundurowanie: 1638,90 zł w 2026 roku. [^benefity]
+- Zwrot za dojazdy z innej miejscowości: od 140 do 220 zł miesięcznie. Nie łączy się go ze świadczeniem mieszkaniowym liczonym według miejsca służby. [^ustawa]
 
 > Stawki się zmieniają. Przed decyzją otwórz najnowszą tabelę na praca.policja.pl.
+
+Sprawdź też [czas pracy i urlop](/poradniki/czas-pracy-i-urlop-policjanta) oraz [emeryturę policjanta](/poradniki/emerytura-policjanta).
 
 Chcesz zacząć? Zobacz [całą rekrutację krok po kroku](/poradniki/jak-dostac-sie-do-policji).

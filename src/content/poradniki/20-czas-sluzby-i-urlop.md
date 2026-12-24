@@ -1,0 +1,46 @@
+---
+slug: czas-pracy-i-urlop-policjanta
+title: Czas pracy policjanta: zmiany, noce, urlop i nadgodziny
+description: 40 godzin w tygodniu, zmiany po 8 lub 12 godzin i 26 dni urlopu. Sprawdź, ile wolnego należy się po nocy i co z nadgodzinami.
+updated: 2026-12-24
+topic: sluzba
+---
+Norma to 40 godzin służby tygodniowo. Rozlicza się ją co pół roku, więc jeden tydzień może być dłuższy, a inny krótszy. [^ustawa]
+
+## Dwa rodzaje grafiku
+- **Podstawowy.** 8 godzin dziennie od poniedziałku do piątku, bez świąt.
+- **Zmianowy.** Służby o różnych porach, także w nocy i w weekendy. Zmiana trwa 8 godzin, a przy szczególnych potrzebach 12.
+
+Grafik zależy od stanowiska. [^czas-sluzby]
+
+## Ile wolnego po służbie
+| Służba | Wolne po dziennej | Wolne po nocnej |
+| 8 godzin | Co najmniej 11 godzin | Co najmniej 14 godzin |
+| 12 godzin | Co najmniej 24 godziny | Co najmniej 48 godzin |
+
+Służba nocna to co najmniej 3 godziny między 22.00 a 6.00. [^czas-sluzby]
+
+## Noce i niedziele
+- Przy zmianach 8-godzinnych najwyżej 10 nocy w miesiącu, a po pięciu z rzędu co najmniej 48 godzin wolnego.
+- Przy zmianach 12-godzinnych najwyżej 8 nocy w miesiącu.
+- Przynajmniej co trzecia niedziela wolna, razem z sobotą albo poniedziałkiem.
+
+Przy szczególnych potrzebach służby limit nocy można przekroczyć. [^czas-sluzby]
+
+## Nadgodziny
+Przełożony może przedłużyć służbę, na przykład gdy nie da się przerwać czynności. [^czas-sluzby] Średnio może to być najwyżej 8 godzin tygodniowo, chyba że chodzi o zadania szczególnie ważne dla bezpieczeństwa ludzi. [^ustawa]
+
+Za nadgodziny dostajesz tyle samo czasu wolnego albo pieniądze: 1/172 miesięcznego uposażenia ze stałymi dodatkami za każdą godzinę. [^ustawa]
+
+## Urlop
+- 26 dni roboczych w roku.
+- Pierwsza połowa przysługuje po 6 miesiącach służby, a całość po roku.
+- Niewykorzystany urlop trzeba dostać w pierwszych trzech miesiącach następnego roku.
+- Z urlopu można Cię odwołać z ważnych powodów służbowych. Dostajesz wtedy zwrot kosztów.
+
+Podstawa: art. 82 i 83 ustawy o Policji. [^ustawa] Są też dodatkowe dni za staż lub wiek. [^benefity]
+
+## Druga praca
+Dodatkowe zajęcie zarobkowe wymaga pisemnej zgody przełożonego. [^ustawa]
+
+Przemyśl to przed rozmową kwalifikacyjną, bo komisja ocenia, czy znasz obciążenia tej służby. Zobacz, [za co są punkty na rozmowie](/poradniki/rozmowa-kwalifikacyjna-policja).

@@ -11,6 +11,7 @@ const serverRoutes: ServerRoute[] = [
     'jednostki',
     'cennik',
     'metodologia',
+    'pomoc',
     'kalkulator-punktow-policja',
     'prywatnosc',
     'regulamin',
