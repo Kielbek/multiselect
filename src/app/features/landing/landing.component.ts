@@ -5,6 +5,7 @@ import { INTERVALS } from '../../core/logic/study';
 import { DEMO, GUIDES, UNITS } from '../content/content';
 import STATS from '../../../content/stats.json';
 import { Scene, SceneComponent } from '../../shared/ui/scene.component';
+import { questionsLabel } from '../../shared/ui/format';
 import { TryQuestionComponent } from '../content/try-question.component';
 
 const REVIEW_DAYS = INTERVALS.map((_, i) =>
@@ -62,16 +63,21 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
       <div class="panel flex h-full flex-col items-start">
         <h2 class="text-2xl">Test wiedzy: 40 punktów do wzięcia</h2>
         <p class="mt-3 mb-5 text-pretty">
-          {{ stats.knowledge }} pytań o Policji i przepisach. Przy każdej odpowiedzi jest artykuł
-          ustawy, więc od razu wiesz, skąd się wzięła.
+          {{ knowledge }} o Policji i przepisach. Przy każdej odpowiedzi jest artykuł ustawy.
+          Darmowy próbny test ma 40 pytań i 40 minut, jak w naborze.
         </p>
-        <button
-          type="button"
-          class="btn btn-primary mt-auto"
-          (click)="launcher.free('mini-knowledge')"
-        >
-          Odpowiedz na 10 pytań
-        </button>
+        <div class="mt-auto flex flex-wrap gap-3 max-sm:w-full">
+          <button
+            type="button"
+            class="btn btn-primary max-sm:w-full"
+            (click)="launcher.free('knowledge-exam')"
+          >
+            Zrób próbny test
+          </button>
+          <button type="button" class="btn max-sm:w-full" (click)="launcher.free('mini-knowledge')">
+            Najpierw 10 pytań
+          </button>
+        </div>
       </div>
       <div class="panel flex h-full flex-col items-start">
         <h2 class="text-2xl">Ile masz już punktów?</h2>
@@ -190,7 +196,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
 export class LandingComponent {
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly demo = DEMO;
-  protected readonly stats = STATS;
+  protected readonly knowledge = questionsLabel(STATS.knowledge);
   /** Dzień 1. to pierwsza poprawna odpowiedź, kolejne wynikają z odstępów 1, 3, 7, 14, 30. */
   protected readonly weeks = Array.from({ length: 56 }, (_, i) => ({
     day: i + 1,

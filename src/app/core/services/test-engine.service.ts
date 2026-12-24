@@ -51,8 +51,23 @@ const PRESET_FEATURE: Record<SessionPreset, Feature> = {
   daily: 'dailyStudy',
 };
 
+/**
+ * Warunki jak w naborze: 40 pytań, 40 minut, dowolna kolejność.
+ * FREE ma dokładnie 40 pytań z wiedzy, więc dostaje zawsze ten sam zestaw. PRO losuje z całej bazy.
+ */
+export const KNOWLEDGE_EXAM = {
+  preset: 'knowledge-exam',
+  title: 'Próbny test wiedzy',
+  mode: 'exam',
+  count: 40,
+  categories: ['knowledge'],
+  freeOrder: true,
+  timeFactor: 1,
+} satisfies SessionConfig;
+
 /** Szablony darmowe mają stałe ustawienia, żeby bramki nie dało się obejść dużą liczbą pytań. */
 export const FREE_PRESETS = {
+  'knowledge-exam': KNOWLEDGE_EXAM,
   diagnostic: {
     preset: 'diagnostic',
     title: 'Test diagnostyczny',
@@ -94,17 +109,6 @@ export const FREE_PRESETS = {
     timeFactor: null,
   },
 } satisfies Partial<Record<SessionPreset, SessionConfig>>;
-
-/** Warunki jak w naborze: 40 pytań, 40 minut, dowolna kolejność. */
-export const KNOWLEDGE_EXAM: SessionConfig = {
-  preset: 'knowledge-exam',
-  title: 'Próbny test wiedzy',
-  mode: 'exam',
-  count: 40,
-  categories: ['knowledge'],
-  freeOrder: true,
-  timeFactor: 1,
-};
 
 @Injectable({ providedIn: 'root' })
 export class TestEngineService {

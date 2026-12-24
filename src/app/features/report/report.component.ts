@@ -315,7 +315,13 @@ type TaskFilter = 'wrong' | 'all';
             } @else {
               <p class="text-muted mt-1 text-sm">
                 Lista odpowiedzi z wyjaśnieniami. Błędy: {{ wrongCount() }}.
+                @if (a.preset === 'knowledge-exam') {
+                  W PRO próbny test losuje też nowe pytania z całej bazy.
+                }
               </p>
+              <button type="button" class="btn mt-4" (click)="paywall.open('fullReport')">
+                Zobacz, co obejmuje PRO
+              </button>
             }
           </section>
         }

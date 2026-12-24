@@ -5,7 +5,7 @@ description: 40 pytań, 40 minut i brak progu zaliczenia. Sprawdź, skąd wzią�
 updated: 2026-12-24
 art: wiedza
 topic: testy
-cta: mini-knowledge
+cta: knowledge-exam
 ---
 Test wiedzy to najłatwiejsze punkty w całej rekrutacji, bo oficjalne pytania są publiczne.
 
@@ -50,7 +50,7 @@ Komendy udostępniają bazę pytań w PDF, na przykład KWP we Wrocławiu. [^wro
 2. Resztę podziel na dni. Zostaw ostatni tydzień tylko na powtórki.
 3. Zakryj odpowiedzi i odpowiadaj z pamięci. Samo czytanie daje złudzenie, że umiesz.
 4. Do pytań z błędem wróć następnego dnia, potem po 3 i po 7 dniach.
-5. Co kilka dni zrób próbę: 40 losowych pytań w 40 minut.
+5. Co kilka dni zrób próbny test: 40 pytań w 40 minut. Pierwszy zestaw jest u nas za darmo.
 
 ## Pytania w tym serwisie
 Mamy własne pytania ułożone na podstawie aktualnych przepisów. Przy każdej odpowiedzi jest artykuł, w którym możesz ją sprawdzić. To nie jest kopia oficjalnej bazy, dlatego przejrzyj też plik ze swojej komendy.

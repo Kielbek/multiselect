@@ -7,7 +7,7 @@ import { HistoryService } from './history.service';
 import { PaywallService } from './paywall.service';
 import { QuestionBankService } from './question-bank.service';
 import { StudyService } from './study.service';
-import { FREE_PRESETS, KNOWLEDGE_EXAM, TestEngineService } from './test-engine.service';
+import { FREE_PRESETS, TestEngineService } from './test-engine.service';
 
 const TOPIC_SIZE = 15;
 
@@ -50,10 +50,6 @@ export class SessionLauncherService {
 
   free(preset: keyof typeof FREE_PRESETS): void {
     void this.launch(FREE_PRESETS[preset]);
-  }
-
-  knowledgeExam(): void {
-    void this.launch(KNOWLEDGE_EXAM);
   }
 
   /** Jeden temat testu wiedzy. Najpierw pytania, które idą najgorzej lub są nowe. */

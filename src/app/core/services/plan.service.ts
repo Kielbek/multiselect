@@ -13,7 +13,7 @@ export const FEATURE_TIER: Record<Feature, Tier> = {
   miniVerbal: 'free',
   miniFigural: 'free',
   miniKnowledge: 'free',
-  knowledgeExam: 'pro',
+  knowledgeExam: 'free',
   pairPreview: 'free',
   fullBank: 'pro',
   examSimulation: 'pro',

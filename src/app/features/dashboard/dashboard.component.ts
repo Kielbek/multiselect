@@ -155,6 +155,11 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
             {{ questions(stats.knowledge) }} o Policji i przepisach, każde z podstawą prawną. Próbny
             test ma 40 pytań i 40 minut, tak jak w naborze.
           </p>
+          @if (locked()) {
+            <p class="text-muted mt-1 text-sm">
+              Za darmo masz jeden zestaw. W PRO każdy próbny test losuje pytania z całej bazy.
+            </p>
+          }
           @if (best(); as b) {
             <p class="mt-1">
               Najlepszy próbny wynik: <strong>{{ b }} / 40</strong>
@@ -168,12 +173,9 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           <button
             type="button"
             class="btn btn-primary max-sm:w-full"
-            (click)="launcher.knowledgeExam()"
+            (click)="launcher.free('knowledge-exam')"
           >
             Próbny test
-            @if (locked()) {
-              <app-pro-badge [locked]="true" />
-            }
           </button>
         </div>
         <app-topics />

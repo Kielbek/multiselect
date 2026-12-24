@@ -8,7 +8,14 @@ const sources = JSON.parse(read('src/content/sources.json'));
 const free = JSON.parse(read('public/assets/questions.json')).questions;
 const bank = [...free, ...JSON.parse(read('server/questions-pro.json')).questions];
 const TOPICS = ['nabor', 'testy', 'sluzba'];
-const CTA = ['diagnostic', 'mini-verbal', 'mini-figural', 'mini-knowledge', 'pair-preview'];
+const CTA = [
+  'diagnostic',
+  'knowledge-exam',
+  'mini-verbal',
+  'mini-figural',
+  'mini-knowledge',
+  'pair-preview',
+];
 // Nazwy rysunków z app-scene, żeby literówka zatrzymała build, a nie stronę.
 const scenes = new Set(
   [...read('src/app/shared/ui/scene.component.ts').matchAll(/^  (\w+): `/gm)].map((m) => m[1]),
@@ -183,6 +190,9 @@ stats.topics = {};
 for (const q of bank)
   if (q.type === 'knowledge') stats.topics[q.traits[0]] = (stats.topics[q.traits[0]] ?? 0) + 1;
 writeFileSync(new URL('src/content/stats.json', root), JSON.stringify(stats));
+// Darmowy próbny test musi mieć pełne 40 pytań.
+if (stats.knowledgeFree < 40)
+  throw new Error(`Darmowych pytań z wiedzy jest ${stats.knowledgeFree}, a potrzeba 40`);
 const demo = bank.find((q) => q.id === 'grafika-001');
 writeFileSync(new URL('src/content/content.json', root), JSON.stringify({ guides, units, demo }));
 console.log(`Treść: ${guides.length} poradników, ${units.length} jednostek`);

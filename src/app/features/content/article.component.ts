@@ -20,6 +20,10 @@ const CTA = {
     text: '10 zadań z figurami i wyjaśnieniem.',
     button: 'Ćwicz zadania graficzne',
   },
+  'knowledge-exam': {
+    text: 'Próbny test wiedzy: 40 pytań w 40 minut.',
+    button: 'Zacznij próbny test',
+  },
   'mini-knowledge': {
     text: '10 pytań z testu wiedzy, każde z podstawą prawną.',
     button: 'Ćwicz test wiedzy',

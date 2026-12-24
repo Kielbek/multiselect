@@ -42,6 +42,8 @@ Do czego według ustawy przeznaczona jest Policja?|Do ochrony bezpieczeństwa lu
 Kto powołuje Komendanta Biura Spraw Wewnętrznych Policji?|Minister właściwy do spraw wewnętrznych|Komendant Główny Policji|Prezydent Rzeczypospolitej Polskiej|Minister Sprawiedliwości i Prokurator Generalny|Wybiera go spośród oficerów Policji.|art. 5b ust. 4
 Komu podlega Komendant CBŚP?|Komendantowi Głównemu Policji|Ministrowi Sprawiedliwości|Prokuratorowi Krajowemu|Szefowi Agencji Bezpieczeństwa Wewnętrznego|Jest organem Policji i przełożonym policjantów CBŚP.|art. 5a ust. 2
 Kto jest organem administracji rządowej w sprawach bezpieczeństwa na obszarze powiatu?|Komendant powiatowy Policji|Starosta i zarząd powiatu|Rada powiatu z przewodniczącym|Prokurator rejonowy|W mieście na prawach powiatu jest nim komendant miejski Policji.|art. 6 ust. 1
+Co NIE jest zadaniem Policji?|Uchwalanie przepisów porządkowych|Wykrywanie wykroczeń|Ochrona spokoju w miejscach publicznych|Współpraca z policjami innych państw|Lista podstawowych zadań Policji jest w ustawie. Policja kontroluje przestrzeganie przepisów porządkowych, ale ich nie uchwala.|art. 1 ust. 2
+Kto oprócz wojewody jest organem administracji rządowej w sprawach bezpieczeństwa na obszarze województwa?|Komendant wojewódzki Policji|Marszałek województwa|Prokurator okręgowy|Prezes sądu okręgowego|Organami są też komendant powiatowy (miejski) i komendant komisariatu Policji.|art. 6 ust. 1
 
 [Służba i nabór|ustawy o Policji]
 *Jak długo trwa służba przygotowawcza w Policji?|3 lata|6 miesięcy|1 rok|5 lat|Osobę przyjętą mianuje się policjantem w służbie przygotowawczej na 3 lata, a potem na stałe.|art. 29 ust. 1
@@ -76,6 +78,7 @@ Kiedy policjanta MOŻNA, ale nie trzeba zwolnić ze służby?|Gdy wymaga tego wa
 Policjant sam zgłosił na piśmie odejście ze służby. W jakim terminie się go zwalnia?|Do 3 miesięcy|Do 14 dni|Do 30 dni|Do 6 miesięcy|Termin liczy się od dnia pisemnego zgłoszenia.|art. 41 ust. 3
 Czego policjant ślubuje przestrzegać oprócz prawa i dyscypliny służbowej?|Zasad etyki zawodowej|Regulaminu związku zawodowego|Uchwał rady gminy|Zaleceń partii rządzącej|Te słowa są w rocie ślubowania.|art. 27 ust. 1
 Ślubowanie mówi o strzeżeniu bezpieczeństwa państwa i obywateli. Nawet za jaką cenę?|Z narażeniem życia|Z utratą majątku|Z rezygnacją z urlopu|Z utratą stopnia|To fragment roty ślubowania.|art. 27 ust. 1
+Do Lotnictwa Policji zgłasza się pilot z uprawnieniami. Którego etapu naboru NIE przechodzi?|Testu wiedzy|Rozmowy kwalifikacyjnej|Komisji lekarskiej|Złożenia dokumentów|Pilot i mechanik lotniczy mają krótszy nabór. Nie ma w nim też testu sprawności ani badania psychologicznego.|art. 25 ust. 11
 
 [Prawa i obowiązki policjanta|ustawy o Policji]
 *Czy policjant może należeć do partii politycznej?|Nie|Tak, za zgodą przełożonego|Tak, ale bez funkcji we władzach partii|Tak, po zakończeniu służby przygotowawczej|Zakaz jest bezwarunkowy. Z chwilą przyjęcia do służby dotychczasowe członkostwo ustaje.|art. 63 ust. 1 i 2
@@ -139,6 +142,8 @@ Do kogo policjant może zwrócić się o doraźną pomoc w nagłym wypadku?|Do k
 Od kogo policjant może żądać niezbędnej pomocy, a nie tylko o nią prosić?|Od instytucji państwowych i organów administracji|Od organizacji społecznych i stowarzyszeń|Od każdej osoby, która przechodzi obok|Od wszystkich przedsiębiorców w okolicy|Dotyczy to też przedsiębiorców z zakresu użyteczności publicznej. Do pozostałych policjant się zwraca.|art. 15 ust. 1 pkt 6 i 7
 Policjant sprawdza zawartość odzieży, obuwia i bagażu podręcznego osoby. Jak nazywa się ta czynność?|Kontrola osobista|Przeszukanie mieszkania|Legitymowanie|Oględziny miejsca|Obejmuje też przedmioty, które osoba ma przy sobie.|art. 15d ust. 1
 Policjant sprawdza osoby wchodzące na imprezę masową, którą zabezpiecza Policja. Jak nazywa się ta czynność?|Sprawdzenie prewencyjne|Przeszukanie|Czynność operacyjna|Dochodzenie|Służy ochronie życia, zdrowia, mienia i porządku.|art. 15 ust. 1 pkt 9
+*Policjant widzi w domu osobę stosującą przemoc, która bezpośrednio zagraża życiu rodziny. Czy może ją zatrzymać?|Tak, pozwala na to ustawa o Policji|Tak, ale tylko za zgodą prokuratora|Nie, może tylko ją pouczyć|Nie, dopóki rodzina nie złoży wniosku|Policjant najpierw ocenia ryzyko, osobno dla dorosłych i dla dzieci.|art. 15a
+Co policjant może nakazać osobie stosującej przemoc domową?|Natychmiastowe opuszczenie wspólnego mieszkania|Wpłatę pieniędzy na rzecz rodziny|Sprzedaż mieszkania|Podjęcie pracy|Policjant może też zakazać zbliżania się do mieszkania i jego bezpośredniego otoczenia.|art. 15aa ust. 1
 
 [Legitymowanie i zatrzymanie|rozporządzenia Rady Ministrów z 8 listopada 2023 r. (Dz.U. poz. 2535)]
 *Co policjant podaje na początku legitymowania?|Stopień, imię i nazwisko oraz przyczynę czynności|Numer legitymacji i adres swojej komendy|Tylko nazwisko i numer patrolu|Imię i nazwisko dyżurnego oraz jego telefon|Podaje je tak, by można było te dane zanotować. Podstawę prawną podaje na żądanie.|§ 2 ust. 1
@@ -168,6 +173,8 @@ Ustała przyczyna zatrzymania. Kiedy trzeba zwolnić zatrzymanego?|Natychmiast|P
 Kiedy każdy może ująć sprawcę na gorącym uczynku przestępstwa?|Gdy ten może się ukryć lub nie da się ustalić, kim jest|Gdy ma zgodę dyżurnego Policji lub prokuratora|Gdy szkoda przekracza 800 złotych|Gdy zdarzenie widziało co najmniej dwóch świadków|To tak zwane ujęcie obywatelskie. Dotyczy też pościgu podjętego zaraz po przestępstwie.|art. 243 § 1
 Świadek rozboju pobiegł za sprawcą, złapał go i oddał Policji. Bał się, że sprawca się ukryje. Czy postąpił prawidłowo?|Tak, mógł ująć sprawcę w bezpośrednim pościgu|Nie, tylko policjant może kogoś złapać|Nie, powinien zatrzymać sprawcę na 48 godzin|Tak, ale tylko dlatego, że był pokrzywdzonym|Ujętą osobę trzeba niezwłocznie oddać w ręce Policji.|art. 243
 Która obawa NIE jest podstawą zatrzymania osoby podejrzanej?|Że osoba złoży skargę na policjanta|Że osoba ucieknie|Że osoba się ukryje|Że osoba zatrze ślady przestępstwa|Podstawą jest też brak możliwości ustalenia tożsamości.|art. 244 § 1
+Sąd uznał, że zatrzymanie było bezzasadne. Co zarządza?|Natychmiastowe zwolnienie zatrzymanego|Zwolnienie w ciągu 48 godzin|Przeniesienie do innego aresztu|Ponowne przesłuchanie zatrzymanego|Tak samo jest, gdy zatrzymanie było nielegalne.|art. 246 § 3
+*Ochroniarz złapał złodzieja na gorącym uczynku i wezwał Policję. Jak nazywa się to, co zrobił?|Ujęcie obywatelskie|Zatrzymanie procesowe|Tymczasowe aresztowanie|Kontrola osobista|Ująć sprawcę na gorącym uczynku może każdy. Potem trzeba go niezwłocznie oddać Policji.|art. 243
 
 [Wykroczenia i mandaty|Kodeksu postępowania w sprawach o wykroczenia]
 *Ile wynosi zwykle najwyższy mandat karny za jedno wykroczenie?|500 zł|100 zł|200 zł|2500 zł|To zasada ogólna. Przepisy szczególne pozwalają na więcej, na przykład do 5000 zł za wykroczenia drogowe z rozdziału XI Kodeksu wykroczeń.|art. 96 § 1 i 1ad
@@ -197,6 +204,7 @@ Kto pobiera należności z mandatów nałożonych przez Policję?|Naczelnik urz�
 Fotoradar zarejestrował wykroczenie i wiadomo, kto prowadził. Czy można nałożyć mandat?|Tak, jeśli nie ma wątpliwości, kto jest sprawcą|Nie, bo sprawcy nie zatrzymano na miejscu|Nie, zawsze decyduje o tym sąd|Tak, ale tylko gdy sprawca sam się zgłosi|Mandat można nałożyć najpóźniej 60 dni od ustalenia sprawcy.|art. 97 § 1
 Mandat dostał 16-latek. Co powinno się stać?|Mandat trzeba uchylić|Mandat płacą rodzice|Grzywnę obniża się o połowę|Mandat jest ważny, ale płaci się go po 18. urodzinach|Za wykroczenie odpowiada się po ukończeniu 17 lat.|art. 101 § 1
 Za które wykroczenie NIE nakłada się mandatu?|Za takie, za które należy orzec środek karny|Za takie, które widział tylko jeden policjant|Za takie, które popełniono w nocy|Za takie, które popełnił cudzoziemiec|Przykładem środka karnego jest zakaz prowadzenia pojazdów. Orzeka go sąd.|art. 96 § 2
+Kiedy policjant może nałożyć mandat?|Gdy schwytał sprawcę na gorącym uczynku|Gdy sąsiad domyśla się, kto to zrobił|Gdy nie wiadomo, kto jest sprawcą|Gdy od ustalenia sprawcy minęło 90 dni|Mandat jest też możliwy, gdy wykroczenie pokazał przyrząd lub nagranie i nie ma wątpliwości, kto jest sprawcą.|art. 97 § 1
 
 [Środki przymusu i broń|ustawy o środkach przymusu bezpośredniego i broni palnej]
 *Jaki środek przymusu powinien wybrać policjant?|O możliwie najmniejszej dolegliwości|Najszybszy w użyciu|Najskuteczniejszy bez względu na skutki|Wskazany przez świadków|Środek musi być niezbędny do osiągnięcia celu i proporcjonalny do zagrożenia.|art. 6 ust. 1
@@ -226,6 +234,8 @@ Policjant strzela do agresywnego psa, który zagraża życiu dziecka. Jak nazywa
 Kiedy wolno wykorzystać broń palną?|Żeby wezwać pomoc|Żeby uciszyć tłum|Żeby sprawdzić, czy broń działa|Żeby przyspieszyć legitymowanie|Ustawa wymienia zamknięte przypadki, na przykład zaalarmowanie lub wezwanie pomocy.|art. 47 pkt 3
 Który pas jest środkiem przymusu bezpośredniego?|Obezwładniający|Główny|Bezpieczeństwa|Transportowy|Na liście jest też kaftan bezpieczeństwa.|art. 12 ust. 1 pkt 4
 Co z tej listy NIE jest środkiem przymusu bezpośredniego?|Latarka służbowa|Kolczatka drogowa|Koń służbowy|Kask zabezpieczający|Środki przymusu wymienia zamknięta lista w ustawie.|art. 12 ust. 1
+Agresywny pies atakuje policjanta. Którego środka przymusu może użyć policjant?|Ręcznego miotacza gazu|Kajdanek na nogi|Kaftana bezpieczeństwa|Pasa obezwładniającego|Wobec groźnego zwierzęcia można wykorzystać także pałkę, siatkę i paralizator.|art. 12 ust. 2
+Policjanci rozkładają kolczatkę, żeby zatrzymać auto. Jak ustawa nazywa takie działanie?|Wykorzystanie środka przymusu bezpośredniego|Użycie broni palnej|Kontrola prewencyjna|Zabezpieczenie dowodów|O użyciu środka przymusu mówi się wobec osoby, a o wykorzystaniu na przykład wobec zwierzęcia lub pojazdu.|art. 4 pkt 9
 
 [Dyscyplina|ustawy o Policji]
 *Która kara dyscyplinarna jest najłagodniejsza?|Upomnienie|Nagana|Obniżenie stopnia|Wydalenie ze służby|Wykaz kar otwiera upomnienie, a zamyka wydalenie ze służby.|art. 134
@@ -306,6 +316,8 @@ Kiedy kierowcę można wpuścić do radiowozu?|Gdy trzeba pokazać mu nagranie w
 W którym z tych przypadków NIE wolno wpuścić uczestnika ruchu do radiowozu?|Gdy chce tylko schronić się przed deszczem|Gdy jest ranny i potrzebuje pomocy|Gdy płaci mandat kartą|Gdy trwa czynność w sprawie o wykroczenie|Sam deszcz nie jest na liście. Gdy grozi niebezpieczeństwo dla życia lub zdrowia, wpuścić wolno.|§ 4 ust. 7
 Czy policjant może kazać kierowcy wysiąść z auta?|Tak, ze względów bezpieczeństwa lub gdy wymaga tego kontrola|Nie, kierowca zawsze może zostać w aucie|Tak, ale tylko po wykryciu alkoholu w badaniu|Tak, ale tylko gdy kierowca nie ma dokumentów|Takie polecenie może dostać także pasażer.|§ 4 ust. 6
 Czy policjant może kazać kierowcy jechać za radiowozem?|Tak, żeby dojechać do bezpiecznego miejsca kontroli|Nie, kontrola odbywa się tam, gdzie auto stanęło|Tak, ale tylko do komendy|Nie, chyba że kierowca się zgodzi|Kontrolę prowadzi się tam, gdzie nie zagraża to bezpieczeństwu ruchu.|§ 3 ust. 1 i 2
+*Policjant zatrzymał auto do kontroli. Kiedy kierowca włącza światła awaryjne i wyłącza silnik?|Na polecenie kontrolującego|Zawsze od razu po zatrzymaniu|Dopiero po okazaniu dokumentów|Tylko poza obszarem zabudowanym|Od razu kierowca ma tylko zatrzymać auto i trzymać ręce na kierownicy.|§ 24 ust. 1
+Czego NIE powinien robić pasażer auta zatrzymanego do kontroli?|Wysiadać bez zezwolenia policjanta|Zostać na swoim miejscu|Pytać o powód kontroli|Mieć zapiętych pasów|Bez zezwolenia kontrolującego nie wysiada także kierowca.|§ 24 ust. 2
 
 [Czas służby|rozporządzenia w sprawie czasu służby policjantów (Dz.U. 2024 poz. 401)]
 *Jak długo trwa zmiana w zwykłym zmianowym rozkładzie służby?|8 godzin|6 godzin|10 godzin|24 godziny|Przy szczególnych potrzebach służby przełożony może wprowadzić zmiany po 12 godzin.|§ 4 ust. 1 i 2
@@ -324,6 +336,8 @@ Kto nie może pełnić służby nocnej, nawet jeśli się na to zgadza?|Policjan
 Policjantka karmi dziecko piersią i zgadza się na służbę w niedzielę w nocy. Czy to dopuszczalne?|Tak, bo wyraziła zgodę|Nie, zakaz jest bezwzględny|Tak, ale tylko do godziny 24|Nie, chyba że zgodzi się komisja lekarska|Bez jej zgody taka służba byłaby niedopuszczalna.|§ 16 ust. 2
 Policjant sam wychowuje dziecko. Do jakiego wieku dziecka może nie zgodzić się na służbę nocną?|Do 8 lat|Do 3 lat|Do 14 lat|Do 18 lat|Wiek 14 lat dotyczy innego prawa: 2 dni zwolnienia od zajęć w roku.|§ 16 ust. 2
 Ile godzin w ciągu doby policjant może kierować służbowym autem?|Najwyżej 10|Najwyżej 6|Najwyżej 8|Najwyżej 12|Sama służba kierowcy może trwać do 12 godzin na dobę.|§ 4 ust. 8
+*Kto ustala godziny służby w komendzie powiatowej?|Komendant powiatowy Policji|Starosta|Minister do spraw wewnętrznych|Najstarszy stopniem dyżurny|Rozkład czasu służby wprowadza przełożony właściwy w sprawach osobowych.|§ 2 ust. 2
+Policjant prosi o inne godziny służby niż zwykle. Czy może je dostać?|Tak, przełożony może ustalić indywidualny rozkład|Nie, rozkład jest jeden dla wszystkich|Tak, ale tylko za zgodą starosty|Nie, chyba że zgodzi się cały wydział|Powodem może być interes policjanta albo szczególne potrzeby służby.|§ 3 ust. 1
 
 [Sprawy osobowe|rozporządzenia o prawach i obowiązkach oraz przebiegu służby policjantów (Dz.U. 2023 poz. 2269)]
 *Czym jest droga służbowa?|Załatwianiem spraw przez bezpośredniego przełożonego|Trasą dojazdu do miejsca pełnienia służby|Kolejnością awansów na wyższe stopnie policyjne|Przesyłaniem pism między komendami|Policjant kieruje sprawę do uprawnionego przełożonego za pośrednictwem bezpośredniego przełożonego.|§ 1 pkt 7
@@ -368,6 +382,7 @@ Kiedy starszy stopniem NIE wyda polecenia młodszemu na podstawie samego starsze
 Kto może zwracać się w sprawach służbowych wprost do Komendanta Głównego Policji?|Komendant wojewódzki Policji|Komendant komisariatu|Każdy oficer Policji|Kierownik posterunku|Lista obejmuje między innymi komendantów wojewódzkich, szefów CBŚP, BSWP i CBZC oraz osoby upoważnione.|§ 18 ust. 1
 Kierownik jednostki jest nieobecny. Kto podejmuje za niego decyzje?|Jego zastępca|Najstarszy stażem policjant|Komendant wojewódzki|Wojewoda|Jeśli zastępców jest kilku, kierownik wskazuje, którego upoważnia.|§ 20 ust. 3 i 4
 Jakie kryterium oceny działania zarządzenie wymienia jako pierwsze?|Zgodność z prawem|Szybkość wykonania|Niski koszt|Zadowolenie przełożonego|Dalej są skuteczność ochrony, stopień realizacji celu, ekonomiczność i szybkość oraz kreatywność.|§ 9 pkt 3
+Co oznacza słowo „podwładny” w zarządzeniu nr 30?|Osobę, która ma obowiązek wykonywać polecenia przełożonego|Każdego policjanta z krótszym stażem|Każdego policjanta z niższym stopniem|Tylko policjanta w służbie przygotowawczej|O podległości decyduje stanowisko lub przepis, a nie sam stopień. Podwładnym może być też pracownik cywilny.|§ 1 pkt 2
 
 [Kodeks wykroczeń|Kodeksu wykroczeń]
 *Jakie środki wychowawcze może zastosować policjant wobec sprawcy wykroczenia?|Pouczenie, zwrócenie uwagi lub ostrzeżenie|Areszt, grzywnę lub naganę|Dozór, areszt domowy lub kaucję|Upomnienie sądowe lub nadzór kuratora|Można na nich poprzestać albo użyć innych środków oddziaływania wychowawczego.|art. 41

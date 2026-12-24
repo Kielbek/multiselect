@@ -11,10 +11,6 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
     title: 'Cała baza pytań jest w planie PRO',
     text: 'Wybierasz kategorie i tematy, tryb i długość treningu, a sesja korzysta ze wszystkich pytań.',
   },
-  knowledgeExam: {
-    title: 'Próbny test wiedzy jest w planie PRO',
-    text: '40 losowych pytań w 40 minut, jak w naborze. Po teście zobaczysz punkty i wyniki z każdego tematu.',
-  },
   examSimulation: {
     title: 'Pełna symulacja jest w planie PRO',
     text: 'Długi test na czas, bez cofania i bez podpowiedzi.',

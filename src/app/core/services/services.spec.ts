@@ -108,10 +108,8 @@ describe('plan, bank i silnik', () => {
     expect(engine.index()).toBe(1);
   });
 
-  it('próbny test wiedzy: 40 pytań, 40 minut, powrót i zmiana odpowiedzi', async () => {
+  it('próbny test wiedzy za darmo: 40 pytań, 40 minut, powrót i zmiana odpowiedzi', async () => {
     const { engine, plan, history } = await setup();
-    expect(engine.start(KNOWLEDGE_EXAM)).toMatchObject({ reason: 'locked' });
-    plan.startDemo();
     expect(engine.start(KNOWLEDGE_EXAM).ok).toBe(true);
     expect(engine.total()).toBe(40);
     expect(engine.secondsLeft()).toBe(40 * 60);
