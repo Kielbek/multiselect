@@ -147,6 +147,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/landing/terms.component').then((m) => m.TermsComponent),
   },
   {
+    path: 'rekrutacja',
+    title: 'Moja rekrutacja',
+    loadComponent: () =>
+      import('./features/recruitment/recruitment.component').then((m) => m.RecruitmentComponent),
+  },
+  {
     path: 'konto',
     title: 'Konto',
     loadComponent: () =>

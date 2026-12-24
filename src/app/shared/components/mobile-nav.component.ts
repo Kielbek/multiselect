@@ -92,6 +92,7 @@ export class MobileNavComponent {
     { path: '/poradniki', label: 'Poradniki', icon: 'book' },
   ] as const;
   protected readonly more = [
+    { path: '/rekrutacja', label: 'Moja rekrutacja', pro: false },
     { path: '/konto', label: 'Konto', pro: false },
     { path: '/cennik', label: 'Cennik', pro: false },
     { path: '/rozmowa', label: 'Rozmowa z psychologiem', pro: true },

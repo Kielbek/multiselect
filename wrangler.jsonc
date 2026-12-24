@@ -11,7 +11,7 @@
     "not_found_handling": "404-page",
     // Trening nie ma gotowego HTML-a, więc te adresy obsługuje worker.
     "run_worker_first": [
-      "/api/*", "/pulpit", "/trening", "/sesja", "/powtorki", "/raport/*", "/rozmowa", "/baza", "/konto"
+      "/api/*", "/pulpit", "/trening", "/sesja", "/powtorki", "/raport/*", "/rozmowa", "/baza", "/konto", "/rekrutacja"
     ]
   },
   "d1_databases": [

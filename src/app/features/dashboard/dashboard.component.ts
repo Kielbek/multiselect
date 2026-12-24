@@ -12,12 +12,14 @@ import { clock, questionsLabel } from '../../shared/ui/format';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
 import { ArtComponent, EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { StudyPanelComponent } from './study-panel.component';
+import { NextStepComponent } from './next-step.component';
 import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 
 @Component({
   selector: 'app-dashboard',
   imports: [
     StudyPanelComponent,
+    NextStepComponent,
     DatePipe,
     RouterLink,
     RadarChartComponent,
@@ -46,6 +48,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 
       @if (history.attempts().length === 0) {
         <app-study-panel />
+        <app-next-step />
         <section class="panel">
           <app-empty art="timer">
             <h2 class="text-xl">Zacznij od testu diagnostycznego</h2>
@@ -62,6 +65,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         </section>
       } @else {
         <app-study-panel />
+        <app-next-step />
         <div class="grid gap-5 lg:grid-cols-5">
           <section class="panel lg:col-span-3" aria-labelledby="radar-title">
             <h2 id="radar-title" class="text-lg">Wskaźnik treningowy</h2>

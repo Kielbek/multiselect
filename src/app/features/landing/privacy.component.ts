@@ -10,8 +10,9 @@ import { SITE } from '../../core/config/site.config';
         <section>
           <h2 class="text-lg">Co zostaje na Twoim urządzeniu</h2>
           <p class="mt-3">
-            Odpowiedzi, wyniki, postęp nauki, data testu, zaimportowane pytania i wybrany motyw
-            zapisują się w pamięci tej przeglądarki. Aplikacja nie wysyła ich na serwer.
+            Odpowiedzi, wyniki, postęp nauki, daty i wyniki etapów rekrutacji, zaimportowane pytania
+            i wybrany motyw zapisują się w pamięci tej przeglądarki. Aplikacja nie wysyła ich na
+            serwer.
           </p>
         </section>
         <section>
@@ -54,7 +55,8 @@ import { SITE } from '../../core/config/site.config';
           <h2 class="text-lg">Jak usunąć dane</h2>
           <p class="mt-3">
             Konto usuniesz przyciskiem „Usuń konto”. Wyniki i postęp usuwa przycisk „Wyczyść” przy
-            historii podejść. Wszystko z tego urządzenia usuniesz w ustawieniach przeglądarki.
+            historii podejść, a daty etapów przycisk na stronie „Moja rekrutacja”. Wszystko z tego
+            urządzenia usuniesz w ustawieniach przeglądarki.
           </p>
         </section>
         @if (site.operator) {

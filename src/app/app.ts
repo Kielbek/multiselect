@@ -25,6 +25,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
   rozmowa: 'form',
   baza: 'list',
   raport: 'report',
+  rekrutacja: 'list',
 };
 
 @Component({
@@ -297,6 +298,7 @@ export class App {
     {
       name: 'Rekrutacja',
       links: [
+        { path: '/rekrutacja', label: 'Moja rekrutacja' },
         { path: '/poradniki', label: 'Poradniki' },
         { path: '/jednostki', label: 'Jednostki' },
         { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
@@ -366,7 +368,7 @@ export class App {
   );
   /** Widoki aplikacji mają na komputerze pasek boczny, a strony z treścią nagłówek. */
   protected readonly shell = computed(
-    () => !this.focused() && (this.trainer() || this.url().startsWith('/konto')),
+    () => !this.focused() && (this.trainer() || /^\/(konto|rekrutacja)/.test(this.url())),
   );
   /** W trakcie sesji ukrywamy nawigację, żeby nic nie rozpraszało. */
   protected readonly focused = computed(() => this.url().startsWith('/sesja'));

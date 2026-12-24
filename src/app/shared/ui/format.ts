@@ -58,3 +58,6 @@ export const PRO_BENEFITS = [
   'Pełny raport par kontrolnych i powtórki błędów',
   'Eksport raportu i przygotowanie do rozmowy',
 ];
+
+export const daysTo = (n: number): string =>
+  n === 0 ? 'Dziś' : n === 1 ? 'Jutro' : `Za ${plural(n, 'dzień', 'dni', 'dni')}`;
