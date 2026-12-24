@@ -4,6 +4,7 @@ import { SessionLauncherService } from '../../core/services/session-launcher.ser
 import { INTERVALS } from '../../core/logic/study';
 import { DEMO, GUIDES, UNITS } from '../content/content';
 import STATS from '../../../content/stats.json';
+import { Scene, SceneComponent } from '../../shared/ui/scene.component';
 import { TryQuestionComponent } from '../content/try-question.component';
 
 const REVIEW_DAYS = INTERVALS.map((_, i) =>
@@ -12,7 +13,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
 
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, TryQuestionComponent],
+  imports: [RouterLink, SceneComponent, TryQuestionComponent],
   template: `
     <section class="block-lead relative overflow-hidden rounded-none! p-0!">
       <!-- Powiększone figury z zadań. -->
@@ -80,6 +81,32 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         </p>
         <a routerLink="/kalkulator-punktow-policja" class="btn mt-auto">Policz punkty</a>
       </div>
+    </section>
+
+    <section class="page pt-14 pb-0!" aria-labelledby="stages">
+      <h2 id="stages" class="text-3xl sm:text-4xl">Co Cię czeka w rekrutacji</h2>
+      <ol class="mt-6 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        @for (s of stages; track s.path) {
+          <li>
+            <a [routerLink]="s.path" class="group flex items-center gap-4 sm:block">
+              <app-scene
+                class="h-21 w-28 shrink-0 overflow-hidden rounded-lg sm:h-44 sm:w-full"
+                [name]="s.art"
+              />
+              <span class="block sm:mt-3">
+                <span class="group-hover:text-accent block text-lg font-bold group-hover:underline"
+                  >{{ $index + 1 }}. {{ s.name }}</span
+                >
+                <span class="text-muted block">{{ s.text }}</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ol>
+      <p class="text-muted mt-5">
+        Kolejność ustala komenda. Swoje daty zapiszesz w
+        <a routerLink="/rekrutacja" class="text-accent underline">Mojej rekrutacji</a>.
+      </p>
     </section>
 
     <section class="page grid gap-10 py-14 lg:grid-cols-2 lg:gap-14" aria-labelledby="how">
@@ -169,6 +196,44 @@ export class LandingComponent {
     day: i + 1,
     on: REVIEW_DAYS.includes(i),
   }));
+  protected readonly stages: { name: string; text: string; art: Scene; path: string }[] = [
+    {
+      name: 'Dokumenty',
+      text: 'Podanie, kwestionariusz i kopie świadectw.',
+      art: 'dokumenty',
+      path: '/poradniki/dokumenty-do-policji',
+    },
+    {
+      name: 'Test wiedzy',
+      text: '40 pytań w 40 minut, bez progu.',
+      art: 'wiedza',
+      path: '/poradniki/test-wiedzy-do-policji',
+    },
+    {
+      name: 'Test sprawności',
+      text: 'Cztery próby, od 32 punktów.',
+      art: 'bieg',
+      path: '/poradniki/test-sprawnosci-fizycznej-policja',
+    },
+    {
+      name: 'Badanie psychologiczne',
+      text: 'Test na komputerze i rozmowa z psychologiem.',
+      art: 'test',
+      path: '/poradniki/test-multiselect-policja',
+    },
+    {
+      name: 'Rozmowa kwalifikacyjna',
+      text: 'Do 30 minut, od 36 punktów.',
+      art: 'rozmowa',
+      path: '/poradniki/rozmowa-kwalifikacyjna-policja',
+    },
+    {
+      name: 'Komisja lekarska',
+      text: 'Wzrok, waga i ogólny stan zdrowia.',
+      art: 'lekarz',
+      path: '/poradniki/komisja-lekarska-do-policji',
+    },
+  ];
   protected readonly guides = GUIDES.slice(0, 6);
   protected readonly units = UNITS;
 }

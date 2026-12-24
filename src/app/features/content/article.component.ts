@@ -3,6 +3,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { Article, SECTIONS, SectionKey, Inline } from './content';
+import { SceneComponent } from '../../shared/ui/scene.component';
 import { RichTextComponent } from './rich-text.component';
 import { TryQuestionComponent } from './try-question.component';
 
@@ -31,7 +32,7 @@ const CTA = {
 
 @Component({
   selector: 'app-article',
-  imports: [DatePipe, RouterLink, RichTextComponent, TryQuestionComponent],
+  imports: [DatePipe, RouterLink, RichTextComponent, SceneComponent, TryQuestionComponent],
   template: `
     <div class="page grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,42rem)_1fr]">
       <article class="min-w-0 text-[1.0625rem] leading-relaxed">
@@ -51,11 +52,22 @@ const CTA = {
           Stan na {{ article().updated | date: 'dd.MM.yyyy' }} · {{ article().minutes }} min
           czytania
         </p>
+        <app-scene class="mt-6 h-40 overflow-hidden rounded-lg sm:h-52" [name]="article().art" />
 
         @for (b of article().blocks; track $index) {
           @switch (b.k) {
             @case ('h2') {
               <h2 [id]="b.id" class="mt-10 scroll-mt-20 text-xl">{{ b.text }}</h2>
+            }
+            @case ('h3') {
+              <h3 class="mt-8 text-lg">{{ b.text }}</h3>
+            }
+            @case ('art') {
+              <app-scene
+                class="mt-3 h-52 overflow-hidden rounded-lg sm:h-64"
+                [name]="b.name"
+                [alt]="b.alt"
+              />
             }
             @case ('p') {
               <p class="mt-4"><app-rich [nodes]="b.text" /></p>

@@ -3,6 +3,7 @@ slug: wariograf-w-policji
 title: Wariograf w rekrutacji do Policji: kogo dotyczy
 description: Badanie poligrafem może objąć kandydatów do CBŚP, BSWP, CBZC i CLKP. Jak przebiega, o co nie wolno pytać i kiedy można odmówić.
 updated: 2026-12-24
+art: wariograf
 topic: nabor
 ---
 W zwykłym naborze do komendy wariografu nie ma. Badanie może objąć kandydatów do CBŚP, BSWP, CBZC i Centralnego Laboratorium Kryminalistycznego. [^ustawa] W przepisach nazywa się badaniem psychofizjologicznym.

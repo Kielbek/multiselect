@@ -3,6 +3,7 @@ slug: powrot-do-sluzby-w-policji
 title: Powrót do służby w Policji: krótsza rekrutacja
 description: Byli policjanci przechodzą mniej etapów, a do 5 lat od odejścia nie mają testu sprawności. Sprawdź też służbę kontraktową na 3–5 lat.
 updated: 2026-12-24
+art: drzwi
 topic: nabor
 ---
 Byli policjanci z ukończonym szkoleniem podstawowym mają krótszą rekrutację. Nie zdają testu wiedzy, a w zwykłym trybie nie ma też badania psychologicznego. [^powrot]

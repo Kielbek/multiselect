@@ -3,6 +3,7 @@ slug: rozmowa-kwalifikacyjna-policja
 title: Rozmowa kwalifikacyjna do Policji: za co są punkty
 description: Cztery oceniane obszary, 60 punktów i próg 36. Sprawdź, co wpisuje do arkusza komisja i jak przygotować odpowiedzi.
 updated: 2026-12-24
+art: rozmowa
 topic: nabor
 ---
 Rozmowa trwa do 30 minut i daje najwyżej 60 punktów, tyle samo co test sprawności. Poniżej 36 punktów postępowanie się kończy. [^rozporzadzenie]

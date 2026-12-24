@@ -3,6 +3,7 @@ slug: negatywny-wynik-testu-psychologicznego
 title: Negatywny wynik testu psychologicznego do Policji: co dalej
 description: Po ilu miesiącach można znów przystąpić do rekrutacji i kiedy da się powtórzyć badanie. Aktualne terminy i plan na czas oczekiwania.
 updated: 2026-12-24
+art: list
 topic: nabor
 cta: diagnostic
 ---

@@ -3,6 +3,7 @@ slug: ponowna-rekrutacja-do-policji
 title: Ponowna rekrutacja do Policji: po jakim czasie
 description: Po niezaliczonym teście sprawności wracasz po 14 dniach, a po badaniu psychologicznym po 4 miesiącach. Tabela terminów dla każdego etapu.
 updated: 2026-12-24
+art: ponownie
 topic: nabor
 cta: mini-knowledge
 ---

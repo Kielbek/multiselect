@@ -3,6 +3,7 @@ slug: emerytura-policjanta
 title: Emerytura policjanta: po ilu latach i ile wynosi
 description: Kto wstępuje do Policji dziś, ma prawo do emerytury po 25 latach służby. Sprawdź, ile procent dostaje i jak rośnie z każdym rokiem.
 updated: 2026-12-24
+art: lata
 topic: sluzba
 ---
 Jeśli zaczynasz służbę teraz, emerytura należy Ci się po 25 latach. Nie ma warunku wieku. [^emerytury] Zasada dotyczy osób przyjętych po raz pierwszy po 31 grudnia 2012 roku. Rady starszych policjantów o 15 latach pochodzą ze starego systemu.

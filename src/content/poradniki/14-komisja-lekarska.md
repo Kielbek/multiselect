@@ -3,6 +3,7 @@ slug: komisja-lekarska-do-policji
 title: Komisja lekarska do Policji: wzrok, waga i tatuaże
 description: Jaka wada wzroku przechodzi, co z BMI, astmą i tatuażem oraz jak odwołać się w 14 dni. Według wykazu chorób z 2025 roku.
 updated: 2026-12-24
+art: lekarz
 topic: nabor
 ---
 Komisja przypisuje Ci jedną z dwóch kategorii: **Z**, czyli zdolny, albo **N**, czyli niezdolny. [^komisje] Korzysta z wykazu chorób, który w całości zmienił się w 2025 roku. [^wykaz-chorob] Wiele porad w sieci opisuje jeszcze starą wersję.

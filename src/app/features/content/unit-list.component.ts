@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SceneComponent } from '../../shared/ui/scene.component';
 import { UNITS } from './content';
 
 @Component({
   selector: 'app-unit-list',
-  imports: [RouterLink],
+  imports: [RouterLink, SceneComponent],
   template: `
     <div class="page">
       <h1 class="text-4xl leading-none sm:text-6xl">Jednostki i formacje</h1>
@@ -14,8 +15,8 @@ import { UNITS } from './content';
       <table class="stack mt-8 w-full text-left">
         <thead class="text-muted text-sm">
           <tr class="border-line border-b">
-            <th scope="col" class="w-1/5 py-3 pr-6 font-medium">Jednostka</th>
-            <th scope="col" class="w-2/5 pr-6 font-medium">Kto może się zgłosić</th>
+            <th scope="col" class="w-1/3 py-3 pr-6 font-medium">Jednostka</th>
+            <th scope="col" class="w-1/3 pr-6 font-medium">Kto może się zgłosić</th>
             <th scope="col" class="font-medium">Co wyróżnia nabór</th>
           </tr>
         </thead>
@@ -23,12 +24,19 @@ import { UNITS } from './content';
           @for (u of units; track u.path) {
             <tr>
               <th scope="row" class="py-4 pr-6 align-top">
-                <a [routerLink]="u.path" class="text-accent text-xl font-bold underline">{{
-                  u.short
-                }}</a>
+                <a
+                  [routerLink]="u.path"
+                  class="text-accent flex items-center gap-4 text-xl font-bold underline"
+                >
+                  <app-scene
+                    class="h-18 w-24 shrink-0 overflow-hidden rounded-md"
+                    [name]="u.art"
+                    [small]="true"
+                  />{{ u.short }}</a
+                >
               </th>
-              <td class="py-4 pr-6 align-top" data-l="Kto">{{ u.who }}</td>
-              <td class="py-4 align-top" data-l="Nabór">{{ u.difference }}</td>
+              <td class="py-4 pr-6 align-middle" data-l="Kto">{{ u.who }}</td>
+              <td class="py-4 align-middle" data-l="Nabór">{{ u.difference }}</td>
             </tr>
           }
         </tbody>

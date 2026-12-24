@@ -3,6 +3,7 @@ slug: test-multiselect-policja
 title: Test MultiSelect do Policji: co wiadomo i jak się przygotować
 description: Ile trwa test psychologiczny do Policji, ile ma pytań, co zabrać i co można przećwiczyć. Tylko informacje ze źródeł Policji.
 updated: 2026-12-23
+art: test
 topic: testy
 cta: diagnostic
 ---

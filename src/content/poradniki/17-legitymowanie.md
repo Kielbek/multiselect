@@ -3,6 +3,7 @@ slug: legitymowanie-i-zatrzymanie
 title: Legitymowanie i zatrzymanie: przepisy do testu wiedzy
 description: Co policjant musi powiedzieć przy legitymowaniu, jakie dokumenty wystarczą i kiedy mija 48 godzin zatrzymania. Z podstawą prawną.
 updated: 2026-12-24
+art: dowod
 topic: testy
 cta: mini-knowledge
 ---

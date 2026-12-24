@@ -4,6 +4,7 @@ short: BOA
 title: Jak zostać kontrterrorystą w BOA
 description: Do policyjnych kontrterrorystów można zgłosić się także z cywila. Sprawdź etapy, 13 prób sprawnościowych i drogę po przyjęciu do BOA.
 updated: 2026-12-23
+art: lina
 who: Policjanci i osoby spoza Policji
 difference: 13 prób sprawnościowych jednego dnia
 ---

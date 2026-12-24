@@ -3,6 +3,7 @@ slug: srodki-przymusu-bezposredniego
 title: Środki przymusu bezpośredniego: lista i zasady
 description: Co należy do środków przymusu, kiedy wolno ich użyć i jaka jest kolejność przed strzałem. Skrót ustawy do testu wiedzy.
 updated: 2026-12-24
+art: kajdanki
 topic: testy
 cta: mini-knowledge
 ---

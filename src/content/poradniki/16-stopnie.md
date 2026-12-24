@@ -3,6 +3,7 @@ slug: stopnie-policyjne
 title: Stopnie policyjne po kolei: od posterunkowego do generała
 description: Wszystkie 17 stopni w Policji w kolejności, sześć korpusów i najkrótszy czas do awansu. Tabela według ustawy o Policji.
 updated: 2026-12-24
+art: stopnie
 topic: sluzba
 cta: mini-knowledge
 ---

@@ -3,6 +3,7 @@ slug: test-wiedzy-do-policji
 title: Test wiedzy do Policji: zasady, punkty i oficjalne pytania
 description: 40 pytań, 40 minut i brak progu zaliczenia. Sprawdź, skąd wziąć oficjalne pytania do testu wiedzy i jak uczyć się ich skutecznie.
 updated: 2026-12-24
+art: wiedza
 topic: testy
 cta: mini-knowledge
 ---

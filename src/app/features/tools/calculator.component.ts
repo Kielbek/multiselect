@@ -13,6 +13,7 @@ import {
   trialPoints,
 } from '../../core/logic/points';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
+import { SceneComponent } from '../../shared/ui/scene.component';
 import { plural } from '../../shared/ui/format';
 
 const number = (raw: string): number | null => {
@@ -22,7 +23,7 @@ const number = (raw: string): number | null => {
 
 @Component({
   selector: 'app-calculator',
-  imports: [RouterLink],
+  imports: [RouterLink, SceneComponent],
   template: `
     <div class="page">
       <h1 class="max-w-3xl text-4xl leading-none sm:text-6xl">Kalkulator punktów do Policji</h1>
@@ -38,11 +39,20 @@ const number = (raw: string): number | null => {
             <ul class="divide-line clear-both divide-y pt-2">
               @for (t of rows(); track t.trial.id) {
                 <li class="grid items-center gap-x-5 gap-y-2 py-4 sm:grid-cols-[1fr_9rem_5rem]">
-                  <label [for]="t.trial.id" class="font-medium">
-                    {{ t.trial.name }}
-                    <span class="text-muted block text-sm font-normal" [id]="t.trial.id + '-tip'">{{
-                      t.tip
-                    }}</span>
+                  <label [for]="t.trial.id" class="flex items-center gap-4 font-medium">
+                    <app-scene
+                      class="h-15 w-20 shrink-0 overflow-hidden rounded-md"
+                      [name]="scenes[t.trial.id]"
+                      [small]="true"
+                    />
+                    <span>
+                      {{ t.trial.name }}
+                      <span
+                        class="text-muted block text-sm font-normal"
+                        [id]="t.trial.id + '-tip'"
+                        >{{ t.tip }}</span
+                      >
+                    </span>
                   </label>
                   <span class="flex items-center gap-2">
                     <input
@@ -258,6 +268,12 @@ const number = (raw: string): number | null => {
 export class CalculatorComponent {
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly trials = TRIALS;
+  protected readonly scenes = {
+    throw: 'rzut',
+    situps: 'siady',
+    turns: 'zmiana',
+    poles: 'stojaki',
+  } as const;
   protected readonly educationList = EDUCATION;
   protected readonly skillList = SKILLS;
   protected readonly interviewPass = INTERVIEW_PASS;

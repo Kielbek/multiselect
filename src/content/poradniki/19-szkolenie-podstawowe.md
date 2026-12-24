@@ -3,6 +3,7 @@ slug: szkolenie-podstawowe-w-policji
 title: Szkolenie podstawowe w Policji: jak wygląda i jaki jest egzamin
 description: Gdzie się szkolisz, czy musisz mieszkać w szkole i ile punktów daje zaliczenie egzaminu końcowego. Zasady z rozporządzenia z 2025 roku.
 updated: 2026-12-24
+art: szkola
 topic: sluzba
 cta: mini-knowledge
 ---

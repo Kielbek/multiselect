@@ -4,6 +4,7 @@ short: CBZC
 title: Jak dostać się do CBZC: rekrutacja do cyberpolicji
 description: Test z informatyki i języka, zadania praktyczne i brak testu sprawności. Zobacz etapy rekrutacji do Centralnego Biura Zwalczania Cyberprzestępczości.
 updated: 2026-12-23
+art: cyber
 who: Także osoby spoza Policji
 difference: Test z informatyki zamiast testu sprawności
 ---

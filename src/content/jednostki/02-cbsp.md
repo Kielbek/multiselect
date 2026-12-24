@@ -4,6 +4,7 @@ short: CBŚP
 title: Jak dostać się do CBŚP: wymagania i dobór
 description: Do Centralnego Biura Śledczego Policji trafiają policjanci po szkoleniu podstawowym. Sprawdź wymagania, staż i etapy doboru do wydziału bojowego.
 updated: 2026-12-23
+art: siec
 who: Policjanci po szkoleniu podstawowym
 difference: Oczekiwane około 4 lata w służbie kryminalnej
 ---

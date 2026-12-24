@@ -322,6 +322,75 @@
   }
 }
 
+/* Rysunki z app-scene. */
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--c-accent-soft);
+  .a {
+    fill: var(--c-primary);
+  }
+  .b {
+    fill: var(--c-seen);
+  }
+  .c {
+    fill: var(--c-page);
+  }
+  .l,
+  .m,
+  .n,
+  .w,
+  .d,
+  .q {
+    fill: none;
+    stroke: var(--c-primary);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .l {
+    stroke-width: 9;
+  }
+  .m,
+  .w {
+    stroke-width: 5;
+  }
+  .n,
+  .d,
+  .w.s {
+    stroke-width: 3;
+  }
+  .n.k {
+    stroke-width: 5;
+  }
+  .w {
+    stroke: var(--c-page);
+  }
+  .e,
+  .q,
+  .d {
+    stroke: var(--c-seen);
+  }
+  .q {
+    stroke-width: 9;
+  }
+  .d {
+    stroke-dasharray: 1 7;
+  }
+  .x,
+  text {
+    fill: var(--c-ink);
+    font-weight: 700;
+  }
+  .t text {
+    font-size: 9px;
+    text-anchor: middle;
+  }
+}
+.scene-small .t {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sk::after,
   .sheet[open] {

@@ -1,4 +1,5 @@
 import raw from '../../../content/content.json';
+import { Scene } from '../../shared/ui/scene.component';
 import { Seo } from '../../core/services/seo.strategy';
 import { Question } from '../../core/models/question.model';
 import { FREE_PRESETS } from '../../core/services/test-engine.service';
@@ -11,6 +12,8 @@ export interface Inline {
 }
 export type Block =
   | { k: 'h2'; text: string; id: string }
+  | { k: 'h3'; text: string }
+  | { k: 'art'; name: Scene; alt: string }
   | { k: 'p' | 'note'; text: Inline[] }
   | { k: 'ul' | 'ol'; items: Inline[][] }
   | { k: 'table'; head: Inline[][]; rows: Inline[][][] }
@@ -24,6 +27,8 @@ export interface Article {
   description: string;
   updated: string;
   minutes: number;
+  /** Rysunek na liście i pod tytułem. */
+  art: Scene;
   cta?: keyof typeof FREE_PRESETS;
   /** Tylko poradniki. */
   topic?: Topic;

@@ -9,6 +9,10 @@ const free = JSON.parse(read('public/assets/questions.json')).questions;
 const bank = [...free, ...JSON.parse(read('server/questions-pro.json')).questions];
 const TOPICS = ['nabor', 'testy', 'sluzba'];
 const CTA = ['diagnostic', 'mini-verbal', 'mini-figural', 'mini-knowledge', 'pair-preview'];
+// Nazwy rysunków z app-scene, żeby literówka zatrzymała build, a nie stronę.
+const scenes = new Set(
+  [...read('src/app/shared/ui/scene.component.ts').matchAll(/^  (\w+): `/gm)].map((m) => m[1]),
+);
 const errors = [];
 const links = [];
 
@@ -65,6 +69,8 @@ function parse(dir, name) {
   if (dir === 'poradniki' && !TOPICS.includes(meta.topic))
     errors.push(`${file}: topic ma być jednym z: ${TOPICS.join(', ')}`);
 
+  if (!scenes.has(meta.art)) errors.push(`${file}: nieznany rysunek art „${meta.art}”`);
+
   const blocks = [];
   const last = () => blocks.at(-1);
   let paragraph = false;
@@ -76,7 +82,11 @@ function parse(dir, name) {
       continue;
     }
     if ((hit = line.match(/^## (.+)/))) blocks.push({ k: 'h2', text: hit[1], id: anchor(hit[1]) });
-    else if ((hit = line.match(/^- (.+)/))) {
+    else if ((hit = line.match(/^### (.+)/))) blocks.push({ k: 'h3', text: hit[1] });
+    else if ((hit = line.match(/^!\[(.+)\]\(rys:(\w+)\)/))) {
+      if (!scenes.has(hit[2])) errors.push(`${file}: nieznany rysunek „${hit[2]}”`);
+      blocks.push({ k: 'art', name: hit[2], alt: hit[1] });
+    } else if ((hit = line.match(/^- (.+)/))) {
       if (last()?.k !== 'ul') blocks.push({ k: 'ul', items: [] });
       last().items.push(rich(hit[1]));
     } else if ((hit = line.match(/^\d+\. (.+)/))) {

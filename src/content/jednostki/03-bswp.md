@@ -4,6 +4,7 @@ short: BSWP
 title: Służba w BSWP: kto może trafić do policji w policji
 description: Biuro Spraw Wewnętrznych Policji przyjmuje doświadczonych policjantów. Zobacz oczekiwany staż, cechy kandydata i badania w doborze.
 updated: 2026-12-23
+art: kontrola
 who: Doświadczeni policjanci
 difference: Co najmniej 4 lata w służbie kryminalnej
 ---

@@ -3,6 +3,7 @@ slug: rozmowa-z-psychologiem-policja
 title: Rozmowa z psychologiem w Policji: jak się przygotować
 description: O czym pomyśleć przed rozmową z psychologiem i rozmową kwalifikacyjną do Policji. Lista tematów i proste ćwiczenie na jeden wieczór.
 updated: 2026-12-23
+art: psycholog
 topic: nabor
 ---
 W rekrutacji czekają Cię dwie rozmowy. Kwalifikacyjna daje punkty, a rozmowa z psychologiem jest częścią badania. Obie wymagają tego samego: żeby umieć mówić o sobie konkretnie.

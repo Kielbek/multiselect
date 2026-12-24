@@ -3,6 +3,7 @@ slug: dokumenty-do-policji
 title: Dokumenty do Policji: lista i kwestionariusz osobowy
 description: Co złożyć, żeby zacząć rekrutację do Policji, o co pyta kwestionariusz osobowy i jaki błąd kosztuje 12 miesięcy czekania.
 updated: 2026-12-24
+art: dokumenty
 topic: nabor
 ---
 Rekrutacja zaczyna się w dniu, w którym złożysz dokumenty. Dostajesz wtedy numer identyfikacyjny i używasz go na kolejnych etapach. [^rozporzadzenie]

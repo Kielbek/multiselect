@@ -3,6 +3,7 @@ slug: jak-dostac-sie-do-policji
 title: Jak dostać się do Policji krok po kroku
 description: Wymagania, etapy rekrutacji i punkty za każdy z nich. Sprawdź, co Cię czeka od złożenia dokumentów do komisji lekarskiej.
 updated: 2026-12-24
+art: droga
 topic: nabor
 cta: diagnostic
 ---

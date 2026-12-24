@@ -3,6 +3,7 @@ slug: test-sprawnosci-fizycznej-policja
 title: Test sprawności fizycznej do Policji: normy i punkty
 description: Cztery próby, tabela punktów i próg 32 z 60. Sprawdź, ile powtórzeń i sekund daje maksimum, co zabrać i jak trenować.
 updated: 2026-12-24
+art: bieg
 topic: testy
 ---
 Od marca 2025 roku kandydaci nie biegają już toru przeszkód na czas. Test to cztery osobne próby jednego dnia. [^lublin-test]
@@ -15,6 +16,27 @@ Od marca 2025 roku kandydaci nie biegają już toru przeszkód na czas. Test to 
 | Bieg z obieganiem stojaków przez 90 sekund | 19 odcinków |
 
 Normy podaje Policja. [^etapy] Są takie same dla kobiet i mężczyzn.
+
+## Jak wygląda każda próba
+Próby idą w tej kolejności, a między nimi masz co najmniej 10 minut przerwy. [^rozporzadzenie]
+
+### 1. Rzut piłką lekarską
+![Postać rzuca piłkę oburącz zza głowy, stojąc przed linią](rys:rzut)
+Stajesz w rozkroku, przodem do kierunku rzutu, i rzucasz oburącz zza głowy. Możesz wspiąć się na palce albo podskoczyć, ale nie wolno dotknąć linii. Masz dwa rzuty, liczy się dłuższy.
+
+### 2. Siady z leżenia
+![Postać robi siad z dłońmi na głowie i stopami pod szczeblem drabinki](rys:siady)
+Leżysz na plecach, dłonie splecione z tyłu głowy, stopy pod najniższym szczeblem drabinki. W siadzie łokcie dotykają kolan, a po powrocie materaca. Nie odrywaj bioder.
+
+### 3. Bieg ze zmianą kierunku
+![Tor biegu: stojaki A, B, C i D w rogach prostokąta 5 na 3 metry, stojak E w środku](rys:zmiana)
+Cztery stojaki tworzą prostokąt 5 na 3 metry, a piąty stoi w środku. Omijasz je w kolejności A, B, E, C, D, E, A i robisz trzy okrążenia na czas. Stojaka możesz dotknąć, ale nie przewrócić.
+
+### 4. Bieg z obieganiem stojaków
+![Tor biegu: dwa stojaki oddalone o 10 metrów, obiegane w kółko](rys:stojaki)
+Biegasz między dwoma stojakami oddalonymi o 10 metrów i za każdym razem je obiegasz. Liczy się, ile odcinków zrobisz w 90 sekund.
+
+W obu biegach po błędzie, na przykład przewróceniu stojaka, możesz spróbować jeszcze raz. Drugi błąd oznacza 0 punktów. Opis i schematy torów pochodzą z załącznika nr 2. [^rozporzadzenie]
 
 ## Tabela punktów
 | Punkty | Rzut | Siady | Zmiana kierunku | Stojaki |
