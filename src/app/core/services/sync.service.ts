@@ -54,8 +54,9 @@ export class SyncService {
   }
 
   async enable(): Promise<string | null> {
+    await this.running;
     this.storage.remove(KEY);
-    await this.sync();
+    await this.sync(true);
     if (this.state() === 'error') return 'Nie udało się zapisać postępu. Spróbuj ponownie.';
     await this.account.refresh();
     return null;
@@ -72,16 +73,17 @@ export class SyncService {
     return null;
   }
 
-  sync(): Promise<void> {
-    return (this.running ??= this.run().finally(() => (this.running = undefined)));
+  /** Tylko `create`, czyli kliknięcie, może założyć zapis na koncie. */
+  private sync(create = false): Promise<void> {
+    return (this.running ??= this.run(create).finally(() => (this.running = undefined)));
   }
 
-  private async run(): Promise<void> {
+  private async run(create: boolean): Promise<void> {
     this.state.set('saving');
     try {
       let remote = await firstValueFrom(this.http.get<Remote>('/api/progress'));
-      if (this.enabled() && !remote.id) {
-        // Zapis wyłączono na innym urządzeniu. Nie wolno go po cichu włączyć z powrotem.
+      if (!create && !remote.id) {
+        // Zapis wyłączono, tutaj albo na innym urządzeniu. Nie wolno go po cichu włączyć.
         this.storage.remove(KEY);
         this.last = '';
         await this.account.refresh();
