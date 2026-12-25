@@ -93,7 +93,10 @@ export function dailyPlan(
       const next = q.pop();
       if (next && fresh.length < quota) fresh.push(next.id);
     }
-  return { due, fresh, ids: [...due, ...fresh].slice(0, MAX_SESSION) };
+  // Liczby na pulpicie dotyczą tej samej sesji, więc obie części mieszczą się w limicie.
+  const reviews = due.slice(0, MAX_SESSION);
+  const added = fresh.slice(0, MAX_SESSION - reviews.length);
+  return { due: reviews, fresh: added, ids: [...reviews, ...added] };
 }
 
 /** Dni nauki z rzędu. Dzisiejszy brak nie przerywa serii przed końcem dnia. */

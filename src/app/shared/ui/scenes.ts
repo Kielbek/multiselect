@@ -1,0 +1,343 @@
+/**
+ * Ilustracje 160 na 120 w jednym stylu: płaskie kolory, podłoże na y = 98, delikatny cień z prawej.
+ * Kolor działu przychodzi ze zmiennych `--i-…` (styles.css, `.scene`). Podłoże i tło wychodzą poza
+ * kadr, więc na szerokim polu rysunek nie kończy się nagle. Klasa `t` to napis ukryty na miniaturze.
+ */
+const INK = '#14243a';
+const WHITE = '#fff';
+const PAPER = '#dfe8f2';
+const STEEL = '#8b9db3';
+const NAVY = '#27477c';
+const RED = '#d8502d';
+const GOLD = '#ffc93c';
+const BLUE = '#2f78cf';
+const GREEN = '#2c9160';
+const MID = 'var(--i-mid)';
+const DARK = 'var(--i-dark)';
+const LIGHT = 'var(--i-light)';
+const FLOOR = 'var(--i-floor)';
+const SKIN = '#f2b896';
+const TAN = '#b9734c';
+const HAIR = '#3a2a25';
+const BLOND = '#c98a3c';
+
+const p = (d: string, fill: string) => `<path fill="${fill}" d="${d}"/>`;
+const r = (x: number, y: number, w: number, h: number, fill: string, rx = 0) =>
+  `<rect fill="${fill}" x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ''}/>`;
+const c = (x: number, y: number, radius: number, fill: string) =>
+  `<circle fill="${fill}" cx="${x}" cy="${y}" r="${radius}"/>`;
+const l = (d: string, stroke: string, width: number, dash = '') =>
+  `<path fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''} d="${d}"/>`;
+/** Cień na przedmiocie i na podłodze. */
+const shade = (d: string) => `<path fill="${INK}" fill-opacity=".13" d="${d}"/>`;
+const cast = (x: number, w: number, y = 100) =>
+  `<ellipse fill="${INK}" fill-opacity=".16" cx="${x}" cy="${y}" rx="${w}" ry="3.5"/>`;
+const at = (x: number, y: number, body: string, scale = 1, turn = 0) =>
+  `<g transform="translate(${x} ${y})${turn ? ` rotate(${turn})` : ''}${scale === 1 ? '' : ` scale(${scale})`}">${body}</g>`;
+const txt = (x: number, y: number, size: number, value: string, fill = INK) =>
+  `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${fill}">${value}</text>`;
+
+const sun = c(80, 58, 54, LIGHT);
+const floor = p('M-600 98h1360v300H-600z', FLOOR);
+const room = sun + floor;
+/** Blat przez całą szerokość pola. */
+const desk = (y: number) =>
+  r(-600, y, 1360, 300, NAVY) + r(-600, y, 1360, 5, WHITE) + shade(`M-600 ${y + 5}h1360v3H-600z`);
+const lines = (x: number, y: number, widths: number[], gap = 8, fill = '#b9c8d8') =>
+  widths.map((w, i) => r(x, y + i * gap, w, 3, fill, 1.5)).join('');
+const tick = (x: number, y: number, s = 1, color = WHITE) =>
+  at(x, y, l('M-5 0-1 4 6-4', color, 2.8), s);
+
+type Hair = 'short' | 'long' | 'bun' | 'bald';
+interface Look {
+  skin?: string;
+  hair?: string;
+  cut?: Hair;
+  top?: string;
+  /** Koszula pod marynarką. */
+  shirt?: string;
+  tie?: string;
+}
+const head = ({ skin = SKIN, hair = HAIR, cut = 'short' }: Look) =>
+  (cut === 'long' ? p('M-11.500 0c0-19 23-19 23 0v15h-23z', hair) : '') +
+  (cut === 'bun' ? c(0, -14.5, 5, hair) : '') +
+  r(-4, 6, 8, 14, skin) +
+  shade('M-4 9.500c3 2.500 5 2.500 8 0v4c-3 1.500-5 1.500-8 0z') +
+  `<ellipse fill="${skin}" rx="9" ry="10.500"/>` +
+  (cut === 'bald'
+    ? ''
+    : p(
+        cut === 'short'
+          ? 'M-9.800 0c-1.500-9 3-13.500 10.300-13.500S11.500-9 9.800 0C9-4 7.500-6 5.500-7-1-5.500-5-6-7-7-8.800-5.500-9.300-3-9.800 0z'
+          : 'M-10 1c-1-10 3-14.500 10-14.500S11-9 10 1C8-5 4-8 1-8.500-3-6-8-4-10 1z',
+        hair,
+      ));
+/** Popiersie: (x, y) to środek głowy, dół jest 46 niżej. */
+const bust = (x: number, y: number, look: Look = {}, s = 1) =>
+  at(
+    x,
+    y,
+    p('M-21 46V34a16 16 0 0 1 16-16H5a16 16 0 0 1 16 16v12z', look.top ?? NAVY) +
+      shade('M10 46V20c7 1.500 11 7 11 14v12z') +
+      (look.shirt ? p('M-7 18 0 34l7-16z', look.shirt) : '') +
+      (look.tie ? p('m-2 21 2-2 2 2 1.500 10-3.500 5-3.500-5z', look.tie) : '') +
+      head(look),
+    s,
+  );
+/** Cała postać z przodu: (x, y) to podłoga między stopami, wysokość około 70. */
+const person = (x: number, y: number, look: Look & { legs?: string; arms?: string }, s = 1) =>
+  at(
+    x,
+    y,
+    l('M-4-28-5-4', look.legs ?? INK, 7) +
+      l('M4-28 5-4', look.legs ?? INK, 7) +
+      r(-10, -3.5, 8, 4, INK, 2) +
+      r(2, -3.5, 8, 4, INK, 2) +
+      l(look.arms ?? 'M-9-46-12-28M9-46l3 18', look.top ?? NAVY, 5) +
+      p('M-10-27v-18a7 7 0 0 1 7-7h6a7 7 0 0 1 7 7v18z', look.top ?? NAVY) +
+      shade('M4-27v-25c4 0 6 3 6 7v18z') +
+      at(0, -61, head(look), 0.62),
+    s,
+  );
+const plant = (x: number, y: number, s = 1) =>
+  at(
+    x,
+    y,
+    p('M0-10C-14-14-13-26-12-30-4-28 0-22 0-10zM0-10C14-16 13-30 11-35 3-31-1-24 0-10z', GREEN) +
+      p('M0-9C-5-20-3-32 1-38 6-31 6-20 0-9z', '#4fb584') +
+      p('M-7-12H7L5 0H-5z', WHITE) +
+      shade('M1-12h6L5 0H1z'),
+    s,
+  );
+const tree = (x: number, y: number, s = 1) =>
+  at(
+    x,
+    y,
+    r(-1.5, -14, 3, 14, HAIR) + c(0, -23, 12, GREEN) + shade('M2-34.800a12 12 0 0 1 0 23.600z'),
+    s,
+  );
+const pencil = (x: number, y: number, turn: number, s = 1) =>
+  at(
+    x,
+    y,
+    p('M-3.500-40h7V-8h-7z', GOLD) +
+      shade('M1-40h2.500V-8H1z') +
+      r(-3.5, -45, 7, 6, RED, 1.5) +
+      p('M-3.500-8h7L0 0z', SKIN) +
+      p('M-1.300-3h2.600L0 0z', INK),
+    s,
+    turn,
+  );
+const sheet = (x: number, y: number, w: number, h: number) =>
+  r(x, y, w, h, WHITE, 2) + p(`M${x + w - 11} ${y + h}v-11h11z`, PAPER);
+const photo = (x: number, y: number, w: number, look: Look) =>
+  r(x, y, w, w * 1.2, '#c9d8e8', 1.5) +
+  at(
+    x + w / 2,
+    y + w * 0.48,
+    p('M-14 22V20a12 12 0 0 1 12-12h4a12 12 0 0 1 12 12v2z', look.top ?? NAVY) + head(look),
+    w / 30,
+  );
+const avatar = (x: number, y: number, radius: number, look: Look) => {
+  const s = radius / 24;
+  return (
+    c(x, y, radius + 2, WHITE) +
+    c(x, y, radius, PAPER) +
+    at(
+      x,
+      y - radius * 0.18,
+      p(
+        'M-17.500 20.500A16 16 0 0 1-5 14H5a16 16 0 0 1 12.500 6.500A24 24 0 0 1-17.500 20.500z',
+        look.top ?? NAVY,
+      ) + head(look),
+      s,
+    )
+  );
+};
+const magnifier = (x: number, y: number, radius: number, inside = '') =>
+  l(`M${x + radius * 0.75} ${y + radius * 0.75}l${radius * 0.85} ${radius * 0.85}`, INK, 7) +
+  c(x, y, radius, '#eef6ff') +
+  inside +
+  `<circle fill="none" stroke="${INK}" stroke-width="4.500" cx="${x}" cy="${y}" r="${radius}"/>` +
+  l(
+    `M${x - radius * 0.6} ${y - radius * 0.2}a${radius * 0.65} ${radius * 0.65} 0 0 1 ${radius * 0.45}-${radius * 0.45}`,
+    WHITE,
+    2.5,
+  );
+const clock = (x: number, y: number, radius: number) =>
+  c(x, y, radius, INK) +
+  c(x, y, radius - 3.5, WHITE) +
+  l(`M${x} ${y - radius * 0.5}V${y}l${radius * 0.36} ${radius * 0.22}`, INK, 2.6) +
+  c(x, y, 1.8, RED);
+const pin = (x: number, y: number, fill: string, s = 1) =>
+  at(
+    x,
+    y,
+    p('M0 0C-8-10-10.500-14-10.500-19a10.500 10.500 0 1 1 21 0C10.500-14 8-10 0 0z', fill) +
+      shade('M0 0v-29.500A10.500 10.500 0 0 1 10.500-19C10.500-14 8-10 0 0z') +
+      c(0, -19, 4.5, WHITE),
+    s,
+  );
+const laptop = (screen: string) =>
+  r(34, 18, 92, 64, INK, 5) +
+  r(38, 22, 84, 56, WHITE, 2) +
+  screen +
+  p('M22 84h116l-6 9H28z', STEEL) +
+  p('M22 82h116v4H22z', '#c6d1de') +
+  r(68, 82, 24, 2.5, STEEL, 1);
+const cone = (x: number, y: number) =>
+  c(x + 0.8, y + 1, 6, 'rgb(20 36 58 / .25)') +
+  c(x, y, 6, RED) +
+  c(x, y, 3.6, WHITE) +
+  c(x, y, 1.6, RED);
+const court =
+  r(-600, -200, 1360, 600, FLOOR) +
+  r(8, 6, 144, 108, GREEN, 3) +
+  `<rect fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.500" x="12" y="10" width="136" height="100"/>`;
+const mark = (x: number, y: number, value: string) => txt(x, y, 9, value, WHITE);
+const epaulette = (x: number, y: number, bars: number, star = false) =>
+  p(`M${x} ${y + 6}l9-8 9 8v44H${x}z`, NAVY) +
+  shade(`M${x + 10} ${y - 1}l8 7v44h-8z`) +
+  c(x + 9, y + 8, 2.4, '#d5dfea') +
+  Array.from({ length: bars }, (_, i) => r(x + 3, y + 42 - i * 6, 12, 3, '#d5dfea')).join('') +
+  (star
+    ? at(
+        x + 9,
+        y + 21,
+        p(
+          'm0-5 1.500 3.200 3.500.4-2.600 2.400.7 3.500L0 2.800-3.100 4.500l.7-3.500L-5-1.400l3.500-.4z',
+          GOLD,
+        ),
+      )
+    : '');
+const shapes = [
+  (f: string) => c(0, 0, 7, f),
+  (f: string) => r(-6.5, -6.5, 13, 13, f),
+  (f: string) => p('M0-7.500 8 6.500H-8z', f),
+];
+
+export const SCENES = {
+  droga: `${sun}${p('M-600 74C-200 60-40 78 40 70s90-14 720-4v360H-600z', FLOOR)}${tree(20, 74)}${tree(143, 66, 0.8)}${tree(36, 72, 0.7)}${l('M10 122C78 118 30 92 70 86s50-10 30-24 4-16 22-20', INK, 15)}${l('M10 122C78 118 30 92 70 86s50-10 30-24 4-16 22-20', WHITE, 1.8, '5 6')}${pin(48, 104, BLUE)}${pin(70, 85, GOLD)}${pin(104, 64, RED, 0.9)}${c(130, 28, 17, INK)}${c(130, 28, 13.5, GREEN)}${tick(130, 28, 1.3)}`,
+  test: `${sun}${desk(92)}${plant(20, 92)}${cast(80, 34, 94)}${p('M70 74h20l4 18H66z', STEEL)}${r(32, 14, 96, 66, INK, 5)}${r(36, 18, 88, 58, WHITE, 2)}${r(36, 18, 88, 9, MID)}${c(42, 22.5, 1.6, WHITE)}${c(47, 22.5, 1.6, WHITE)}${lines(46, 34, [68, 48], 8, INK)}${[0, 1, 2, 3, 4].map((i) => (i === 3 ? c(50 + i * 15, 60, 5.5, DARK) + tick(50 + i * 15, 60, 0.6) : c(50 + i * 15, 60, 5.5, MID) + c(50 + i * 15, 60, 3.8, WHITE))).join('')}${r(134, 78, 13, 14, WHITE, 2)}${shade('M142 78h5v14h-5z')}${l('M147 81.500h2.500a2.500 2.500 0 0 1 0 6H147', WHITE, 2)}`,
+  list: `${room}${cast(76, 52)}${p('M24 50 76 18l52 32v48H24z', DARK)}${r(36, 12, 80, 72, WHITE, 2)}${shade('M108 12h6a2 2 0 0 1 2 2v70h-8z')}${lines(46, 22, [38, 54, 48, 54], 9)}${c(98, 26, 7.5, RED)}${l('m95 23 6 6m0-6-6 6', WHITE, 2.2)}${p('M24 50 76 82l52-32v48H24z', MID)}${shade('M24 98 76 66l52 32z')}${clock(128, 78, 20)}`,
+  bieg: `${sun}${floor}${r(-600, 104, 1360, 1.5, WHITE)}${r(-600, 114, 1360, 1.5, WHITE)}${p('M-600 78h1360v20H-600z', GREEN)}${shade('M-600 92h1360v6H-600z')}${cast(82, 32, 103)}${l('M87 38 71 45 64 59', TAN, 6)}${l('M80 64 66 80 47 78', TAN, 7.5)}${l('M80 64 71 74', INK, 11)}${p('M50 72c-5-1-9-3-11-1-2 3 0 9 2 14l5-1 1-6z', WHITE)}${l('M84 66 103 76 98 97', TAN, 7.5)}${l('M84 65 98 73', INK, 11)}${p('M93 95h8c1 3 7 3 10 5 1 2 0 3-1 3H93z', WHITE)}${l('M92 40 83 62', RED, 15)}${at(87, 52, r(-4, -4, 8, 8, WHITE, 1), 1, 22)}${l('M93 39 106 52 118 43', TAN, 6)}${l('M94 34 97 26', TAN, 6)}${at(99, 22, `<ellipse fill="${TAN}" rx="7.500" ry="8.500"/>` + p('M-8.500 2C-10-7-4-11 1-10.500S9-7 8-4C4-6 0-6-2-4c0 3-2 6-6.500 6z', HAIR), 1, 12)}${l('M26 44h18M18 56h20M28 68h14', WHITE, 2.4)}`,
+  wiedza: `${room}${cast(76, 56)}${r(14, 88, 44, 10, RED, 1.5)}${r(18, 90, 40, 6, WHITE)}${r(18, 78, 38, 10, NAVY, 1.5)}${r(22, 80, 34, 6, WHITE)}${r(12, 68, 42, 10, GOLD, 1.5)}${r(16, 70, 38, 6, WHITE)}${r(56, 12, 66, 86, NAVY, 4)}${r(61, 20, 56, 73, WHITE, 1.5)}${r(78, 8, 22, 9, STEEL, 2.5)}${lines(67, 27, [44, 28], 7, INK)}${[
+    'A',
+    'B',
+    'C',
+  ]
+    .map((letter, i) => {
+      const y = 49 + i * 15;
+      return i === 1
+        ? c(71, y, 5.8, GREEN) + tick(71, y, 0.65) + r(82, y - 1.5, 28, 3, INK, 1.5)
+        : c(71, y, 5.8, PAPER) +
+            txt(71, y + 2.8, 7.5, letter) +
+            r(82, y - 1.5, i ? 24 : 30, 3, '#b9c8d8', 1.5);
+    })
+    .join('')}${pencil(118, 92, 28)}`,
+  psycholog: `${sun}${plant(80, 90, 0.9)}${bust(34, 48, { top: GOLD, hair: HAIR, skin: SKIN }, 1.05)}${bust(126, 48, { top: INK, shirt: WHITE, hair: BLOND, cut: 'bun', skin: SKIN }, 1.05)}${desk(90)}${p('M54 8h32a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H64l-9 8v-8h-1a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z', WHITE)}${lines(57, 15, [26, 18], 7, MID)}${p('M103 34H79a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h16l8 7v-7a4 4 0 0 0 4-4V38a4 4 0 0 0-4-4z', DARK)}${[84, 91, 98].map((x) => c(x, 43, 2.2, WHITE)).join('')}`,
+  zarobki: `${room}${cast(82, 58)}${[
+    [-14, '#1f7549'],
+    [-6, GREEN],
+    [2, '#4fb584'],
+  ]
+    .map(([turn, fill]) =>
+      at(
+        66,
+        92,
+        r(-38, -48, 82, 42, fill as string, 2) +
+          r(-34, -44, 74, 34, 'rgb(255 255 255 / .22)', 1) +
+          c(3, -27, 11, WHITE) +
+          txt(3, -23, 11, 'zł', '#1f7549'),
+        1,
+        turn as number,
+      ),
+    )
+    .join(
+      '',
+    )}${[0, 1, 2, 3, 4].map((i) => `<ellipse fill="${i % 2 ? MID : GOLD}" cx="122" cy="${94 - i * 6}" rx="15" ry="5"/><path fill="${DARK}" d="M107 ${94 - i * 6}v3c0 6 30 6 30 0v-3c0 6-30 6-30 0z"/>`).join('')}<ellipse fill="${GOLD}" cx="122" cy="68" rx="15" ry="5"/><ellipse fill="${MID}" cx="122" cy="68" rx="9" ry="2.700"/>`,
+  plan: `${room}${cast(76, 50)}${r(24, 18, 100, 80, WHITE, 4)}${p('M28 18h92a4 4 0 0 1 4 4v14H24V22a4 4 0 0 1 4-4z', RED)}${[44, 74, 104].map((x) => r(x - 2, 11, 4, 14, INK, 2)).join('')}${r(58, 26, 32, 4, WHITE, 2)}${Array.from(
+    { length: 18 },
+    (_, i) => {
+      const x = 32 + (i % 6) * 14.4;
+      const y = 43 + Math.floor(i / 6) * 17;
+      const done = i < 8;
+      return (
+        r(x, y, 11, 12, done ? GREEN : i === 16 ? GOLD : PAPER, 2) +
+        (done ? tick(x + 5.5, y + 6, 0.62) : '')
+      );
+    },
+  ).join('')}${pencil(118, 100, 32)}`,
+  matryca: `${room}${cast(74, 46)}${r(32, 8, 86, 90, WHITE, 4)}${Array.from(
+    { length: 9 },
+    (_, i) => {
+      const x = 39 + (i % 3) * 25;
+      const y = 17 + Math.floor(i / 3) * 25;
+      const last = i === 8;
+      return (
+        r(x, y, 22, 22, last ? GOLD : PAPER, 2) +
+        (last
+          ? txt(x + 11, y + 16.5, 16, '?')
+          : at(
+              x + 11,
+              y + 11,
+              shapes[((i % 3) + Math.floor(i / 3)) % 3]([INK, BLUE, RED][Math.floor(i / 3)]),
+            ))
+      );
+    },
+  ).join('')}${pencil(110, 90, 38)}`,
+  slowa: `${room}${cast(80, 60)}${at(46, 36, r(-32, -17, 64, 34, WHITE, 3) + txt(-3, 4, 13, 'szybki'), 1, -5)}${at(118, 36, r(-32, -17, 64, 34, WHITE, 3) + txt(3, 4, 13, 'prędki'), 1, 4)}${at(44, 80, r(-32, -17, 64, 34, GOLD, 3) + txt(0, 4, 13, 'jasny'), 1, 3)}${at(118, 80, r(-32, -17, 64, 34, INK, 3) + txt(0, 4, 13, 'ciemny', WHITE), 1, -4)}${c(82, 36, 10, GREEN)}${l('M77.500 33.500h9M77.500 38.500h9', WHITE, 2.4)}${c(81, 80, 10, DARK)}${l('M76.500 77.500h9M76.500 82.500h9M84 74l-6 12', WHITE, 2.2)}`,
+  ponownie: `${room}${l('M112 28a43 43 0 1 0 11 26', DARK, 9)}${p('M97 36h30V7z', DARK)}${r(55, 32, 50, 54, WHITE, 3)}${p('M58 32h44a3 3 0 0 1 3 3v10H55V35a3 3 0 0 1 3-3z', RED)}${r(66, 27, 3.5, 10, INK, 1.7)}${r(91, 27, 3.5, 10, INK, 1.7)}${txt(80, 76, 26, '14')}`,
+  dokumenty: `${room}${cast(78, 58)}${p('M22 32h34l8 9h72a3 3 0 0 1 3 3v51H22z', DARK)}${at(94, 52, sheet(-28, -42, 56, 60) + lines(-20, -33, [36, 40, 28], 7), 1, 8)}${at(64, 52, sheet(-28, -42, 56, 64), 1, -5)}${at(64, 52, photo(-21, -35, 16, { hair: HAIR, top: NAVY }) + lines(1, -33, [20, 16, 20], 7) + r(-21, -10, 42, 3, '#b9c8d8', 1.5), 1, -5)}${p('M16 56h128l-8 39a4 4 0 0 1-4 3H28a4 4 0 0 1-4-3z', MID)}${shade('M124 56h20l-8 39a4 4 0 0 1-4 3h-14z')}${r(58, 72, 44, 14, WHITE, 2)}${lines(64, 76, [32, 20], 5, STEEL)}`,
+  rozmowa: `${sun}${r(-600, 84, 1360, 300, FLOOR)}${bust(38, 34, { top: INK, shirt: WHITE, tie: RED, hair: '#7a7f88' })}${bust(80, 34, { top: NAVY, shirt: WHITE, cut: 'long', hair: HAIR, skin: TAN })}${bust(122, 34, { top: INK, shirt: WHITE, tie: BLUE, hair: BLOND })}${p('M8 76h144v32H8z', WHITE)}${shade('M8 82h144v3H8zM136 82h16v26h-16z')}${r(2, 74, 156, 8, INK, 2)}${[38, 80, 122].map((x) => at(x, 71, r(-13, -2, 26, 5, WHITE, 1) + lines(-8, -0.5, [14], 1))).join('')}${r(58, 63, 5, 11, '#d6ebff', 1)}${r(100, 63, 5, 11, '#d6ebff', 1)}${txt(80, 101, 11, '36+', DARK)}${cast(80, 78, 110)}`,
+  lekarz: `${room}${r(16, 8, 60, 82, WHITE, 3)}${txt(44, 34, 26, 'E')}${txt(34, 52, 15, 'F')}${txt(54, 52, 15, 'P')}${txt(29, 66, 10, 'T')}${txt(44, 66, 10, 'O')}${txt(59, 66, 10, 'Z')}${r(26, 74, 36, 2.5, RED, 1)}${lines(28, 80, [32], 1)}${bust(116, 40, { top: WHITE, shirt: BLUE, cut: 'bun', hair: HAIR }, 1.25)}${l('M102 70 84 74 71 62', WHITE, 8)}${l('M70 61 60 50', INK, 2.4)}${c(71, 62, 4.5, SKIN)}${l('M110 64v10a6 6 0 0 0 12 0V64', INK, 2)}${c(116, 80, 2.8, STEEL)}`,
+  wariograf: `${sun}${bust(30, 44, { top: BLUE, hair: HAIR }, 1.15)}${r(6, 78, 48, 5, INK)}${r(24, 76.5, 12, 8, STEEL, 2)}${desk(92)}${l('M36 81c14 0 14 10 26 6', INK, 2)}${at(16, 8, r(42, 10, 86, 64, INK, 5) + r(46, 14, 78, 56, WHITE, 2) + p('M75 74h20l3 10H72z', STEEL) + l('M50 27h12l3-6 4 12 4-9 3 3h14l3-8 5 15 4-10 3 3h14', RED, 2) + l('M50 44c7-7 11 7 18 0s11 7 18 0 10-11 18 0 11 7 16 0', BLUE, 2) + l('M50 59h22l3-5 3 10 3-5h38', GREEN, 2))}${l('M104 24v46', INK, 1.2, '2 4')}`,
+  stopnie: `${room}${[0, 1, 2, 3].map((i) => r(14 + i * 33, 90 - i * 8, 33, 8 + i * 8, i % 2 ? WHITE : PAPER)).join('')}${shade('M137 66h10v32h-10z')}${epaulette(21, 36, 1)}${epaulette(54, 28, 3)}${epaulette(87, 20, 1, true)}${epaulette(120, 12, 2, true)}`,
+  dowod: `${room}${cast(82, 60)}${at(118, 60, r(-22, -40, 44, 74, NAVY, 3) + r(-17, -34, 34, 62, WHITE, 1.5) + lines(-12, -27, [24, 18, 24, 20], 8), 1, 9)}${r(14, 26, 98, 66, WHITE, 5)}${p('M19 26h88a5 5 0 0 1 5 5v7H14v-7a5 5 0 0 1 5-5z', RED)}${r(22, 30, 40, 4, WHITE, 2)}${photo(21, 45, 32, { hair: BLOND, cut: 'long', top: GREEN })}${lines(61, 47, [42, 30, 36, 24], 9, INK)}${c(95, 78, 7, GOLD)}${c(95, 78, 4.5, WHITE)}${pencil(110, 100, 60, 0.9)}`,
+  kajdanki: `${room}${cast(80, 60)}${[46, 114].map((x) => `<circle fill="none" stroke="${STEEL}" stroke-width="9" cx="${x}" cy="66" r="24"/><circle fill="none" stroke="#d5dfea" stroke-width="2.500" cx="${x}" cy="66" r="26"/>`).join('')}${l('M60 34c4-9 12-9 14 0s12 9 14 0 9-9 13 0', INK, 4)}${r(32, 30, 28, 18, '#5d7088', 3)}${r(100, 30, 28, 18, '#5d7088', 3)}${shade('M52 30h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5zM120 30h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5z')}${c(46, 38, 3, INK)}${r(45, 38, 2, 6, INK)}${c(114, 38, 3, INK)}${r(113, 38, 2, 6, INK)}${at(80, 92, `<circle fill="none" stroke="${GOLD}" stroke-width="4" cx="-9" cy="0" r="5.500"/>` + r(-3, -1.7, 20, 3.4, GOLD) + r(11, 0, 3, 6, GOLD) + r(5, 0, 3, 5, GOLD), 1, -8)}`,
+  szkola: `${room}${tree(4, 98, 1.3)}${tree(158, 98, 1.3)}${tree(-34, 98)}${tree(196, 98)}${l('M80 18V2', INK, 1.8)}${p('M81 2h18v5H81z', WHITE)}${p('M81 7h18v5H81z', RED)}${r(22, 44, 116, 48, WHITE)}${shade('M22 44h116v5H22zM120 44h18v48h-18z')}${p('M80 14 146 44H14z', NAVY)}${p('M80 22 122 41H38z', PAPER)}${c(80, 34, 5, GOLD)}${[30, 50, 104, 124].map((x) => r(x - 1, 54, 9, 14, BLUE, 1) + r(x - 1, 74, 9, 12, BLUE, 1)).join('')}${r(66, 56, 28, 36, NAVY, 1)}${r(69, 59, 10.5, 33, BLUE)}${r(80.5, 59, 10.5, 33, BLUE)}${[62, 96].map((x) => r(x - 1, 49, 5, 43, PAPER)).join('')}${r(16, 92, 128, 5, PAPER)}${r(10, 97, 140, 6, WHITE)}`,
+  zmiany: `${room}${cast(80, 40, 108)}${c(80, 58, 48, INK)}${c(80, 58, 43, '#ffe591')}${p('M80 15a43 43 0 0 1 0 86z', NAVY)}${c(56, 50, 8.5, GOLD)}${l('M56 36v-3M56 67v-3M42 50h-3M73 50h-3M46 40l-2-2M46 60l-2 2M66 40l2-2M66 60l2 2', GOLD, 2.4)}${p('M112 60a11 11 0 1 1-5-19 9.500 9.500 0 0 0 5 19z', WHITE)}${c(97, 32, 1.3, WHITE)}${c(92, 74, 1.3, WHITE)}${c(108, 74, 1, WHITE)}${l('M80 20v4M80 92v4M118 58h-4M42 58h4', STEEL, 2.6)}${l('M80 58V32', RED, 3.4)}${l('M80 58 98 72', WHITE, 3.4)}${l('M80 58 80 58', INK, 9)}`,
+  lata: `${room}${cast(80, 34)}${p('M56 6h20l12 40-16 6z', RED)}${p('M104 6H84L70 46l18 6z', BLUE)}${p('M64 6h5l12 42-4 2zM96 6h-5L79 48l4 2z', WHITE)}${c(80, 70, 29, MID)}${c(80, 70, 25, GOLD)}${shade('M80 41a29 29 0 0 1 0 58z')}${txt(80, 80, 28, '25')}${l('M34 26v8M30 30h8M128 38v8M124 42h8M126 14v6M123 17h6', WHITE, 2.4)}`,
+  drzwi: `${room}${r(72, 10, 66, 88, INK, 2)}${r(78, 16, 54, 82, '#fff4c9')}${p('M78 98h54l14 12H92z', '#fff4c9')}${p('M132 16l-24 8v84l24-10z', RED)}${shade('M132 16l-24 8v84l24-10z')}${c(113, 66, 2.3, GOLD)}${cast(40, 16)}${person(40, 100, { top: BLUE, hair: HAIR, legs: INK, arms: 'M-9-46-13-28M9-46 18-32' })}${r(18, 78, 18, 14, NAVY, 2)}${l('M23 78v-4h8v4', NAVY, 2)}`,
+  wykroczenia: `${room}${cast(74, 48)}${r(24, 10, 74, 88, DARK, 3)}${r(28, 16, 66, 78, WHITE, 1.5)}${r(28, 16, 66, 14, NAVY)}${txt(61, 26.5, 9, 'MANDAT', WHITE)}${lines(35, 38, [48, 36, 44], 9)}${r(35, 70, 40, 15, GOLD, 2)}${txt(55, 81.5, 10.5, '200 zł')}${p('M116 42a4 4 0 0 1 7 0l22 40a4 4 0 0 1-3.500 6h-44a4 4 0 0 1-3.500-6z', INK)}${p('M118 48a1.800 1.800 0 0 1 3 0l18 33a1.800 1.800 0 0 1-1.500 2.600h-36A1.800 1.800 0 0 1 100 81z', GOLD)}${l('M119.500 58v11', INK, 4)}${c(119.5, 77, 2.4, INK)}`,
+  hierarchia: `${sun}${l('M80 40v12M42 66V52h76v14M42 80v10M118 80v10M24 98v-8h36v8M100 98v-8h36v8', INK, 2.6)}${avatar(80, 24, 17, { top: INK, shirt: WHITE, hair: '#7a7f88' })}${avatar(42, 66, 14, { hair: HAIR, cut: 'bun', top: NAVY })}${avatar(118, 66, 14, { hair: BLOND, top: NAVY })}${avatar(24, 104, 10, { skin: TAN, top: BLUE })}${avatar(60, 104, 10, { cut: 'long', hair: BLOND, top: BLUE })}${avatar(100, 104, 10, { cut: 'bald', top: BLUE })}${avatar(136, 104, 10, { cut: 'bun', skin: TAN, top: BLUE })}`,
+  prawoJazdy: `${room}${cast(78, 60)}${r(12, 22, 118, 74, '#ffdbe0', 6)}${p('M18 22h106a6 6 0 0 1 6 6v8H12v-8a6 6 0 0 1 6-6z', NAVY)}${txt(70, 33, 8.5, 'PRAWO JAZDY', WHITE)}${photo(20, 45, 30, { hair: HAIR, top: BLUE })}${lines(58, 47, [44, 32, 38], 8, INK)}${at(80, 84, p('M-22 2v-7l6-2 5-7h16l7 7 9 2v7z', BLUE) + p('M-13-7l3-5h5v5zM-3-12h7l5 5H-3z', WHITE) + c(-13, 2, 3.8, INK) + c(12, 2, 3.8, INK), 0.95)}${c(128, 82, 20, WHITE)}${c(128, 82, 17, RED)}${r(117, 78.5, 22, 7, WHITE, 1.5)}`,
+  pytania: `${room}${cast(74, 52)}${at(66, 56, r(-34, -42, 68, 84, NAVY, 3), 1, -7)}${sheet(36, 12, 72, 86)}${lines(45, 21, [50, 36], 8, INK)}${[
+    'A',
+    'B',
+    'C',
+    'D',
+  ]
+    .map((letter, i) => {
+      const y = 44 + i * 13;
+      return (
+        (i === 2
+          ? c(50, y, 5, GREEN) + tick(50, y, 0.55)
+          : c(50, y, 5, PAPER) + txt(50, y + 2.4, 6.5, letter)) +
+        r(60, y - 1.5, [32, 26, 34, 22][i], 3, i === 2 ? INK : '#b9c8d8', 1.5)
+      );
+    })
+    .join(
+      '',
+    )}${p('M112 8h24a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-10l-11 10V44h-3a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z', RED)}${txt(124, 36, 26, '?', WHITE)}`,
+  etyka: `${room}${cast(80, 30)}${p('M58 98c0-6 8-8 17-9h10c9 1 17 3 17 9z', INK)}${r(77, 24, 6, 66, INK, 1)}${l('M34 34c18-6 28-4 46-4s28-2 46 4', GOLD, 5)}${c(80, 22, 6.5, GOLD)}${l('M36 34 20 68M36 34l16 34M124 34l-16 34M124 34l16 34', INK, 1.6)}${p('M14 68h44a22 17 0 0 1-44 0zM102 68h44a22 17 0 0 1-44 0z', GOLD)}${shade('M40 68h18a22 17 0 0 1-22 17c5-4 5-12 4-17zM128 68h18a22 17 0 0 1-22 17c5-4 5-12 4-17z')}${r(25, 58, 22, 10, NAVY, 1)}${r(28, 60, 19, 6, WHITE)}${p('M124 67c-9-6-11-10-11-13a5.500 5.500 0 0 1 11-2 5.500 5.500 0 0 1 11 2c0 3-2 7-11 13z', RED)}`,
+  kontrolaDrogowa: `${sun}${p('M-600 80h1360v18H-600z', GREEN)}${r(-600, 90, 1360, 300, '#4a5b70')}${l('M-590 112h1340', WHITE, 2.5, '16 14')}${tree(16, 84, 0.9)}${tree(-30, 84)}${tree(190, 84)}${cast(56, 50, 101)}${p('M8 94V76c0-4 3-6 7-7l13-3 12-17c2-3 4-4 8-4h25c4 0 7 1 9 4l12 16c9 1 14 5 14 11v18z', BLUE)}${shade('M8 86h100v8H8z')}${p('M36 65l9-13c1-1 2-2 4-2h9v15zM62 50h11c2 0 4 1 5 2l9 13H62z', '#d6ebff')}${at(72, 60, head({ hair: HAIR }), 0.52)}${r(100, 74, 8, 5, GOLD, 1.5)}${r(8, 74, 5, 6, RED, 1.5)}${[32, 86].map((x) => c(x, 95, 9.5, INK) + c(x, 95, 4.5, '#c6d1de')).join('')}${cast(134, 12, 102)}${person(134, 102, { top: NAVY, legs: INK, hair: HAIR, arms: 'M-9-46-17-54M9-46l3 18' }, 1.05)}${at(134, 102, p('M-9.500-29v-20h5l4.500 6 4.500-6h5v20z', '#d5e04a') + r(-9.5, -36, 19, 3, WHITE) + p('M-7-68c0-7 14-7 14 0z', NAVY) + r(-8, -69, 16, 2.5, INK, 1), 1.05)}${l('M116 45V32', WHITE, 3)}${c(116, 22, 10.5, RED)}${c(116, 22, 7, WHITE)}`,
+  cyber: `${sun}${desk(92)}${laptop(`${r(38, 22, 84, 56, '#10243f', 2)}${l('m45 32 5 4-5 4M54 41h9', '#7ddba0', 2)}${lines(45, 49, [26, 18, 30], 8, '#4b6a94')}${lines(68, 31, [14], 8, '#8fc4f5')}`)}${p('M100 24c8 6 15 7 22 7 0 24-7 36-22 44-15-8-22-20-22-44 7 0 14-1 22-7z', WHITE)}${p('M100 30c6 4 11 5.500 17 6-1 17-6 26-17 32.500C89 62 84 53 83 36c6-.5 11-2 17-6z', BLUE)}${shade('M100 30c6 4 11 5.500 17 6-1 17-6 26-17 32.500z')}${l('M95 47v-3a5 5 0 0 1 10 0v3', WHITE, 2.6)}${r(91.5, 46.5, 17, 13, WHITE, 2)}${c(100, 52, 2, INK)}${r(99.2, 52, 1.6, 4, INK)}`,
+  siec: `${room}${r(12, 6, 136, 88, '#8a5a3c', 3)}${r(16, 10, 128, 80, '#e2b48a', 1)}${at(38, 34, r(-13, -16, 26, 32, WHITE, 1) + photo(-9.5, -13, 19, { hair: HAIR, top: INK }), 1, -5)}${at(122, 30, r(-13, -16, 26, 32, WHITE, 1) + photo(-9.5, -13, 19, { hair: BLOND, cut: 'long', top: RED }), 1, 5)}${at(36, 72, r(-15, -10, 30, 20, WHITE, 1) + lines(-10, -5, [20, 14], 6), 1, 4)}${at(80, 28, r(-11, -9, 22, 18, GOLD, 1) + lines(-7, -4, [14, 9], 5, DARK), 1, -3)}${l('M38 20 80 21 122 16M38 20 36 64 80 21M122 16 92 62 36 64', RED, 1.6)}${[
+    [38, 20],
+    [80, 21],
+    [122, 16],
+    [36, 64],
+  ]
+    .map(([x, y]) => c(x, y, 2.6, RED))
+    .join(
+      '',
+    )}${magnifier(98, 66, 21, at(98, 64, head({ hair: HAIR, cut: 'short' }) + p('M-15 24a15 10 0 0 1 30 0z', INK), 0.82))}`,
+  kontrola: `${room}${cast(76, 54)}${p('M20 24h30l6 7h50v67H20z', DARK)}${sheet(28, 14, 70, 78)}${photo(36, 23, 24, { hair: BLOND, top: NAVY })}${lines(67, 25, [24, 18, 22], 9)}${lines(36, 60, [52, 44, 52], 9)}${p('M20 82h86v16H20z', MID)}${magnifier(112, 62, 20, tick(112, 62, 1.7, GREEN))}`,
+  lina: `${sun}${floor}${r(88, 14, 600, 84, DARK)}${r(80, 8, 620, 8, INK)}${[98, 122, 146, 170, 194, 218].map((x) => [26, 50, 74].map((y) => r(x, y, 14, 14, '#d6ebff', 1) + p(`M${x} ${y + 14}l9-14h5v3l-7 11z`, WHITE)).join('')).join('')}${l('M54 10h30M54 10v94', WHITE, 2.4)}${l('M57 58 74 66 88 62', INK, 8)}${l('M57 60 72 78 88 80', INK, 8)}${p('M86 56h5v11h-5zM86 75h5v11h-5z', '#0c1524')}${l('M60 38 55 58', NAVY, 14)}${r(47, 40, 8, 17, INK, 2)}${l('M61 38 66 27 55 22', NAVY, 5.5)}${l('M57 42 62 58 55 68', NAVY, 5.5)}${c(54.5, 22, 3, INK)}${c(55, 68, 3, INK)}${l('M50 54h13', GOLD, 2.6)}${at(65, 29, `<ellipse fill="${SKIN}" rx="6.500" ry="7"/>` + p('M-8 1C-9-6-5-9.500 0-9.500S9-6 8 1c-3-2-5-2.500-8-2.500S-5-1-8 1z', INK))}`,
+  granica: `${sun}${p('M-600 84-380 40-240 70-120 34 -20 66 30 38 74 66 110 44 170 74 260 36 400 70 560 40 760 84z', LIGHT)}${p('M-600 86C-200 62 0 92 90 78s400-10 670 0v320H-600z', GREEN)}${p('M-600 98C-200 88 60 104 160 94s400 0 600 0v320H-600z', FLOOR)}${tree(22, 86)}${tree(38, 90, 0.8)}${tree(-40, 86, 1.1)}${tree(212, 88)}${tree(148, 86, 0.8)}${cast(82, 26, 104)}${r(68, 14, 24, 88, WHITE, 2)}${[14, 44, 74].map((y) => p(`M68 ${y + 10}l24-10v14l-24 10z`, RED)).join('')}${shade('M84 14h6a2 2 0 0 1 2 2v86h-8z')}${p('M64 14 80 4l16 10z', INK)}${r(60, 98, 40, 7, STEEL, 1)}${l('M100 72h78', WHITE, 6)}${l('M108 72h10M128 72h10M148 72h10M168 72h10', RED, 6)}`,
+  rzut: `${sun}${floor}${l('M22 102h130', WHITE, 2)}${[74, 94, 114, 134].map((x) => l(`M${x} 99v6`, WHITE, 1.8)).join('')}${cast(52, 22, 103)}${l('M60 14c36-8 66 24 74 70', DARK, 1.8, '1 6')}${l('M52 72 41 100', SKIN, 7)}${l('M52 72 45 88', NAVY, 10)}${l('M54 72 66 99', SKIN, 7)}${l('M54 72 61 87', NAVY, 10)}${r(33, 98, 13, 5, WHITE, 2)}${r(61, 98, 13, 5, WHITE, 2)}${l('M56 47 40 38 41 20', SKIN, 5.5)}${l('M56 46 53 69', RED, 14)}${l('M57 47 46 34 49 20', SKIN, 5.5)}${at(59, 32, `<ellipse fill="${SKIN}" rx="7.500" ry="8.500"/>` + p('M-8.500 2C-10-7-4-11 1-10.500S9-7 8-4C4-6 0-6-2-4c0 3-2 6-6.500 6z', HAIR))}${c(45, 13, 9.5, INK)}${l('M37 10c5 3 11 3 16 0', STEEL, 1.6)}${c(136, 92, 9.5, INK)}${l('M128 89c5 3 11 3 16 0', STEEL, 1.6)}`,
+  siady: `${sun}${floor}${[20, 36, 52, 68, 84].map((y) => r(116, y, 30, 4, '#e2a35c', 2)).join('')}${r(114, 8, 5, 92, '#9a6233', 1)}${r(143, 8, 5, 92, '#9a6233', 1)}${r(12, 94, 104, 8, BLUE, 2)}${shade('M12 98h104v4H12z')}${l('M26 78C24 60 30 46 40 38', WHITE, 2.2, '1 6')}${l('M72 87 95 62 111 89', TAN, 8)}${l('M72 87 90 67', INK, 11)}${p('M104 86h9c2 1 7 2 9 4v4h-18z', WHITE)}${l('M72 86 57 61', GOLD, 15)}${at(51, 45, `<ellipse fill="${TAN}" rx="7.500" ry="8.500"/>` + p('M-8 4C-11-5-6-11 0-10.500S7-8 6-6C1-7-2-4-3 1z', HAIR), 1, 6)}${l('M59 62 70 48 53 40', TAN, 5.5)}`,
+  zmiana: `${court}${l('M34 88V36c0-22 22-22 28-6 6 18 10 44 18 44s12-26 18-44c6-16 28-16 28 6v50c0 22-22 22-28 6-6-18-10-46-18-46S68 74 62 92c-6 16-28 16-28-6z', GOLD, 3)}${p('m34 54 6 11H28zM126 68l6-11h-12z', GOLD)}${l('M16 88h22', WHITE, 4)}${cone(46, 86)}${cone(46, 34)}${cone(114, 34)}${cone(114, 86)}${cone(80, 60)}<g class="t">${mark(46, 51, 'B')}${mark(114, 51, 'C')}${mark(46, 75, 'A')}${mark(114, 75, 'D')}${mark(93, 63, 'E')}${mark(80, 21, '5 m')}${mark(138, 48, '3 m')}${mark(22.5, 82, 'start')}</g>`,
+  stojaki: `${court}${l('M34 22v76M126 22v76', 'rgb(255 255 255 / .5)', 1.5, '3 5')}${l('M34 42h92a18 18 0 0 1 0 36H34a18 18 0 0 1 0-36z', GOLD, 3)}${p('m86 42-11 6.500v-13zM74 78l11-6.500v13z', GOLD)}${cone(34, 60)}${cone(126, 60)}<g class="t">${mark(80, 63, '10 m')}</g>`,
+};

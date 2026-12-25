@@ -18,7 +18,7 @@ const CTA = [
 ];
 // Nazwy rysunków z app-scene, żeby literówka zatrzymała build, a nie stronę.
 const scenes = new Set(
-  [...read('src/app/shared/ui/scene.component.ts').matchAll(/^  (\w+): `/gm)].map((m) => m[1]),
+  [...read('src/app/shared/ui/scenes.ts').matchAll(/^  (\w+): `/gm)].map((m) => m[1]),
 );
 const errors = [];
 const links = [];

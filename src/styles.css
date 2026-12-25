@@ -82,21 +82,41 @@
  * Rysunki mają kolory przypisane w scene.component.ts.
  */
 .tone-blue {
+  --i-bg: #a9d0f9;
+  --i-light: #c6e0fc;
+  --i-floor: #82b6ed;
+  --i-mid: #2f78cf;
+  --i-dark: #1a4fa3;
   --t-bg: #a9d0f9;
   --t-mid: #2f78cf;
   --t-strong: #1a4fa3;
 }
 .tone-yellow {
+  --i-bg: #ffd75e;
+  --i-light: #ffe694;
+  --i-floor: #f3bd35;
+  --i-mid: #e08a00;
+  --i-dark: #a85f00;
   --t-bg: #ffd75e;
   --t-mid: #e08a00;
   --t-strong: #a85f00;
 }
 .tone-green {
+  --i-bg: #a5dcb9;
+  --i-light: #c5ead2;
+  --i-floor: #7fc59a;
+  --i-mid: #2c9160;
+  --i-dark: #1f7549;
   --t-bg: #a5dcb9;
   --t-mid: #2c9160;
   --t-strong: #1f7549;
 }
 .tone-coral {
+  --i-bg: #ffb8a1;
+  --i-light: #ffd2c3;
+  --i-floor: #f3987c;
+  --i-mid: #d8502d;
+  --i-dark: #b93d1d;
   --t-bg: #ffb8a1;
   --t-mid: #d8502d;
   --t-strong: #b93d1d;
@@ -375,75 +395,19 @@
   }
 }
 
-/* Rysunki z app-scene. */
+/* Rysunki z app-scene mają te same barwy w obu motywach, w ciemnym są tylko przygaszone. */
 .scene {
-  --s-paper: #ffffff;
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--t-bg);
-  .a {
-    fill: var(--c-ink);
-  }
-  .b {
-    fill: var(--t-mid);
-  }
-  .c {
-    fill: var(--s-paper);
-  }
-  .l,
-  .m,
-  .n,
-  .w,
-  .d,
-  .q {
-    fill: none;
-    stroke: var(--c-ink);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .l {
-    stroke-width: 9;
-  }
-  .m,
-  .w {
-    stroke-width: 5;
-  }
-  .n,
-  .d,
-  .w.s {
-    stroke-width: 3;
-  }
-  .n.k {
-    stroke-width: 5;
-  }
-  .w {
-    stroke: var(--s-paper);
-  }
-  .e,
-  .q,
-  .d {
-    stroke: var(--t-mid);
-  }
-  .q {
-    stroke-width: 9;
-  }
-  .d {
-    stroke-dasharray: 1 7;
-  }
-  .x,
+  background: var(--i-bg);
   text {
-    fill: var(--c-ink);
     font-weight: 700;
-  }
-  .t text {
-    font-size: 9px;
-    text-anchor: middle;
   }
 }
 @media screen {
   .dark .scene {
-    --s-paper: #0c1524;
+    filter: brightness(0.82);
   }
 }
 .scene-small .t {

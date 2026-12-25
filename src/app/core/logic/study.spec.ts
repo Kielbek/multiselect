@@ -39,6 +39,15 @@ describe('nauka w odstępach', () => {
     expect(dailyPlan(pool, cards, T, null, 10).fresh).toHaveLength(0);
   });
 
+  it('przy dużych zaległościach liczy tylko powtórki z dzisiejszej sesji', () => {
+    const cards: Cards = Object.fromEntries(
+      pool.map((q) => [q.id, { level: 1, due: addDays(T, -1) }]),
+    );
+    const plan = dailyPlan(pool, cards, T, null);
+    expect(plan.ids).toHaveLength(30);
+    expect(plan.due).toHaveLength(30);
+  });
+
   it('liczy serię dni', () => {
     expect(streak([addDays(T, -2), addDays(T, -1)], T)).toBe(2);
     expect(streak([addDays(T, -2)], T)).toBe(0);
