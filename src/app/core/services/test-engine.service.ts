@@ -78,7 +78,7 @@ export const FREE_PRESETS = {
   },
   'mini-verbal': {
     preset: 'mini-verbal',
-    title: 'Mini-trening synonimów i antonimów',
+    title: 'Zadania językowe',
     mode: 'learn',
     count: 10,
     categories: ['verbal'],

@@ -9,11 +9,13 @@ import { core } from './core.mjs';
 import { figural } from './figural.mjs';
 import { logic } from './logic.mjs';
 import { createRandom } from './random.mjs';
+import { reasoning } from './reasoning.mjs';
 
 const { values } = parseArgs({
   options: {
     figural: { type: 'string', default: '200' },
     logic: { type: 'string', default: '126' },
+    reasoning: { type: 'string', default: '100' },
     seed: { type: 'string', default: '2026' },
   },
 });
@@ -131,6 +133,78 @@ for (const line of read('knowledge.txt')) {
     explanation: `${why} Podstawa: ${basis.startsWith('=') ? basis.slice(1) : `${basis} ${act}`}.`,
   });
 }
+
+// Też osobne losowanie i id od końca, żeby starsze zadania zostały takie same.
+const rw = createRandom(Number(values.seed) + 2);
+const last = (prefix) =>
+  Math.max(...out.filter((q) => q.id.startsWith(prefix)).map((q) => Number(q.id.split('-')[1])));
+const WORDS = {
+  analogie: ([a, b, c, ...x]) => ({
+    text: `Dobierz słowo na tej samej zasadzie: ${a} – ${b}, ${c} – …`,
+    options: x.slice(0, 4),
+    why: x[4],
+    size: 8,
+    tag: 'analogie',
+    time: 30,
+  }),
+  niepasujące: (x) => ({
+    text: `Które słowo lub liczba nie pasuje do pozostałych: ${rw.shuffle(x.slice(0, 4)).join(', ')}?`,
+    options: x.slice(0, 4),
+    why: x[4],
+    size: 5,
+    tag: 'słowo niepasujące',
+    time: 25,
+  }),
+  zwroty: ([phrase, ...x]) => ({
+    text: `Co znaczy zwrot „${phrase}”?`,
+    options: x,
+    why: `„${phrase}” znaczy tyle co „${x[0]}”.`,
+    size: 5,
+    tag: 'zwroty',
+    time: 20,
+  }),
+  czytanie: ([passage, ...x]) => ({
+    text: `${passage} Co na pewno z tego wynika?`,
+    options: x.slice(0, 4),
+    why: x[4],
+    size: 6,
+    tag: 'czytanie ze zrozumieniem',
+    time: 50,
+  }),
+};
+let kind = '';
+let next = last('jezyk-');
+for (const line of read('words.txt')) {
+  if (line.startsWith('[')) {
+    kind = line.slice(1, -1);
+    continue;
+  }
+  const cells = line.split('|');
+  const q = WORDS[kind](cells);
+  if (cells.length !== q.size || new Set(q.options).size !== 4)
+    throw new Error(`Zły wiersz: ${line}`);
+  const options = rw.shuffle(q.options);
+  out.push({
+    id: `jezyk-${++next}`,
+    type: 'verbal_syn_ant',
+    category: 'verbal',
+    traits: [q.tag],
+    tier: 'pro',
+    text: q.text,
+    options,
+    correctIndex: options.indexOf(q.options[0]),
+    explanation: q.why,
+    timeLimitSec: q.time,
+  });
+}
+out.push(
+  ...reasoning(
+    createRandom(Number(values.seed) + 3),
+    Number(values.reasoning),
+    last('logika-') + 1,
+    new Set(out.map((q) => q.text)),
+  ),
+);
 
 const head = JSON.stringify({
   name: 'Baza podstawowa',

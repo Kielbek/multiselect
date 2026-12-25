@@ -10,7 +10,7 @@ const TONES: Record<Tone, string> = {
   blue: 'wiedza pytania dowod kajdanki wykroczenia prawoJazdy szkola cyber droga granica stopnie studia',
   yellow: 'dokumenty zarobki rozmowa plan lata kontrola list drzwi kontrolaDrogowa punkty',
   green: 'bieg rzut siady zmiana stojaki lekarz ponownie zmiany hierarchia lina matryca mieszkanie',
-  coral: 'test psycholog wariograf slowa siec etyka konstytucja',
+  coral: 'test psycholog wariograf slowa siec etyka konstytucja logika',
 };
 const TONE_OF = Object.fromEntries(
   Object.entries(TONES).flatMap(([tone, names]) => names.split(' ').map((n) => [n, tone])),

@@ -1,0 +1,119 @@
+# Zadania językowe z wyjaśnieniem. Poprawna odpowiedź jest zawsze pierwsza.
+[analogie]
+# A|B|C|poprawna|błędna|błędna|błędna|wyjaśnienie
+lekarz|szpital|nauczyciel|szkoła|uczeń|dziennik|lekcja|To osoba i miejsce jej pracy.
+ptak|gniazdo|pszczoła|ul|miód|kwiat|żądło|To zwierzę i jego dom.
+ręka|rękawiczka|stopa|skarpeta|kolano|palec|spacer|To część ciała i to, co się na nią zakłada.
+zegar|czas|termometr|temperatura|gorączka|rtęć|pogoda|To przyrząd i to, co mierzy.
+książka|czytelnik|film|widz|aktor|kino|bilet|To dzieło i jego odbiorca.
+nóż|cięcie|ołówek|pisanie|drewno|gumka|zeszyt|To narzędzie i czynność, do której służy.
+strona|książka|wagon|pociąg|peron|bilet|tor|To część i całość.
+głód|jedzenie|pragnienie|picie|suchość|szklanka|upał|To potrzeba i sposób jej zaspokojenia.
+kucharz|potrawa|krawiec|ubranie|igła|klient|pracownia|To rzemieślnik i jego wyrób.
+dzień|noc|lato|zima|wakacje|słońce|ciepło|To przeciwieństwa.
+ciepły|gorący|chłodny|lodowaty|letni|przyjemny|suchy|Drugie słowo oznacza to samo, tylko mocniej.
+iskra|pożar|kropla|powódź|woda|parasol|chmura|To mały początek i ogromny skutek.
+drzewo|las|gwiazda|gwiazdozbiór|niebo|noc|teleskop|To element i zbiór takich elementów.
+wczoraj|jutro|przeszłość|przyszłość|historia|teraźniejszość|pamięć|Pierwsze słowo dotyczy tego, co było, a drugie tego, co będzie.
+sędzia|wyrok|lekarz|diagnoza|choroba|recepcja|pacjent|To osoba i decyzja, którą ogłasza.
+klucz|zamek|hasło|konto|litera|ekran|kabel|To coś, co otwiera dostęp, i to, co otwiera.
+wzrok|oko|słuch|ucho|dźwięk|muzyka|cisza|To zmysł i jego narząd.
+kilometr|odległość|kilogram|masa|waga sklepowa|tona|ciężarówka|To jednostka i wielkość, którą się nią mierzy.
+rzeka|most|tory|wiadukt|pociąg|dworzec|semafor|To przeszkoda i budowla, która pozwala nad nią przejechać.
+początek|koniec|narodziny|śmierć|dzieciństwo|rodzina|urodziny|To pierwszy i ostatni moment.
+piekarz|mąka|stolarz|drewno|stół|piła|warsztat|To rzemieślnik i materiał, z którego robi swoje wyroby.
+dyrygent|orkiestra|kapitan|załoga|statek|port|rejs|To dowodzący i jego zespół.
+pytanie|odpowiedź|zagadka|rozwiązanie|tajemnica|gra|trudność|To zadanie i to, co je zamyka.
+zima|śnieg|jesień|spadające liście|pora roku|wakacje|upał|To pora roku i jej typowe zjawisko.
+źrebię|koń|cielę|krowa|mleko|obora|owca|To młode i dorosłe zwierzę.
+pilot|samolot|maszynista|pociąg|stacja|konduktor|rozkład jazdy|To osoba i pojazd, który prowadzi.
+kłamstwo|prawda|wojna|pokój|żołnierz|bitwa|broń|To przeciwieństwa.
+nasiono|roślina|jajko|ptak|gniazdo|skorupka|kurnik|To początek i to, co z niego wyrasta.
+apteka|leki|księgarnia|książki|autor|biblioteka|czytanie|To sklep i jego towar.
+kask|głowa|okulary ochronne|oczy|szkło|spawacz|słońce|To ochrona i część ciała, którą chroni.
+nuta|melodia|słowo|zdanie|litera|język|słownik|Z elementów pierwszego rodzaju powstaje drugi.
+reżyser|film|architekt|budynek|cegła|murarz|biuro|To twórca i jego dzieło.
+hamulec|zatrzymanie|silnik|napęd|paliwo|maska|kierowca|To część auta i jej zadanie.
+błąd|poprawka|szkoda|naprawienie|wypadek|kara|strata|To problem i jego usunięcie.
+szept|krzyk|spacer|bieg|park|noga|zmęczenie|Drugie słowo oznacza tę samą czynność, ale o większym natężeniu.
+paszport|podróż za granicę|bilet|wstęp do kina|kasa|film|miejsce|To dokument i to, do czego uprawnia.
+trener|zawodnik|nauczyciel|uczeń|dyrektor|szkoła|egzamin|To osoba, która uczy, i ta, która się uczy.
+mądry|mędrzec|leniwy|leń|pracownik|kanapa|śpioch|To cecha i osoba, która z niej słynie.
+mapa|teren|nuty|utwór muzyczny|skrzypce|śpiewak|koncert|To zapis i to, co przedstawia.
+chmura|deszcz|ognisko|dym|drewno|zapałka|biwak|To źródło i to, co się z niego bierze.
+[niepasujące]
+# niepasujące|pasuje|pasuje|pasuje|wyjaśnienie
+rower|samochód|motocykl|autobus|Pozostałe pojazdy mają silnik, a zwykły rower go nie ma.
+delfin|rekin|karp|szczupak|Delfin jest ssakiem, a pozostałe to ryby.
+nietoperz|wróbel|bocian|sowa|Nietoperz jest ssakiem, a pozostałe to ptaki.
+marchew|jabłko|gruszka|śliwka|Marchew to warzywo korzeniowe, a pozostałe to owoce z drzewa.
+Wisła|Bałtyk|Atlantyk|Pacyfik|Wisła jest rzeką, a pozostałe to morze i oceany.
+Berlin|Kraków|Gdańsk|Lublin|Berlin leży w Niemczech, a pozostałe miasta w Polsce.
+skrzypce|trąbka|flet|klarnet|Skrzypce są instrumentem strunowym, a pozostałe dętymi.
+kwadrat|kula|sześcian|walec|Kwadrat jest figurą płaską, a pozostałe to bryły.
+złoto|drewno|papier|bawełna|Złoto jest metalem, a pozostałe pochodzą z roślin.
+uprzejmy|wysoki|niski|szczupły|Uprzejmy opisuje zachowanie, a pozostałe słowa wygląd.
+szybko|szybki|wolny|zwinny|Szybko jest przysłówkiem, a pozostałe to przymiotniki.
+biegać|spacer|marsz|trucht|Biegać jest czasownikiem, a pozostałe to rzeczowniki.
+grudzień|poniedziałek|środa|sobota|Grudzień jest miesiącem, a pozostałe to dni tygodnia.
+radość|śmiech|płacz|krzyk|Radość jest uczuciem, a pozostałe słychać.
+litr|metr|centymetr|kilometr|Litr jest miarą objętości, a pozostałe długości.
+pająk|mrówka|pszczoła|motyl|Pająk ma osiem nóg i nie jest owadem, a pozostałe są owadami.
+świadek|prokurator|sędzia|adwokat|Świadek to rola w sprawie, a pozostałe to zawody prawnicze.
+upomnienie|pochwała|nagroda|odznaczenie|Upomnienie jest karą, a pozostałe są wyróżnieniem.
+Księżyc|Mars|Wenus|Jowisz|Księżyc krąży wokół Ziemi, a pozostałe to planety.
+młotek|gwóźdź|śruba|wkręt|Młotek jest narzędziem, a pozostałe służą do łączenia.
+sweter|sandały|kozaki|kapcie|Sweter jest ubraniem, a pozostałe to buty.
+15|3|7|11|15 dzieli się przez 3 i 5, a pozostałe to liczby pierwsze.
+26|16|25|36|26 nie jest kwadratem liczby całkowitej, a pozostałe są.
+dąb|świerk|sosna|jodła|Dąb jest drzewem liściastym, a pozostałe iglastymi.
+parasol|czapka|kapelusz|beret|Parasol trzyma się w ręku, a pozostałe rzeczy nosi się na głowie.
+wnuk|babcia|mama|ciocia|Wnuk to mężczyzna, a pozostałe to kobiety.
+jezioro|góra|wzgórze|pagórek|Jezioro jest zagłębieniem z wodą, a pozostałe to wzniesienia.
+wzrost|spadek|obniżka|redukcja|Wzrost oznacza zwiększenie, a pozostałe zmniejszenie.
+powieść|rzeźba|obraz|rysunek|Powieść to dzieło literackie, a pozostałe to dzieła plastyczne.
+natychmiast|rzadko|często|czasami|Natychmiast mówi kiedy, a pozostałe słowa jak często.
+[zwroty]
+# zwrot|poprawna|błędna|błędna|błędna
+wziąć sprawy w swoje ręce|zacząć działać samodzielnie|zabrać cudzą własność|ciężko pracować fizycznie|poprosić o pomoc
+owijać w bawełnę|mówić nie wprost|pakować ostrożnie|dbać o wygodę|obrażać kogoś
+mieć coś z głowy|zakończyć jakąś sprawę|zapomnieć o czymś ważnym|mieć ból głowy|wymyślić coś nowego
+trzymać rękę na pulsie|stale kontrolować sytuację|mierzyć komuś tętno|działać w pośpiechu|bać się o zdrowie
+stawiać kropkę nad i|dopracować sprawę do końca|poprawiać cudze błędy|pisać starannie|zaczynać od nowa
+wyjść na jaw|zostać ujawnionym|opuścić budynek|wygrać spór|obudzić się wcześnie
+spalić za sobą mosty|odciąć sobie drogę powrotu|zniszczyć cudze mienie|szybko uciec|pokonać przeszkodę
+mieć dwie lewe ręce|być niezręcznym w pracach ręcznych|być leworęcznym|robić dwie rzeczy naraz|być nieuczciwym
+rzucać kłody pod nogi|utrudniać komuś działanie|przygotowywać opał|uczyć kogoś ostrożności|biegać z przeszkodami
+kropla w morzu potrzeb|ilość o wiele za mała|pomoc w ostatniej chwili|marnowanie wody|nagły nadmiar
+czytać między wierszami|domyślać się ukrytego sensu|czytać bardzo szybko|pomijać trudne fragmenty|czytać na głos
+puścić coś płazem|nie wyciągnąć konsekwencji|wypuścić zwierzę|ukarać surowo|rozgłosić tajemnicę
+chować głowę w piasek|unikać trudnej sprawy|odpoczywać na plaży|szukać czegoś|przyznać się do winy
+grać w otwarte karty|postępować szczerze|ryzykować majątek|zdradzić tajemnicę służbową|spędzać czas bezczynnie
+ponieść klęskę na całej linii|przegrać całkowicie|przegrać o włos|zrezygnować z udziału|pomylić drogę
+wylać dziecko z kąpielą|odrzucić dobre razem ze złym|zaniedbać opiekę|posprzątać dokładnie|zacząć zbyt późno
+mieć węża w kieszeni|być skąpym|być niebezpiecznym|mieć tajemnicę|bać się zwierząt
+dolewać oliwy do ognia|zaostrzać konflikt|łagodzić spór|przygotowywać posiłek|działać oszczędnie
+postawić na swoim|przeprowadzić własną wolę|kupić działkę|ustąpić drugiej stronie|obstawić zakład
+z duszą na ramieniu|z wielkim strachem|z pełnym zaufaniem|z dużym ciężarem|z uśmiechem
+[czytanie]
+# tekst|co wynika|błędna|błędna|błędna|wyjaśnienie
+Biblioteka jest czynna od poniedziałku do piątku. W soboty otwiera się tylko czytelnia.|W sobotę można wejść do czytelni|W sobotę można wypożyczyć książkę do domu|W niedzielę biblioteka jest czynna krócej|Czytelnia działa tylko w soboty|Tekst mówi o sobotnim otwarciu czytelni. O wypożyczaniu w sobotę ani o niedzieli nic nie wspomina.
+Wszystkie auta na parkingu mają ważne przeglądy. Dwa z nich są czerwone.|Dwa czerwone auta mają ważne przeglądy|Tylko czerwone auta mają ważne przeglądy|Na parkingu stoją tylko dwa auta|Większość aut jest innego koloru|Zdanie o przeglądach dotyczy wszystkich aut, więc także czerwonych. Liczby pozostałych aut nie znamy.
+Kurs ukończyło 18 osób. Nikt, kto opuścił więcej niż dwa zajęcia, nie ukończył kursu.|Każda z 18 osób opuściła najwyżej dwa zajęcia|Na kurs zapisało się 18 osób|Każda z 18 osób była na wszystkich zajęciach|Reszta uczestników opuściła trzy zajęcia|Kto ukończył kurs, nie mógł opuścić więcej niż dwóch zajęć. Mógł jednak opuścić jedno lub dwa.
+Sklep przyjmuje zwroty przez 14 dni, ale tylko z paragonem. Marek zwrócił kurtkę i dostał pieniądze zgodnie z tą zasadą.|Marek miał paragon|Marek kupił kurtkę 14 dni temu|Kurtka była uszkodzona|Marek zwrócił kurtkę następnego dnia|Bez paragonu zwrot nie byłby możliwy. Dnia zakupu i powodu zwrotu tekst nie podaje.
+Od marca liczba zgłoszeń spada z każdym miesiącem. W maju było ich 40.|W kwietniu było więcej niż 40 zgłoszeń|W czerwcu było dokładnie 30 zgłoszeń|W marcu było 80 zgłoszeń|W lutym było mniej zgłoszeń niż w maju|Skoro liczba spada co miesiąc, w kwietniu musiała być większa niż w maju. Innych liczb nie znamy.
+Pies szczeka zawsze, gdy ktoś obcy wchodzi na podwórko. W nocy pies nie szczekał.|W nocy nikt obcy nie wszedł na podwórko|W nocy ktoś znajomy był na podwórku|Pies w nocy spał|Pies szczeka tylko na obcych|Gdyby wszedł ktoś obcy, pies by szczekał. O śnie psa i znajomych nic nie wiadomo.
+Pociąg do Lublina odjeżdża o 8:10. Autobus na dworzec jedzie 25 minut i rusza co pół godziny, o pełnej i w połowie godziny.|Autobusem o 7:30 można zdążyć na pociąg|Autobusem o 8:00 można zdążyć na pociąg|Trzeba jechać autobusem o 7:00|Pociąg jedzie 25 minut|Autobus o 7:30 dojeżdża o 7:55, a ten o 8:00 dopiero o 8:25.
+Większość mieszkańców bloku ma psa. Nikt z parteru nie ma psa.|Ktoś z wyższych pięter ma psa|Wszyscy z wyższych pięter mają psa|Na parterze mieszka mało osób|Na parterze mieszkają osoby z kotami|Ktoś w bloku ma psa, a nie jest to nikt z parteru. Musi więc mieszkać wyżej.
+Do szkolenia dopuszczono tylko osoby po badaniach. Ewa nie ma badań, a Ola je ma.|Ewa nie została dopuszczona do szkolenia|Ola została dopuszczona do szkolenia|Ewa nie przeszła badań z powodu choroby|Ola zaliczyła szkolenie|Badania są warunkiem koniecznym, więc Ewa odpada. O Oli wiemy tylko, że spełnia ten jeden warunek.
+Raport napisano po spotkaniu, a spotkanie odbyło się po oględzinach.|Oględziny odbyły się przed napisaniem raportu|Raport powstał tego samego dnia co oględziny|Spotkanie dotyczyło raportu|Oględziny trwały dłużej niż spotkanie|Kolejność to oględziny, spotkanie, raport. Czasu trwania i dat tekst nie podaje.
+Żadna z trzech kamer nie działała w nocy. Dwie naprawiono rano.|Jednej z kamer nie naprawiono rano|Rano działały wszystkie kamery|Kamery zepsuły się w nocy|Trzeciej kamery nie da się naprawić|Nie działały trzy, a naprawiono dwie. Kiedy się zepsuły, nie wiadomo.
+Ania jest starsza od Tomka. Tomek i Kuba są w tym samym wieku.|Ania jest starsza od Kuby|Kuba jest starszy od Ani|Ania i Kuba są w tym samym wieku|Tomek jest najstarszy|Kuba ma tyle lat co Tomek, a Ania jest od Tomka starsza.
+Wstęp na basen jest darmowy dla dzieci do lat 7. Pani Maria zapłaciła za siebie i jedno z dwojga swoich dzieci.|Drugie dziecko weszło bez opłaty|Oboje dzieci ma mniej niż 7 lat|Dorośli wchodzą za darmo|Dzieci pani Marii są bliźniętami|Zapłacono za jedno dziecko z dwojga, więc za drugie opłaty nie było.
+Droga przez las jest krótsza niż przez miasto. Mimo to Jan zwykle jedzie przez miasto.|Jan zwykle wybiera dłuższą drogę|Jan nie zna drogi przez las|Przez miasto jedzie się szybciej|Droga przez las jest zamknięta|Długość znamy z pierwszego zdania. Powodu wyboru tekst nie podaje.
+Każdy, kto zgłosił się do piątku, dostał potwierdzenie. Piotr nie dostał potwierdzenia.|Piotr nie zgłosił się do piątku|Piotr zgłosił się w sobotę|Piotr zrezygnował z udziału|Potwierdzenie zaginęło|Gdyby Piotr zgłosił się do piątku, miałby potwierdzenie. Czy zgłosił się później, nie wiadomo.
+W magazynie są tylko pudła białe i szare. Szarych jest dwa razy więcej niż białych, a białych jest 12.|W magazynie jest 36 pudeł|W magazynie są 24 pudła|Białych pudeł jest 24|Szarych pudeł jest 6|Szarych jest 24, a razem z 12 białymi daje to 36.
+Dyżur trwa 12 godzin. Nikt nie pełni dwóch dyżurów z rzędu. Adam skończył dyżur o 20:00.|Adam zaczął dyżur o 8:00|Adam zacznie kolejny dyżur o 20:00|Adam ma jutro wolne|Dyżur zawsze zaczyna się o 8:00|20:00 minus 12 godzin to 8:00. Grafiku na kolejne dni nie znamy.
+Zapisy trwają do 10 maja. Liczy się dzień, w którym zgłoszenie dotarło, a nie dzień wysłania. List Kasi wysłany 9 maja dotarł 11 maja.|Zgłoszenie Kasi przyszło po terminie|Zgłoszenie Kasi jest ważne|List szedł jeden dzień|Kasia mogła wysłać list 10 maja|Decyduje dzień dotarcia, a 11 maja to już po terminie.
+Na zebraniu było więcej kobiet niż mężczyzn. Mężczyzn było 9.|Na zebraniu było co najmniej 19 osób|Na zebraniu było dokładnie 10 kobiet|Na zebraniu było 18 osób|Kobiet było dwa razy więcej|Kobiet musiało być co najmniej 10, więc razem było co najmniej 19 osób.
+Jeśli alarm się włączy, ochrona przyjeżdża w ciągu 10 minut. Wczoraj ochrona nie przyjechała ani razu.|Wczoraj alarm się nie włączył|Wczoraj alarm był zepsuty|Ochrona spóźniła się na wezwanie|Ochrona przyjeżdża tylko po alarmie|Włączenie alarmu oznaczałoby przyjazd ochrony. Czy alarm był sprawny, nie wiadomo.

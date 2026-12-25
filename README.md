@@ -78,8 +78,8 @@ Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najpr
 | `server/reminders.ts`                            | Przypomnienia mailem: ustawienia, wysyłka co godzinę, wypisanie    |
 | `tools/pwa/sw.js`                                | Praca bez internetu; wersję i listę plików wstawia build           |
 | `src/content/`                                   | Treść poradników i źródła                                          |
-| `public/assets/questions.json`                   | 67 darmowych pytań                                                 |
-| `server/questions-pro.json`                      | 829 pytań PRO                                                      |
+| `public/assets/questions.json`                   | 85 darmowych pytań                                                 |
+| `server/questions-pro.json`                      | 1272 pytań PRO                                                     |
 | `tools/bank/`                                    | Źródła bazy i generator zadań graficznych oraz logicznych          |
 | `public/assets/prompt-pytania.md`                | Szablon promptu do nowych paczek                                   |
 
@@ -92,8 +92,8 @@ npm run bank                                # odtwarza obecną bazę
 npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 ```
 
-- **Zadania graficzne i logiczne** układa generator. Zna regułę, więc zna też klucz. Większa liczba nie wymaga pisania treści.
-- **Zdania o cechach i słowa** są w `tools/bank/statements.txt`, `singles.txt` i `verbal.txt`. Nowe pytanie to jeden wiersz.
+- **Zadania graficzne i logiczne** układa generator. Zna regułę, więc zna też klucz. Większa liczba nie wymaga pisania treści. Uwaga: zmiana `--logic` lub `--figural` zmienia też starsze zadania, więc zapisane powtórki przestaną do nich pasować. Bezpiecznie rośnie tylko `--reasoning`.
+- **Zdania o cechach i słowa** są w `tools/bank/statements.txt`, `singles.txt`, `verbal.txt` i `words.txt`. Nowe pytanie to jeden wiersz. Nowe słowa dopisuj na końcu `words.txt`, z nagłówkiem typu, żeby starsze zadania zachowały swoje numery.
 - **Test wiedzy** jest w `tools/bank/knowledge.txt`, razem z podstawą prawną. Opiera się na przepisach z grudnia 2026, więc po zmianie ustawy lub rozporządzenia trzeba go sprawdzić.
 - **Paczki z ChatGPT lub innego modelu:** skopiuj szablon z zakładki „Baza pytań”, generuj po 40–50 pytań i zaimportuj plik. Walidator sprawdza format, ale nie poprawność klucza, więc przeczytaj wynik. Figury model opisuje danymi, nie obrazem.
 

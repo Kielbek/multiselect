@@ -14,7 +14,7 @@ const CTA = {
   },
   'mini-verbal': {
     text: '10 zadań językowych z wyjaśnieniem.',
-    button: 'Ćwicz synonimy i antonimy',
+    button: 'Ćwicz zadania językowe',
   },
   'mini-figural': {
     text: '10 zadań z figurami i wyjaśnieniem.',

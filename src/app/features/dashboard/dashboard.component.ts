@@ -347,7 +347,7 @@ export class DashboardComponent {
     {
       preset: 'mini-verbal',
       art: 'slowa',
-      title: 'Synonimy i antonimy',
+      title: 'Zadania językowe',
       text: '10 zadań z podpowiedzią i wyjaśnieniem.',
     },
     {
