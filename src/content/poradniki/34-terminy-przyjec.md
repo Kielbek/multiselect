@@ -1,0 +1,53 @@
+---
+slug: terminy-przyjec-do-policji-2027
+title: Terminy przyjęć do Policji w 2027 roku i ile trwa rekrutacja
+description: 15 czerwca, 29 września i 30 grudnia 2027 r. Sprawdź limit miejsc, kiedy złożyć dokumenty i co się dzieje, gdy zabraknie miejsca.
+updated: 2026-12-25
+art: terminy
+topic: nabor
+cta: diagnostic
+---
+W 2027 roku Policja planuje przyjąć do służby co najmniej **2800 osób** w trzech terminach. [^terminy]
+
+| Termin przyjęcia | Dzień tygodnia |
+| 15 czerwca 2027 | Wtorek |
+| 29 września 2027 | Środa |
+| 30 grudnia 2027 | Czwartek |
+
+Ostatni termin w 2026 roku to 30 grudnia. [^terminy]
+
+> To dni rozpoczęcia służby, a nie składania dokumentów. Do tego dnia trzeba mieć za sobą całą rekrutację.
+
+## Kiedy złożyć dokumenty
+Jak najwcześniej. Rekrutacja zaczyna się w dniu, w którym złożysz dokumenty. [^etapy] Dzień przyjęcia jest wspólny, ale datę testów wyznacza Twoja komenda.
+
+Zapytaj w niej o dwie rzeczy:
+1. Do kiedy złożyć dokumenty, żeby zdążyć na wybrany termin?
+2. Czy teraz przyjmujecie dokumenty? Komenda może czasowo wstrzymać nabór, gdy nie ma wolnych stanowisk. Ogłasza to w swoim BIP. [^rozporzadzenie]
+
+## Ile trwa rekrutacja
+Przepisy nie podają jednego czasu. Zależy on od liczby kandydatów, terminów badań i sprawdzania danych. Trzy rzeczy zależą od Ciebie:
+
+- **Komplet dokumentów.** Bez niego komenda odmówi rozpoczęcia. [^ustawa] Zobacz [listę dokumentów](/poradniki/dokumenty-do-policji).
+- **Wyniki badań lekarskich.** Komisja może zlecić dodatkowe badania. [^komisje]
+- **Zaliczenie za pierwszym razem.** Powtórka potrafi przesunąć przyjęcie o kilka miesięcy.
+
+## Gdy coś nie wyjdzie
+Policz, na który termin jeszcze zdążysz:
+
+| Co się stało | Kiedy możesz wrócić |
+| Test sprawności lub rozmowa | Po 14 dniach |
+| Komisja lekarska | Po 4 miesiącach |
+| Badanie psychologiczne | Po 4 miesiącach, a na samo badanie po 6 |
+
+**Przykład.** Negatywny wynik badania psychologicznego z 11 stycznia pozwala wrócić na to badanie najwcześniej 12 lipca. Czerwiec odpada, więc zostaje wrzesień albo grudzień. Resztę zasad opisuje [ponowna rekrutacja](/poradniki/ponowna-rekrutacja-do-policji). [^rozporzadzenie]
+
+## Gdy zabraknie miejsca
+O kolejności decyduje suma punktów. Gdy zaliczysz wszystko, ale zabraknie miejsc, przechodzisz na kolejną listę. Nie powtarzasz rekrutacji, ale znowu liczy się miejsce w rankingu. [^rozporzadzenie]
+
+Dlatego warto zebrać więcej niż minimum. Sprawdź [punkty dodatkowe](/poradniki/punkty-dodatkowe-do-policji) i policz wynik w [kalkulatorze](/kalkulator-punktow-policja).
+
+## Ile miejsc ma moja komenda
+Komenda Główna nie podaje stałego podziału na województwa. Limity ustala na bieżąco, według wolnych etatów. [^terminy]
+
+> Terminy mogą się zmienić. Przed złożeniem dokumentów sprawdź je na praca.policja.pl.

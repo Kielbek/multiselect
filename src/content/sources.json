@@ -214,5 +214,13 @@
   "mieszkaniowe": {
     "name": "Rozporządzenie MSWiA z 16 października 2025 r. w sprawie stawki i mnożników świadczenia mieszkaniowego policjantów (Dz.U. 2025 poz. 1451)",
     "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001451"
+  },
+  "terminy": {
+    "name": "Policja: Terminy i liczba przyjęć do służby w 2027 r.",
+    "url": "https://praca.policja.pl/pwp/"
+  },
+  "kontraktowa": {
+    "name": "Policja: Służba kontraktowa",
+    "url": "https://praca.policja.pl/rdp/inne-formy-rekrutacji/243989,Sluzba-kontraktowa.html"
   }
 }

@@ -2,7 +2,7 @@
 slug: srodki-przymusu-bezposredniego
 title: Środki przymusu bezpośredniego: lista i zasady
 description: Co należy do środków przymusu, kiedy wolno ich użyć i jaka jest kolejność przed strzałem. Skrót ustawy do testu wiedzy.
-updated: 2026-12-24
+updated: 2026-12-25
 art: kajdanki
 topic: testy
 cta: mini-knowledge
@@ -44,5 +44,7 @@ Wobec kobiety w widocznej ciąży, osoby wyglądającej na najwyżej 13 lat i os
 Kroki można pominąć, gdy groziłyby życiu lub zdrowiu albo gdy trzeba zapobiec zdarzeniu terrorystycznemu, a inne środki mogą nie wystarczyć. [^spb]
 
 > W ustawie są dwa podobne słowa. „Użycie” środka przymusu dotyczy człowieka, a „wykorzystanie” zwierzęcia, pojazdu, przeszkody albo drona.
+
+Przypadki, w których wolno strzelać, opisuje [użycie broni palnej](/poradniki/uzycie-broni-palnej-przez-policjanta).
 
 Potem przećwicz [legitymowanie i zatrzymanie](/poradniki/legitymowanie-i-zatrzymanie).

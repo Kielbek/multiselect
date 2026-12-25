@@ -5,6 +5,7 @@ import {
   StepId,
   addMonths,
   isRecruitment,
+  nextIntakes,
   retryDates,
   toCalendar,
   upcoming,
@@ -16,6 +17,12 @@ describe('rekrutacja', () => {
   it('miesiące kończą się w ostatnim dniu, gdy brakuje daty', () => {
     expect(addMonths('2026-10-31', 4)).toBe('2027-02-28');
     expect(addMonths('2026-12-10', 12)).toBe('2027-12-10');
+  });
+
+  it('pokazuje tylko przyszłe terminy przyjęć', () => {
+    expect(nextIntakes('2027-06-15')).toEqual(['2027-06-15', '2027-09-29', '2027-12-30']);
+    expect(nextIntakes('2027-06-16')[0]).toBe('2027-09-29');
+    expect(nextIntakes('2028-01-01')).toEqual([]);
   });
 
   it('podaje pierwszy dzień po upływie terminu', () => {

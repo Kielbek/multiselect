@@ -1,7 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, DOCUMENT, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DOCUMENTS, STEPS, Step, retryDates, toCalendar } from '../../core/logic/recruitment';
+import {
+  DOCUMENTS,
+  STEPS,
+  Step,
+  nextIntakes,
+  retryDates,
+  toCalendar,
+} from '../../core/logic/recruitment';
 import { RecruitmentService } from '../../core/services/recruitment.service';
 import { dayKey } from '../../core/logic/study';
 import { daysTo } from '../../shared/ui/format';
@@ -191,6 +198,21 @@ import { daysTo } from '../../shared/ui/format';
               Napisz do komórki doboru, dlaczego. Masz na to 14 dni od wyznaczonego terminu.
             </p>
           </section>
+          @if (intakes.length) {
+            <section class="panel" aria-labelledby="intakes">
+              <h2 id="intakes" class="text-lg">Terminy przyjęć do służby</h2>
+              <ul class="mt-2 space-y-1">
+                @for (day of intakes; track day) {
+                  <li>{{ day | date: 'dd.MM.yyyy' }}</li>
+                }
+              </ul>
+              <a
+                routerLink="/poradniki/terminy-przyjec-do-policji-2027"
+                class="text-accent mt-2 inline-flex min-h-11 items-center underline"
+                >Kiedy złożyć dokumenty</a
+              >
+            </section>
+          }
           <section class="panel" aria-labelledby="points">
             <h2 id="points" class="text-lg">Ile masz punktów?</h2>
             <a routerLink="/kalkulator-punktow-policja" class="btn mt-3">Policz punkty</a>
@@ -227,6 +249,7 @@ export class RecruitmentComponent {
   protected readonly steps = STEPS;
   protected readonly documents = DOCUMENTS;
   protected readonly daysTo = daysTo;
+  protected readonly intakes = nextIntakes(dayKey(new Date()));
 
   constructor() {
     this.service.refreshDay();

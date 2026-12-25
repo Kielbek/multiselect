@@ -15,6 +15,8 @@ Rekrutacja do Policji to konkurs z punktami. Część etapów trzeba po prostu z
 - Masz wykształcenie co najmniej średnie lub średnie branżowe. Matura nie jest wymagana. [^faq]
 - Twój stan zdrowia pozwala na służbę w formacji uzbrojonej. Ocenia to komisja lekarska. [^etapy]
 
+Szczegóły, także o wieku i mandatach, są w [wymaganiach do Policji](/poradniki/wymagania-do-policji).
+
 ## Etapy rekrutacji
 1. **Dokumenty.** Składasz podanie, kwestionariusz osobowy i kopie dokumentów o wykształceniu i kwalifikacjach. Oryginały pokazujesz do wglądu. [Lista dokumentów](/poradniki/dokumenty-do-policji). [^etapy]
 2. **Test wiedzy.** 40 pytań w 40 minut. Nie da się go oblać, ale punkty liczą się do rankingu. [Jak się przygotować do testu wiedzy](/poradniki/test-wiedzy-do-policji). [^etapy]
@@ -53,6 +55,7 @@ To najczęstsze pozycje. [^preferencje] Resztę znajdziesz w [tabeli punktów do
 Terminy liczą się od dnia wskazanego w piśmie z komendy. [^rozporzadzenie] Resztę przypadków opisuje [ponowna rekrutacja](/poradniki/ponowna-rekrutacja-do-policji).
 
 ## Od czego zacząć
+- Wybierz [termin przyjęcia na 2027 rok](/poradniki/terminy-przyjec-do-policji-2027).
 - Zapisz etapy i terminy w [Mojej rekrutacji](/rekrutacja).
 - Pobierz aktualny kwestionariusz i sprawdź terminy w swojej komendzie wojewódzkiej.
 - Najpierw poćwicz sprawność. Forma rośnie tygodniami, a tego etapu nie da się nadrobić w weekend.

@@ -106,6 +106,10 @@ export const DOCUMENTS = [
   { id: 'niejawne', name: 'Kopia poświadczenia bezpieczeństwa', when: 'jeśli je masz' },
 ] as const;
 
+/** Terminy przyjęć do służby z praca.policja.pl/pwp. Sprawdzone 25.12.2026. */
+const INTAKES = ['2026-12-30', '2027-06-15', '2027-09-29', '2027-12-30'];
+export const nextIntakes = (today: string): string[] => INTAKES.filter((d) => d >= today);
+
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const isDay = (v: unknown) =>
   v === undefined || (typeof v === 'string' && DAY.test(v) && !Number.isNaN(Date.parse(v)));

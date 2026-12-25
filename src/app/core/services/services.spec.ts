@@ -190,7 +190,10 @@ describe('plan, bank i silnik', () => {
     const { engine, plan } = await setup();
     plan.startDemo();
     engine.start({ ...EXAM, categories: ['verbal'] });
-    await vi.advanceTimersByTimeAsync(20_500);
+    const limit = engine.current()!.timeLimitSec! * 1000;
+    await vi.advanceTimersByTimeAsync(limit - 1000);
+    expect(engine.index()).toBe(0);
+    await vi.advanceTimersByTimeAsync(1500);
     expect(engine.index()).toBe(1);
     expect(engine.finish()).toMatchObject({ gradable: 1, correct: 0, timedOut: 1 });
   });

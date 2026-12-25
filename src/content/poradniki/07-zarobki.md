@@ -28,6 +28,8 @@ Młodsi policjanci dostają więcej na rękę, bo korzystają ze zwolnienia z po
 
 > Stawki się zmieniają. Przed decyzją otwórz najnowszą tabelę na praca.policja.pl.
 
+Pełna lista jest w poradniku [trzynastka i dodatki](/poradniki/trzynastka-i-dodatki-policjanta).
+
 Sprawdź też [czas pracy i urlop](/poradniki/czas-pracy-i-urlop-policjanta) oraz [emeryturę policjanta](/poradniki/emerytura-policjanta).
 
 Chcesz zacząć? Zobacz [całą rekrutację krok po kroku](/poradniki/jak-dostac-sie-do-policji).

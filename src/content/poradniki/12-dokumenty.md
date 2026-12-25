@@ -2,7 +2,7 @@
 slug: dokumenty-do-policji
 title: Dokumenty do Policji: lista i kwestionariusz osobowy
 description: Co złożyć, żeby zacząć rekrutację do Policji, o co pyta kwestionariusz osobowy i jaki błąd kosztuje 12 miesięcy czekania.
-updated: 2026-12-24
+updated: 2026-12-25
 art: dokumenty
 topic: nabor
 ---
@@ -32,6 +32,8 @@ Wzór jest w załączniku nr 1 do rozporządzenia. [^rozporzadzenie]
 
 ## Najdroższy błąd
 Zatajenie albo nieprawdziwe dane kończą postępowanie. Wrócić można dopiero po 12 miesiącach. [^rozporzadzenie] Policja porównuje odpowiedzi z rejestrami, więc jeśli czegoś nie pamiętasz, najpierw to sprawdź.
+
+Zobacz też, [kiedy złożyć dokumenty na 2027 rok](/poradniki/terminy-przyjec-do-policji-2027).
 
 ## Zanim oddasz
 1. Wypełnij kwestionariusz drukowanymi literami.

@@ -2,7 +2,7 @@
 slug: czas-pracy-i-urlop-policjanta
 title: Czas pracy policjanta: zmiany, noce, urlop i nadgodziny
 description: 40 godzin w tygodniu, zmiany po 8 lub 12 godzin i 26 dni urlopu. Sprawdź, ile wolnego należy się po nocy i co z nadgodzinami.
-updated: 2026-12-24
+updated: 2026-12-25
 art: zmiany
 topic: sluzba
 ---
@@ -40,6 +40,8 @@ Za nadgodziny dostajesz tyle samo czasu wolnego albo pieniądze: 1/172 miesięcz
 - Z urlopu można Cię odwołać z ważnych powodów służbowych. Dostajesz wtedy zwrot kosztów.
 
 Podstawa: art. 82 i 83 ustawy o Policji. [^ustawa] Są też dodatkowe dni za staż lub wiek. [^benefity]
+
+Zasady na czas choroby i ciąży opisuje [zwolnienie lekarskie policjanta](/poradniki/zwolnienie-lekarskie-policjanta).
 
 ## Druga praca
 Dodatkowe zajęcie zarobkowe wymaga pisemnej zgody przełożonego. [^ustawa]
