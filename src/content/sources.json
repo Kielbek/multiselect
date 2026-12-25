@@ -310,5 +310,133 @@
   "telefony": {
     "name": "Praca w Policji: Telefony komórek do spraw doboru",
     "url": "https://praca.policja.pl/pwp/rekrutacja/38751,Wykaz-numerow-telefonicznych-komorek-do-spraw-doboru.html"
+  },
+  "gdansk-nabor": {
+    "name": "Pomorska Policja: Rekrutacja krok po kroku",
+    "url": "https://dobor.pomorska.policja.gov.pl/rekrutacja.php"
+  },
+  "gdansk-etapy": {
+    "name": "Pomorska Policja: Etapy postępowania",
+    "url": "https://dobor.pomorska.policja.gov.pl/etapy_postepowania.php"
+  },
+  "gdansk-kontakt": {
+    "name": "Pomorska Policja: Kontakt z zespołem do spraw doboru",
+    "url": "https://dobor.pomorska.policja.gov.pl/kontakt.php"
+  },
+  "gdansk-zarobki": {
+    "name": "Pomorska Policja: Wynagrodzenie",
+    "url": "https://dobor.pomorska.policja.gov.pl/wynagrodzenie.php"
+  },
+  "gdansk-checklista": {
+    "name": "Pomorska Policja: Checklista dla kandydata",
+    "url": "https://dobor.pomorska.policja.gov.pl/download/Checklista.pdf"
+  },
+  "szczecin-dokumenty": {
+    "name": "KWP w Szczecinie: Kiedy i gdzie można składać dokumenty",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/praca-w-policji/dobor-do-sluzby-w-policji/71549,KIEDY-I-GDZIE-MOZNA-SKLADAC-DOKUMENTY.html"
+  },
+  "szczecin-kontakt": {
+    "name": "KWP w Szczecinie: Kontakt do zespołu doboru",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/praca-w-policji/dobor-do-sluzby-w-policji/71550,KONTAKT.html"
+  },
+  "szczecin-etapy": {
+    "name": "KWP w Szczecinie: Postępowanie kwalifikacyjne",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/praca-w-policji/dobor-do-sluzby-w-policji/71551,POSTEPOWANIE-KWALIFIKACYJNE.html"
+  },
+  "szczecin-sprawnosc": {
+    "name": "KWP w Szczecinie: Test sprawności fizycznej",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/praca-w-policji/dobor-do-sluzby-w-policji/71552,TEST-SPRAWNOSCI-FIZYCZNEJ.html"
+  },
+  "szczecin-terminy": {
+    "name": "KWP w Szczecinie: Terminy przyjęć w 2026 roku",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/praca-w-policji/dobor-do-sluzby-w-policji/71553,TERMINY-PRZYJEC-W-2026-ROKU.html"
+  },
+  "szczecin-zarobki": {
+    "name": "KWP w Szczecinie: Wynagrodzenie i warunki socjalne",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/praca-w-policji/dobor-do-sluzby-w-policji/71555,WYNAGRODZENIE-I-WARUNKI-SOCJALNE.html"
+  },
+  "szczecin-lista": {
+    "name": "KWP w Szczecinie: Listy rankingowe kandydatów 2026",
+    "url": "https://zachodniopomorska.bip.policja.gov.pl/KWS/praca-sluzby-mundurowe/listy-rankingowe-kandy/48739,Listy-Listy-rankingowe-kandydatow-do-sluzby-w-Policji-2026.html"
+  },
+  "lublin-nabor": {
+    "name": "KWP w Lublinie: Rekrutacja kandydatów do służby w Policji",
+    "url": "https://lubelska.bip.policja.gov.pl/KWL/rekrutacja/dobor-do-sluzby/11544,REKRUTACJA-KANDYDATOW-DO-SLUZBY-W-POLICJI-NA-TERENIE-WOJEWODZTWA-LUBELSKIEGO.html"
+  },
+  "lublin-kontakt": {
+    "name": "Policja Lubelska: Wymagania i kontakt do Sekcji Doboru",
+    "url": "https://lubelska.policja.gov.pl/lub/praca-w-policji/wymagania-do-sluzby-w-policji/134714,Rekrutacja-do-sluzby-w-Policji.html"
+  },
+  "lublin-listy": {
+    "name": "Policja Lubelska: Listy rankingowe",
+    "url": "https://lubelska.policja.gov.pl/lub/praca-w-policji/listy-rankingowe/13286,Listy-rankingowe.html"
+  },
+  "bydgoszcz-nabor": {
+    "name": "KWP w Bydgoszczy: Rekrutacja dla kandydatów",
+    "url": "https://kujawsko-pomorska.bip.policja.gov.pl/KWB/rekrutacja-do-sluzby-w/44681,REKRUTACJA-DLA-KANDYDATOW-DO-SLUZBY-W-POLICJI.html"
+  },
+  "bydgoszcz-etapy": {
+    "name": "KWP w Bydgoszczy: Informacje dla kandydatów w trakcie naboru",
+    "url": "https://kujawsko-pomorska.bip.policja.gov.pl/KWB/rekrutacja-do-sluzby-w/46330,INFORMACJE-DLA-KANDYDATOW-DO-SLUZBY-W-POLICJI-KTORZY-ROZPOCZELI-PROCEDURE-POSTEP.html"
+  },
+  "bydgoszcz-infolinia": {
+    "name": "KWP w Bydgoszczy: Infolinia dla kandydatów",
+    "url": "https://kujawsko-pomorska.bip.policja.gov.pl/KWB/rekrutacja-do-sluzby-w/43413,INFOLINIA-DLA-KANDYDATOW-DO-SLUZBY-W-POLICJI.html"
+  },
+  "bydgoszcz-listy": {
+    "name": "KWP w Bydgoszczy: Listy rankingowe",
+    "url": "https://kujawsko-pomorska.bip.policja.gov.pl/KWB/rekrutacja-do-sluzby-w/15109,LISTY-RANKINGOWE-KANDYDATOW-DO-SLUZBY-W-POLICJI.html"
+  },
+  "bialystok-nabor": {
+    "name": "KWP w Białymstoku: Ogłoszenie o doborze",
+    "url": "https://podlaska.policja.gov.pl/pod/rekrutacja/ogloszenia-informacje/ogloszenie-o-doborze-do-sluzby/100727,Dotyczy-przyjecia-kandydatow-do-sluzby-w-policji.html"
+  },
+  "bialystok-informator": {
+    "name": "KWP w Białymstoku: Informator dla kandydatów",
+    "url": "https://podlaska.policja.gov.pl/pod/rekrutacja/ogloszenia-informacje/50550,Informator-dla-kandydatow.html"
+  },
+  "bialystok-telefony": {
+    "name": "KWP w Białymstoku: Adresy i telefony komórek doboru",
+    "url": "https://podlaska.policja.gov.pl/pod/rekrutacja/ogloszenia-informacje/50555,Wykaz-adresow-i-telefonow-do-komorek-ds-doboru.html"
+  },
+  "bialystok-kwiecien": {
+    "name": "KWP w Białymstoku: Lista rankingowa, 2 kwietnia 2026 r.",
+    "url": "https://podlaska.policja.gov.pl/pod/rekrutacja/ogloszenia-informacje/110429,Lista-Rankingowa-02042026-r.html"
+  },
+  "bialystok-wrzesien": {
+    "name": "KWP w Białymstoku: Lista kandydatów, 16 września 2026 r.",
+    "url": "https://podlaska.policja.gov.pl/pod/rekrutacja/ogloszenia-informacje/112938,Lista-kandydatow-16-wrzesnia-2026-r.html"
+  },
+  "bialystok-grudzien": {
+    "name": "KWP w Białymstoku: Lista kandydatów, 30 grudnia 2026 r.",
+    "url": "https://podlaska.policja.gov.pl/pod/rekrutacja/ogloszenia-informacje/115195,Lista-kandydatow-30122026-r.html"
+  },
+  "rzeszow-kontakt": {
+    "name": "Policja Podkarpacka: Kontakt do Sekcji Doboru",
+    "url": "https://podkarpacka.policja.gov.pl/rze/rekru/rekrutacja-informacje/143951,Kontakt.html"
+  },
+  "rzeszow-etapy": {
+    "name": "Policja Podkarpacka: Etapy postępowania kwalifikacyjnego",
+    "url": "https://podkarpacka.policja.gov.pl/rze/rekru/rekrutacja-informacje/143125,Etapy-postepowania-kwalifikacyjnego.html"
+  },
+  "rzeszow-dokumenty": {
+    "name": "Policja Podkarpacka: Wymagane dokumenty",
+    "url": "https://podkarpacka.policja.gov.pl/rze/rekru/rekrutacja-informacje/143941,Wymagane-dokumenty.html"
+  },
+  "rzeszow-ogloszenie": {
+    "name": "Policja Podkarpacka: Ogłoszenie o służbie w Policji na 2026 rok",
+    "url": "https://podkarpacka.policja.gov.pl/rze/rekru/dobor-ogloszenia/145990,Ogloszenie-o-sluzbie-w-Policji-na-2026-rok.html"
+  },
+  "rzeszow-lipiec": {
+    "name": "Policja Podkarpacka: Lista kandydatów, 9 lipca 2026 r.",
+    "url": "https://podkarpacka.policja.gov.pl/rze/rekru/wyniki-postepowania/151258,Lista-kandydatow-na-dzien-9-lipca-2026-roku.html"
+  },
+  "rzeszow-wrzesien": {
+    "name": "Policja Podkarpacka: Lista kandydatów, 16 września 2026 r.",
+    "url": "https://podkarpacka.policja.gov.pl/rze/rekru/wyniki-postepowania/153598,Lista-kandydatow-na-dzien-16-wrzesnia-2026-roku.html"
+  },
+  "gdansk-bip": {
+    "name": "KWP w Gdańsku: Służba w Policji, ogłoszenie z 2025 roku",
+    "url": "https://pomorska.bip.policja.gov.pl/KPG/sluzba-w-policji/30603,Sluzba-w-Policji.html"
   }
 }

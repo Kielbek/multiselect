@@ -1,30 +1,42 @@
 ---
 slug: ile-punktow-do-policji
 title: Ile punktów trzeba, żeby dostać się do Policji
-description: Policja nie ma stałego progu. Sprawdziliśmy listy rankingowe z pięciu komend z 2026 roku i pokazujemy, ile punktów mieli kandydaci.
+description: Policja nie ma stałego progu. Sprawdziliśmy listy rankingowe z dziesięciu komend z 2026 roku. Zobacz, gdzie wystarczyło 97 punktów, a gdzie trzeba było 160.
 updated: 2026-12-25
 art: ranking
 topic: nabor
 cta: knowledge-exam
 ---
-Nie ma jednej liczby. Policja przyjmuje według kolejności na liście, od największej liczby punktów. [^rozporzadzenie] W 2026 roku na sprawdzonych listach nikt nie miał mniej niż **92 punkty** (Wrocław, maj), a środkowy wynik to zwykle **122–139 punktów**.
+Nie ma jednej liczby. Policja przyjmuje według kolejności na liście, od największej liczby punktów. [^rozporzadzenie] W 2026 roku na sprawdzonych listach nikt nie miał mniej niż **92 punkty** (Wrocław, maj), a środkowy wynik to zwykle **122–139 punktów**. W Lublinie i Rzeszowie był dużo wyższy.
 
 ## Co pokazują listy z 2026 roku
 Policzyliśmy punkty z list, które komendy publikują w internecie. Środkowy wynik oznacza, że połowa kandydatów miała tyle samo lub więcej.
 
-| Komenda | Kandydaci | Najniższy wynik | Środkowy wynik |
-| Kraków, lipiec [^krakow-lista] | 116 | 102 | 139 |
-| Poznań, wrzesień [^poznan-listy] | 28 | 98 | 129 |
-| Łódź, październik [^lodz-lista] | 65 | 97 | 127 |
-| Wrocław, listopad [^wroclaw-listy] | 123 | 97 | 125 |
-| Katowice, kwiecień [^katowice-lista] | 271 | 97 | 122 |
+| Komenda | Środkowy i najniższy wynik |
+| Rzeszów, lipiec [^rzeszow-lipiec] | 163 i 156 |
+| Lublin, grudzień [^lublin-listy] | 157 i 111 |
+| Kraków, lipiec [^krakow-lista] | 139 i 102 |
+| Bydgoszcz, grudzień [^bydgoszcz-listy] | 136 i 95 |
+| Szczecin, październik [^szczecin-lista] | 130 i 120 |
+| Białystok, grudzień [^bialystok-grudzien] | 129 i 96 |
+| Poznań, wrzesień [^poznan-listy] | 129 i 98 |
+| Łódź, październik [^lodz-lista] | 127 i 97 |
+| Wrocław, listopad [^wroclaw-listy] | 125 i 97 |
+| Katowice, kwiecień [^katowice-lista] | 122 i 97 |
 
-To listy ze zwykłego naboru. Byli policjanci, pracownicy Policji i klasy mundurowe mają osobne.
+To listy ze zwykłego naboru. Byli policjanci, pracownicy Policji i klasy mundurowe mają osobne. W Rzeszowie liczymy tylko osoby ocenione według obecnych zasad, bo starsze wyniki są na oddzielnej liście.
 
-> Na listach są tylko osoby, które zaliczyły wszystkie etapy. Same listy nie mówią, kto został przyjęty, więc 97 punktów to nie próg.
+> Na listach są tylko osoby, które zaliczyły wszystkie etapy. Same listy nie mówią, kto został przyjęty, więc najniższy wynik to nie próg.
 
 ## Kiedy punkty decydują
-Wtedy, gdy kandydatów jest więcej niż miejsc. W Katowicach w kwietniu 2026 roku było 300 miejsc i 271 osób na liście. [^katowice-lista] Miejsc starczało więc dla wszystkich. W innym mieście i terminie może być odwrotnie.
+Wtedy, gdy kandydatów jest więcej niż miejsc. Różnice między województwami są ogromne:
+
+| Miasto | Kandydaci na miejsca |
+| [Katowice](/poradniki/praca-w-policji-katowice), kwiecień [^katowice-lista] | 271 na 300 |
+| [Bydgoszcz](/poradniki/praca-w-policji-bydgoszcz), grudzień [^bydgoszcz-listy] | 118 na 159 |
+| [Lublin](/poradniki/praca-w-policji-lublin), grudzień [^lublin-listy] | 117 na 51 |
+
+W Katowicach i Bydgoszczy miejsc było więcej niż osób. W Lublinie osoba na ostatnim miejscu w limicie miała **160 punktów**. Duża konkurencja jest też [w Rzeszowie](/poradniki/praca-w-policji-rzeszow).
 
 Gdy zabraknie miejsca, przechodzisz na [kolejną listę](/poradniki/terminy-przyjec-do-policji-2027). [^rozporzadzenie]
 

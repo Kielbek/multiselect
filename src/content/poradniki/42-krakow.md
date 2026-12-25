@@ -33,7 +33,7 @@ Na liście z 9 lipca 2026 roku było 116 osób ze zwykłego naboru. [^krakow-lis
 | Środkowy | 139 |
 | Najniższy | 102 |
 
-To najwyższy środkowy wynik z pięciu komend, które sprawdziliśmy. Zobacz [porównanie miast](/poradniki/ile-punktow-do-policji). Co najmniej 130 punktów miało 89 osób ze 116, więc w Krakowie warto powalczyć o każdy punkt.
+To jeden z wyższych wyników wśród komend, które sprawdziliśmy. Zobacz [porównanie miast](/poradniki/ile-punktow-do-policji). Co najmniej 130 punktów miało 89 osób ze 116, więc w Krakowie warto powalczyć o każdy punkt.
 
 ## Dodatek do mieszkania
 Po szkoleniu podstawowym możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta). W Krakowie i powiecie krakowskim to 1500 zł miesięcznie, a w powiecie wielickim 1080 zł. [^mieszkaniowe]
