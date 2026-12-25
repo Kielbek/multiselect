@@ -113,6 +113,7 @@ export class MobileNavComponent {
     { path: '/cennik', label: 'Cennik', pro: false },
     { path: '/rozmowa', label: 'Rozmowa z psychologiem', pro: true },
     { path: '/baza', label: 'Baza pytań', pro: false },
+    { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend', pro: false },
     { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów', pro: false },
     { path: '/jednostki', label: 'Jednostki', pro: false },
     { path: '/metodologia', label: 'Metodologia i źródła', pro: false },

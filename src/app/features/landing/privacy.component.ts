@@ -10,9 +10,9 @@ import { SITE } from '../../core/config/site.config';
         <section>
           <h2 class="text-lg">Co zostaje na Twoim urządzeniu</h2>
           <p class="mt-3">
-            Odpowiedzi, wyniki, postęp nauki, daty i wyniki etapów rekrutacji, zaimportowane pytania
-            i wybrany motyw zapisują się w pamięci tej przeglądarki. Aplikacja nie wysyła ich na
-            serwer. Dwa wyjątki włączasz na stronie konta i są opisane niżej.
+            Odpowiedzi, wyniki, postęp nauki, daty i wyniki etapów rekrutacji, wybrana komenda,
+            zaimportowane pytania i wybrany motyw zapisują się w pamięci tej przeglądarki. Aplikacja
+            nie wysyła ich na serwer. Dwa wyjątki włączasz na stronie konta i są opisane niżej.
           </p>
         </section>
         <section>

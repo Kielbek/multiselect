@@ -26,9 +26,10 @@ export class RecruitmentService {
 
   readonly steps = computed(() => this.state().steps);
   readonly docs = computed(() => this.state().docs);
+  readonly command = computed(() => this.state().command);
   readonly upcoming = computed(() => upcoming(this.state(), this.today()));
   readonly started = computed(
-    () => this.docs().length > 0 || Object.keys(this.state().steps).length > 0,
+    () => !!this.command() || this.docs().length > 0 || Object.keys(this.state().steps).length > 0,
   );
   readonly passed = computed(
     () => STEPS.filter((s) => this.state().steps[s.id]?.result === 'ok').length,
@@ -53,6 +54,10 @@ export class RecruitmentService {
       ...this.state(),
       docs: docs.includes(id) ? docs.filter((d) => d !== id) : [...docs, id],
     });
+  }
+
+  setCommand(command: string): void {
+    this.save({ ...this.state(), command });
   }
 
   clear(): void {

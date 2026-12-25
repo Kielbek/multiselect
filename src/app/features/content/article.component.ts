@@ -204,6 +204,11 @@ const CTA = {
               </li>
             }
           </ul>
+          @if (article().topic === 'miasta') {
+            <a routerLink="/nabor-do-policji-wojewodztwa" class="btn mt-3 w-full"
+              >Inne miasta na mapie</a
+            >
+          }
         </nav>
       </aside>
     </div>

@@ -63,6 +63,8 @@ describe('rekrutacja', () => {
   });
 
   it('odrzuca uszkodzony zapis', () => {
+    expect(isRecruitment({ steps: {}, docs: [], command: 'opole' })).toBe(true);
+    expect(isRecruitment({ steps: {}, docs: [], command: 5 })).toBe(false);
     expect(isRecruitment(r)).toBe(true);
     for (const bad of [null, {}, { docs: [], steps: { psych: { date: 'jutro' } } }])
       expect(isRecruitment(bad)).toBe(false);

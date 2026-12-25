@@ -87,6 +87,18 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         </p>
         <a routerLink="/kalkulator-punktow-policja" class="btn mt-auto">Policz punkty</a>
       </div>
+      <div
+        class="tone-panel tone-green flex flex-col items-start lg:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
+      >
+        <div>
+          <h2 class="text-2xl">Gdzie złożyć dokumenty?</h2>
+          <p class="mt-3 max-w-2xl text-pretty max-lg:mb-5">
+            Wybierz województwo na mapie. Zobaczysz adres, godziny, punkty kandydatów i dodatek do
+            mieszkania.
+          </p>
+        </div>
+        <a routerLink="/nabor-do-policji-wojewodztwa" class="btn shrink-0">Otwórz mapę</a>
+      </div>
     </section>
 
     <section class="page pt-14 pb-0!" aria-labelledby="stages">

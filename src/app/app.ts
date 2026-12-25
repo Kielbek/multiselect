@@ -157,7 +157,10 @@ const SKELETONS: Record<string, SkeletonKind> = {
           >
             <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6 lg:h-16">
               <ng-container [ngTemplateOutlet]="logo" />
-              <nav aria-label="Strony" class="ml-8 flex gap-1 max-lg:hidden">
+              <nav
+                aria-label="Strony"
+                class="ml-4 flex gap-1 whitespace-nowrap max-lg:hidden xl:ml-8"
+              >
                 @for (link of siteLinks; track link.path) {
                   <a
                     [routerLink]="link.path"
@@ -189,7 +192,9 @@ const SKELETONS: Record<string, SkeletonKind> = {
                 <ng-container [ngTemplateOutlet]="themeButton" />
                 @if (!shell()) {
                   <a routerLink="/konto" class="side-link min-h-11 max-lg:hidden">Konto</a>
-                  <a routerLink="/pulpit" class="btn btn-primary max-sm:hidden">Otwórz trening</a>
+                  <a routerLink="/pulpit" class="btn btn-primary whitespace-nowrap max-sm:hidden"
+                    >Otwórz trening</a
+                  >
                 }
               </div>
             </div>
@@ -290,7 +295,8 @@ export class App {
   protected readonly siteLinks = [
     { path: '/poradniki', label: 'Poradniki' },
     { path: '/jednostki', label: 'Jednostki' },
-    { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
+    { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend' },
+    { path: '/kalkulator-punktow-policja', label: 'Kalkulator' },
     { path: '/cennik', label: 'Cennik' },
   ];
   protected readonly sideLinks: {
@@ -313,6 +319,7 @@ export class App {
         { path: '/rekrutacja', label: 'Moja rekrutacja' },
         { path: '/poradniki', label: 'Poradniki' },
         { path: '/jednostki', label: 'Jednostki' },
+        { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend' },
         { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
       ],
     },
@@ -325,6 +332,7 @@ export class App {
         { path: '/poradniki/test-wiedzy-do-policji', label: 'Test wiedzy' },
         { path: '/poradniki/test-multiselect-policja', label: 'Test MultiSelect' },
         { path: '/poradniki/test-sprawnosci-fizycznej-policja', label: 'Test sprawności' },
+        { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend' },
         { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
         { path: '/poradniki', label: 'Wszystkie poradniki' },
       ],

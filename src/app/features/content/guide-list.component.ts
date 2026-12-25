@@ -19,6 +19,11 @@ import { TOPICS } from './content';
       </nav>
       @for (t of topics; track t.id) {
         <h2 [id]="t.id" class="mt-10 scroll-mt-20 text-2xl">{{ t.name }}</h2>
+        @if (t.id === 'miasta') {
+          <a routerLink="/nabor-do-policji-wojewodztwa" class="btn btn-primary mt-3"
+            >Wybierz na mapie</a
+          >
+        }
         <ul class="border-line mt-4 border-t">
           @for (a of t.items; track a.path) {
             <li class="border-line border-b">

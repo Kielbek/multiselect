@@ -17,6 +17,8 @@ export interface Recruitment {
   steps: Partial<Record<StepId, StepState>>;
   /** Dokumenty, które kandydat już ma. */
   docs: string[];
+  /** Wybrana komenda z mapy. */
+  command?: string;
 }
 
 interface Wait {
@@ -119,6 +121,7 @@ export function isRecruitment(v: unknown): boolean {
   return (
     !!r &&
     Array.isArray(r.docs) &&
+    (r.command === undefined || typeof r.command === 'string') &&
     typeof r.steps === 'object' &&
     r.steps !== null &&
     Object.values(r.steps).every((s) => !!s && isDay(s.date) && isDay(s.letter))

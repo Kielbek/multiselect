@@ -65,4 +65,4 @@ Najłatwiej zdobyć je w tej kolejności:
 2. **Test sprawności.** Sprawdź [normy i punkty](/poradniki/test-sprawnosci-fizycznej-policja), a potem trenuj najsłabszą próbę.
 3. **Rozmowa.** Przećwicz [typowe pytania](/poradniki/rozmowa-kwalifikacyjna-policja) na głos.
 
-Swój wynik policzysz w [kalkulatorze punktów](/kalkulator-punktow-policja).
+Dane swojej komendy znajdziesz na [mapie](/nabor-do-policji-wojewodztwa). Swój wynik policzysz w [kalkulatorze punktów](/kalkulator-punktow-policja).

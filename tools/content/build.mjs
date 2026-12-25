@@ -163,7 +163,7 @@ const load = (dir) =>
 const guides = load('poradniki');
 const units = load('jednostki');
 const paths = new Set([...guides, ...units].map((a) => a.path));
-const tools = ['/kalkulator-punktow-policja', '/rekrutacja'];
+const tools = ['/nabor-do-policji-wojewodztwa', '/kalkulator-punktow-policja', '/rekrutacja'];
 for (const [file, href] of links)
   if (!paths.has(href) && !tools.includes(href)) errors.push(`${file}: martwy link ${href}`);
 if (paths.size !== guides.length + units.length) errors.push('Powtórzony slug');

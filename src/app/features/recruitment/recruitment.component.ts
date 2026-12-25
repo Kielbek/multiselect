@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, DOCUMENT, inject } from '@angular/core';
+import { Component, DOCUMENT, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   DOCUMENTS,
@@ -11,6 +11,7 @@ import {
 } from '../../core/logic/recruitment';
 import { RecruitmentService } from '../../core/services/recruitment.service';
 import { dayKey } from '../../core/logic/study';
+import { findCommand, guidePath } from '../tools/commands';
 import { daysTo } from '../../shared/ui/format';
 
 @Component({
@@ -159,6 +160,30 @@ import { daysTo } from '../../shared/ui/format';
         </section>
 
         <div class="space-y-5">
+          <section class="panel" aria-labelledby="place">
+            @if (command(); as c) {
+              <h2 id="place" class="text-lg">Twoja komenda: {{ c.city }}</h2>
+              <p class="mt-2">{{ c.place }}</p>
+              @for (h of c.hours; track h[0]) {
+                <p class="text-muted text-sm">{{ h[0] }}: {{ h[1] }}</p>
+              }
+              @if (c.phone) {
+                <a
+                  [href]="'tel:+48' + c.phone.replaceAll(' ', '')"
+                  class="text-accent inline-flex min-h-11 items-center underline"
+                  >{{ c.phone }}</a
+                >
+              }
+              <div class="mt-2 flex flex-wrap gap-2">
+                <a [routerLink]="guidePath(c)" class="btn">Poradnik</a>
+                <a routerLink="/nabor-do-policji-wojewodztwa" class="btn">Zmień</a>
+              </div>
+            } @else {
+              <h2 id="place" class="text-lg">Gdzie składasz dokumenty?</h2>
+              <p class="mt-2">Wybierz komendę, a jej adres i telefon będą zawsze tutaj.</p>
+              <a routerLink="/nabor-do-policji-wojewodztwa" class="btn mt-3">Wybierz na mapie</a>
+            }
+          </section>
           <section class="panel" aria-labelledby="docs">
             <h2 id="docs" class="text-lg">Dokumenty</h2>
             <ul class="mt-3 space-y-1">
@@ -246,6 +271,8 @@ import { daysTo } from '../../shared/ui/format';
 export class RecruitmentComponent {
   protected readonly service = inject(RecruitmentService);
   private readonly document = inject(DOCUMENT);
+  protected readonly command = computed(() => findCommand(this.service.command()));
+  protected readonly guidePath = guidePath;
   protected readonly steps = STEPS;
   protected readonly documents = DOCUMENTS;
   protected readonly daysTo = daysTo;
@@ -270,6 +297,6 @@ export class RecruitmentComponent {
   }
 
   protected clear(): void {
-    if (confirm('Usunąć daty, wyniki i dokumenty?')) this.service.clear();
+    if (confirm('Usunąć daty, wyniki, dokumenty i wybraną komendę?')) this.service.clear();
   }
 }

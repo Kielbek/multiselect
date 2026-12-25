@@ -100,6 +100,17 @@ export const routes: Routes = [
       import('./features/tools/calculator.component').then((m) => m.CalculatorComponent),
   },
   {
+    path: 'nabor-do-policji-wojewodztwa',
+    data: seo(
+      'Nabór do Policji w Twoim województwie: mapa komend',
+      'Wybierz województwo na mapie i zobacz, gdzie złożyć dokumenty do Policji, w jakich godzinach, ile punktów mieli kandydaci i jaki jest dodatek do mieszkania.',
+      'Mapa komend',
+      '/nabor-do-policji-wojewodztwa',
+    ),
+    loadComponent: () =>
+      import('./features/tools/commands.component').then((m) => m.CommandsComponent),
+  },
+  {
     path: 'cennik',
     data: seo(
       'Cennik: plan darmowy i PRO',
