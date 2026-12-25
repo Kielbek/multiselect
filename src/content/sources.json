@@ -31,10 +31,6 @@
     "name": "KWP w Poznaniu: Test psychologiczny, wskazówki",
     "url": "https://wielkopolska.policja.gov.pl/download/308/357526/Wskazowkidotestupsychologicznego1.pdf"
   },
-  "poznan-terminy": {
-    "name": "KWP w Poznaniu: Terminy testu MultiSelect-R",
-    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/33440,Terminy-testu-MultiSelect-R-MS-R-dla-kandydatow-do-sluzby-w-wielkopolskiej-Polic.html"
-  },
   "poznan-krok": {
     "name": "KWP w Poznaniu: Postępowanie kwalifikacyjne krok po kroku",
     "url": "https://wielkopolska.policja.gov.pl/wlk/praca-w-policji/zostan-policjantem/251067,POSTEPOWANIE-KWALIFIKACYJNE-DO-SLUZBY-W-POLICJI-KROK-PO-KROKU.html"
@@ -222,5 +218,97 @@
   "kontraktowa": {
     "name": "Policja: Służba kontraktowa",
     "url": "https://praca.policja.pl/rdp/inne-formy-rekrutacji/243989,Sluzba-kontraktowa.html"
+  },
+  "ksp-nabor": {
+    "name": "Komenda Stołeczna Policji: Informacja o naborze",
+    "url": "https://rekrutacja-ksp.policja.gov.pl/wpd/rekrutacja"
+  },
+  "ksp-kontakt": {
+    "name": "Komenda Stołeczna Policji: Wydział Doboru, kontakt",
+    "url": "https://rekrutacja-ksp.policja.gov.pl/wpd/kontakt"
+  },
+  "ksp-krok": {
+    "name": "Komenda Stołeczna Policji: Ty też możesz!",
+    "url": "https://rekrutacja-ksp.policja.gov.pl/wpd/ty-tez-mozesz/119345,Ty-tez-mozesz.html"
+  },
+  "ksp-zarobki": {
+    "name": "Komenda Stołeczna Policji: Wynagrodzenie",
+    "url": "https://rekrutacja-ksp.policja.gov.pl/wpd/wynagrodzenie"
+  },
+  "krakow-nabor": {
+    "name": "KWP w Krakowie: Ogłoszenie o naborze w 2026 r.",
+    "url": "https://malopolska.policja.gov.pl/download/386/177399/ZATWIERDZAMMALOPOLSKIKOMENDANTWOJEWODZKIPOLICJIALL2026JEDNOSTKIPOZMIANACHART25US.pdf"
+  },
+  "krakow-terminy": {
+    "name": "Policja Małopolska: Rekrutacja do służby",
+    "url": "https://malopolska.policja.gov.pl/krk/wolnytekst/21443,Rekrutacja-do-sluzby-w-Policji.html"
+  },
+  "krakow-lista": {
+    "name": "KWP w Krakowie: Lista rankingowa, przyjęcie 9 lipca 2026 r.",
+    "url": "https://malopolska.policja.gov.pl/download/386/174067/ListaLipiec2026kandydaci.pdf"
+  },
+  "wroclaw-nabor": {
+    "name": "KWP we Wrocławiu: Ogłoszenie o naborze w 2026 r.",
+    "url": "https://dolnoslaska.bip.policja.gov.pl/download/39/151174/nr1dotyczyosobktorezlozylypodanieoprzyjeciedosluzbywPolicji.pdf"
+  },
+  "wroclaw-listy": {
+    "name": "KWP we Wrocławiu: Listy rankingowe",
+    "url": "https://dolnoslaska.bip.policja.gov.pl/KWW/sluzba-w-policji/15237,Lista-rankingowa-przyjecie-do-sluzby-w-Policji.html"
+  },
+  "poznan-nabor": {
+    "name": "KWP w Poznaniu: Ogłoszenie o naborze powszechnym w 2026 r.",
+    "url": "https://wielkopolska.bip.policja.gov.pl/download/36/151158/OGLOSZENIEONABORZEPOWSZECHNYMDOSLUZBYWPOLICJI.pdf"
+  },
+  "poznan-kontakt": {
+    "name": "KWP w Poznaniu: Kontakt do Zespołu Doboru",
+    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/6986,Kontakt-do-Zespolu-Doboru-Wydzialu-Kadr-i-Szkolenia-KWP-w-Poznaniu.html"
+  },
+  "poznan-infolinia": {
+    "name": "KWP w Poznaniu: Infolinia Zespołu Doboru",
+    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/35744,Infolinia-Zespolu-Doboru-Wydzialu-Kadr-i-Szkolenia-KWP-w-Poznaniu-poniedzialekpi.html"
+  },
+  "poznan-hala": {
+    "name": "KWP w Poznaniu: Test wiedzy i test sprawności, miejsce",
+    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/33943,Test-Wiedzy-TW-Test-Sprawnosci-Fizycznej-TSF.html"
+  },
+  "poznan-zajecia": {
+    "name": "KWP w Poznaniu: Zajęcia przygotowujące do testu sprawności",
+    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/38765,Przygotowanie-do-udzialu-w-Tescie-Sprawnosci-Fizycznej-TSF-zajecia-ogolnorozwojo.html"
+  },
+  "poznan-listy": {
+    "name": "KWP w Poznaniu: Listy kandydatów, przyjęcia 2026 r.",
+    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/46846,Listy-kandydatow-przyjecia-2026-r.html"
+  },
+  "lodz-kontakt": {
+    "name": "KWP w Łodzi: Wydział Doboru i Szkolenia, kontakt",
+    "url": "https://lodzka.policja.gov.pl/wdo/kontakt/63451,KONTAKT.html"
+  },
+  "lodz-testy": {
+    "name": "KWP w Łodzi: Test wiedzy i test sprawności fizycznej",
+    "url": "https://lodzka.policja.gov.pl/wdo/etapy-rekrutacji/116139,Test-wiedzy-i-test-sprawnosci-fizycznej.html"
+  },
+  "lodz-informator": {
+    "name": "KWP w Łodzi: Informator dla kandydatów 2026",
+    "url": "https://lodzka.policja.gov.pl/download/307/236616/INFORMATOR2026-1.pdf"
+  },
+  "lodz-terminy": {
+    "name": "KWP w Łodzi: Terminy przyjęć",
+    "url": "https://lodzka.policja.gov.pl/wdo/terminy-przyjecia-do-sluzby/103803,TERMINY-PRZYJEC.html"
+  },
+  "lodz-lista": {
+    "name": "KWP w Łodzi: Lista kandydatów, przyjęcie 16 października 2026 r.",
+    "url": "https://lodzka.policja.gov.pl/download/307/249278/listarankingowa16102026.pdf"
+  },
+  "katowice-nabor": {
+    "name": "Policja Śląska: Zostań policjantem",
+    "url": "https://slaska.policja.gov.pl/kat/zostan-policjantem/212502,Rekrutacja.html"
+  },
+  "katowice-lista": {
+    "name": "KWP w Katowicach: Lista kandydatów, przyjęcie 2 kwietnia 2026 r.",
+    "url": "https://slaska.bip.policja.gov.pl/download/33/129095/ListaRankingowa30FPolicji.pdf"
+  },
+  "telefony": {
+    "name": "Praca w Policji: Telefony komórek do spraw doboru",
+    "url": "https://praca.policja.pl/pwp/rekrutacja/38751,Wykaz-numerow-telefonicznych-komorek-do-spraw-doboru.html"
   }
 }

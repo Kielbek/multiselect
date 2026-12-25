@@ -11,14 +11,14 @@ MultiSelect-R to komputerowy test używany w badaniu psychologicznym kandydatów
 
 ## Jak wygląda test
 - Rozwiązujesz go na komputerze. Pytań jest około 400, a część ma limit czasu. [^poznan-test]
-- KWP w Poznaniu podaje w jednym miejscu około 5 godzin, a w innym około 6. Zarezerwuj cały dzień. [^poznan-test] [^poznan-terminy]
+- Trwa długo: KWP w Poznaniu podaje około 5 godzin, a KWP w Łodzi 6–7 godzin na całe badanie. Zarezerwuj cały dzień. [^poznan-test] [^lodz-informator]
 - Poza testem jest rozmowa z psychologiem. [^etapy]
 - Badanie dotyczy zdolności intelektualnych, zachowań społecznych, stabilności i postawy w pracy. [^opole]
 
 ## Co zabrać
-- Dowód osobisty i długopis. [^poznan-terminy]
+- Dowód osobisty i długopis. [^lodz-informator]
 - Coś do jedzenia i picia. [^poznan-test]
-- Zapas czasu na parkingu. W trakcie testu nie wolno wychodzić z pracowni. [^poznan-terminy]
+- Zapas czasu na parkingu. W trakcie testu nie wolno wychodzić z pracowni. [^poznan-test]
 
 ## Co można przećwiczyć
 KWP w Poznaniu zaleca synonimy i antonimy, ćwiczenia pamięci, krzyżówki, sudoku i proste zadania matematyczne. [^poznan-test] Masz tu cztery miejsca, od których warto zacząć:

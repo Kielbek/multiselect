@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const sources = JSON.parse(read('src/content/sources.json'));
 const free = JSON.parse(read('public/assets/questions.json')).questions;
 const bank = [...free, ...JSON.parse(read('server/questions-pro.json')).questions];
-const TOPICS = ['nabor', 'testy', 'sluzba'];
+const TOPICS = ['nabor', 'miasta', 'testy', 'sluzba'];
 const CTA = [
   'diagnostic',
   'knowledge-exam',
@@ -25,7 +25,12 @@ const links = [];
 
 function inline(raw, page) {
   // Liczba i jednostka zostają w jednym wierszu.
-  const text = raw.replace(/(\d) (zł|kg|m|min|procent)(?![\p{L}])/gu, '$1\u00a0$2');
+  const text = raw
+    .replace(/(\d) (zł|kg|m|min|procent)(?![\p{L}])/gu, '$1\u00a0$2')
+    // Numer telefonu też.
+    .replace(/\b(?:47 \d\d \d{3} \d\d|47 \d{3} \d\d \d\d|\d{3} \d{3} \d{3})\b/g, (tel) =>
+      tel.replaceAll(' ', '\u00a0'),
+    );
   const out = [];
   const re = /\*\*(.+?)\*\*|\[\^([\w-]+)\]|\[([^\]]+)\]\(([^)]+)\)/g;
   let at = 0;

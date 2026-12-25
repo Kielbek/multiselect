@@ -45,7 +45,7 @@ Policz, na który termin jeszcze zdążysz:
 ## Gdy zabraknie miejsca
 O kolejności decyduje suma punktów. Gdy zaliczysz wszystko, ale zabraknie miejsc, przechodzisz na kolejną listę. Nie powtarzasz rekrutacji, ale znowu liczy się miejsce w rankingu. Działa to, dopóki ważny jest wynik badania psychologicznego, czyli przez 24 miesiące. [^rozporzadzenie]
 
-Dlatego warto zebrać więcej niż minimum. Sprawdź [punkty dodatkowe](/poradniki/punkty-dodatkowe-do-policji) i policz wynik w [kalkulatorze](/kalkulator-punktow-policja).
+Dlatego warto zebrać więcej niż minimum. Sprawdź [punkty dodatkowe](/poradniki/punkty-dodatkowe-do-policji) i policz wynik w [kalkulatorze](/kalkulator-punktow-policja). Zobacz też, [ile punktów mieli kandydaci](/poradniki/ile-punktow-do-policji) w pięciu komendach.
 
 ## Ile miejsc ma moja komenda
 Komenda Główna nie podaje stałego podziału na województwa. Limity ustala na bieżąco, według wolnych etatów. [^terminy]

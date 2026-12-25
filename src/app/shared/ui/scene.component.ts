@@ -7,11 +7,12 @@ export type Scene = keyof typeof SCENES;
 /** Kolory działów są w styles.css (`tone-…`). Każdy rysunek ma jeden. */
 export type Tone = 'blue' | 'yellow' | 'green' | 'coral';
 const TONES: Record<Tone, string> = {
-  blue: 'wiedza pytania dowod kajdanki wykroczenia prawoJazdy szkola cyber droga granica stopnie studia bron kontrakt',
-  yellow: 'dokumenty zarobki rozmowa plan lata kontrola list drzwi kontrolaDrogowa punkty terminy',
+  blue: 'wiedza pytania dowod kajdanki wykroczenia prawoJazdy szkola cyber droga granica stopnie studia bron kontrakt warszawa lodz',
+  yellow:
+    'dokumenty zarobki rozmowa plan lata kontrola list drzwi kontrolaDrogowa punkty terminy ranking krakow',
   green:
-    'bieg rzut siady zmiana stojaki lekarz ponownie zmiany hierarchia lina matryca mieszkanie wymagania',
-  coral: 'test psycholog wariograf slowa siec etyka konstytucja logika zwolnienie dodatki',
+    'bieg rzut siady zmiana stojaki lekarz ponownie zmiany hierarchia lina matryca mieszkanie wymagania poznan wroclaw',
+  coral: 'test psycholog wariograf slowa siec etyka konstytucja logika zwolnienie dodatki katowice',
 };
 const TONE_OF = Object.fromEntries(
   Object.entries(TONES).flatMap(([tone, names]) => names.split(' ').map((n) => [n, tone])),

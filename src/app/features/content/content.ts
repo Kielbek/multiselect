@@ -28,7 +28,7 @@ export interface AnsweredQuestion {
   why: string;
 }
 
-export type Topic = 'nabor' | 'testy' | 'sluzba';
+export type Topic = 'nabor' | 'miasta' | 'testy' | 'sluzba';
 export interface Article {
   slug: string;
   path: string;
@@ -59,6 +59,7 @@ export const GUIDES = data.guides;
 export const TOPICS = (
   [
     ['nabor', 'Rekrutacja'],
+    ['miasta', 'Nabór w miastach'],
     ['testy', 'Testy i nauka'],
     ['sluzba', 'Służba'],
   ] as const
