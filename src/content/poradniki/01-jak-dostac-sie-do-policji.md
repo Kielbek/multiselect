@@ -2,7 +2,7 @@
 slug: jak-dostac-sie-do-policji
 title: Jak dostać się do Policji krok po kroku
 description: Wymagania, etapy rekrutacji i punkty za każdy z nich. Sprawdź, co Cię czeka od złożenia dokumentów do komisji lekarskiej.
-updated: 2026-12-24
+updated: 2026-12-25
 art: droga
 topic: nabor
 cta: diagnostic
@@ -42,7 +42,7 @@ Razem to 160 punktów. [^rozporzadzenie] Dodatkowe dostaniesz za wykształcenie 
 | Prawo jazdy A, C albo C+E | 5 za każdą kategorię |
 | Język obcy na poziomie B2 | 4, a za drugi język 2 |
 
-To najczęstsze pozycje. Pełną listę podaje Policja [^preferencje], a sumę policzysz w [kalkulatorze punktów](/kalkulator-punktow-policja).
+To najczęstsze pozycje. [^preferencje] Resztę znajdziesz w [tabeli punktów dodatkowych](/poradniki/punkty-dodatkowe-do-policji), a sumę policzysz w [kalkulatorze punktów](/kalkulator-punktow-policja).
 
 ## Gdy odpadniesz
 | Etap | Kiedy można zacząć od nowa |

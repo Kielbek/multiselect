@@ -2,7 +2,7 @@
 slug: szkolenie-podstawowe-w-policji
 title: Szkolenie podstawowe w Policji: jak wygląda i jaki jest egzamin
 description: Gdzie się szkolisz, czy musisz mieszkać w szkole i ile punktów daje zaliczenie egzaminu końcowego. Zasady z rozporządzenia z 2025 roku.
-updated: 2026-12-24
+updated: 2026-12-25
 art: szkola
 topic: sluzba
 cta: mini-knowledge
@@ -36,7 +36,7 @@ Kto nie zda, jest usuwany ze szkolenia. Może zostać skierowany na nie jeszcze 
 ## Kto ma krótszą drogę
 - Absolwenci klas o profilu mundurowym mogą mieć szkolenie uzupełniające różnice programowe. [^ustawa]
 - Podobnie absolwenci studiów objętych porozumieniem z Policją, jeśli wstąpią do służby przed upływem 12 miesięcy od ich ukończenia. [^ustawa]
-- W Akademii w Szczytnie są czteroletnie studia dla policjantów. Program szkolenia podstawowego przerabia się tam na pierwszym roku. [^szczytno]
+- W Akademii w Szczytnie są [czteroletnie studia dla policjantów](/poradniki/studia-w-szczytnie-akademia-policji). Program szkolenia podstawowego przerabia się tam na pierwszym roku. [^szczytno]
 
 ## Co potem
-Służba przygotowawcza trwa 3 lata, a po niej dostajesz mianowanie na stałe. [^ustawa] O kolejnych szczeblach przeczytasz w poradniku [stopnie policyjne po kolei](/poradniki/stopnie-policyjne).
+Służba przygotowawcza trwa 3 lata, a po niej dostajesz mianowanie na stałe. [^ustawa] Zaraz po szkoleniu podstawowym możesz złożyć wniosek o [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta). O kolejnych szczeblach przeczytasz w poradniku [stopnie policyjne po kolei](/poradniki/stopnie-policyjne).

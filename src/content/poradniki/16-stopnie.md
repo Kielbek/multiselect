@@ -2,7 +2,7 @@
 slug: stopnie-policyjne
 title: Stopnie policyjne po kolei: od posterunkowego do generała
 description: Wszystkie 17 stopni w Policji w kolejności, sześć korpusów i najkrótszy czas do awansu. Tabela według ustawy o Policji.
-updated: 2026-12-24
+updated: 2026-12-25
 art: stopnie
 topic: sluzba
 cta: mini-knowledge
@@ -42,4 +42,4 @@ Pierwszy stopień podoficera, aspiranta i oficera wymaga odpowiednich kwalifikac
 - **Komisarze i inspektorzy** układają się podobnie: „pod-” jest na początku. Najniższy oficer młodszy to podkomisarz, a najniższy starszy to podinspektor.
 - **Pułapka:** starszy aspirant jest niżej niż aspirant sztabowy, a sierżant sztabowy niżej niż młodszy aspirant.
 
-Stopień wpływa też na pensję. Zobacz, [ile zarabia policjant](/poradniki/ile-zarabia-policjant).
+Stopień wpływa też na pensję. Zobacz, [ile zarabia policjant](/poradniki/ile-zarabia-policjant). Najkrótszą drogę do stopnia oficera opisują [studia w Szczytnie](/poradniki/studia-w-szczytnie-akademia-policji).
