@@ -438,5 +438,101 @@
   "gdansk-bip": {
     "name": "KWP w Gdańsku: Służba w Policji, ogłoszenie z 2025 roku",
     "url": "https://pomorska.bip.policja.gov.pl/KPG/sluzba-w-policji/30603,Sluzba-w-Policji.html"
+  },
+  "kielce-godziny": {
+    "name": "Policja Świętokrzyska: Godziny przyjmowania dokumentów",
+    "url": "https://swietokrzyska.policja.gov.pl/kie/sluzba-w-policji/informacje-ogloszenia-o-sluzbi/86304,BARDZO-WAZNE.html"
+  },
+  "kielce-sluzba": {
+    "name": "Policja Świętokrzyska: Informacje dotyczące służby w Policji",
+    "url": "https://swietokrzyska.policja.gov.pl/kie/sluzba-w-policji/informacje-ogloszenia-o-sluzbi/67225,Informacje-dotyczace-sluzby-w-Policji.html"
+  },
+  "kielce-informator": {
+    "name": "Policja Świętokrzyska: Informator dla kandydatów",
+    "url": "https://swietokrzyska.policja.gov.pl/kie/sluzba-w-policji/informacje-ogloszenia-o-sluzbi/66941,Informator-dla-kandydatow.html"
+  },
+  "kielce-ogloszenie": {
+    "name": "Policja Świętokrzyska: Ogłoszenie o doborze w 2026 roku",
+    "url": "https://swietokrzyska.policja.gov.pl/kie/sluzba-w-policji/informacje-ogloszenia-o-sluzbi/66911,Ogloszenie-Komendanta-Wojewodzkiego-Policji-w-Kielcach-o-doborze-do-sluzby-w-Pol.html"
+  },
+  "olsztyn-nabor": {
+    "name": "Policja Warmińsko-Mazurska: Rekrutacja do Policji",
+    "url": "https://warminsko-mazurska.policja.gov.pl/ol/praca/rekrutacja-do-sluzby-w/rekrutacja-do-policji/491,Rekrutacja-do-Policji.html"
+  },
+  "olsztyn-etapy": {
+    "name": "Policja Warmińsko-Mazurska: Etapy postępowania",
+    "url": "https://warminsko-mazurska.policja.gov.pl/ol/praca/rekrutacja-do-sluzby-w/etapy/90000,Etapy-postepowania-kwalifikacyjnego-do-Policji.html"
+  },
+  "olsztyn-lista": {
+    "name": "Policja Warmińsko-Mazurska: Lista kandydatów, 30 grudnia 2026 r.",
+    "url": "https://warminsko-mazurska.policja.gov.pl/ol/praca/rekrutacja-do-sluzby-w/listy-kandydatow"
+  },
+  "opole-ogloszenie": {
+    "name": "KWP w Opolu: Ogłoszenie o doborze do służby w 2027 roku",
+    "url": "https://opolska.bip.policja.gov.pl/KWO/rekrutacja-do-sluzby-w/49028,Ogloszenia-dotyczace-rozpoczecia-procedury-kwalifikacyjnej-do-sluzby-w-Policji-w.html"
+  },
+  "opole-informacje": {
+    "name": "KWP w Opolu: Ważne informacje dla kandydatów",
+    "url": "https://opolska.bip.policja.gov.pl/KWO/rekrutacja-do-sluzby-w/33496,Wazne-informacje-dla-kandydatow-do-sluzby-w-Policji.html"
+  },
+  "opole-nabor": {
+    "name": "Policja Opolska: Rekrutacja do służby w Policji",
+    "url": "https://opolska.policja.gov.pl/op/praca/dobor-do-sluzby-w-polic/4584,Rekrutacja-do-sluzby-w-Policji.html"
+  },
+  "opole-listy": {
+    "name": "Policja Opolska: Wyniki zakończonego postępowania",
+    "url": "https://opolska.policja.gov.pl/op/praca/dobor-do-sluzby-w-polic/49056,Wyniki-zakonczonego-postepowania-kwalifikacyjnego-do-sluzby-Policji.html"
+  },
+  "radom-dokumenty": {
+    "name": "Policja Mazowiecka: Gdzie złożyć dokumenty",
+    "url": "https://mazowiecka.policja.gov.pl/ra/praca-w-policji/zostan-policjantem-na-mazowszu/113392,Gdzie-zlozyc-dokumenty.html"
+  },
+  "radom-etapy": {
+    "name": "Policja Mazowiecka: Rekrutacja krok po kroku",
+    "url": "https://mazowiecka.policja.gov.pl/ra/praca-w-policji/zostan-policjantem-na-mazowszu/113388,Rekrutacja.html"
+  },
+  "radom-zarobki": {
+    "name": "Policja Mazowiecka: Kim jesteśmy, co oferujemy",
+    "url": "https://mazowiecka.policja.gov.pl/ra/praca-w-policji/zostan-policjantem-na-mazowszu/113386,Kim-jestesmy-co-oferujemy.html"
+  },
+  "radom-ogloszenia": {
+    "name": "KWP w Radomiu: Ogłoszenia o doborze",
+    "url": "https://mazowiecka.bip.policja.gov.pl/KWR/sluzba-w-policji/2666,DOBOR-KANDYDATOW-DO-SLUZBY-W-POLICJI-OGLOSZENIA-Komendanta-Wojewodzkiego-Policji.html"
+  },
+  "radom-trening": {
+    "name": "KWP w Radomiu: Przygotowanie do testu sprawności",
+    "url": "https://mazowiecka.bip.policja.gov.pl/KWR/sluzba-w-policji/41562,PRZYGOTOWANIE-DO-UDZIALU-W-TESCIE-SPRAWNOSCI-FZYCZNEJ.html"
+  },
+  "radom-listy": {
+    "name": "KWP w Radomiu: Listy rankingowe",
+    "url": "https://mazowiecka.bip.policja.gov.pl/KWR/sluzba-w-policji/14063,LISTY-RANKINGOWE-KANDYDATOW-DO-SLUZBY-W-POLICJI.html"
+  },
+  "gorzow-etapy": {
+    "name": "Policja Lubuska: Procedura kwalifikacyjna",
+    "url": "https://lubuska.policja.gov.pl/go/dolacz-do-policji/procedura-kwalifikacyjna/55173,Procedura-kwalifikacyjna.html"
+  },
+  "gorzow-dokumenty": {
+    "name": "Policja Lubuska: Wymagane dokumenty",
+    "url": "https://lubuska.policja.gov.pl/go/dolacz-do-policji/wymagane-dokumenty/55155,Wymagane-Dokumenty.html"
+  },
+  "gorzow-sprawnosc": {
+    "name": "Policja Lubuska: Test sprawności fizycznej",
+    "url": "https://lubuska.policja.gov.pl/go/dolacz-do-policji/test-sprawnosci-fizycznej/55174,Test-sprawnosci-fizycznej.html"
+  },
+  "gorzow-kontakt": {
+    "name": "Policja Lubuska: Kontakt z zespołem doboru",
+    "url": "https://lubuska.policja.gov.pl/go/dolacz-do-policji/kon/55164,Kontakt.html"
+  },
+  "gorzow-listy": {
+    "name": "Policja Lubuska: Listy rankingowe",
+    "url": "https://lubuska.policja.gov.pl/go/dolacz-do-policji/listy-rankingowe/3583,Listy-rankingowe.html"
+  },
+  "gorzow-wstrzymanie": {
+    "name": "KWP w Gorzowie Wielkopolskim: Wstrzymanie przyjmowania podań",
+    "url": "https://lubuska.bip.policja.gov.pl/KWG/dobor-do-sluzby-w-poli/ogloszenia-o-terminach/48262,OGLOSZENIE-WSTRZYMANIE-PODAN.html"
+  },
+  "olsztyn-kontakt": {
+    "name": "Policja Warmińsko-Mazurska: Kontakt do Sekcji Doboru",
+    "url": "https://warminsko-mazurska.policja.gov.pl/ol/praca/rekrutacja-do-sluzby-w"
   }
 }

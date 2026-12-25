@@ -45,7 +45,8 @@ function inline(raw, page) {
       out.push({ t: '', ref: page.refs.indexOf(m[2]) + 1 });
     } else {
       out.push({ t: m[3], href: m[4] });
-      if (m[4].startsWith('/')) links.push([page.file, m[4]]);
+      // Adres zewnętrzny też trafia na listę, bo linki w tekście otwiera router. Źródła idą do przypisów.
+      if (!m[4].startsWith('#')) links.push([page.file, m[4]]);
     }
     at = m.index + m[0].length;
   }
