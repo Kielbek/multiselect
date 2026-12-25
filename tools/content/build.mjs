@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const sources = JSON.parse(read('src/content/sources.json'));
 const free = JSON.parse(read('public/assets/questions.json')).questions;
 const bank = [...free, ...JSON.parse(read('server/questions-pro.json')).questions];
-const TOPICS = ['nabor', 'miasta', 'testy', 'sluzba'];
+const TOPICS = ['nabor', 'miasta', 'testy', 'kariera', 'sluzba'];
 const CTA = [
   'diagnostic',
   'knowledge-exam',
@@ -163,7 +163,12 @@ const load = (dir) =>
 const guides = load('poradniki');
 const units = load('jednostki');
 const paths = new Set([...guides, ...units].map((a) => a.path));
-const tools = ['/nabor-do-policji-wojewodztwa', '/kalkulator-punktow-policja', '/rekrutacja'];
+const tools = [
+  '/jednostki',
+  '/nabor-do-policji-wojewodztwa',
+  '/kalkulator-punktow-policja',
+  '/rekrutacja',
+];
 for (const [file, href] of links)
   if (!paths.has(href) && !tools.includes(href)) errors.push(`${file}: martwy link ${href}`);
 if (paths.size !== guides.length + units.length) errors.push('Powtórzony slug');

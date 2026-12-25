@@ -39,4 +39,6 @@ Kto nie zda, jest usuwany ze szkolenia. Może zostać skierowany na nie jeszcze 
 - W Akademii w Szczytnie są [czteroletnie studia dla policjantów](/poradniki/studia-w-szczytnie-akademia-policji). Program szkolenia podstawowego przerabia się tam na pierwszym roku. [^szczytno]
 
 ## Co potem
+Najpierw czeka Cię 63 dni służby, w tym część w [oddziale prewencji](/poradniki/oddzial-prewencji-policji). Później możesz wybierać między [stanowiskami w Policji](/poradniki/stanowiska-w-policji).
+
 Służba przygotowawcza trwa 3 lata, a po niej dostajesz mianowanie na stałe. [^ustawa] Zaraz po szkoleniu podstawowym możesz złożyć wniosek o [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta). O kolejnych szczeblach przeczytasz w poradniku [stopnie policyjne po kolei](/poradniki/stopnie-policyjne).

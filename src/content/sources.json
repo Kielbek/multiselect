@@ -534,5 +534,57 @@
   "olsztyn-kontakt": {
     "name": "Policja Warmińsko-Mazurska: Kontakt do Sekcji Doboru",
     "url": "https://warminsko-mazurska.policja.gov.pl/ol/praca/rekrutacja-do-sluzby-w"
+  },
+  "stanowiska": {
+    "name": "Rozporządzenie MSWiA z 16 grudnia 2022 r. w sprawie wykształcenia, kwalifikacji i stażu służby na stanowiskach w Policji (Dz.U. 2023 poz. 2252, zmienione Dz.U. 2025 poz. 221)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002252"
+  },
+  "dzielnicowi": {
+    "name": "Zarządzenie nr 5 Komendanta Głównego Policji w sprawie zadań dzielnicowego (tekst ujednolicony na 12 czerwca 2026 r.)",
+    "url": "https://policja.pl/pol/kgp/biuro-prewencji/wydzial-prewencji/dzielnicowi/128186,Zarzadzenie-nr-5-Komendanta-Glownego-Policji-z-dnia-20-czerwca-2016-r-w-sprawie-.html"
+  },
+  "osp-kursy": {
+    "name": "Ośrodek Szkolenia Policji w Warszawie: Szkolenia i kursy",
+    "url": "https://ksp.policja.gov.pl/osp/osrodek/szkolenia-i-kursy/66728,Szkolenia-i-Kursy.html"
+  },
+  "ksp-drogowka": {
+    "name": "Komenda Stołeczna Policji: Nabór do służby w ruchu drogowym, 1 września 2026 r.",
+    "url": "https://ksp.policja.gov.pl/pl/dzialania/aktualnosci/69501,Kierunek-drogowka-Ruszyl-nabor-do-sluzby-w-ruchu-drogowym.html"
+  },
+  "ksp-kryminalna": {
+    "name": "Komenda Stołeczna Policji: Nabór do służby kryminalnej, 3 kwietnia 2026 r.",
+    "url": "https://ksp.policja.gov.pl/pl/dzialania/aktualnosci/68542,Rusza-nabor-do-sluzby-kryminalnej.html"
+  },
+  "wybor-drogi": {
+    "name": "Policja Pomorska: Dołączając do nas masz możliwość wyboru, 19 lutego 2026 r.",
+    "url": "https://pomorska.policja.gov.pl/pom/informacje/wiadomosci/153240,Dolaczajac-do-nas-masz-mozliwosc-wyboru.html"
+  },
+  "motocykle": {
+    "name": "KMP w Radomiu: Służba w grupie motocyklowej drogówki",
+    "url": "https://mazowiecka.policja.gov.pl/wra/aktualnosci/84674,Zostan-jednym-z-nas-czyli-funkcjonariuszem-grupy-motocyklowej-WRD.html"
+  },
+  "psy-slaskie": {
+    "name": "Policja Śląska: Szkolenie policyjnych psów, 1 września 2024 r.",
+    "url": "https://slaska.policja.gov.pl/kat/informacje/wiadomosci/392718,Szkolenie-policyjnych-psow.html"
+  },
+  "psy-pomorskie": {
+    "name": "Policja Pomorska: Kim jest przewodnik psa w Policji, 5 czerwca 2025 r.",
+    "url": "https://pomorska.policja.gov.pl/pom/informacje/wiadomosci/145663,Zawod-z-misja-Kim-jest-przewodnik-psa-w-Policji-Zostan-pomorskim-policjantem.html"
+  },
+  "psy-policja": {
+    "name": "Policja.pl: Zostań jednym z nas, przewodnik psa służbowego",
+    "url": "https://policja.pl/pol/aktualnosci/236831,Zostan-jednym-z-nas-przewodnik-psa-sluzbowego.html"
+  },
+  "technik-krakow": {
+    "name": "KWP w Krakowie: Ogłoszenie o naborze na technika kryminalistyki, 31 sierpnia 2026 r. (plik)",
+    "url": "https://malopolska.policja.gov.pl/download/386/178186/OgloszenienastronetechnikLK-2026.doc"
+  },
+  "adaptacja-lodz": {
+    "name": "KWP w Łodzi: Adaptacja zawodowa",
+    "url": "https://lodzka.policja.gov.pl/wdo/adaptacja-zawodowa"
+  },
+  "opp-gdansk": {
+    "name": "Policja Pomorska: Oddział Prewencji Policji w Gdańsku",
+    "url": "https://pomorska.policja.gov.pl/pom/komenda/struktura/oddzial-prewencji-polic/522,Oddzial-Prewencji-Policji-w-Gdansku.html"
   }
 }

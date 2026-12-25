@@ -42,4 +42,4 @@ Pierwszy stopień podoficera, aspiranta i oficera wymaga odpowiednich kwalifikac
 - **Komisarze i inspektorzy** układają się podobnie: „pod-” jest na początku. Najniższy oficer młodszy to podkomisarz, a najniższy starszy to podinspektor.
 - **Pułapka:** starszy aspirant jest niżej niż aspirant sztabowy, a sierżant sztabowy niżej niż młodszy aspirant.
 
-Stopień wpływa też na pensję. Zobacz, [ile zarabia policjant](/poradniki/ile-zarabia-policjant). Najkrótszą drogę do stopnia oficera opisują [studia w Szczytnie](/poradniki/studia-w-szczytnie-akademia-policji).
+Do czego służą kwalifikacje, pokazuje tabela [stanowisk w Policji](/poradniki/stanowiska-w-policji). Stopień wpływa też na pensję. Zobacz, [ile zarabia policjant](/poradniki/ile-zarabia-policjant). Najkrótszą drogę do stopnia oficera opisują [studia w Szczytnie](/poradniki/studia-w-szczytnie-akademia-policji).

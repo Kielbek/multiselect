@@ -1,0 +1,54 @@
+---
+slug: oddzial-prewencji-policji
+title: Oddział prewencji Policji: 63 dni po szkoleniu
+description: Po szkoleniu podstawowym czeka Cię 63 dni służby, w tym co najmniej 27 w oddziale prewencji. Co się tam robi i ile się zarabia.
+updated: 2026-12-25
+art: tarcza
+topic: kariera
+---
+Oddział prewencji to miejsce, do którego trafiasz zaraz po szkoleniu podstawowym. Można tam też zostać na dłużej.
+
+## 63 dni na początek
+| Co | Ile |
+| Cała adaptacja po szkoleniu podstawowym | 63 dni służby |
+| Najwyżej godzin | 504 |
+| W oddziale prewencji | co najmniej 27 dni |
+
+Resztę dni możesz spędzić w innej komórce prewencji, a wyjątkowo także w służbie kryminalnej. Potem idziesz do docelowej jednostki, gdzie pomaga Ci opiekun. [^gdansk-nabor]
+
+W Łodzi całe 63 służby opisuje się jako służbę w oddziale prewencji. [^adaptacja-lodz] Zapytaj, jak jest w Twoim województwie.
+
+## Co się tam robi
+- pilnuje porządku na meczach, koncertach i zgromadzeniach,
+- patroluje ulice i wspiera inne komendy,
+- bierze udział w pościgach i poszukiwaniach,
+- przywraca porządek, gdy tłum łamie prawo,
+- pomaga po klęskach żywiołowych i dużych awariach.
+
+Podstawa: [^opp-gdansk] [^adaptacja-lodz].
+
+## Ile się zarabia
+Po szkoleniu podstawowym stawka jest o 500 zł brutto wyższa niż w innych jednostkach.
+
+| Miejsce służby | Brutto miesięcznie |
+| Inna jednostka | 6966,50 zł |
+| Oddział prewencji | 7466,50 zł |
+| Inna jednostka, z dodatkiem stołecznym | 7678,10 zł |
+| Oddział prewencji, z dodatkiem stołecznym | 8178,10 zł |
+
+Na rękę w oddziale bez dodatku stołecznego wychodzi 6794,51 zł przed 26. urodzinami i 6228,51 zł później. Stawki z lutego 2026 roku. [^zarobki]
+
+## Co jest trudne
+- **Noce i weekendy.** Imprezy i mecze są wtedy, gdy inni mają wolne.
+- **Praca w zwartej grupie.** Liczy się wykonywanie poleceń i zaufanie do zespołu.
+- **Emocje.** Często spotykasz ludzi zdenerwowanych albo agresywnych.
+
+## Dla kogo na dłużej
+To dobry wybór, jeśli lubisz sport, zespół i ruch. To też jedno z głównych miejsc [służby kontraktowej](/poradniki/sluzba-kontraktowa-w-policji). [^kontraktowa]
+
+Jeśli wolisz coś innego, po kilku latach możesz zmienić kierunek. Zobacz [stanowiska w Policji](/poradniki/stanowiska-w-policji).
+
+## Jak się przygotować
+1. Popracuj nad kondycją. Zacznij od [testu sprawności](/poradniki/test-sprawnosci-fizycznej-policja).
+2. Naucz się, [kiedy wolno użyć środków przymusu](/poradniki/srodki-przymusu-bezposredniego).
+3. Przeczytaj o [czasie służby i nadgodzinach](/poradniki/czas-pracy-i-urlop-policjanta).
