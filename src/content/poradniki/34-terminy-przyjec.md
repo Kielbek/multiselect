@@ -43,7 +43,7 @@ Policz, na który termin jeszcze zdążysz:
 **Przykład.** Negatywny wynik badania psychologicznego z 11 stycznia pozwala wrócić na to badanie najwcześniej 12 lipca. Czerwiec odpada, więc zostaje wrzesień albo grudzień. Resztę zasad opisuje [ponowna rekrutacja](/poradniki/ponowna-rekrutacja-do-policji). [^rozporzadzenie]
 
 ## Gdy zabraknie miejsca
-O kolejności decyduje suma punktów. Gdy zaliczysz wszystko, ale zabraknie miejsc, przechodzisz na kolejną listę. Nie powtarzasz rekrutacji, ale znowu liczy się miejsce w rankingu. [^rozporzadzenie]
+O kolejności decyduje suma punktów. Gdy zaliczysz wszystko, ale zabraknie miejsc, przechodzisz na kolejną listę. Nie powtarzasz rekrutacji, ale znowu liczy się miejsce w rankingu. Działa to, dopóki ważny jest wynik badania psychologicznego, czyli przez 24 miesiące. [^rozporzadzenie]
 
 Dlatego warto zebrać więcej niż minimum. Sprawdź [punkty dodatkowe](/poradniki/punkty-dodatkowe-do-policji) i policz wynik w [kalkulatorze](/kalkulator-punktow-policja).
 

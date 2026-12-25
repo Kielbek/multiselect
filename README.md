@@ -79,7 +79,7 @@ Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najpr
 | `tools/pwa/sw.js`                                | Praca bez internetu; wersję i listę plików wstawia build           |
 | `src/content/`                                   | Treść poradników i źródła                                          |
 | `public/assets/questions.json`                   | 85 darmowych pytań                                                 |
-| `server/questions-pro.json`                      | 1272 pytań PRO                                                     |
+| `server/questions-pro.json`                      | 1312 pytań PRO                                                     |
 | `tools/bank/`                                    | Źródła bazy i generator zadań graficznych oraz logicznych          |
 | `public/assets/prompt-pytania.md`                | Szablon promptu do nowych paczek                                   |
 
