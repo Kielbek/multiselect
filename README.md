@@ -44,11 +44,12 @@ Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to proj
 Dodaj plik `.md` w `src/content/poradniki/` albo `src/content/jednostki/`. Najprościej skopiować istniejący. Numer w nazwie pliku ustala kolejność.
 
 - Źródło dopisz do `src/content/sources.json`, a w tekście wstaw `[^klucz]`. Numerację i listę źródeł robi skrypt.
-- `art` to nazwa rysunku z `src/app/shared/ui/scene.component.ts`. W treści rysunek wstawia `![opis](rys:nazwa)`.
+- `art` to nazwa rysunku z `src/app/shared/ui/scenes.ts`. W treści rysunek wstawia `![opis](rys:nazwa)`.
 - `topic` wybiera dział na liście: `nabor`, `testy` albo `sluzba`.
 - `cta` wybiera przycisk treningu: `diagnostic`, `mini-knowledge`, `mini-verbal`, `mini-figural` lub `pair-preview`.
 - `![pytanie](grafika-001)` wstawia zadanie graficzne z bazy.
 - Po zmianie treści zaktualizuj `updated`.
+- Po dodaniu artykułu, zmianie tytułu albo rysunku uruchom `npm run og`. Zrobi obrazki do udostępniania linków w `public/og`. Potrzebuje Playwright z Chromium zainstalowanego globalnie.
 
 `npm run content` zatrzyma się na nieznanym źródle, martwym linku wewnętrznym albo opisie o złej długości.
 

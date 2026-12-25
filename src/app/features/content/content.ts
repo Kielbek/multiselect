@@ -78,6 +78,7 @@ export function articleSeo(a: Article, section: SectionKey): Seo {
     title: a.title,
     description: a.description,
     updated: a.updated,
+    image: `/og/${a.slug}.png`,
     trail: [
       { name, path },
       { name: a.short ?? a.title, path: a.path },

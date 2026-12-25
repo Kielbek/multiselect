@@ -12,6 +12,7 @@
     "watch": "ng build --watch --configuration development",
     "pretest": "npm run content",
     "test": "ng test",
+    "og": "npm run content && node tools/og/build.mjs",
     "bank": "node tools/bank/build.mjs",
     "test:server": "tsc -p server/tsconfig.json && node --test server/worker.test.mjs",
     "server": "wrangler d1 migrations apply naboro --local && wrangler dev --port 8787",

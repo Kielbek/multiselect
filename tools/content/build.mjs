@@ -1,6 +1,6 @@
 // Zamienia src/content/**/*.md na dane dla aplikacji i przerywa, gdy treść ma błąd:
 // nieznane źródło, martwy link wewnętrzny, zły opis dla wyszukiwarki.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -193,6 +193,17 @@ writeFileSync(new URL('src/content/stats.json', root), JSON.stringify(stats));
 // Darmowy próbny test musi mieć pełne 40 pytań.
 if (stats.knowledgeFree < 40)
   throw new Error(`Darmowych pytań z wiedzy jest ${stats.knowledgeFree}, a potrzeba 40`);
+// Bez zatrzymywania, bo `npm run og` sam korzysta z tego skryptu.
+const drawn = JSON.parse(read('tools/og/index.json'));
+const stale = [...guides, ...units].filter(
+  (a) =>
+    drawn[a.slug] !== `${a.art}: ${a.title}` ||
+    !existsSync(new URL(`public/og/${a.slug}.png`, root)),
+);
+if (stale.length)
+  console.warn(
+    `Nieaktualne obrazki do linków (npm run og): ${stale.map((a) => a.slug).join(', ')}`,
+  );
 const demo = bank.find((q) => q.id === 'grafika-001');
 writeFileSync(new URL('src/content/content.json', root), JSON.stringify({ guides, units, demo }));
 console.log(`Treść: ${guides.length} poradników, ${units.length} jednostek`);

@@ -8,6 +8,8 @@ export interface Seo {
   title: string;
   description: string;
   updated?: string;
+  /** Własny obrazek do udostępniania, ścieżka od „/”. */
+  image?: string;
   /** Okruszki od strony głównej, bez niej samej. */
   trail?: { name: string; path: string }[];
 }
@@ -39,7 +41,7 @@ export class SeoStrategy extends TitleStrategy {
           'og:title': seo.title,
           'og:description': seo.description,
           'og:url': url,
-          'og:image': `${this.origin}/og.png`,
+          'og:image': this.origin + (seo.image ?? '/og.png'),
         }
       : {};
     for (const key of ['type', 'site_name', 'locale', 'title', 'description', 'url', 'image']) {
@@ -81,7 +83,7 @@ export class SeoStrategy extends TitleStrategy {
           dateModified: seo.updated,
           datePublished: seo.updated,
           inLanguage: 'pl',
-          image: `${this.origin}/og.png`,
+          image: this.origin + (seo.image ?? '/og.png'),
           mainEntityOfPage: url,
           author: org,
           publisher: org,
