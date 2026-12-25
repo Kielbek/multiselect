@@ -87,17 +87,21 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         </p>
         <a routerLink="/kalkulator-punktow-policja" class="btn mt-auto">Policz punkty</a>
       </div>
-      <div
-        class="tone-panel tone-green flex flex-col items-start lg:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
-      >
-        <div>
-          <h2 class="text-2xl">Gdzie złożyć dokumenty?</h2>
-          <p class="mt-3 max-w-2xl text-pretty max-lg:mb-5">
-            Wybierz województwo na mapie. Zobaczysz adres, godziny, punkty kandydatów i dodatek do
-            mieszkania.
-          </p>
-        </div>
-        <a routerLink="/nabor-do-policji-wojewodztwa" class="btn shrink-0">Otwórz mapę</a>
+      <div class="tone-panel tone-green flex h-full flex-col items-start">
+        <h2 class="text-2xl">Gdzie złożyć dokumenty?</h2>
+        <p class="mt-3 mb-5 text-pretty">
+          Wybierz województwo na mapie. Zobaczysz adres, godziny, punkty kandydatów i dodatek do
+          mieszkania.
+        </p>
+        <a routerLink="/nabor-do-policji-wojewodztwa" class="btn mt-auto">Otwórz mapę</a>
+      </div>
+      <div class="tone-panel tone-coral flex h-full flex-col items-start">
+        <h2 class="text-2xl">Dzielnicowy czy drogówka?</h2>
+        <p class="mt-3 mb-5 text-pretty">
+          Odpowiedz na siedem pytań i sprawdź, które stanowisko do Ciebie pasuje i jak do niego
+          dojść.
+        </p>
+        <a routerLink="/quiz-stanowiska-w-policji" class="btn mt-auto">Zrób quiz</a>
       </div>
     </section>
 

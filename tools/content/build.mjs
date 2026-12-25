@@ -167,6 +167,7 @@ const tools = [
   '/jednostki',
   '/nabor-do-policji-wojewodztwa',
   '/kalkulator-punktow-policja',
+  '/quiz-stanowiska-w-policji',
   '/rekrutacja',
 ];
 for (const [file, href] of links)

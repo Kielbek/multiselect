@@ -47,6 +47,8 @@ Tak, na dwa sposoby.
 3. Służba w jednostce, do której Cię przydzielono.
 
 ## Która droga jest dla Ciebie
+Nie wiesz, od czego zacząć? Zrób [quiz o stanowiskach](/quiz-stanowiska-w-policji), ma siedem pytań.
+
 - **Lubisz rozmawiać i znać swoją okolicę:** [dzielnicowy](/poradniki/jak-zostac-dzielnicowym).
 - **Ciągnie Cię do motoryzacji:** [drogówka](/poradniki/jak-dostac-sie-do-drogowki).
 - **Wolisz pracę ze zwierzęciem:** [przewodnik psa](/poradniki/przewodnik-psa-policyjnego).

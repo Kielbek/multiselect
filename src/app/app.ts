@@ -321,6 +321,7 @@ export class App {
         { path: '/jednostki', label: 'Jednostki' },
         { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend' },
         { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
+        { path: '/quiz-stanowiska-w-policji', label: 'Quiz o stanowiskach' },
       ],
     },
   ];
@@ -334,6 +335,7 @@ export class App {
         { path: '/poradniki/test-sprawnosci-fizycznej-policja', label: 'Test sprawności' },
         { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend' },
         { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów' },
+        { path: '/quiz-stanowiska-w-policji', label: 'Quiz o stanowiskach' },
         { path: '/poradniki', label: 'Wszystkie poradniki' },
       ],
     },

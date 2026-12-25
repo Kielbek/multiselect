@@ -24,6 +24,11 @@ import { TOPICS } from './content';
             >Wybierz na mapie</a
           >
         }
+        @if (t.id === 'kariera') {
+          <a routerLink="/quiz-stanowiska-w-policji" class="btn btn-primary mt-3"
+            >Sprawdź, co do Ciebie pasuje</a
+          >
+        }
         <ul class="border-line mt-4 border-t">
           @for (a of t.items; track a.path) {
             <li class="border-line border-b">

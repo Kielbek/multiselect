@@ -8,8 +8,14 @@ import {
 } from './core/guards/plan.guard';
 import { Seo } from './core/services/seo.strategy';
 
-const seo = (title: string, description: string, name?: string, path?: string): { seo: Seo } => ({
-  seo: { title, description, trail: name && path ? [{ name, path }] : [] },
+const seo = (
+  title: string,
+  description: string,
+  name?: string,
+  path?: string,
+  image?: string,
+): { seo: Seo } => ({
+  seo: { title, description, image, trail: name && path ? [{ name, path }] : [] },
 });
 
 /** Trening: tylko w przeglądarce, poza wynikami wyszukiwania. */
@@ -95,6 +101,7 @@ export const routes: Routes = [
       'Wpisz wyniki czterech prób i sprawdź, ile to punktów. Kalkulator liczy też test wiedzy, rozmowę i punkty za wykształcenie. Z tabelą norm.',
       'Kalkulator punktów',
       '/kalkulator-punktow-policja',
+      '/og/kalkulator-punktow-policja.png',
     ),
     loadComponent: () =>
       import('./features/tools/calculator.component').then((m) => m.CalculatorComponent),
@@ -106,9 +113,21 @@ export const routes: Routes = [
       'Wybierz województwo na mapie i zobacz, gdzie złożyć dokumenty do Policji, w jakich godzinach, ile punktów mieli kandydaci i jaki jest dodatek do mieszkania.',
       'Mapa komend',
       '/nabor-do-policji-wojewodztwa',
+      '/og/nabor-do-policji-wojewodztwa.png',
     ),
     loadComponent: () =>
       import('./features/tools/commands.component').then((m) => m.CommandsComponent),
+  },
+  {
+    path: 'quiz-stanowiska-w-policji',
+    data: seo(
+      'Quiz: które stanowisko w Policji do Ciebie pasuje?',
+      'Siedem pytań i wynik: dzielnicowy, drogówka, przewodnik psa, służba kryminalna, technik albo oddział prewencji. Z wymaganiami i drogą do celu.',
+      'Quiz o stanowiskach',
+      '/quiz-stanowiska-w-policji',
+      '/og/quiz-stanowiska-w-policji.png',
+    ),
+    loadComponent: () => import('./features/tools/quiz.component').then((m) => m.QuizComponent),
   },
   {
     path: 'cennik',

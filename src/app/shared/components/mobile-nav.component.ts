@@ -115,6 +115,7 @@ export class MobileNavComponent {
     { path: '/baza', label: 'Baza pytań', pro: false },
     { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend', pro: false },
     { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów', pro: false },
+    { path: '/quiz-stanowiska-w-policji', label: 'Quiz o stanowiskach', pro: false },
     { path: '/jednostki', label: 'Jednostki', pro: false },
     { path: '/metodologia', label: 'Metodologia i źródła', pro: false },
   ];

@@ -14,6 +14,7 @@ const serverRoutes: ServerRoute[] = [
     'pomoc',
     'kalkulator-punktow-policja',
     'nabor-do-policji-wojewodztwa',
+    'quiz-stanowiska-w-policji',
     'prywatnosc',
     'regulamin',
     '404',

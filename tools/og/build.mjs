@@ -10,7 +10,21 @@ const root = new URL('../../', import.meta.url);
 const read = (p, enc = 'utf8') => readFileSync(new URL(p, root), enc);
 const out = new URL('public/og/', root);
 const { guides, units } = JSON.parse(read('src/content/content.json'));
-const pages = [...guides, ...units];
+/** Narzędzia: slug to adres strony, obrazek podaje trasa w app.routes.ts. */
+const tools = [
+  {
+    slug: 'quiz-stanowiska-w-policji',
+    title: 'Które stanowisko w Policji do Ciebie pasuje?',
+    art: 'sciezki',
+  },
+  {
+    slug: 'nabor-do-policji-wojewodztwa',
+    title: 'Nabór do Policji w Twojej okolicy',
+    art: 'dzielnica',
+  },
+  { slug: 'kalkulator-punktow-policja', title: 'Kalkulator punktów do Policji', art: 'punkty' },
+];
+const pages = [...guides, ...units, ...tools];
 
 const fonts = 'node_modules/@fontsource-variable/public-sans/files/';
 const face = (file, range) =>

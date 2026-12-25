@@ -209,6 +209,11 @@ const CTA = {
               >Inne miasta na mapie</a
             >
           }
+          @if (article().topic === 'kariera') {
+            <a routerLink="/quiz-stanowiska-w-policji" class="btn mt-3 w-full"
+              >Quiz: co do Ciebie pasuje?</a
+            >
+          }
         </nav>
       </aside>
     </div>
