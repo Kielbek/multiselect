@@ -44,7 +44,7 @@ import { ReviewItemsComponent } from './review-items.component';
           <span>Pytanie {{ engine.index() + 1 }} z {{ engine.total() }}</span>
           <span>{{ engine.isExam() ? 'Tryb egzaminu' : 'Tryb nauki' }}</span>
         </div>
-        <div class="bg-line mt-2 h-1.5 overflow-hidden rounded-full" aria-hidden="true">
+        <div class="bg-line mt-3 h-2 overflow-hidden rounded-full" aria-hidden="true">
           <div
             class="bg-accent h-full transition-[width]"
             [style.width.%]="((engine.index() + 1) / engine.total()) * 100"
@@ -82,7 +82,7 @@ import { ReviewItemsComponent } from './review-items.component';
           (removed)="history.toggleFlag($event)"
         />
       } @else if (engine.current(); as q) {
-        <section class="mt-4 flex-1 sm:mt-8" aria-labelledby="question">
+        <section class="panel mt-4 sm:mt-8" aria-labelledby="question">
           <div class="flex min-h-6 items-center gap-3">
             @if (engine.isExam()) {
               @if (engine.questionSecondsLeft() !== null) {

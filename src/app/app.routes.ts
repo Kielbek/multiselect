@@ -21,6 +21,18 @@ const seo = (
 /** Trening: tylko w przeglądarce, poza wynikami wyszukiwania. */
 const APP_ROUTES: Routes = [
   {
+    path: 'trening-zdarzenia',
+    title: 'Pamięć zdarzeń',
+    loadComponent: () =>
+      import('./features/dashboard/incident.component').then((m) => m.IncidentComponent),
+  },
+  {
+    path: 'trening-wzrokowy',
+    title: 'Trening wzrokowy',
+    loadComponent: () =>
+      import('./features/dashboard/visual.component').then((m) => m.VisualComponent),
+  },
+  {
     path: 'pulpit',
     title: 'Pulpit',
     loadComponent: () =>

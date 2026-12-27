@@ -155,7 +155,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
             class="no-print bg-surface border-line sticky top-0 z-10 border-b"
             [class.lg:hidden]="shell()"
           >
-            <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6 lg:h-16">
+            <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6 lg:h-18">
               <ng-container [ngTemplateOutlet]="logo" />
               <nav
                 aria-label="Strony"
@@ -232,11 +232,17 @@ const SKELETONS: Record<string, SkeletonKind> = {
         </main>
 
         @if (!focused()) {
-          <footer class="border-line no-print mt-8 border-t">
+          <footer class="border-line no-print border-t">
             @if (!shell()) {
               <div
-                class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-8 text-sm sm:grid-cols-3 sm:px-6"
+                class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-10 text-sm sm:grid-cols-3 sm:px-6 lg:grid-cols-4"
               >
+                <div class="col-span-full lg:col-span-1">
+                  <ng-container [ngTemplateOutlet]="logo" />
+                  <p class="text-muted mt-2 max-w-52 leading-relaxed">
+                    Przygotowanie do służby w Policji
+                  </p>
+                </div>
                 @for (group of footer; track group.name) {
                   <nav [attr.aria-label]="group.name">
                     <h2 class="font-semibold">{{ group.name }}</h2>

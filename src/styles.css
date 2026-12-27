@@ -1,23 +1,23 @@
-@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/inter';
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --c-page: #ffffff;
+  --c-page: #f6f8fc;
   --c-surface: #ffffff;
   --c-sunken: #edf1f5;
-  --c-line: #cfd8e1;
+  --c-line: #dce4ef;
   --c-control: #7f8e9e;
-  --c-ink: #14243a;
-  --c-muted: #516173;
-  --c-primary: #1a4fa3;
+  --c-ink: #0b1f3a;
+  --c-muted: #536580;
+  --c-primary: #1955ad;
   --c-primary-ink: #ffffff;
-  --c-accent: #1a4fa3;
+  --c-accent: #1955ad;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #d3e5fb;
-  --c-series: #1a4fa3;
+  --c-accent-soft: #e8f0ff;
+  --c-series: #1955ad;
   --c-good: #17693a;
   --c-good-soft: #def3e5;
   --c-warn: #7d4a00;
@@ -28,15 +28,9 @@
   --c-seen: #8db8ec;
   --sk-light: #ffffffb3;
 }
-/* Wyróżnione pole podmienia te same zmienne, więc zawartość nie wymaga osobnych klas. */
 .block-lead {
-  --c-page: #cfe3fb;
-  --c-surface: #cfe3fb;
-  --c-sunken: #bcd7f6;
-  --c-line: #9cbfe6;
-  --c-control: #5b7fa8;
-  --c-muted: #33496a;
-  --c-accent-soft: #bcd7f6;
+  --c-surface: #ebf3ff;
+  --c-raised: #fff;
 }
 /* Tylko ekran: wydruk zawsze używa jasnych kolorów. */
 @media screen {
@@ -86,10 +80,10 @@
   --i-light: #c6e0fc;
   --i-floor: #82b6ed;
   --i-mid: #2f78cf;
-  --i-dark: #1a4fa3;
+  --i-dark: #1955ad;
   --t-bg: #a9d0f9;
   --t-mid: #2f78cf;
-  --t-strong: #1a4fa3;
+  --t-strong: #1955ad;
 }
 .tone-yellow {
   --i-bg: #ffd75e;
@@ -146,19 +140,19 @@
 /* Arkusz z zadaniem jest biały także na wyróżnionym polu i w ciemnym motywie. */
 .sheet-white {
   color-scheme: light;
-  --c-page: #ffffff;
+  --c-page: #f6f8fc;
   --c-surface: #ffffff;
   --c-sunken: #edf1f5;
-  --c-line: #cfd8e1;
+  --c-line: #dce4ef;
   --c-control: #7f8e9e;
-  --c-ink: #14243a;
-  --c-muted: #516173;
-  --c-primary: #1a4fa3;
+  --c-ink: #0b1f3a;
+  --c-muted: #536580;
+  --c-primary: #1955ad;
   --c-primary-ink: #ffffff;
-  --c-accent: #1a4fa3;
+  --c-accent: #1955ad;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #d3e5fb;
-  --c-series: #1a4fa3;
+  --c-accent-soft: #e8f0ff;
+  --c-series: #1955ad;
   --c-good: #17693a;
   --c-good-soft: #def3e5;
   --c-warn: #7d4a00;
@@ -171,24 +165,10 @@
   color: var(--c-ink);
 }
 
-/* Zastępczy krój o szerokości Public Sans, żeby tekst nie przeskakiwał przed jej wczytaniem. */
-@font-face {
-  font-family: 'Public Sans Fallback';
-  src: local('Arial'), local('Liberation Sans');
-  font-weight: 100 500;
-  size-adjust: 101.9%;
-}
-@font-face {
-  font-family: 'Public Sans Fallback';
-  src: local('Arial Bold'), local('Liberation Sans Bold');
-  font-weight: 600 900;
-  size-adjust: 98%;
-}
-
 @theme inline {
-  --font-sans: 'Public Sans Variable', 'Public Sans Fallback', system-ui, sans-serif;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --radius-md: 7px;
+  --radius-lg: 12px;
   --color-primary: var(--c-primary);
   --color-primary-ink: var(--c-primary-ink);
   --color-page: var(--c-page);
@@ -233,16 +213,25 @@
 }
 
 @layer components {
+  .panel,
+  .tone-panel,
+  .sheet-white {
+    box-shadow: 0 4px 18px rgb(11 31 58 / 4%);
+  }
+
+  .side-on,
+  .nav-on {
+    color: var(--c-accent);
+  }
   .panel {
     @apply bg-surface border-line rounded-lg border p-4 sm:p-6;
   }
-  /* Pole w kolorze działu. */
+
   .tone-panel {
-    @apply rounded-lg p-5 sm:p-7;
-    background: var(--t-bg);
+    @apply bg-surface border-line rounded-lg border p-5 sm:p-7;
   }
   .btn {
-    @apply border-control bg-raised text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50;
+    @apply border-line bg-raised text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50;
   }
   .btn-primary {
     @apply bg-primary text-primary-ink border-primary hover:bg-primary hover:brightness-90;
@@ -264,7 +253,7 @@
     @apply border-accent text-ink font-semibold;
   }
   .field {
-    @apply border-control bg-raised text-ink min-h-11 w-full rounded-md border px-3 py-2 text-sm;
+    @apply border-line bg-raised text-ink min-h-11 w-full rounded-md border px-3 py-2 text-sm;
   }
   /* Przełącznik widoków. */
   .tabs {

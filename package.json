@@ -16,7 +16,9 @@
     "bank": "node tools/bank/build.mjs",
     "test:server": "tsc -p server/tsconfig.json && node --test server/worker.test.mjs",
     "server": "wrangler d1 migrations apply naboro --local && wrangler dev --port 8787",
-    "deploy": "node -e \"if(!process.env.SITE_URL){console.error('Podaj SITE_URL=https://domena.pl');process.exit(1)}\" && npm run build && wrangler d1 migrations apply naboro --remote && wrangler deploy --var SITE_URL:$SITE_URL"
+    "deploy": "node -e \"if(!process.env.SITE_URL){console.error('Podaj SITE_URL=https://domena.pl');process.exit(1)}\" && npm run build && wrangler d1 migrations apply naboro --remote && wrangler deploy --var SITE_URL:$SITE_URL",
+    "format": "prettier --write \"src/**/*.ts\" \"server/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"server/**/*.ts\""
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -29,6 +31,7 @@
     "@angular/platform-server": "^22.3.4",
     "@angular/router": "^22.3.0",
     "@angular/ssr": "^22.3.2",
+    "@fontsource-variable/inter": "^6.0.1",
     "rxjs": "~7.8.0",
     "stripe": "^23.4.0",
     "tslib": "^2.3.0"

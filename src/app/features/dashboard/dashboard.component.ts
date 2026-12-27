@@ -50,6 +50,42 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         </section>
       }
 
+      @if (history.attempts().length) {
+        <section class="panel grid gap-6 sm:grid-cols-2" aria-label="Twoje postępy">
+          <div>
+            <h2 class="font-semibold">Opanowane pytania w planie</h2>
+            <p class="my-2 text-3xl font-bold tabular-nums">{{ mastery() }}%</p>
+            <div class="bg-sunken h-2 overflow-hidden rounded-full">
+              <div class="bg-accent h-full" [style.width.%]="mastery()"></div>
+            </div>
+          </div>
+          <div>
+            <h2 class="font-semibold">Wyniki próbnych testów wiedzy</h2>
+            @if (recentScores().length) {
+              <ol
+                class="mt-2 flex h-16 items-end gap-2"
+                aria-label="Punkty na 40 możliwych, od najstarszego wyniku"
+              >
+                @for (score of recentScores(); track $index) {
+                  <li
+                    class="flex h-full max-w-12 flex-1 flex-col justify-end text-center text-xs font-semibold"
+                  >
+                    {{ score
+                    }}<span
+                      class="bg-accent mt-1 min-h-0.5 rounded-t"
+                      [style.height.%]="score * 1.65"
+                    ></span>
+                  </li>
+                }
+              </ol>
+            } @else {
+              <p class="text-muted mt-2 text-sm">
+                Po pierwszym próbnym teście zobaczysz tu swoje wyniki.
+              </p>
+            }
+          </div>
+        </section>
+      }
       @if (history.attempts().length === 0) {
         <app-study-panel />
         <app-next-step />
@@ -150,6 +186,26 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
       }
 
+      <a
+        routerLink="/trening-zdarzenia"
+        class="panel flex items-center justify-between gap-4 hover:border-accent"
+        ><span
+          ><strong>Pamięć zdarzeń</strong
+          ><span class="text-muted mt-1 block"
+            >Przeczytaj krótki opis i odpowiedz na cztery pytania bez cofania.</span
+          ></span
+        ><span class="text-accent font-semibold">Ćwicz →</span></a
+      >
+      <a
+        routerLink="/trening-wzrokowy"
+        class="panel flex items-center justify-between gap-4 hover:border-accent"
+        ><span
+          ><strong>Trening wzrokowy</strong
+          ><span class="text-muted mt-1 block"
+            >Pamięć układu pól, fragmenty zdjęć i obracanie sześcianu</span
+          ></span
+        ><span class="text-accent font-semibold">Ćwicz →</span></a
+      >
       <section class="panel flex flex-wrap items-center gap-x-8 gap-y-4" aria-labelledby="know">
         <div class="mr-auto max-w-xl">
           <h2 id="know" class="text-lg">Test wiedzy</h2>
@@ -322,6 +378,20 @@ export class DashboardComponent {
   protected readonly labels = CATEGORY_LABELS;
   protected readonly clock = clock;
   protected readonly questions = questionsLabel;
+  protected readonly mastery = computed(() => {
+    const groups = this.study.progress();
+    const total = groups.reduce((sum, group) => sum + group.total, 0);
+    const mastered = groups.reduce((sum, group) => sum + group.mastered, 0);
+    return total ? Math.floor((100 * mastered) / total) : 0;
+  });
+  protected readonly recentScores = computed(() =>
+    this.history
+      .attempts()
+      .filter((a) => a.preset === 'knowledge-exam')
+      .slice(0, 7)
+      .reverse()
+      .map((a) => a.correct),
+  );
   protected readonly best = computed(() =>
     Math.max(
       0,

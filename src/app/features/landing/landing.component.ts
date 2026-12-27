@@ -1,10 +1,10 @@
+import { IconComponent } from '../../shared/ui/icon.component';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { INTERVALS } from '../../core/logic/study';
 import { DEMO, GUIDES, UNITS } from '../content/content';
 import STATS from '../../../content/stats.json';
-import { Scene, SceneComponent } from '../../shared/ui/scene.component';
 import { questionsLabel } from '../../shared/ui/format';
 import { TryQuestionComponent } from '../content/try-question.component';
 
@@ -14,154 +14,191 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
 
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, SceneComponent, TryQuestionComponent],
+  imports: [IconComponent, RouterLink, TryQuestionComponent],
   template: `
-    <section class="block-lead relative overflow-hidden rounded-none! p-0!">
-      <!-- Powiększone figury z zadań. -->
-      <svg
-        viewBox="0 0 1200 640"
-        preserveAspectRatio="xMinYMax slice"
-        class="absolute inset-0 size-full max-lg:hidden"
-        aria-hidden="true"
-      >
-        <circle class="tone-coral fill-(--t-bg)" cx="640" cy="60" r="110" />
-        <path class="tone-green fill-(--t-bg)" d="M560 640 720 350l160 290z" />
-        <path class="tone-yellow fill-(--t-bg)" d="M1000-60h260v330h-260z" />
-      </svg>
+    <section class="border-line border-b bg-[#e6eef7] dark:bg-[#172940]">
       <div
-        class="page relative grid items-center gap-10 pt-10 pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-16"
+        class="page grid items-center gap-6 pt-10 pb-0! lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pt-0"
       >
-        <div>
-          <h1 class="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4rem]">
-            Przygotuj się do testów do Policji
+        <div class="lg:py-14">
+          <h1
+            class="text-[2.55rem] leading-[1.06] tracking-[-0.05em] sm:text-6xl lg:text-[clamp(3.35rem,4.7vw,4.1rem)]"
+          >
+            Przygotuj się do<br />testów do Policji
           </h1>
-          <p class="mt-6 max-w-lg text-lg text-pretty">
-            Test wiedzy i badanie psychologiczne w jednym miejscu. Uczysz się 15 minut dziennie, a
-            aplikacja pilnuje powtórek i pokazuje, co jeszcze sprawia Ci kłopot.
+          <p class="text-muted mt-5 max-w-lg text-base leading-relaxed sm:text-lg">
+            Rozwiąż 24 zadania na czas. W raporcie sprawdzisz swoje odpowiedzi i zobaczysz, co
+            jeszcze warto przećwiczyć.
           </p>
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
             <button
               type="button"
-              class="btn btn-primary px-6 text-base max-sm:w-full"
+              class="btn btn-primary min-h-13 px-6 text-base max-sm:w-full"
               (click)="launcher.free('diagnostic')"
             >
               Zrób test diagnostyczny
             </button>
             <a
               routerLink="/poradniki/jak-dostac-sie-do-policji"
-              class="btn px-6 text-base max-sm:w-full"
-              >Zobacz etapy rekrutacji</a
-            >
+              class="flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline max-sm:hidden"
+              >Etapy rekrutacji <app-icon name="arrow"
+            /></a>
           </div>
-          <p class="mt-4 text-sm">24 pytania na czas, za darmo i bez konta.</p>
+          <p class="text-muted mt-3 text-sm max-sm:text-center">
+            Test jest bezpłatny. Nie musisz zakładać konta.
+          </p>
         </div>
-        <div class="sheet-white rounded-lg p-5 sm:p-7"><app-try-question [q]="demo" /></div>
-      </div>
-    </section>
-
-    <section class="page grid items-start gap-5 pt-14 pb-0! lg:grid-cols-2" aria-label="Narzędzia">
-      <div class="tone-panel tone-blue flex h-full flex-col items-start">
-        <h2 class="text-2xl">Test wiedzy: 40 punktów do wzięcia</h2>
-        <p class="mt-3 mb-5 text-pretty">
-          {{ knowledge }} o Policji i przepisach. Przy każdej odpowiedzi jest artykuł ustawy.
-          Darmowy próbny test ma 40 pytań i 40 minut, jak w naborze.
-        </p>
-        <div class="mt-auto flex flex-wrap gap-3 max-sm:w-full">
-          <button
-            type="button"
-            class="btn btn-primary max-sm:w-full"
-            (click)="launcher.free('knowledge-exam')"
-          >
-            Zrób próbny test
-          </button>
-          <button type="button" class="btn max-sm:w-full" (click)="launcher.free('mini-knowledge')">
-            Najpierw 10 pytań
-          </button>
+        <div class="relative mx-auto w-full max-w-sm self-end lg:mt-10 lg:max-w-[29rem]">
+          <img
+            class="relative block w-full"
+            src="/assets/patrol.webp"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+            alt="Policjantka i policjant w granatowych mundurach polskiej Policji"
+          />
         </div>
       </div>
-      <div class="tone-panel tone-yellow flex h-full flex-col items-start">
-        <h2 class="text-2xl">Ile masz już punktów?</h2>
-        <p class="mt-3 mb-5 text-pretty">
-          Wpisz wyniki rzutu, siadów i biegów. Kalkulator poda punkty i powie, ile brakuje do
-          następnego progu.
-        </p>
-        <a routerLink="/kalkulator-punktow-policja" class="btn mt-auto">Policz punkty</a>
-      </div>
-      <div class="tone-panel tone-green flex h-full flex-col items-start">
-        <h2 class="text-2xl">Gdzie złożyć dokumenty?</h2>
-        <p class="mt-3 mb-5 text-pretty">
-          Wybierz województwo na mapie. Zobaczysz adres, godziny, punkty kandydatów i dodatek do
-          mieszkania.
-        </p>
-        <a routerLink="/nabor-do-policji-wojewodztwa" class="btn mt-auto">Otwórz mapę</a>
-      </div>
-      <div class="tone-panel tone-coral flex h-full flex-col items-start">
-        <h2 class="text-2xl">Dzielnicowy czy drogówka?</h2>
-        <p class="mt-3 mb-5 text-pretty">
-          Odpowiedz na siedem pytań i sprawdź, które stanowisko do Ciebie pasuje i jak do niego
-          dojść.
-        </p>
-        <a routerLink="/quiz-stanowiska-w-policji" class="btn mt-auto">Zrób quiz</a>
-      </div>
     </section>
 
-    <section class="page pt-14 pb-0!" aria-labelledby="stages">
-      <h2 id="stages" class="text-3xl sm:text-4xl">Co Cię czeka w rekrutacji</h2>
-      <ol class="mt-6 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-        @for (s of stages; track s.path) {
-          <li>
-            <a [routerLink]="s.path" class="group flex items-center gap-4 sm:block">
-              <app-scene
-                class="h-21 w-28 shrink-0 overflow-hidden rounded-lg sm:h-44 sm:w-full"
-                [name]="s.art"
-              />
-              <span class="block sm:mt-3">
-                <span class="group-hover:text-accent block text-lg font-bold group-hover:underline"
-                  >{{ $index + 1 }}. {{ s.name }}</span
-                >
-                <span class="text-muted block">{{ s.text }}</span>
-              </span>
-            </a>
-          </li>
-        }
-      </ol>
-      <p class="text-muted mt-5">
-        Kolejność ustala komenda. Swoje daty zapiszesz w
-        <a routerLink="/rekrutacja" class="text-accent underline">Mojej rekrutacji</a>.
-      </p>
-    </section>
-
-    <section class="page grid gap-10 py-14 lg:grid-cols-2 lg:gap-14" aria-labelledby="how">
-      <div>
-        <h2 id="how" class="text-3xl sm:text-4xl">Pięć powtórek zamiast kucia</h2>
-        <p class="mt-4 max-w-lg text-lg text-pretty">
-          To, co umiesz, wraca po 1, 3, 7, 14 i 30 dniach. Błąd wraca od razu, z wyjaśnieniem.
-        </p>
-        <p class="text-muted mt-4 max-w-lg">
-          Podaj datę testu, a nowe zadania rozłożą się na dni, które zostały. Ostatnie trzy dni są
-          tylko na powtórki.
-        </p>
-      </div>
-      <figure>
-        <div class="grid max-w-xl grid-flow-col grid-cols-8 grid-rows-7 gap-1" aria-hidden="true">
-          @for (d of weeks; track d.day) {
-            <span
-              class="grid h-8 place-items-center sm:h-10 text-sm font-bold tabular-nums"
-              [class]="d.on ? 'bg-primary text-primary-ink' : 'bg-sunken'"
-              >{{ d.on ? d.day : '' }}</span
+    <section class="bg-surface border-line border-b" aria-label="Test wiedzy i rekrutacja">
+      <div class="page grid gap-10 py-10 lg:grid-cols-2 lg:gap-20 lg:py-14">
+        <div>
+          <h2 class="text-3xl">Próbny test wiedzy</h2>
+          <p class="text-muted mt-4 max-w-md leading-relaxed">
+            Masz 40 minut na 40 pytań, tak jak podczas naboru. Po teście sprawdzisz odpowiedzi i
+            podstawy prawne.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <button type="button" class="btn px-5" (click)="launcher.free('knowledge-exam')">
+              Rozwiąż test
+            </button>
+            <button
+              type="button"
+              class="text-accent min-h-11 text-sm font-semibold hover:underline"
+              (click)="launcher.free('mini-knowledge')"
             >
-          }
+              Zacznij od 10 pytań
+            </button>
+          </div>
+          <p class="text-muted mt-3 text-sm">Pełna baza zawiera {{ knowledge }}.</p>
         </div>
-        <figcaption class="text-muted mt-3 text-sm">
-          Jedno zadanie przez osiem tygodni. Niebieskie pola to dni, w których je widzisz.
-        </figcaption>
-      </figure>
+        <nav aria-label="Przydatne w rekrutacji" class="border-line border-t">
+          @for (link of shortcuts; track link.path) {
+            <a
+              [routerLink]="link.path"
+              class="border-line hover:text-accent flex min-h-14 items-center justify-between gap-4 border-b py-3 font-semibold"
+            >
+              {{ link.title }} <app-icon class="text-accent" name="arrow" />
+            </a>
+          }
+        </nav>
+      </div>
     </section>
-
-    <div class="page grid gap-x-14 gap-y-10 py-0! lg:grid-cols-2">
-      <section class="panel" aria-labelledby="guides">
+    <section
+      class="page grid items-center gap-8 py-12 lg:grid-cols-2 lg:gap-20 lg:py-16"
+      aria-labelledby="sample"
+    >
+      <div>
+        <h2 id="sample" class="text-3xl sm:text-4xl">Zadania graficzne</h2>
+        <p class="text-muted mt-5 max-w-md text-lg leading-relaxed">
+          Spójrz na figury w każdym wierszu. Co zmienia się w ich kształcie i wypełnieniu?
+        </p>
+        <p class="text-muted mt-3 max-w-md leading-relaxed">
+          Wybierz brakującą figurę z sześciu odpowiedzi. Od razu zobaczysz wyjaśnienie.
+        </p>
+        <button
+          type="button"
+          class="text-accent mt-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline"
+          (click)="launcher.free('mini-figural')"
+        >
+          Przećwicz 10 zadań <app-icon name="arrow" />
+        </button>
+        <a
+          routerLink="/trening-wzrokowy"
+          class="text-accent flex min-h-11 items-center gap-2 font-semibold hover:underline"
+          >Pamięć, zdjęcia i obracanie brył <app-icon name="arrow"
+        /></a>
+      </div>
+      <div class="panel w-full max-w-lg justify-self-center">
+        <app-try-question [q]="demo" />
+      </div>
+    </section>
+    <section class="bg-[#102945] text-white" aria-labelledby="stages">
+      <div class="page grid items-start gap-8 py-12 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:py-16">
+        <div>
+          <h2 id="stages" class="text-3xl sm:text-4xl">Etapy rekrutacji</h2>
+          <p class="mt-5 max-w-md leading-relaxed text-blue-100">
+            Wybierz etap, żeby sprawdzić wymagania i sposób przygotowania. Dokładną kolejność i
+            terminy ustala komenda.
+          </p>
+          <a
+            routerLink="/rekrutacja"
+            class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-blue-200/50 px-4 text-sm font-semibold hover:bg-white/10"
+            ><app-icon name="calendar" />Zapisz swoje terminy</a
+          >
+        </div>
+        <ol class="divide-y divide-white/20 border-y border-white/20">
+          @for (s of stages; track s.path) {
+            <li>
+              <a [routerLink]="s.path" class="group flex items-center gap-4 py-4 sm:gap-6">
+                <span class="text-sm font-semibold text-blue-300 tabular-nums" aria-hidden="true"
+                  >0{{ $index + 1 }}</span
+                >
+                <span class="flex-1"
+                  ><span class="block text-lg font-semibold group-hover:underline">{{
+                    s.name
+                  }}</span>
+                  <span class="block text-sm leading-relaxed text-blue-100">{{
+                    s.text
+                  }}</span></span
+                >
+                <app-icon name="arrow" class="text-blue-200" />
+              </a>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+    <section class="bg-surface border-line border-b" aria-labelledby="how">
+      <div class="page grid items-center gap-8 py-12 lg:grid-cols-2 lg:gap-20 lg:py-16">
+        <div>
+          <h2 id="how" class="text-3xl sm:text-4xl">Plan powtórek</h2>
+          <p class="text-muted mt-5 max-w-md leading-relaxed">
+            Po poprawnej odpowiedzi wrócisz do pytania po 1, 3, 7, 14 i 30 dniach. Jeśli popełnisz
+            błąd, od razu poznasz wyjaśnienie.
+          </p>
+          <p class="text-muted mt-3 max-w-md leading-relaxed">
+            Podaj datę testu, żeby rozłożyć naukę w czasie. Ostatnie trzy dni zostaną na powtórki.
+          </p>
+          <a
+            routerLink="/pulpit"
+            class="text-accent mt-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline"
+            >Otwórz plan nauki <app-icon name="arrow"
+          /></a>
+        </div>
+        <figure>
+          <figcaption class="mb-4 font-semibold">Jedno pytanie przez osiem tygodni</figcaption>
+          <div class="grid grid-cols-7 gap-1.5 text-sm tabular-nums" aria-hidden="true">
+            @for (d of weeks; track d.day) {
+              <span
+                class="grid h-8 place-items-center rounded-sm"
+                [class]="d.on ? 'bg-primary text-primary-ink font-bold' : 'bg-sunken text-muted'"
+                >{{ d.day }}</span
+              >
+            }
+          </div>
+          <p class="text-muted mt-4 text-sm">
+            <span aria-hidden="true" class="bg-primary mr-2 inline-block size-3 rounded-sm"></span
+            >Dni nauki przy poprawnych odpowiedziach: {{ reviewDays.join(', ') }}.
+          </p>
+        </figure>
+      </div>
+    </section>
+    <div class="page grid gap-x-20 gap-y-10 py-12 lg:grid-cols-2 lg:py-16">
+      <section aria-labelledby="guides">
         <h2 id="guides" class="text-2xl">Poradniki</h2>
-        <ul class="divide-line mt-2 divide-y">
+        <ul class="divide-line border-line mt-5 divide-y border-y">
           @for (a of guides; track a.path) {
             <li>
               <a [routerLink]="a.path" class="hover:text-accent block py-3 hover:underline">{{
@@ -172,13 +209,13 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         </ul>
         <a
           routerLink="/poradniki"
-          class="text-accent mt-2 inline-flex min-h-11 items-center underline"
-          >Wszystkie poradniki</a
-        >
+          class="text-accent mt-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline"
+          >Wszystkie poradniki <app-icon name="arrow"
+        /></a>
       </section>
-      <section class="panel" aria-labelledby="units">
-        <h2 id="units" class="text-2xl">Dokąd możesz trafić</h2>
-        <ul class="divide-line mt-2 divide-y">
+      <section aria-labelledby="units">
+        <h2 id="units" class="text-2xl">Jednostki i służby</h2>
+        <ul class="divide-line border-line mt-5 divide-y border-y">
           @for (u of units; track u.path) {
             <li>
               <a [routerLink]="u.path" class="group flex flex-wrap justify-between gap-x-6 py-3">
@@ -192,67 +229,73 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         </ul>
         <a
           routerLink="/jednostki"
-          class="text-accent mt-2 inline-flex min-h-11 items-center underline"
-          >Porównaj jednostki</a
-        >
+          class="text-accent mt-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline"
+          >Porównaj jednostki <app-icon name="arrow"
+        /></a>
       </section>
     </div>
 
-    <section class="page py-12">
-      <p class="max-w-3xl text-lg">
-        <strong>Bez udawania.</strong> Nie mamy pytań z prawdziwego testu MultiSelect-R i nikt nie
-        powinien ich sprzedawać. Ćwiczysz na zadaniach, które ułożyliśmy sami.
-        <a routerLink="/metodologia" class="text-accent underline"
-          >Skąd to wiemy i jak liczymy wyniki</a
-        >
-      </p>
+    <section class="border-line border-y bg-surface" aria-labelledby="method">
+      <div class="page flex flex-wrap items-center justify-between gap-5 py-9">
+        <div>
+          <h2 id="method" class="text-xl">Skąd pochodzą pytania?</h2>
+          <p class="text-muted mt-2 max-w-2xl leading-relaxed">
+            Zadania psychologiczne opracowaliśmy na potrzeby treningu. Nie pochodzą z oficjalnego
+            testu MultiSelect-R.
+          </p>
+        </div>
+        <a routerLink="/metodologia" class="btn">Jak liczymy wyniki <app-icon name="arrow" /></a>
+      </div>
     </section>
   `,
 })
 export class LandingComponent {
   protected readonly launcher = inject(SessionLauncherService);
+  protected readonly shortcuts = [
+    { path: '/trening-zdarzenia', title: 'Pamięć zdarzeń' },
+    { path: '/poradniki/jak-dostac-sie-do-policji', title: 'Etapy rekrutacji do Policji' },
+    { path: '/kalkulator-punktow-policja', title: 'Kalkulator punktów za sprawność' },
+    { path: '/nabor-do-policji-wojewodztwa', title: 'Mapa komend i punkty rekrutacji' },
+    { path: '/quiz-stanowiska-w-policji', title: 'Które stanowisko do Ciebie pasuje?' },
+    { path: '/pulpit', title: 'Twój plan nauki i wyniki' },
+  ];
   protected readonly demo = DEMO;
   protected readonly knowledge = questionsLabel(STATS.knowledge);
   /** Dzień 1. to pierwsza poprawna odpowiedź, kolejne wynikają z odstępów 1, 3, 7, 14, 30. */
+  protected readonly reviewDays = REVIEW_DAYS.map((day) => day + 1);
   protected readonly weeks = Array.from({ length: 56 }, (_, i) => ({
     day: i + 1,
     on: REVIEW_DAYS.includes(i),
   }));
-  protected readonly stages: { name: string; text: string; art: Scene; path: string }[] = [
+  protected readonly stages: { name: string; text: string; path: string }[] = [
     {
       name: 'Dokumenty',
       text: 'Podanie, kwestionariusz i kopie świadectw.',
-      art: 'dokumenty',
       path: '/poradniki/dokumenty-do-policji',
     },
     {
       name: 'Test wiedzy',
       text: '40 pytań w 40 minut, bez progu.',
-      art: 'wiedza',
       path: '/poradniki/test-wiedzy-do-policji',
     },
     {
       name: 'Test sprawności',
       text: 'Cztery próby, od 32 punktów.',
-      art: 'bieg',
       path: '/poradniki/test-sprawnosci-fizycznej-policja',
     },
     {
       name: 'Badanie psychologiczne',
       text: 'Test na komputerze i rozmowa z psychologiem.',
-      art: 'test',
       path: '/poradniki/test-multiselect-policja',
     },
     {
       name: 'Rozmowa kwalifikacyjna',
       text: 'Do 30 minut, od 36 punktów.',
-      art: 'rozmowa',
       path: '/poradniki/rozmowa-kwalifikacyjna-policja',
     },
     {
       name: 'Komisja lekarska',
       text: 'Wzrok, waga i ogólny stan zdrowia.',
-      art: 'lekarz',
       path: '/poradniki/komisja-lekarska-do-policji',
     },
   ];

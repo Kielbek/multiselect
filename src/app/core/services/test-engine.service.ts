@@ -126,6 +126,7 @@ export class TestEngineService {
   readonly config = computed(() => this.state()?.config ?? null);
   readonly isExam = computed(() => this.config()?.mode === 'exam');
   readonly freeOrder = computed(() => !!this.config()?.freeOrder);
+  private readonly requiresConfirmation = computed(() => this.isExam() && !this.freeOrder());
   readonly index = computed(() => this.state()?.index ?? 0);
   readonly total = computed(() => this.state()?.questionIds.length ?? 0);
   readonly answeredCount = computed(() => Object.keys(this.state()?.answers ?? {}).length);
@@ -217,25 +218,27 @@ export class TestEngineService {
       this.storage.remove(KEY);
       return;
     }
-    this.now.set(Date.now());
     this.state.set(saved);
     this.startTicker();
+    this.checkDeadlines();
   }
 
   /** Nauka: od razu zatwierdza. Egzamin: zaznacza, a zatwierdza dopiero „Dalej”. */
   select(value: AnswerValue): void {
+    if (this.checkDeadlines()) return;
     const s = this.state();
     if (!s || this.answer()) return;
-    if (this.isExam() && !this.freeOrder()) this.state.set({ ...s, pending: value });
+    if (this.requiresConfirmation()) this.state.set({ ...s, pending: value });
     else this.commit(value, false);
     this.persist();
   }
 
   /** Zwraca zakończone podejście, jeśli to było ostatnie pytanie. */
   next(): Attempt | null {
+    if (this.checkDeadlines()) return this.finished();
     const s = this.state();
     if (!s) return null;
-    if (this.isExam() && !this.freeOrder()) {
+    if (this.requiresConfirmation()) {
       if (s.pending === null) return null;
       this.commit(s.pending, false);
     }
@@ -243,26 +246,32 @@ export class TestEngineService {
   }
 
   previous(): boolean {
+    if (this.checkDeadlines()) return false;
     const s = this.state();
     if (!s || !this.canGoBack()) return false;
-    this.state.set({ ...s, index: s.index - 1, pending: null, questionStartedAt: Date.now() });
-    this.persist();
+    this.moveTo(s, s.index - 1);
     return true;
   }
 
   /** Skok do pytania, tylko przy dowolnej kolejności. */
   goTo(index: number): void {
+    if (this.checkDeadlines()) return;
     const s = this.state();
-    if (!s || !this.freeOrder() || !(index >= 0 && index < s.questionIds.length)) return;
-    this.state.set({ ...s, index, questionStartedAt: Date.now() });
+    if (!s || !this.freeOrder()) return;
+    if (!Number.isInteger(index) || index < 0 || index >= s.questionIds.length) return;
+    this.moveTo(s, index);
+  }
+
+  private moveTo(session: SessionState, index: number): void {
+    this.state.set({ ...session, index, pending: null, questionStartedAt: Date.now() });
     this.persist();
   }
 
   finish(): Attempt | null {
+    if (this.checkDeadlines()) return this.finished();
     const s = this.state();
     if (!s) return null;
-    if (s.pending !== null) this.commit(s.pending, false);
-    return this.complete();
+    return this.finishSession(s);
   }
 
   abandon(): void {
@@ -274,18 +283,23 @@ export class TestEngineService {
   /** Podejście zapisane na koniec sesji, także po upływie czasu. */
   readonly finished = signal<Attempt | null>(null);
 
-  /** Wywoływane przez zegar; `now` jest parametrem na potrzeby testów. */
-  tick(now = Date.now()): void {
+  /** Zwraca true, gdy upłynął limit i akcja dotyczy już nieaktualnego pytania. */
+  private checkDeadlines(): boolean {
+    const now = Date.now();
     this.now.set(now);
     const s = this.state();
-    if (!s) return;
+    if (!s) return false;
     if (s.deadline !== null && now >= s.deadline) {
-      if (s.pending !== null) this.commit(s.pending, false);
-      this.complete();
-    } else if (s.questionDeadline !== null && now >= s.questionDeadline) {
+      this.finishSession(s);
+      return true;
+    }
+
+    if (s.questionDeadline !== null && now >= s.questionDeadline) {
       this.commit(s.pending, s.pending === null);
       this.advance();
+      return true;
     }
+    return false;
   }
 
   private draw(config: SessionConfig): Question[] {
@@ -335,6 +349,11 @@ export class TestEngineService {
     });
     this.persist();
     return null;
+  }
+
+  private finishSession(session: SessionState): Attempt | null {
+    if (session.pending !== null) this.commit(session.pending, false);
+    return this.complete();
   }
 
   private complete(): Attempt | null {
@@ -387,7 +406,8 @@ export class TestEngineService {
   private startTicker(): void {
     this.stopTicker();
     this.finished.set(null);
-    if (this.state()?.deadline !== null) this.ticker = setInterval(() => this.tick(), 250);
+    if (this.state()?.deadline !== null)
+      this.ticker = setInterval(() => this.checkDeadlines(), 250);
   }
 
   private stopTicker(): void {

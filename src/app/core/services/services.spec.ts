@@ -176,6 +176,49 @@ describe('plan, bank i silnik', () => {
     expect(engine.secondsLeft()).toBeNull();
   });
 
+  it('ignoruje nieprawidłowe indeksy pytań podczas egzaminu', async () => {
+    const { engine } = await setup();
+    engine.start(KNOWLEDGE_EXAM);
+    engine.goTo(3);
+    for (const index of [-1, 1.5, NaN, engine.total()]) {
+      engine.goTo(index);
+      expect(engine.index()).toBe(3);
+    }
+  });
+
+  it('odrzuca spóźnioną zmianę odpowiedzi przed kolejnym tyknięciem zegara', async () => {
+    const { engine } = await setup();
+    engine.start(KNOWLEDGE_EXAM);
+    engine.select(1);
+    vi.setSystemTime(Date.now() + engine.secondsLeft()! * 1000);
+    engine.select(2);
+    expect(engine.finished()?.answers[0].value).toBe(1);
+    expect(engine.active()).toBe(false);
+  });
+
+  it('po limicie pytania kliknięcie nie zaznacza odpowiedzi w następnym', async () => {
+    const { engine, plan } = await setup();
+    plan.startDemo();
+    engine.start({ ...EXAM, categories: ['verbal'] });
+    vi.setSystemTime(Date.now() + engine.current()!.timeLimitSec! * 1000);
+    engine.select(1);
+    expect(engine.index()).toBe(1);
+    expect(engine.selected()).toBeNull();
+    expect(engine.finish()?.timedOut).toBe(1);
+  });
+
+  it('od razu kończy przywrócony egzamin po terminie', async () => {
+    const { engine } = await setup();
+    engine.start(KNOWLEDGE_EXAM);
+    engine.select(1);
+    vi.setSystemTime(Date.now() + engine.secondsLeft()! * 1000);
+    const { engine: again } = await setup();
+    again.restore();
+    expect(again.active()).toBe(false);
+    expect(again.finished()?.answers[0].value).toBe(1);
+    engine.abandon();
+  });
+
   it('po czasie kończy egzamin i zapisuje raport', async () => {
     const { engine, history } = await setup();
     engine.start(FREE_PRESETS.diagnostic);
