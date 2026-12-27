@@ -7,8 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Domyślnie poza wyszukiwarką; strony z treścią ustawiają index,follow. -->
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#132035" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -25,14 +24,15 @@
       }
     </style>
     <script>
-      // Motyw ustawiony przed pierwszym rysowaniem, żeby strona nie mrugała.
+      // Jasny, chyba że ktoś wybrał ciemny. Ustawiony przed pierwszym rysowaniem, żeby nie mrugało.
       (function () {
         var saved = null;
         try {
           saved = JSON.parse(localStorage.getItem('mst.theme'));
         } catch (e) {}
-        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle('dark', dark);
+        if (saved !== 'dark') return;
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name=theme-color]').content = '#132035';
       })();
     </script>
   </head>
