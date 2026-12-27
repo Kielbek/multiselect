@@ -7,7 +7,7 @@ import {
   requireUser,
   setPassword,
 } from './auth';
-import { checkout, listOrders, salesOpen, webhook, withdraw } from './billing';
+import { checkout, cleanUp, listOrders, salesOpen, webhook, withdraw } from './billing';
 import { ApiError, Env, json } from './env';
 import { MAX_PROGRESS, deleteProgress, getProgress, saveProgress } from './progress';
 import { sendWeeklyReport } from './report';
@@ -106,7 +106,9 @@ export default {
   },
   async scheduled(event: ScheduledController, env: Env): Promise<void> {
     // Osobno, żeby awaria jednego nie zatrzymała drugiego.
-    const jobs = [sendReminders, sendWeeklyReport].map((job) => job(env, event.scheduledTime));
+    const jobs = [cleanUp, sendReminders, sendWeeklyReport].map((job) =>
+      job(env, event.scheduledTime),
+    );
     for (const r of await Promise.allSettled(jobs))
       if (r.status === 'rejected') console.error(r.reason);
   },

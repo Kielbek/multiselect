@@ -162,6 +162,8 @@ test('pytania PRO tylko z opłaconym planem', async () => {
     ['9900', 'payment'],
   );
   assert.match(s.mails.at(-1).subject, /Potwierdzenie zakupu/);
+  for (const part of ['REGULAMIN', 'Test sp. z o.o.', '+48 600 000 000', 'Data zawarcia umowy'])
+    assert.ok(s.mails.at(-1).text.includes(part), `mail po zakupie: ${part}`);
   await s.exec(`UPDATE orders SET paid_at = paid_at - ${3650 * DAY}`);
   assert.equal((await user.get('/api/questions')).status, 200, 'dostęp nie wygasa');
 });
@@ -474,4 +476,27 @@ test('Google: bez kluczy przycisk i adres są wyłączone', async () => {
   } finally {
     await off.stop();
   }
+});
+
+test('dane znikają w terminach z polityki prywatności', async () => {
+  await s.login('a@b.pl');
+  const now = Date.UTC(2033, 5, 1);
+  const add = (id, status, created, paid, user) =>
+    s.db
+      .prepare(
+        `INSERT INTO orders (id, user_id, status, amount, created_at, paid_at)
+         VALUES (?, ${user ? '(SELECT id FROM users)' : 'NULL'}, ?, 9900, ?, ?)`,
+      )
+      .bind(id, status, created, paid)
+      .run();
+  const DAY = 86_400_000;
+  await add('porzucone', 'open', now - 31 * DAY, null, true);
+  await add('swieze', 'open', now - 2 * DAY, null, true);
+  await add('stare', 'paid', 1, Date.UTC(2026, 11, 31), false);
+  await add('jeszcze', 'paid', 1, Date.UTC(2027, 0, 2), false);
+  await add('z-kontem', 'paid', 1, Date.UTC(2026, 11, 31), true);
+  await s.cron(now);
+  const left = (await s.rows('orders')).map((o) => o.id).sort();
+  assert.deepEqual(left, ['jeszcze', 'swieze', 'z-kontem']);
+  assert.equal((await s.rows('sessions')).length, 0);
 });

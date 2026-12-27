@@ -181,8 +181,10 @@ const TITLES: Record<Mode, string> = {
           </form>
           @if (mode() === 'new') {
             <p class="text-muted mt-3 text-sm">
-              Jak używamy adresu:
-              <a routerLink="/prywatnosc" class="text-accent underline">Prywatność</a>.
+              Zakładając konto, akceptujesz
+              <a routerLink="/regulamin" class="text-accent underline">regulamin</a>. Jak używamy
+              Twoich danych, opisuje
+              <a routerLink="/prywatnosc" class="text-accent underline">polityka prywatności</a>.
             </p>
           }
           @if (mode() === 'forgot') {

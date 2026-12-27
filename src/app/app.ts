@@ -373,7 +373,7 @@ export class App {
         { path: '/o-nas', label: 'O nas' },
         { path: '/metodologia', label: 'Metodologia i źródła' },
         { path: '/regulamin', label: 'Regulamin' },
-        { path: '/prywatnosc', label: 'Prywatność' },
+        { path: '/prywatnosc', label: 'Polityka prywatności' },
       ],
     },
   ];

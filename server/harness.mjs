@@ -36,7 +36,7 @@ export async function startServer({
         setup: (b) =>
           b.onLoad({ filter: /site\.config\.ts$/ }, () => ({
             loader: 'ts',
-            contents: `export const SITE = ${JSON.stringify({ name: 'Trener', url: site, operator, email: operator && 'biuro@test.example' })};`,
+            contents: `export const SITE = ${JSON.stringify({ name: 'Trener', url: site, operator, email: operator && 'biuro@test.example', phone: operator && '+48 600 000 000' })};`,
           })),
       },
     ],
@@ -207,6 +207,7 @@ export async function startServer({
         google.claims = {};
       },
       cron,
+      db,
       stop,
     };
   }

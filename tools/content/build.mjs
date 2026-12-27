@@ -225,8 +225,8 @@ const demo = bank.find((q) => q.id === 'grafika-001');
 writeFileSync(new URL('src/content/content.json', root), JSON.stringify({ guides, units, demo }));
 // Strona ładuje spis i jeden otwarty tekst, a nie całą treść naraz.
 const gen = new URL('src/content/gen/', root);
-rmSync(gen, { recursive: true, force: true });
 mkdirSync(gen, { recursive: true });
+const made = new Set(['index.json', 'bodies.ts']);
 const brief = ({ blocks: _blocks, sources: _sources, ...meta }) => meta;
 writeFileSync(
   new URL('index.json', gen),
@@ -235,6 +235,7 @@ writeFileSync(
 const loaders = [...guides, ...units].map((a) => {
   const file = `${a.path.slice(1).replace('/', '-')}.json`;
   const body = { blocks: a.blocks, sources: a.sources };
+  made.add(file);
   writeFileSync(new URL(file, gen), JSON.stringify(body));
   return `  '${a.path}': () => import('./${file}'),`;
 });
@@ -242,4 +243,6 @@ writeFileSync(
   new URL('bodies.ts', gen),
   `// Plik tworzy tools/content/build.mjs.\nexport const BODIES: Record<string, () => Promise<{ default: unknown }>> = {\n${loaders.join('\n')}\n};\n`,
 );
+// Teksty usuniętych poradników. Reszta zostaje, żeby testy i budowanie mogły działać naraz.
+for (const f of readdirSync(gen)) if (!made.has(f)) rmSync(new URL(f, gen), { force: true });
 console.log(`Treść: ${guides.length} poradników, ${units.length} jednostek`);

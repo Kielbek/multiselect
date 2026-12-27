@@ -1,5 +1,7 @@
 import Stripe from 'stripe';
 import { SITE } from '../src/app/core/config/site.config';
+import { plainText } from '../src/app/core/legal/legal';
+import { TERMS } from '../src/app/core/legal/terms';
 import { requireUser } from './auth';
 import { ApiError, DAY, Env, json } from './env';
 import { notifyOperator, sendMail } from './mail';
@@ -28,7 +30,13 @@ const date = (ms: number) =>
 
 /** Bez danych sprzedawcy nie wolno sprzedawać, więc sprzedaż jest wtedy wyłączona. */
 export const salesOpen = (env: Env): boolean =>
-  !!(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET && SITE.operator && SITE.email);
+  !!(
+    env.STRIPE_SECRET_KEY &&
+    env.STRIPE_WEBHOOK_SECRET &&
+    SITE.operator &&
+    SITE.email &&
+    SITE.phone
+  );
 
 export async function listOrders(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
@@ -149,11 +157,16 @@ async function markPaid(env: Env, s: Stripe.Checkout.Session, paidAt: number): P
     .first<{ email: string }>();
   await sendMail(env, user!.email, 'Potwierdzenie zakupu planu PRO', [
     `Zamówienie: ${order.id}`,
-    `Plan PRO bez limitu czasu, cena ${zl(order.amount)}.`,
+    `Plan PRO bez limitu czasu, cena z podatkami ${zl(order.amount)}. Zapłacono ${date(paidAt)}.`,
+    'Na Twoje żądanie dostęp włączył się od razu, przed końcem 14 dni na odstąpienie od umowy.',
     '',
     `Masz ${WITHDRAW_DAYS} dni na odstąpienie od umowy bez podania przyczyny.`,
     `Zrobisz to na stronie ${env.SITE_URL}/konto. Zwracamy całą kwotę.`,
-    `Regulamin: ${env.SITE_URL}/regulamin`,
+    '',
+    'Poniżej pełny regulamin z dnia zakupu. Zachowaj tę wiadomość.',
+    '',
+    // Sam link nie wystarcza, bo strona może się zmienić (art. 21 ustawy o prawach konsumenta).
+    ...plainText(TERMS, env.SITE_URL),
   ]).catch((e) => console.error('mail', e));
 }
 
@@ -161,6 +174,23 @@ async function markRefunded(env: Env, paymentIntent: string): Promise<void> {
   await env.DB.prepare(`UPDATE orders SET status = 'refunded' WHERE payment_intent = ?`)
     .bind(paymentIntent)
     .run();
+}
+
+/**
+ * Terminy z polityki prywatności. Porzucone zamówienie znika po 30 dniach, a zakup z usuniętego
+ * konta 6 lat po końcu roku, w którym go opłacono.
+ */
+export async function cleanUp(env: Env, now: number): Promise<void> {
+  const oldest = Date.UTC(new Date(now).getUTCFullYear() - 6, 0, 1);
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM login_tokens WHERE created_at < ?').bind(now - DAY),
+    env.DB.prepare('DELETE FROM login_attempts WHERE created_at < ?').bind(now - DAY),
+    env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
+    env.DB.prepare(`DELETE FROM orders WHERE status = 'open' AND created_at < ?`).bind(
+      now - 30 * DAY,
+    ),
+    env.DB.prepare('DELETE FROM orders WHERE user_id IS NULL AND paid_at < ?').bind(oldest),
+  ]);
 }
 
 /** Odstąpienie jest skuteczne od razu. Zwrot, który się nie uda, trafia do sprzedawcy. */

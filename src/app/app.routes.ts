@@ -186,9 +186,9 @@ export const routes: Routes = [
   {
     path: 'prywatnosc',
     data: seo(
-      'Prywatność',
+      'Polityka prywatności',
       'Jakie dane zapisuje trening do testów do Policji, gdzie zostają i jak je usunąć. Bez reklam i śledzenia.',
-      'Prywatność',
+      'Polityka prywatności',
       '/prywatnosc',
     ),
     loadComponent: () =>
