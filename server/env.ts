@@ -4,6 +4,11 @@ export interface Env {
   SITE_URL: string;
   MAIL_FROM: string;
   PRO_PRICE: number;
+  /** Imię, nazwisko i adres właściciela, a przy firmie także NIP. Widoczne na stronie. */
+  OPERATOR?: string;
+  CONTACT_EMAIL?: string;
+  /** Potrzebny do sprzedaży: art. 12 ustawy o prawach konsumenta. */
+  CONTACT_PHONE?: string;
   /** Tylko lokalnie: wypisz mail w konsoli. */
   MAIL_LOG?: string;
   RESEND_API_KEY?: string;

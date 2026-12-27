@@ -1,9 +1,7 @@
-import { SITE } from '../config/site.config';
+import { Owner } from '../config/owner';
 import { LegalDoc } from './legal';
 
-const email = SITE.email ?? '[adres e-mail]';
-
-export const PRIVACY: LegalDoc = {
+export const privacy = ({ operator, email }: Owner): LegalDoc => ({
   title: 'Polityka prywatności',
   lead: 'W skrócie: uczysz się bez konta, a wyniki zostają na Twoim urządzeniu. Nie ma reklam, statystyk odwiedzin ani śledzenia. Na serwer trafia tylko to, co jest potrzebne do konta, zakupu i funkcji włączonych przez Ciebie.',
   sections: [
@@ -13,7 +11,7 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         {
           rows: [
-            ['Administrator danych', SITE.operator ?? '[imię, nazwisko i adres]'],
+            ['Administrator danych', operator],
             ['Kontakt w sprawie danych', email],
           ],
         },
@@ -186,4 +184,4 @@ export const PRIVACY: LegalDoc = {
       ],
     },
   ],
-};
+});

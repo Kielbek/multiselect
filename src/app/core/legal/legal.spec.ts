@@ -1,7 +1,10 @@
 import { routes } from '../../app.routes';
 import { inline, plainText } from './legal';
-import { PRIVACY } from './privacy';
-import { TERMS } from './terms';
+import { privacy } from './privacy';
+import { terms } from './terms';
+
+const owner = { operator: 'Test', email: 'a@b.pl', phone: '' };
+const [TERMS, PRIVACY] = [terms(owner), privacy(owner)];
 
 describe('regulamin i polityka prywatności', () => {
   it('dzieli tekst na fragmenty i linki', () => {
@@ -27,6 +30,7 @@ describe('regulamin i polityka prywatności', () => {
     for (const s of TERMS.sections) expect(mail).toContain(s.title);
     expect(mail).toContain('cenniku (https://x.pl/cennik)');
     expect(mail).not.toContain('](');
+    expect(mail).not.toContain('Telefon:');
   });
 
   it('numery punktów w treści zgadzają się z kolejnością', () => {

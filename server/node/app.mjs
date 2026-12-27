@@ -3,9 +3,10 @@ import { createReadStream, existsSync, readFileSync, readdirSync, statSync } fro
 import http from 'node:http';
 import { extname, join, sep } from 'node:path';
 import { Readable } from 'node:stream';
+import { fillOwner } from '../owner.ts';
 import worker from '../worker.ts';
 export { openDatabase } from './d1.mjs';
-export { worker };
+export { fillOwner, worker };
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -47,7 +48,7 @@ function headerRules(text) {
 }
 
 /** Lista plików powstaje raz przy starcie, więc adres spoza niej niczego nie otworzy. */
-function loadSite(dir) {
+function loadSite(dir, env) {
   const rules = existsSync(join(dir, '_headers'))
     ? headerRules(readFileSync(join(dir, '_headers'), 'utf8'))
     : () => ({});
@@ -57,10 +58,14 @@ function loadSite(dir) {
     if (name === '_headers' || !statSync(file).isFile()) continue;
     const url = '/' + name.split(sep).join('/');
     const path = url.replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
-    const body = readFileSync(file);
+    const raw = readFileSync(file);
+    // Tylko strony. Pliki z odciskiem w nazwie muszą zostać takie same.
+    const page = name.endsWith('.html') && raw.includes('__DANE_');
+    const body = page ? Buffer.from(fillOwner(raw.toString('utf8'), env)) : raw;
     const forever = /-[\w-]{8}\.(js|css|woff2)$/.test(url);
     files.set(path, {
       file,
+      body: page ? body : null,
       headers: {
         'Content-Type': TYPES[extname(name)] ?? 'application/octet-stream',
         'Content-Length': body.length,
@@ -80,7 +85,7 @@ function loadSite(dir) {
  * `shell` to adresy bez gotowego HTML-a (run_worker_first z wrangler.jsonc).
  */
 export function createApp({ env, dir, shell }) {
-  const files = loadSite(dir);
+  const files = loadSite(dir, env);
   const isShell = (path) =>
     shell.some((r) => (r.endsWith('/*') ? path.startsWith(r.slice(0, -1)) : r === path));
 
@@ -91,6 +96,7 @@ export function createApp({ env, dir, shell }) {
     }
     res.writeHead(status, item.headers);
     if (req.method === 'HEAD') return res.end();
+    if (item.body) return res.end(item.body);
     createReadStream(item.file)
       .on('error', () => res.destroy())
       .pipe(res);

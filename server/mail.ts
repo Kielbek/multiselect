@@ -1,5 +1,6 @@
 import { SITE } from '../src/app/core/config/site.config';
 import { Env } from './env';
+import { owner } from './owner';
 
 export interface Mail {
   to: string;
@@ -13,7 +14,7 @@ async function send(env: Env, path: string, mails: Mail[]): Promise<void> {
     from: env.MAIL_FROM,
     to,
     subject,
-    text: [...lines, '', SITE.name, env.SITE_URL, SITE.operator ?? ''].join('\n').trim(),
+    text: [...lines, '', SITE.name, env.SITE_URL, owner(env)?.operator ?? ''].join('\n').trim(),
     headers,
   }));
   if (env.MAIL_LOG) {
@@ -38,5 +39,6 @@ export const sendBatch = (env: Env, mails: Mail[]) => send(env, 'emails/batch', 
 /** Sprawy, które wymagają człowieka. Awaria maila nie może przerwać głównej operacji. */
 export async function notifyOperator(env: Env, subject: string, lines: string[]): Promise<void> {
   console.error(subject, lines.join(' '));
-  if (SITE.email) await sendMail(env, SITE.email, subject, lines).catch((e) => console.error(e));
+  const to = owner(env)?.email;
+  if (to) await sendMail(env, to, subject, lines).catch((e) => console.error(e));
 }

@@ -1,6 +1,7 @@
 // Start na własnym serwerze (Docker). Konfiguracja ze zmiennych, wzór w deploy/.env.example.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { owner } from '../owner.ts';
 import { createApp, openDatabase, runHourly } from './app.mjs';
 
 const { SITE_URL, DATA_DIR = './data', PORT = '4000' } = process.env;
@@ -20,7 +21,8 @@ server.listen(Number(PORT), () => {
   console.log(
     `${SITE_URL} na porcie ${PORT}. Maile: ${env.MAIL_LOG ? 'tylko w logach' : state('RESEND_API_KEY')}, ` +
       `Google: ${state('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET')}, ` +
-      `Stripe: ${state('STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET')}`,
+      `Stripe: ${state('STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET')}, ` +
+      `dane właściciela: ${owner(env) ? 'tak' : 'BRAK (OPERATOR, CONTACT_EMAIL)'}`,
   );
 });
 

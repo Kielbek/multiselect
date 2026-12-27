@@ -1,10 +1,11 @@
 import Stripe from 'stripe';
 import { SITE } from '../src/app/core/config/site.config';
 import { plainText } from '../src/app/core/legal/legal';
-import { TERMS } from '../src/app/core/legal/terms';
+import { terms } from '../src/app/core/legal/terms';
 import { requireUser } from './auth';
 import { ApiError, DAY, Env, json } from './env';
 import { notifyOperator, sendMail } from './mail';
+import { owner } from './owner';
 
 export const WITHDRAW_DAYS = 14;
 
@@ -30,13 +31,7 @@ const date = (ms: number) =>
 
 /** Bez danych sprzedawcy nie wolno sprzedawać, więc sprzedaż jest wtedy wyłączona. */
 export const salesOpen = (env: Env): boolean =>
-  !!(
-    env.STRIPE_SECRET_KEY &&
-    env.STRIPE_WEBHOOK_SECRET &&
-    SITE.operator &&
-    SITE.email &&
-    SITE.phone
-  );
+  !!(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET && owner(env)?.phone);
 
 export async function listOrders(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
@@ -166,7 +161,7 @@ async function markPaid(env: Env, s: Stripe.Checkout.Session, paidAt: number): P
     'Poniżej pełny regulamin z dnia zakupu. Zachowaj tę wiadomość.',
     '',
     // Sam link nie wystarcza, bo strona może się zmienić (art. 21 ustawy o prawach konsumenta).
-    ...plainText(TERMS, env.SITE_URL),
+    ...plainText(terms(owner(env)!), env.SITE_URL),
   ]).catch((e) => console.error('mail', e));
 }
 

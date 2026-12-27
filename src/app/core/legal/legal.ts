@@ -47,7 +47,7 @@ export function plainText(doc: LegalDoc, site: string): string[] {
           ? [flat(b)]
           : Array.isArray(b)
             ? b.map((item) => `- ${flat(item)}`)
-            : b.rows.map(([name, text]) => `- ${name}: ${flat(text)}`),
+            : b.rows.filter(([, text]) => text).map(([name, text]) => `- ${name}: ${flat(text)}`),
       ),
     ]),
   ];

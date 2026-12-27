@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { TERMS } from '../../core/legal/terms';
+import { OWNER } from '../../core/config/owner';
+import { terms } from '../../core/legal/terms';
 import { LegalComponent } from '../../shared/ui/legal.component';
 
 @Component({
@@ -8,5 +9,5 @@ import { LegalComponent } from '../../shared/ui/legal.component';
   template: `<app-legal [doc]="doc" />`,
 })
 export class TermsComponent {
-  protected readonly doc = TERMS;
+  protected readonly doc = terms(OWNER);
 }

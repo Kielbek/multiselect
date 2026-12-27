@@ -36,7 +36,7 @@ export async function startServer({
         setup: (b) =>
           b.onLoad({ filter: /site\.config\.ts$/ }, () => ({
             loader: 'ts',
-            contents: `export const SITE = ${JSON.stringify({ name: 'Trener', url: site, operator, email: operator && 'biuro@test.example', phone: operator && '+48 600 000 000' })};`,
+            contents: `export const SITE = ${JSON.stringify({ name: 'Trener', url: site })};`,
           })),
       },
     ],
@@ -78,6 +78,11 @@ export async function startServer({
     SITE_URL: site,
     MAIL_FROM: 'test@test.example',
     PRO_PRICE: 9900,
+    ...(operator && {
+      OPERATOR: operator,
+      CONTACT_EMAIL: 'biuro@test.example',
+      CONTACT_PHONE: '+48 600 000 000',
+    }),
     RESEND_API_KEY: 're_test',
     ...(googleId && { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: 'tajne' }),
     STRIPE_SECRET_KEY: 'sk_test_x',
@@ -222,10 +227,16 @@ async function startNode(code, bindings, outbound) {
   writeFileSync(join(site, '_headers'), '/*\n  X-Test: tak\n/sw.js\n  Cache-Control: no-cache\n');
   for (const f of ['index.html', 'index.csr.html', '404.html', 'poradniki/index.html', 'sw.js'])
     writeFileSync(join(site, f), f);
+  writeFileSync(
+    join(site, 'kontakt.html'),
+    '<html data-dane="__DANE_STAN__">__DANE_JSON__|__DANE_OPERATOR__|__DANE_EMAIL__|__DANE_TELEFON__',
+  );
   writeFileSync(join(site, 'chunk-Ab3_d-9Z.js'), 'js');
   writeFileSync(join(dir, 'tajne.txt'), 'tajne');
 
-  const { createApp, openDatabase, runHourly, worker } = await import(join(dir, 'app.mjs'));
+  const { createApp, fillOwner, openDatabase, runHourly, worker } = await import(
+    join(dir, 'app.mjs')
+  );
   const open = () => openDatabase(join(dir, 'baza.db'), here('migrations').pathname);
   const env = { ...bindings, DB: open() };
   const server = createApp({ env, dir: site, shell: ['/api/*', '/konto', '/raport/*'] });
@@ -247,6 +258,7 @@ async function startNode(code, bindings, outbound) {
     dir,
     open,
     runHourly,
+    fillOwner,
     dispatch: (path, init) => realFetch(origin + path, init),
     cron: (time) => worker.scheduled({ scheduledTime: +new Date(time) }, env),
     async stop() {

@@ -33,6 +33,27 @@ test('strona: pliki, powłoka, 404 i jeden adres', async () => {
   assert.equal(await (await get('/', { method: 'HEAD' })).text(), '');
 });
 
+test('dane właściciela trafiają z konfiguracji do strony', async () => {
+  const page = await (await get('/kontakt')).text();
+  assert.match(page, /data-dane="tak"/);
+  assert.match(page, /"email":"biuro@test\.example"/);
+  assert.match(page, /\|Test sp\. z o\.o\.\|biuro@test\.example\|\+48 600 000 000$/);
+
+  const { fillOwner } = s.app;
+  const sample = '__DANE_STAN__ __DANE_JSON__ __DANE_OPERATOR__';
+  const env = { OPERATOR: `A & "B" $& </script><b>`, CONTACT_EMAIL: 'a@b.pl' };
+  const safe = fillOwner(sample, env);
+  assert.ok(!safe.includes('<'), safe);
+  assert.ok(safe.endsWith('A &#38; &#34;B&#34; $&#38; &#60;/script&#62;&#60;b&#62;'), safe);
+  assert.equal(
+    fillOwner('__DANE_JEST_TELEFON__ __DANE_TELEFON__', env),
+    'nie –',
+    'nigdy pusty tekst',
+  );
+  for (const bad of [{}, { OPERATOR: 'A' }, { OPERATOR: 'A', CONTACT_EMAIL: 'bez-malpy' }])
+    assert.match(fillOwner(sample, bad), /^nie /);
+});
+
 test('strona: nagłówki i pamięć podręczna', async () => {
   const home = await get('/');
   assert.equal(home.headers.get('x-test'), 'tak');

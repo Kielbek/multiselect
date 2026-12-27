@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE } from '../../core/config/site.config';
+import { OWNER } from '../../core/config/owner';
 import { GUIDES, UNITS } from '../content/content';
 
 @Component({
@@ -21,9 +21,7 @@ import { GUIDES, UNITS } from '../content/content';
           <h2 class="text-lg">Kto odpowiada za treść</h2>
           <p class="mt-3">
             Teksty przygotowuje redakcja serwisu.
-            @if (site.operator) {
-              Wydawca: {{ site.operator }}.
-            }
+            <span class="z-danymi">Wydawca: {{ owner.operator }}.</span>
             Nie podpisujemy ich nazwiskiem policjanta ani psychologa, bo żaden ich nie zatwierdzał.
             Dlatego przy każdym fakcie podajemy źródło, w którym możesz go sprawdzić.
           </p>
@@ -99,15 +97,10 @@ import { GUIDES, UNITS } from '../content/content';
         <section>
           <h2 class="text-lg">Widzisz błąd?</h2>
           <p class="mt-3">
-            @if (site.email) {
-              Napisz na
-              <a [href]="'mailto:' + site.email" class="text-accent underline">{{ site.email }}</a>.
-              Podaj adres strony i źródło, jeśli je masz. Poprawiony tekst dostaje nową datę
-              sprawdzenia.
-            } @else {
-              Najpierw porównaj tekst ze źródłem podanym na dole strony. Wiążące jest zawsze
-              ogłoszenie Twojej komendy, a nie nasz poradnik.
-            }
+            Najpierw porównaj tekst ze źródłem podanym na dole strony. Wiążące jest zawsze
+            ogłoszenie Twojej komendy, a nie nasz poradnik. Jeśli to my się mylimy, użyj strony
+            <a routerLink="/kontakt" class="text-accent underline">Kontakt</a>. Poprawiony tekst
+            dostaje nową datę sprawdzenia.
           </p>
           <p class="mt-3">
             Skąd pochodzą zadania w trenerze i jak liczymy wyniki, przeczytasz w
@@ -119,6 +112,6 @@ import { GUIDES, UNITS } from '../content/content';
   `,
 })
 export class AboutComponent {
-  protected readonly site = SITE;
+  protected readonly owner = OWNER;
   protected readonly count = GUIDES.length + UNITS.length;
 }

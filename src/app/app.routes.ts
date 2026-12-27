@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { SITE } from './core/config/site.config';
 import {
   activeSessionGuard,
   bankGuard,
@@ -164,16 +163,12 @@ export const routes: Routes = [
   },
   {
     path: 'kontakt',
-    title: 'Kontakt',
-    // Bez adresu e-mail strona nie ma czego dać osobie z wyszukiwarki.
-    data: SITE.email
-      ? seo(
-          'Kontakt',
-          'Napisz do KursDoPolicji.pl w sprawie konta, płatności, reklamacji, danych albo błędu w pytaniu. Sprawdź też gotowe odpowiedzi.',
-          'Kontakt',
-          '/kontakt',
-        )
-      : {},
+    data: seo(
+      'Kontakt',
+      'Napisz do KursDoPolicji.pl w sprawie konta, płatności, reklamacji, danych albo błędu w pytaniu. Sprawdź też gotowe odpowiedzi.',
+      'Kontakt',
+      '/kontakt',
+    ),
     loadComponent: () =>
       import('./features/landing/contact.component').then((m) => m.ContactComponent),
   },
@@ -211,16 +206,12 @@ export const routes: Routes = [
   },
   {
     path: 'regulamin',
-    title: 'Regulamin',
-    // Projekt bez danych sprzedawcy nie powinien trafić do wyszukiwarki.
-    data: SITE.operator
-      ? seo(
-          'Regulamin',
-          'Zasady korzystania z treningu i zakupu planu PRO: płatność, dostęp, odstąpienie od umowy i reklamacje.',
-          'Regulamin',
-          '/regulamin',
-        )
-      : {},
+    data: seo(
+      'Regulamin',
+      'Zasady korzystania z treningu i zakupu planu PRO: płatność, dostęp, odstąpienie od umowy i reklamacje.',
+      'Regulamin',
+      '/regulamin',
+    ),
     loadComponent: () => import('./features/landing/terms.component').then((m) => m.TermsComponent),
   },
   {

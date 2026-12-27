@@ -1,12 +1,13 @@
-import { SITE } from '../src/app/core/config/site.config';
 import { DAY, Env } from './env';
 import { sendMail } from './mail';
+import { owner } from './owner';
 import { polishTime } from './reminders';
 
 /** W poniedziałek o 7:00 same liczby dla właściciela, bez adresów i innych danych osób. */
 export async function sendWeeklyReport(env: Env, now: number): Promise<void> {
   const { day, hour } = polishTime(now);
-  if (!SITE.email || hour !== 7 || new Date(`${day}T00:00:00Z`).getUTCDay() !== 1) return;
+  const to = owner(env)?.email;
+  if (!to || hour !== 7 || new Date(`${day}T00:00:00Z`).getUTCDay() !== 1) return;
   const from = now - 7 * DAY;
   const n = (await env.DB.prepare(
     `SELECT
@@ -23,7 +24,7 @@ export async function sendWeeklyReport(env: Env, now: number): Promise<void> {
   )
     .bind(from)
     .first<Record<string, number>>())!;
-  await sendMail(env, SITE.email, `Tydzień: sprzedaż ${n['sold']}, nowe konta ${n['newUsers']}`, [
+  await sendMail(env, to, `Tydzień: sprzedaż ${n['sold']}, nowe konta ${n['newUsers']}`, [
     'Ostatnie 7 dni',
     `Nowe konta: ${n['newUsers']}`,
     `Sprzedane PRO: ${n['sold']}, razem ${(n['income'] / 100).toFixed(2).replace('.', ',')} zł`,

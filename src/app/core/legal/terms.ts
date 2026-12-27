@@ -1,13 +1,9 @@
+import { Owner } from '../config/owner';
 import { SITE } from '../config/site.config';
 import { PRO_BENEFITS } from '../../shared/ui/format';
 import { LegalDoc } from './legal';
 
-const seller = SITE.operator ?? '[imię, nazwisko i adres sprzedawcy]';
-const email = SITE.email ?? '[adres e-mail]';
-/** Bez numeru wiersz się nie pokazuje. */
-const phone: [string, string][] = SITE.phone ? [['Telefon', SITE.phone]] : [];
-
-export const TERMS: LegalDoc = {
+export const terms = ({ operator: seller, email, phone }: Owner): LegalDoc => ({
   title: 'Regulamin',
   lead: `Ten regulamin opisuje, jak działa ${SITE.name}, jak kupić plan PRO i jakie masz prawa. Żaden jego punkt nie odbiera praw, które daje Ci ustawa.`,
   sections: [
@@ -16,7 +12,11 @@ export const TERMS: LegalDoc = {
       title: 'Kto prowadzi serwis',
       blocks: [
         {
-          rows: [['Sprzedawca i usługodawca', seller], ['E-mail', email], ...phone],
+          rows: [
+            ['Sprzedawca i usługodawca', seller],
+            ['E-mail', email],
+            ['Telefon', phone],
+          ],
         },
         'Pod tymi danymi załatwisz każdą sprawę, także reklamację i odstąpienie od umowy.',
         `${SITE.name} to prywatny serwis. Nie jest prowadzony przez Policję, MSWiA ani autorów testu MultiSelect i nie jest z nimi powiązany.`,
@@ -185,4 +185,4 @@ export const TERMS: LegalDoc = {
       ],
     },
   ],
-};
+});

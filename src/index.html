@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-dane="__DANE_STAN__" data-telefon="__DANE_JEST_TELEFON__">
   <head>
     <meta charset="utf-8" />
     <title>Trening do testów do Policji</title>
@@ -13,6 +13,17 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Dane właściciela wstawia serwer przy starcie (server/owner.ts). -->
+    <script type="application/json" id="dane">
+      __DANE_JSON__
+    </script>
+    <style>
+      html[data-dane='tak'] .bez-danych,
+      html:not([data-dane='tak']) .z-danymi,
+      html:not([data-telefon='tak']) .z-telefonem {
+        display: none !important;
+      }
+    </style>
     <script>
       // Motyw ustawiony przed pierwszym rysowaniem, żeby strona nie mrugała.
       (function () {

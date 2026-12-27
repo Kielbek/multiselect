@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE } from '../../core/config/site.config';
 import { LEGAL_DATE, LegalBlock, LegalDoc, inline } from '../../core/legal/legal';
 
 @Component({
@@ -11,11 +10,9 @@ import { LEGAL_DATE, LegalBlock, LegalDoc, inline } from '../../core/legal/legal
       <article class="leading-relaxed">
         <h1 class="text-3xl leading-tight sm:text-4xl">{{ doc().title }}</h1>
         <p class="text-muted mt-2 text-sm">Obowiązuje od {{ date }}</p>
-        @if (!ready) {
-          <p class="bg-warn-soft text-warn mt-5 rounded-md p-4">
-            To projekt. Brakuje w nim danych właściciela serwisu, dlatego sprzedaż jest wyłączona.
-          </p>
-        }
+        <p class="bez-danych bg-warn-soft text-warn mt-5 rounded-md p-4">
+          To projekt. Brakuje w nim danych właściciela serwisu, dlatego sprzedaż jest wyłączona.
+        </p>
         <p class="mt-5 text-lg">
           @for (p of inline(doc().lead); track $index) {
             {{ p.text }}
@@ -67,7 +64,10 @@ import { LEGAL_DATE, LegalBlock, LegalDoc, inline } from '../../core/legal/legal
               } @else if (rows(b); as pairs) {
                 <dl class="divide-line border-line mt-4 divide-y border-y">
                   @for (r of pairs; track r[0]) {
-                    <div class="gap-6 py-3 sm:grid sm:grid-cols-[13rem_1fr]">
+                    <div
+                      class="gap-6 py-3 sm:grid sm:grid-cols-[13rem_1fr]"
+                      [class.z-telefonem]="r[0] === 'Telefon'"
+                    >
                       <dt class="font-semibold wrap-anywhere">{{ r[0] }}</dt>
                       <dd class="mt-1 wrap-anywhere sm:mt-0">
                         @for (p of inline(r[1]); track $index) {
@@ -95,7 +95,6 @@ import { LEGAL_DATE, LegalBlock, LegalDoc, inline } from '../../core/legal/legal
 export class LegalComponent {
   readonly doc = input.required<LegalDoc>();
   protected readonly date = LEGAL_DATE;
-  protected readonly ready = !!(SITE.operator && SITE.email);
   protected readonly inline = inline;
   protected readonly text = (b: LegalBlock) => (typeof b === 'string' ? b : null);
   protected readonly list = (b: LegalBlock) => (Array.isArray(b) ? b : null);
