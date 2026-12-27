@@ -17,6 +17,8 @@ export interface Env {
 export interface User {
   id: string;
   email: string;
+  /** 1, gdy konto ma hasło. Konto z Google może go nie mieć. */
+  password: 0 | 1;
   /** 1, gdy jest opłacone zamówienie. Dostęp nie ma daty końca. */
   pro: 0 | 1;
   /** 1, gdy postęp nauki jest zapisywany na koncie. */

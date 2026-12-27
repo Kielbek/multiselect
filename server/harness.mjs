@@ -148,10 +148,10 @@ export async function startServer({
     lastToken,
     rows: async (table) => (await db.prepare(`SELECT * FROM ${table}`).all()).results,
     exec: (sql) => db.prepare(sql).run(),
-    async login(email) {
+    async login(email, password = 'tajne haslo 1') {
       const c = client();
       await c.post('/api/auth/request', { email });
-      await c.post('/api/auth/verify', { token: lastToken(email) });
+      await c.post('/api/auth/password', { token: lastToken(email), password });
       return c;
     },
     paid: ({ id, intent, status = 'paid', type = 'checkout.session.completed' }, opts) =>
@@ -168,7 +168,15 @@ export async function startServer({
     refunded: (intent) =>
       hook('charge.refunded', { object: 'charge', payment_intent: intent, refunded: true }),
     async reset() {
-      for (const t of ['progress', 'reminders', 'sessions', 'login_tokens', 'orders', 'users'])
+      for (const t of [
+        'progress',
+        'reminders',
+        'sessions',
+        'login_tokens',
+        'login_attempts',
+        'orders',
+        'users',
+      ])
         await db.prepare(`DELETE FROM ${t}`).run();
       mails.length = stripe.sessions.length = stripe.refunds.length = 0;
       down.stripe = down.mail = google.down = false;

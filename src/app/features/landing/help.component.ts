@@ -60,22 +60,30 @@ export class HelpComponent {
       name: 'Logowanie',
       items: [
         {
-          q: 'Nie przyszedł link do logowania',
+          q: 'Nie pamiętam hasła',
+          a: [
+            'Na stronie konta wybierz „Nie pamiętam hasła” i podaj e-mail. Wyślemy link, po którym ustawisz nowe. Zakup i postęp zostają.',
+          ],
+          link: { path: '/konto', label: 'Przejdź do konta' },
+        },
+        {
+          q: 'Nie przyszedł link do ustawienia hasła',
           a: [
             'Poczekaj kilka minut i zajrzyj do folderu ze spamem. Sprawdź, czy w adresie nie ma literówki.',
             'Możesz poprosić o 3 linki w ciągu 15 minut. Potem trzeba chwilę odczekać.',
           ],
-          link: { path: '/konto', label: 'Wyślij link jeszcze raz' },
         },
         {
           q: 'Link nie działa',
           a: ['Link działa 15 minut i tylko raz. Poproś o nowy i użyj najnowszej wiadomości.'],
         },
         {
+          q: 'Za dużo prób logowania',
+          a: ['Odczekaj 15 minut albo ustaw nowe hasło. Blokada zniknie od razu po zmianie.'],
+        },
+        {
           q: 'Mam ikonę na iPhonie, a link otwiera się w Safari',
-          a: [
-            'Przytrzymaj link w mailu i wybierz kopiowanie. Potem otwórz KursDoPolicji.pl z ikony, wejdź w Konto i użyj opcji „Wklej link z maila”.',
-          ],
+          a: ['Ustaw hasło w Safari. Potem otwórz stronę z ikony i zaloguj się tym hasłem.'],
         },
         {
           q: 'Czy potrzebuję konta?',

@@ -22,6 +22,8 @@ interface Me {
   price: { amount: number; open: boolean };
   user: {
     email: string;
+    /** Konto z Google może nie mieć hasła. */
+    password: boolean;
     active: boolean;
     orders: OrderInfo[];
     reminder: Reminder | null;
@@ -63,11 +65,15 @@ export class AccountService {
     }
   }
 
+  /** Link do ustawienia hasła: nowe konto, zapomniane hasło i zmiana hasła. */
   requestLink(email: string): Promise<string | null> {
     return this.post('/api/auth/request', { email });
   }
-  verify(token: string): Promise<string | null> {
-    return this.post('/api/auth/verify', { token });
+  setPassword(token: string, password: string): Promise<string | null> {
+    return this.post('/api/auth/password', { token, password });
+  }
+  login(email: string, password: string): Promise<string | null> {
+    return this.post('/api/auth/login', { email, password });
   }
   logout(): Promise<string | null> {
     return this.post('/api/auth/logout');

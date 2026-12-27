@@ -17,7 +17,7 @@ npm run build      # dist/kursdopolicji
 
 ```bash
 cp .dev.vars.example .dev.vars
-npm run server     # API na http://localhost:8787, linki logowania wypisuje w terminalu
+npm run server     # API na http://localhost:8787, linki do ustawienia hasła wypisuje w terminalu
 npm start          # w drugim terminalu, strona na http://localhost:4200
 npm run test:server
 ```
@@ -33,15 +33,16 @@ Strona i API działają razem na Cloudflare Workers, z bazą D1.
 5. W Resend zweryfikuj domenę i utwórz klucz API. Sprawdź dzienny limit planu, bo przypomnienia o nauce to do jednej wiadomości dziennie na osobę.
 6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://kursdopolicji.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
 7. Zapisz sekrety, po jednym poleceniu: `npx wrangler secret put STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` oraz `GOOGLE_CLIENT_ID` i `GOOGLE_CLIENT_SECRET` (niżej). Zacznij od kluczy testowych Stripe.
-8. `SITE_URL=https://kursdopolicji.pl npm run deploy` i podłącz domenę w panelu Cloudflare.
-9. Zrób zakup testowy, odstąp od umowy i dopiero wtedy wstaw klucze produkcyjne.
-10. Dodaj domenę w Google Search Console i zgłoś `sitemap.xml`.
+8. Włącz płatny plan Workers. Sprawdzanie hasła zużywa więcej czasu procesora, niż pozwala plan darmowy.
+9. `SITE_URL=https://kursdopolicji.pl npm run deploy` i podłącz domenę w panelu Cloudflare.
+10. Zrób zakup testowy, odstąp od umowy i dopiero wtedy wstaw klucze produkcyjne.
+11. Dodaj domenę w Google Search Console i zgłoś `sitemap.xml`.
 
 Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to projekty. Przed sprzedażą powinien je sprawdzić prawnik. Porównaj też liczby w poradnikach ze źródłami pod tekstem.
 
 ## Logowanie przez Google
 
-Bez kluczy przycisk się nie pokazuje, a logowanie linkiem z maila działa dalej.
+Bez kluczy przycisk się nie pokazuje, a logowanie hasłem działa dalej.
 
 1. Wejdź na https://console.cloud.google.com i utwórz projekt.
 2. W „Google Auth Platform” uzupełnij nazwę, e-mail, stronę, adres `/prywatnosc` i `/regulamin`. Zakres to tylko `openid` i `email`.
@@ -51,7 +52,7 @@ Bez kluczy przycisk się nie pokazuje, a logowanie linkiem z maila działa dalej
 4. Lokalnie wpisz klucze do `.dev.vars`, a na serwerze zapisz je przez `npx wrangler secret put`.
 5. Opublikuj aplikację w zakładce „Audience”. Do tego czasu zalogują się tylko dodani testerzy.
 
-Google loguje na to samo konto co link z maila. Działa dla adresów Gmail i Google Workspace. Przy innym adresie strona prosi o link z maila.
+Google loguje na to samo konto co hasło. Działa dla adresów Gmail i Google Workspace. Przy innym adresie trzeba założyć konto z hasłem.
 
 ## Nowy poradnik
 
@@ -116,7 +117,8 @@ npm run bank -- --figural 400 --logic 250   # więcej zadań z generatora
 ## Jak działa dostęp PRO
 
 - Darmowe pytania są w publicznym `public/assets/questions.json`. Pytania PRO wydaje tylko `GET /api/questions`, po sprawdzeniu sesji i opłaconego zamówienia.
-- Logowanie to jednorazowy link ważny 15 minut. W bazie są tylko skróty tokenów.
+- Logowanie to e-mail i hasło (`server/auth.ts`, `server/password.ts`). Hasło ustawia się po kliknięciu w link z maila, ważny 15 minut. Tak samo zakłada się konto i odzyskuje hasło. W bazie są tylko skróty haseł (PBKDF2, 300 000 iteracji) i tokenów.
+- Nowe hasło wylogowuje inne urządzenia. Po 10 złych próbach na adres trzeba odczekać 15 minut.
 - Dostęp włącza wyłącznie podpisany webhook Stripe, nigdy sam powrót z płatności. PRO nie ma daty końca: konto ma je, dopóki ma opłacone zamówienie bez zwrotu.
 - Zwrot pełnej kwoty odbiera dostęp. Częściowy zwrot i spór (chargeback) trzeba obsłużyć ręcznie.
 - „Odstąp od umowy tutaj” działa 14 dni i sam zleca zwrot. Gdy Stripe odmówi, wiadomość trafia na e-mail sprzedawcy.

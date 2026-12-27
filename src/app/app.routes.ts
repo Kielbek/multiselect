@@ -156,7 +156,7 @@ export const routes: Routes = [
     path: 'pomoc',
     data: seo(
       'Pomoc: logowanie, płatność i nauka',
-      'Nie przyszedł link, PRO się nie włączyło albo znikły wyniki? Odpowiedzi na najczęstsze pytania o KursDoPolicji.pl i kontakt.',
+      'Nie pamiętasz hasła, PRO się nie włączyło albo znikły wyniki? Odpowiedzi na najczęstsze pytania o KursDoPolicji.pl i kontakt.',
       'Pomoc',
       '/pomoc',
     ),

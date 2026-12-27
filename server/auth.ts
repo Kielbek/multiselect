@@ -1,5 +1,6 @@
 import { ApiError, DAY, Env, User, json } from './env';
 import { sendMail } from './mail';
+import { checkPassword, hashPassword, validPassword } from './password';
 
 const COOKIE = '__Host-session';
 const SESSION_DAYS = 60;
@@ -33,7 +34,7 @@ export async function currentUser(req: Request, env: Env): Promise<User | null> 
   const token = sessionToken(req);
   if (!token) return null;
   return env.DB.prepare(
-    `SELECT u.id, u.email,
+    `SELECT u.id, u.email, u.password IS NOT NULL AS password,
        EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id AND o.status = 'paid') AS pro,
        EXISTS (SELECT 1 FROM progress p WHERE p.user_id = u.id) AS sync
      FROM sessions s JOIN users u ON u.id = s.user_id
@@ -49,14 +50,21 @@ export async function requireUser(req: Request, env: Env): Promise<User> {
   return user;
 }
 
+const cleanEmail = (value: unknown) =>
+  typeof value === 'string' ? value.trim().toLowerCase().slice(0, 255) : '';
+
+const clientIp = (req: Request) => sha256(req.headers.get('CF-Connecting-IP') ?? 'local');
+
+/** Link do ustawienia hasła. Ten sam dla nowego konta i zapomnianego hasła, żeby nie zdradzać, czy konto istnieje. */
 export async function requestLink(req: Request, env: Env, body: { email?: unknown }) {
-  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  const email = cleanEmail(body.email);
   if (email.length > 254 || !EMAIL.test(email))
     throw new ApiError(400, 'Wpisz poprawny adres e-mail.');
   const now = Date.now();
-  const ip = await sha256(req.headers.get('CF-Connecting-IP') ?? 'local');
+  const ip = await clientIp(req);
   await env.DB.batch([
     env.DB.prepare('DELETE FROM login_tokens WHERE created_at < ?').bind(now - DAY),
+    env.DB.prepare('DELETE FROM login_attempts WHERE created_at < ?').bind(now - DAY),
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
   ]);
 
@@ -76,12 +84,12 @@ export async function requestLink(req: Request, env: Env, body: { email?: unknow
 
   try {
     // Token jest po „#”, więc nie trafia do logów serwera.
-    await sendMail(env, email, 'Link do logowania', [
-      'Kliknij, żeby się zalogować:',
+    await sendMail(env, email, 'Ustaw hasło', [
+      'Kliknij, żeby ustawić hasło do swojego konta:',
       `${env.SITE_URL}/konto#token=${token}`,
       '',
       `Link działa ${TOKEN_MINUTES} minut i tylko raz.`,
-      'Jeśli to nie Ty, zignoruj tę wiadomość.',
+      'Jeśli to nie Ty, zignoruj tę wiadomość. Nic się nie zmieni.',
     ]);
   } catch (e) {
     console.error('mail', e);
@@ -91,18 +99,64 @@ export async function requestLink(req: Request, env: Env, body: { email?: unknow
   return json({ ok: true });
 }
 
-export async function verify(env: Env, body: { token?: unknown }) {
+/** Ustawia hasło po kliknięciu w link z maila i loguje. Zakłada też nowe konto. */
+export async function setPassword(env: Env, body: { token?: unknown; password?: unknown }) {
+  // Najpierw hasło, żeby za krótkie nie zużyło jednorazowego linku.
+  const password = await hashPassword(validPassword(body.password));
   const token = typeof body.token === 'string' ? body.token : '';
-  const now = Date.now();
   // Usunięcie z RETURNING: link zadziała dokładnie raz.
   const used = await env.DB.prepare(
     'DELETE FROM login_tokens WHERE hash = ? AND expires_at > ? RETURNING email',
   )
-    .bind(await sha256(token), now)
+    .bind(await sha256(token), Date.now())
     .first<{ email: string }>();
   if (!used) throw new ApiError(400, 'Link wygasł albo był już użyty. Poproś o nowy.');
 
-  return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, used.email) });
+  const { email } = used;
+  // Nowe hasło wylogowuje wszędzie i unieważnia pozostałe linki.
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO users (id, email, created_at, password) VALUES (?, ?, ?, ?)
+       ON CONFLICT (email) DO UPDATE SET password = excluded.password`,
+    ).bind(crypto.randomUUID(), email, Date.now(), password),
+    env.DB.prepare(
+      'DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email = ?)',
+    ).bind(email),
+    env.DB.prepare('DELETE FROM login_tokens WHERE email = ?').bind(email),
+    env.DB.prepare('DELETE FROM login_attempts WHERE email = ?').bind(email),
+  ]);
+  return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, email) });
+}
+
+export async function login(
+  req: Request,
+  env: Env,
+  body: { email?: unknown; password?: unknown },
+): Promise<Response> {
+  const email = cleanEmail(body.email);
+  const password = typeof body.password === 'string' ? body.password.slice(0, 200) : '';
+  const ip = await clientIp(req);
+  const now = Date.now();
+  const since = now - 15 * 60_000;
+  // Próba zapisuje się przed sprawdzeniem hasła, więc równoległe żądania nie ominą limitu.
+  const attempt = await env.DB.prepare(
+    `INSERT INTO login_attempts (id, email, ip, created_at)
+     SELECT ?1, ?2, ?3, ?4
+     WHERE (SELECT COUNT(*) FROM login_attempts WHERE email = ?2 AND created_at > ?5) < 10
+       AND (SELECT COUNT(*) FROM login_attempts WHERE ip = ?3 AND created_at > ?5) < 30`,
+  )
+    .bind(crypto.randomUUID(), email, ip, now, since)
+    .run();
+  if (!attempt.meta.changes)
+    throw new ApiError(429, 'Za dużo prób. Odczekaj 15 minut albo ustaw nowe hasło.');
+
+  const user = await env.DB.prepare('SELECT password FROM users WHERE email = ?')
+    .bind(email)
+    .first<{ password: string | null }>();
+  if (!(await checkPassword(password, user?.password ?? null)))
+    throw new ApiError(401, 'Zły e-mail lub hasło.');
+  await env.DB.prepare('DELETE FROM login_attempts WHERE email = ?').bind(email).run();
+  return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, email) });
 }
 
 /** Zakłada konto, jeśli go nie ma, i zwraca ciasteczko sesji. Adres musi być już potwierdzony. */
@@ -139,6 +193,7 @@ export async function deleteAccount(req: Request, env: Env) {
     env.DB.prepare('DELETE FROM reminders WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM login_tokens WHERE email = ?').bind(user.email),
+    env.DB.prepare('DELETE FROM login_attempts WHERE email = ?').bind(user.email),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
   ]);
   return json({ ok: true }, 200, { 'Set-Cookie': cookie('', 0) });

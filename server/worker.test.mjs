@@ -18,18 +18,30 @@ const buy = async (user, over = {}) => {
   return { order, event, res: await s.paid(event) };
 };
 
-test('logowanie: link działa raz, a w bazie nie ma jawnych tokenów', async () => {
+const PASSWORD = 'zielony rower 7';
+
+test('konto: link do hasła działa raz, a w bazie nie ma jawnych tokenów', async () => {
   const user = s.client();
   assert.equal((await user.post('/api/auth/request', { email: ' Jan@Example.com ' })).status, 200);
   const token = s.lastToken();
   assert.equal(s.mails.at(-1).to, 'jan@example.com');
-  const res = await user.post('/api/auth/verify', { token });
+  const short = await user.post('/api/auth/password', { token, password: 'krótkie' });
+  assert.equal(short.status, 400, 'za krótkie hasło nie zużywa linku');
+  const res = await user.post('/api/auth/password', { token, password: PASSWORD });
   const cookie = res.headers.get('set-cookie');
   for (const flag of ['HttpOnly', 'Secure', 'SameSite=Lax', '__Host-'])
     assert.match(cookie, new RegExp(flag));
   assert.equal((await user.me()).user.email, 'jan@example.com');
-  assert.equal((await s.client().post('/api/auth/verify', { token })).status, 400);
-  const dump = JSON.stringify([await s.rows('sessions'), await s.rows('login_tokens')]);
+  assert.equal(
+    (await s.client().post('/api/auth/password', { token, password: PASSWORD })).status,
+    400,
+  );
+  const dump = JSON.stringify([
+    await s.rows('sessions'),
+    await s.rows('login_tokens'),
+    await s.rows('users'),
+  ]);
+  assert.ok(!dump.includes(PASSWORD));
   assert.ok(!dump.includes(token) && !dump.includes(user.cookie.split('=')[1]));
 
   await user.post('/api/auth/logout');
@@ -41,7 +53,79 @@ test('logowanie: link działa raz, a w bazie nie ma jawnych tokenów', async () 
 test('wygasły link nie loguje', async () => {
   await s.client().post('/api/auth/request', { email: 'a@b.pl' });
   await s.exec('UPDATE login_tokens SET expires_at = 1');
-  assert.equal((await s.client().post('/api/auth/verify', { token: s.lastToken() })).status, 400);
+  assert.equal(
+    (await s.client().post('/api/auth/password', { token: s.lastToken(), password: PASSWORD }))
+      .status,
+    400,
+  );
+});
+
+test('hasło: loguje, a zły adres i złe hasło dają tę samą odpowiedź', async () => {
+  await s.login('jan@example.com', PASSWORD);
+  const user = s.client();
+  const ok = await user.post('/api/auth/login', { email: ' Jan@Example.com', password: PASSWORD });
+  assert.equal(ok.status, 200);
+  const me = await user.me();
+  assert.equal(me.user.email, 'jan@example.com');
+  assert.equal(me.user.password, true);
+
+  const answers = [];
+  for (const body of [
+    { email: 'jan@example.com', password: 'zielony rower 8' },
+    { email: 'nikt@example.com', password: PASSWORD },
+    { email: 'jan@example.com' },
+    { email: ['jan@example.com'], password: PASSWORD },
+    {},
+  ]) {
+    const c = s.client();
+    const res = await c.post('/api/auth/login', body);
+    answers.push(`${res.status} ${await res.text()}`);
+    assert.equal(c.cookie, '');
+  }
+  assert.equal(new Set(answers).size, 1);
+  assert.match(answers[0], /^401 /);
+});
+
+test('hasło: limit prób, także równoległych, i odblokowanie nowym hasłem', async () => {
+  await s.login('a@b.pl', PASSWORD);
+  const attempt = (password) => s.client().post('/api/auth/login', { email: 'a@b.pl', password });
+  const all = await Promise.all(Array.from({ length: 13 }, () => attempt('zgaduję hasło')));
+  assert.equal(all.filter((r) => r.status === 401).length, 10);
+  assert.equal(all.filter((r) => r.status === 429).length, 3);
+  assert.equal((await attempt(PASSWORD)).status, 429);
+  await s.login('a@b.pl', 'nowe dobre hasło');
+  assert.equal((await attempt('nowe dobre hasło')).status, 200);
+});
+
+test('nowe hasło: stare nie działa, inne urządzenia są wylogowane, PRO zostaje', async () => {
+  const old = await s.login('a@b.pl', PASSWORD);
+  await buy(old);
+  await s.client().post('/api/auth/request', { email: 'a@b.pl' });
+  const spare = s.lastToken();
+  const user = await s.login('a@b.pl', 'nowe dobre hasło');
+  assert.equal((await user.me()).user.active, true);
+  assert.equal((await old.me()).user, null);
+  const login = (password) => s.client().post('/api/auth/login', { email: 'a@b.pl', password });
+  assert.equal((await login(PASSWORD)).status, 401);
+  const reused = await s.client().post('/api/auth/password', { token: spare, password: PASSWORD });
+  assert.equal(reused.status, 400, 'poprzedni link przestał działać');
+});
+
+test('hasło: odrzuca łatwe do odgadnięcia', async () => {
+  await s.client().post('/api/auth/request', { email: 'a@b.pl' });
+  const token = s.lastToken();
+  for (const password of [
+    '1234567890',
+    'aaaaaaaaaaaa',
+    'Password123',
+    'policja2027',
+    'x'.repeat(129),
+  ])
+    assert.equal(
+      (await s.client().post('/api/auth/password', { token, password })).status,
+      400,
+      password,
+    );
 });
 
 test('limit próśb o link, także równoległych', async () => {
@@ -322,7 +406,7 @@ async function google(claims = {}, { state, cookie } = {}) {
   return { start, to, res, session, location: res.headers.get('location') };
 }
 
-test('Google: loguje na to samo konto co link z maila', async () => {
+test('Google: loguje na to samo konto co hasło', async () => {
   const mail = await s.login('jan@gmail.com');
   await buy(mail);
   const { start, to, session, location } = await google();
@@ -348,6 +432,10 @@ test('Google: loguje na to samo konto co link z maila', async () => {
     new TextEncoder().encode(s.google.last.code_verifier),
   );
   assert.equal(Buffer.from(digest).toString('base64url'), to.searchParams.get('code_challenge'));
+
+  await google({ email: 'nowy@gmail.com' });
+  const noPassword = await s.client().post('/api/auth/login', { email: 'nowy@gmail.com' });
+  assert.equal(noPassword.status, 401, 'konto z Google bez hasła nie wpuszcza pustym hasłem');
 });
 
 test('Google: odrzuca cudze, stare i niepotwierdzone dane', async () => {

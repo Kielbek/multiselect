@@ -36,8 +36,11 @@ import { SITE } from '../../core/config/site.config';
               etapów rekrutacji. Znika po wyłączeniu albo z kontem.
             </li>
             <li>
-              Skrót adresu IP przy prośbie o link do logowania. Chroni przed nadużyciami i jest
-              usuwany przy kolejnych logowaniach po upływie doby.
+              Hasło w postaci skrótu. Nie da się z niego odczytać hasła, więc my też go nie znamy.
+            </li>
+            <li>
+              Próby logowania i prośby o link: adres e-mail, skrót adresu IP i godzinę. Chronią
+              przed nadużyciami. Kasujemy je po dobie, przy kolejnej prośbie o link.
             </li>
             <li>
               Niezbędny plik cookie, który pamięta logowanie do 60 dni. Przy logowaniu przez Google

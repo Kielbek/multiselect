@@ -1,4 +1,12 @@
-import { currentUser, deleteAccount, logout, requestLink, requireUser, verify } from './auth';
+import {
+  currentUser,
+  deleteAccount,
+  login,
+  logout,
+  requestLink,
+  requireUser,
+  setPassword,
+} from './auth';
 import { checkout, listOrders, salesOpen, webhook, withdraw } from './billing';
 import { ApiError, Env, json } from './env';
 import { MAX_PROGRESS, deleteProgress, getProgress, saveProgress } from './progress';
@@ -16,6 +24,7 @@ async function me(req: Request, env: Env) {
     price: { amount: Number(env.PRO_PRICE), open: salesOpen(env) },
     user: user && {
       email: user.email,
+      password: !!user.password,
       active: !!user.pro,
       orders: await listOrders(env, user.id),
       sync: !!user.sync,
@@ -58,8 +67,10 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
   switch (path) {
     case '/api/auth/request':
       return requestLink(req, env, body);
-    case '/api/auth/verify':
-      return verify(env, body);
+    case '/api/auth/password':
+      return setPassword(env, body);
+    case '/api/auth/login':
+      return login(req, env, body);
     case '/api/auth/logout':
       return logout(req, env);
     case '/api/checkout':

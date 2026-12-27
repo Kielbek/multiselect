@@ -110,7 +110,7 @@ export async function googleCallback(req: Request, env: Env): Promise<Response> 
 
   const email = claims.email?.trim().toLowerCase();
   // Google ręczy za skrzynki Gmail i Workspace. Inny adres mógł od rejestracji zmienić właściciela,
-  // a konto z zakupem jest przypisane do adresu, więc wtedy potrzebny jest link z maila.
+  // a konto z zakupem jest przypisane do adresu, więc wtedy trzeba potwierdzić skrzynkę linkiem.
   const owned = !!email && (/@(gmail|googlemail)\.com$/.test(email) || !!claims.hd);
   if (claims.email_verified !== true || !owned) return fail('adres');
   return redirect(page, await startSession(env, email), setCookie('', 0));
