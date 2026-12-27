@@ -1,5 +1,7 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Dropdown } from './dropdown';
+import { SheetDirective } from './sheet.directive';
+import { SheetHeadComponent } from './sheet-head.component';
 import { IconComponent } from './icon.component';
 
 export interface SelectOption<T extends string | number = string | number> {
@@ -12,7 +14,7 @@ export interface SelectOption<T extends string | number = string | number> {
 /** Lista wyboru w wyglądzie strony. Klawisze działają jak w zwykłej liście przeglądarki. */
 @Component({
   selector: 'app-select',
-  imports: [IconComponent],
+  imports: [IconComponent, SheetDirective, SheetHeadComponent],
   template: `
     <label [attr.for]="id" [id]="id + '-l'" [class]="labelClass()">{{ label() }}</label>
     <button
@@ -39,32 +41,43 @@ export interface SelectOption<T extends string | number = string | number> {
       />
     </button>
     @if (open()) {
-      <div
+      <dialog
         #pop
+        appSheet="phone"
         popover="manual"
-        role="listbox"
-        class="pop p-1"
-        [id]="id + '-list'"
+        class="pop"
         [attr.aria-labelledby]="id + '-l'"
+        (close)="closed()"
       >
-        @for (o of options(); track o.value) {
-          <div
-            role="option"
-            class="pop-option"
-            [id]="id + '-' + $index"
-            [class.on]="$index === active()"
-            [attr.aria-selected]="o.value === value()"
-            (pointermove)="active.set($index)"
-            (click)="choose($index)"
-          >
-            <app-icon name="check" class="size-4" [class.invisible]="o.value !== value()" />
-            <span class="flex-1">{{ o.label }}</span>
-            @if (o.hint) {
-              <span class="text-muted text-sm whitespace-nowrap tabular-nums">{{ o.hint }}</span>
-            }
-          </div>
-        }
-      </div>
+        <app-sheet-head [title]="label()" [titleId]="id + '-t'" />
+        <div
+          role="listbox"
+          tabindex="-1"
+          class="p-1 outline-none"
+          [id]="id + '-list'"
+          [attr.aria-labelledby]="id + '-l'"
+          [attr.aria-activedescendant]="id + '-' + active()"
+          (keydown)="key($event)"
+        >
+          @for (o of options(); track o.value) {
+            <div
+              role="option"
+              class="pop-option"
+              [id]="id + '-' + $index"
+              [class.on]="$index === active()"
+              [attr.aria-selected]="o.value === value()"
+              (pointermove)="active.set($index)"
+              (click)="choose($index)"
+            >
+              <app-icon name="check" class="size-4" [class.invisible]="o.value !== value()" />
+              <span class="flex-1">{{ o.label }}</span>
+              @if (o.hint) {
+                <span class="text-muted text-sm whitespace-nowrap tabular-nums">{{ o.hint }}</span>
+              }
+            </div>
+          }
+        </div>
+      </dialog>
     }
   `,
 })
@@ -89,7 +102,13 @@ export class SelectComponent<T extends string | number> extends Dropdown {
     super.show();
   }
 
-  protected override opened(pop: HTMLElement): void {
+  protected override opened(pop: HTMLDialogElement): void {
+    // Okno na telefonie blokuje resztę strony, więc klawisze przejmuje sama lista.
+    // Na komputerze przeglądarka zabiera fokus do okienka, a ma zostać na polu.
+    const target = pop.open
+      ? pop.querySelector<HTMLElement>('[role=listbox]')
+      : this.trigger().nativeElement;
+    target?.focus({ preventScroll: true });
     this.reveal(pop, true);
   }
 
@@ -112,6 +131,7 @@ export class SelectComponent<T extends string | number> extends Dropdown {
     };
     const typing = e.key.length === 1 && (e.key !== ' ' || this.isTyping(e.timeStamp));
     if (e.key === 'Tab') {
+      if (this.pop()?.nativeElement.open) return;
       this.close();
       return;
     }

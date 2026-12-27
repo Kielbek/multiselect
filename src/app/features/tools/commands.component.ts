@@ -90,15 +90,15 @@ import { PolandMapComponent } from './poland-map.component';
         <table class="w-full max-w-3xl text-left max-sm:text-sm">
           <thead>
             <tr class="border-line border-b align-bottom">
-              <th scope="col" class="py-3 pr-4 font-semibold">Komenda</th>
-              <th scope="col" class="py-3 pr-4 text-right font-semibold">Środkowy wynik</th>
-              <th scope="col" class="py-3 text-right font-semibold">Dodatek do mieszkania</th>
+              <th scope="col" class="py-3 pr-2 sm:pr-4 font-semibold">Komenda</th>
+              <th scope="col" class="py-3 pr-2 sm:pr-4 text-right font-semibold">Środkowy wynik</th>
+              <th scope="col" class="py-3 text-right font-semibold">Na mieszkanie</th>
             </tr>
           </thead>
           <tbody>
             @for (c of rows(); track c.id) {
               <tr class="border-line border-b">
-                <th scope="row" class="py-3 pr-4 font-normal">
+                <th scope="row" class="py-3 pr-2 sm:pr-4 font-normal">
                   <a [routerLink]="path(c)" class="text-accent font-semibold underline">{{
                     c.city
                   }}</a>
@@ -106,7 +106,7 @@ import { PolandMapComponent } from './poland-map.component';
                     <span class="text-muted block text-sm">{{ c.region }}</span>
                   }
                 </th>
-                <td class="py-3 pr-4 text-right tabular-nums">
+                <td class="py-3 pr-2 sm:pr-4 text-right tabular-nums">
                   {{ c.points?.median ?? 'Brak listy' }}
                 </td>
                 <td class="py-3 text-right whitespace-nowrap tabular-nums">{{ c.housing }} zł</td>

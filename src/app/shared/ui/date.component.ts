@@ -18,12 +18,14 @@ import {
 } from '../../core/logic/month';
 import { dayKey } from '../../core/logic/study';
 import { Dropdown } from './dropdown';
+import { SheetDirective } from './sheet.directive';
+import { SheetHeadComponent } from './sheet-head.component';
 import { IconComponent } from './icon.component';
 
 /** Pole daty z kalendarzem. Wartość to RRRR-MM-DD albo null. */
 @Component({
   selector: 'app-date',
-  imports: [IconComponent],
+  imports: [IconComponent, SheetDirective, SheetHeadComponent],
   template: `
     <label [attr.for]="id" [id]="id + '-l'" [class]="labelClass()">{{ label() }}</label>
     <button
@@ -43,95 +45,102 @@ import { IconComponent } from './icon.component';
       <app-icon name="calendar" class="text-muted" />
     </button>
     @if (open()) {
-      <div
+      <dialog
         #pop
+        appSheet="phone"
         popover="manual"
-        role="dialog"
-        class="pop w-76 p-3"
+        class="pop pop-date"
         [attr.aria-label]="label() + ', kalendarz'"
-        (keydown.escape)="close(true)"
+        (keydown.escape)="escape($event)"
+        (close)="closed()"
       >
-        <div class="flex items-center justify-between">
-          <button
-            type="button"
-            class="hover:bg-sunken grid size-11 place-items-center rounded-md disabled:opacity-30"
-            aria-label="Poprzedni miesiąc"
-            [disabled]="!canGoBack()"
-            (click)="cursor.set(clamp(addMonths(cursor(), -1)))"
-          >
-            <app-icon name="chevron" class="rotate-90" />
-          </button>
-          <p class="font-semibold" aria-live="polite">{{ title() }}</p>
-          <button
-            type="button"
-            class="hover:bg-sunken grid size-11 place-items-center rounded-md"
-            aria-label="Następny miesiąc"
-            (click)="cursor.set(addMonths(cursor(), 1))"
-          >
-            <app-icon name="chevron" class="-rotate-90" />
-          </button>
-        </div>
-        <table class="mt-1 w-full table-fixed text-center tabular-nums" (keydown)="key($event)">
-          <thead>
-            <tr>
-              @for (d of weekdays; track d[0]) {
-                <th scope="col" class="text-muted h-8 text-xs font-normal">
-                  <span aria-hidden="true">{{ d[0] }}</span><span class="sr-only">{{ d[1] }}</span>
-                </th>
-              }
-            </tr>
-          </thead>
-          <tbody>
-            @for (week of weeks(); track $index) {
-              <tr>
-                @for (d of week; track $index) {
-                  <td class="p-0">
-                    @if (d) {
-                      <button
-                        type="button"
-                        class="pop-day"
-                        [class.today]="d === today"
-                        [class.on]="d === value()"
-                        [disabled]="!!min() && d < min()!"
-                        [attr.data-day]="d"
-                        [attr.tabindex]="d === cursor() ? 0 : -1"
-                        [attr.aria-label]="full(d)"
-                        [attr.aria-pressed]="d === value()"
-                        [attr.aria-current]="d === today ? 'date' : null"
-                        (click)="choose(d)"
-                      >
-                        {{ +d.slice(8) }}
-                      </button>
-                    }
-                  </td>
-                }
-              </tr>
-            }
-          </tbody>
-        </table>
-        <div class="border-line mt-2 flex justify-between border-t pt-2 text-sm">
-          <button
-            type="button"
-            class="text-accent min-h-11 px-2 font-medium hover:underline"
-            (click)="choose(today)"
-          >
-            Dziś
-          </button>
-          @if (value()) {
+        <app-sheet-head [title]="label()" [titleId]="id + '-t'" />
+        <div class="mx-auto max-w-80 p-3">
+          <div class="flex items-center justify-between">
             <button
               type="button"
-              class="text-muted hover:text-ink min-h-11 px-2 hover:underline"
-              (click)="choose(null)"
+              class="hover:bg-sunken grid size-11 place-items-center rounded-md disabled:opacity-30"
+              aria-label="Poprzedni miesiąc"
+              [disabled]="!canGoBack()"
+              (click)="cursor.set(clamp(addMonths(cursor(), -1)))"
             >
-              Usuń datę
+              <app-icon name="chevron" class="rotate-90" />
             </button>
-          }
+            <p class="font-semibold" aria-live="polite">{{ title() }}</p>
+            <button
+              type="button"
+              class="hover:bg-sunken grid size-11 place-items-center rounded-md"
+              aria-label="Następny miesiąc"
+              (click)="cursor.set(addMonths(cursor(), 1))"
+            >
+              <app-icon name="chevron" class="-rotate-90" />
+            </button>
+          </div>
+          <table class="mt-1 w-full table-fixed text-center tabular-nums" (keydown)="key($event)">
+            <thead>
+              <tr>
+                @for (d of weekdays; track d[0]) {
+                  <th scope="col" class="text-muted h-8 text-xs font-normal">
+                    <span aria-hidden="true">{{ d[0] }}</span><span class="sr-only">{{
+                      d[1]
+                    }}</span>
+                  </th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (week of weeks(); track $index) {
+                <tr>
+                  @for (d of week; track $index) {
+                    <td class="p-0">
+                      @if (d) {
+                        <button
+                          type="button"
+                          class="pop-day"
+                          [class.today]="d === today"
+                          [class.on]="d === value()"
+                          [disabled]="!!min() && d < min()!"
+                          [attr.data-day]="d"
+                          [attr.tabindex]="d === cursor() ? 0 : -1"
+                          [attr.aria-label]="full(d)"
+                          [attr.aria-pressed]="d === value()"
+                          [attr.aria-current]="d === today ? 'date' : null"
+                          (click)="choose(d)"
+                        >
+                          {{ +d.slice(8) }}
+                        </button>
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+          <div class="border-line mt-2 flex justify-between border-t pt-2 text-sm">
+            <button
+              type="button"
+              class="text-accent min-h-11 px-2 font-medium hover:underline"
+              (click)="choose(today)"
+            >
+              Dziś
+            </button>
+            @if (value()) {
+              <button
+                type="button"
+                class="text-muted hover:text-ink min-h-11 px-2 hover:underline"
+                (click)="choose(null)"
+              >
+                Usuń datę
+              </button>
+            }
+          </div>
         </div>
-      </div>
+      </dialog>
     }
   `,
 })
 export class DateComponent extends Dropdown {
+  protected override readonly whole = true;
   readonly label = input.required<string>();
   readonly labelClass = input('');
   readonly value = input<string | null>(null);
@@ -169,6 +178,11 @@ export class DateComponent extends Dropdown {
 
   protected override opened(): void {
     this.focusDay();
+  }
+
+  protected escape(e: Event): void {
+    e.preventDefault();
+    this.close(true);
   }
 
   protected choose(day: string | null): void {

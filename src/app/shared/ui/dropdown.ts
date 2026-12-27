@@ -8,16 +8,20 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { SheetDirective, isPhone } from './sheet.directive';
 
 let ids = 0;
 
-/** Wspólna obsługa okienka pod polem: otwieranie, pozycja i zamykanie. */
+/** Okienko pod polem, a na telefonie okno wysuwane od dołu. */
 @Directive()
 export abstract class Dropdown {
   protected readonly id = `pole-${++ids}`;
   protected readonly open = signal(false);
   protected readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
-  protected readonly pop = viewChild<ElementRef<HTMLElement>>('pop');
+  protected readonly pop = viewChild<ElementRef<HTMLDialogElement>>('pop');
+  private readonly sheet = viewChild(SheetDirective);
+  /** Czy okienko ma być widoczne w całości, nawet gdy przykryje pole. */
+  protected readonly whole: boolean = false;
   private readonly injector = inject(Injector);
   private listeners: AbortController | undefined;
 
@@ -37,10 +41,13 @@ export abstract class Dropdown {
       () => {
         const pop = this.pop()?.nativeElement;
         if (!pop) return;
-        // Warstwa nad stroną, więc panele z ukrytym nadmiarem nie ucinają okienka.
-        pop.showPopover?.();
-        this.place(pop);
-        this.listen(pop);
+        if (isPhone()) this.sheet()?.open();
+        else {
+          // Warstwa nad stroną, więc panele z ukrytym nadmiarem nie ucinają okienka.
+          pop.showPopover?.();
+          this.place(pop);
+          this.listen(pop);
+        }
         this.opened(pop);
       },
       { injector: this.injector },
@@ -48,12 +55,21 @@ export abstract class Dropdown {
   }
 
   protected close(refocus = false): void {
-    this.listeners?.abort();
-    this.open.set(false);
+    // Okno na telefonie najpierw się chowa. Potem samo oddaje fokus i woła `closed`.
+    if (this.pop()?.nativeElement.open) {
+      this.sheet()?.close();
+      return;
+    }
+    this.closed();
     if (refocus) this.trigger().nativeElement.focus({ preventScroll: true });
   }
 
-  protected opened(_pop: HTMLElement): void {
+  protected closed(): void {
+    this.listeners?.abort();
+    this.open.set(false);
+  }
+
+  protected opened(_pop: HTMLDialogElement): void {
     // Uzupełniają klasy pochodne.
   }
 
@@ -66,9 +82,7 @@ export abstract class Dropdown {
     const below = height - box.bottom - gap - edge;
     const above = box.top - gap - edge;
     const up = pop.offsetHeight > below && above > below;
-    // Lista się przewija, ale kalendarz ma być widoczny cały, nawet gdy przykryje pole.
-    const whole = pop.getAttribute('role') === 'dialog';
-    const room = whole ? height - 2 * edge : Math.max(up ? above : below, 160);
+    const room = this.whole ? height - 2 * edge : Math.max(up ? above : below, 160);
     pop.style.maxHeight = `${room}px`;
     const left = Math.max(edge, Math.min(box.left, width - pop.offsetWidth - edge));
     const top = up ? box.top - gap - pop.offsetHeight : box.bottom + gap;

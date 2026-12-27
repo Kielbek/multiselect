@@ -1,7 +1,8 @@
-import { Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
+import { Component, computed, effect, inject, viewChild } from '@angular/core';
 import { Feature } from '../../../core/models/question.model';
 import { RouterLink } from '@angular/router';
 import { AccountService } from '../../../core/services/account.service';
+import { SheetDirective } from '../../ui/sheet.directive';
 import { PRO_BENEFITS } from '../../ui/format';
 import { PaywallService } from '../../../core/services/paywall.service';
 import { DEMO_MINUTES, PlanService } from '../../../core/services/plan.service';
@@ -35,15 +36,16 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
 
 @Component({
   selector: 'app-paywall-modal',
-  imports: [RouterLink],
+  imports: [RouterLink, SheetDirective],
   template: `
     <dialog
-      #dialog
+      #dialog="sheet"
+      appSheet="phone"
       aria-labelledby="paywall-title"
-      class="bg-surface text-ink border-line m-auto w-[min(30rem,calc(100vw-2rem))] rounded-lg border p-0 backdrop:bg-black/50"
+      class="modal"
       (close)="paywall.close()"
-      (click)="onBackdrop($event)"
     >
+      <span class="sheet-handle" aria-hidden="true"></span>
       <div class="p-6">
         <h2 id="paywall-title" class="text-xl">{{ copy().title }}</h2>
         <p class="text-muted mt-2">{{ copy().text }}</p>
@@ -80,7 +82,7 @@ export class PaywallModalComponent {
   protected readonly paywall = inject(PaywallService);
   protected readonly plan = inject(PlanService);
   protected readonly account = inject(AccountService);
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly dialog = viewChild.required(SheetDirective);
 
   protected readonly copy = computed(
     () => COPY[this.paywall.feature() ?? 'fullBank'] ?? COPY.fullBank!,
@@ -90,20 +92,15 @@ export class PaywallModalComponent {
 
   constructor() {
     effect(() => {
-      const el = this.dialog().nativeElement;
-      if (this.paywall.feature() && !el.open) {
+      if (this.paywall.feature()) {
         void this.account.ensure();
-        el.showModal();
-      } else if (!this.paywall.feature() && el.open) el.close();
+        this.dialog().open();
+      } else this.dialog().close();
     });
   }
 
   protected startDemo(): void {
     this.plan.startDemo();
     this.paywall.close();
-  }
-
-  protected onBackdrop(event: MouseEvent): void {
-    if (event.target === event.currentTarget) this.paywall.close();
   }
 }

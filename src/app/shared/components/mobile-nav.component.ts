@@ -1,17 +1,26 @@
-import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { Component, inject, viewChild } from '@angular/core';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { InstallService } from '../../core/services/install.service';
 import { AccountService } from '../../core/services/account.service';
 import { PlanService } from '../../core/services/plan.service';
 import { ThemeService } from '../../core/services/theme.service';
+import { SheetDirective } from '../ui/sheet.directive';
+import { SheetHeadComponent } from '../ui/sheet-head.component';
 import { IconComponent } from '../ui/icon.component';
 import { ProBadgeComponent } from '../ui/pro-badge.component';
 
 /** Dolny pasek na telefonie i tablecie. Pozostałe strony są w wysuwanym menu. */
 @Component({
   selector: 'app-mobile-nav',
-  imports: [RouterLink, RouterLinkActive, ProBadgeComponent, IconComponent],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    ProBadgeComponent,
+    IconComponent,
+    SheetDirective,
+    SheetHeadComponent,
+  ],
   template: `
     <nav
       aria-label="Skróty"
@@ -36,7 +45,7 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
             type="button"
             class="text-muted nav-tab w-full"
             aria-haspopup="dialog"
-            (click)="sheet.showModal()"
+            (click)="sheet.open()"
           >
             <app-icon class="h-7 w-14 rounded-full px-4 py-0.5" name="menu" />
             Menu
@@ -46,23 +55,13 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
     </nav>
 
     <dialog
-      #sheet
+      #sheet="sheet"
+      appSheet="always"
       class="sheet bg-surface text-ink"
       aria-labelledby="menu-title"
-      (click)="$event.target === sheet && sheet.close()"
     >
-      <div class="px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-        <div class="flex items-center justify-between">
-          <h2 id="menu-title" class="text-lg">Menu</h2>
-          <button
-            type="button"
-            class="-mr-2 grid size-11 place-items-center"
-            aria-label="Zamknij menu"
-            (click)="sheet.close()"
-          >
-            <app-icon class="size-6" name="close" />
-          </button>
-        </div>
+      <app-sheet-head title="Menu" titleId="menu-title" />
+      <div class="px-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         @if (account.user(); as user) {
           <a routerLink="/konto" class="btn mt-2 w-full">Moje konto</a>
           <p class="text-muted mt-2 truncate text-center text-sm">{{ user.email }}</p>
@@ -122,7 +121,7 @@ export class MobileNavComponent {
   protected readonly theme = inject(ThemeService);
   protected readonly plan = inject(PlanService);
   protected readonly install = inject(InstallService);
-  private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('sheet');
+  private readonly dialog = viewChild(SheetDirective);
 
   protected readonly tabs = [
     { path: '/pulpit', label: 'Pulpit', icon: 'home' },
@@ -148,8 +147,7 @@ export class MobileNavComponent {
     inject(Router)
       .events.pipe(takeUntilDestroyed())
       .subscribe((e) => {
-        const dialog = this.dialog()?.nativeElement;
-        if (e instanceof NavigationStart && dialog?.open) dialog.close();
+        if (e instanceof NavigationStart) this.dialog()?.close();
       });
   }
 }

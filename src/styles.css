@@ -260,7 +260,13 @@
   }
   /* Okienko listy i kalendarza. */
   .pop {
-    @apply border-line bg-raised text-ink fixed inset-auto m-0 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-lg border shadow-lg;
+    @apply border-line bg-raised text-ink fixed inset-auto m-0 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-lg border p-0 shadow-lg;
+  }
+  .pop:popover-open {
+    animation: pop-in 0.12s ease-out;
+  }
+  .pop-date {
+    @apply w-76;
   }
   .pop-option {
     @apply flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md py-2 pr-4 pl-2.5 text-sm select-none;
@@ -321,14 +327,44 @@
     @apply bg-accent-soft;
   }
   /* Menu wysuwane od dołu ekranu. */
-  .sheet {
-    @apply mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-lg;
+  .modal {
+    @apply bg-surface text-ink border-line m-auto w-[min(30rem,calc(100vw-2rem))] rounded-lg border p-0;
   }
-  .sheet::backdrop {
-    background: rgb(5 12 26 / 0.55);
+  .sheet {
+    @apply bg-surface fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[85dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl rounded-b-none border-0 pb-[env(safe-area-inset-bottom)];
+    transition: translate 0.2s ease-out;
   }
   .sheet[open] {
-    animation: sheet-in 0.2s ease-out;
+    animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .modal.closing {
+    animation: fade-out 0.15s ease-in forwards;
+  }
+  .sheet.closing {
+    animation: sheet-out 0.2s ease-in forwards;
+  }
+  :is(.sheet, .modal)::backdrop {
+    background: rgb(5 12 26 / 0.55);
+    animation: fade-in 0.2s ease-out;
+  }
+  :is(.sheet, .modal).closing::backdrop {
+    animation: fade-out 0.2s ease-in forwards;
+  }
+  .sheet-head {
+    @apply sticky top-0 z-1 hidden bg-inherit pb-1;
+    touch-action: none;
+  }
+  .sheet .sheet-head {
+    @apply flow-root;
+  }
+  .sheet-handle {
+    @apply bg-line mx-auto mt-2.5 mb-1 hidden h-1 w-10 rounded-full;
+  }
+  .sheet .sheet-handle {
+    @apply block;
+  }
+  html:has(.sheet[open]) {
+    overflow: hidden;
   }
   /* Pasek szkieletu: jasny pas przesuwa się po szarym tle. */
   .sk {
@@ -397,7 +433,28 @@
 }
 @keyframes sheet-in {
   from {
-    transform: translateY(100%);
+    translate: 0 100%;
+  }
+}
+@keyframes sheet-out {
+  to {
+    translate: 0 100%;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
   }
 }
 @keyframes bar-grow {
@@ -430,8 +487,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sk::after,
-  .sheet[open] {
-    animation: none;
+  .pop,
+  .sheet,
+  .sheet::backdrop,
+  .modal::backdrop {
+    animation: none !important;
   }
   * {
     transition-duration: 0.01ms !important;
