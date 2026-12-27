@@ -20,25 +20,61 @@ cp .dev.vars.example .dev.vars
 npm run server     # API na http://localhost:8787, linki do ustawienia hasła wypisuje w terminalu
 npm start          # w drugim terminalu, strona na http://localhost:4200
 npm run test:server
+npm run test:node   # te same testy API na serwerze Node, jak w Dockerze
 ```
 
-## Publikacja
+## Publikacja na własnym serwerze
 
-Strona i API działają razem na Cloudflare Workers, z bazą D1.
+Układ jest taki jak w AsystentPracy.pl: Docker, wspólny Caddy w `/srv/proxy` i aplikacje w `/srv/apps`. GitHub Actions po testach buduje obraz `ghcr.io/kielbek/kursdopolicji`, a serwer go pobiera. Baza to plik SQLite w `/srv/apps/kursdopolicji/data`.
 
-1. Ustaw repozytorium jako prywatne. `server/questions-pro.json` zawiera płatne pytania.
+1. W panelu domeny ustaw rekordy `A` dla `kursdopolicji.pl` i `www` na IP serwera.
+2. Na serwerze:
+
+```bash
+git clone https://github.com/Kielbek/multiselect.git ~/multiselect
+```
+
+```bash
+bash ~/multiselect/deploy/scripts/install.sh
+```
+
+Gdy obrazu nie da się pobrać, zaloguj serwer (`docker login ghcr.io -u kielbek`, zamiast hasła token z uprawnieniem `read:packages`) albo zbuduj na miejscu: `install.sh --build`.
+
+3. Każda następna wersja:
+
+```bash
+bash ~/multiselect/deploy/scripts/update.sh
+```
+
+### Klucze
+
+Wpisz je w `/srv/apps/kursdopolicji/.env`, potem uruchom tam `docker compose up -d`. Bez kluczy strona, poradniki i darmowy trening działają.
+
+| Zmienna                                      | Do czego                              | Skąd                                 |
+| -------------------------------------------- | ------------------------------------- | ------------------------------------ |
+| `RESEND_API_KEY`, `MAIL_FROM`                | Zakładanie kont, hasła, przypomnienia | resend.com, po zweryfikowaniu domeny |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`   | Logowanie przez Google                | Google Cloud, opis niżej             |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Płatności                             | dashboard.stripe.com                 |
+
+`MAIL_LOG=1` nie wysyła maili, tylko pokazuje je w `docker logs kursdopolicji`. Usuń ten wiersz po wpisaniu klucza Resend.
+
+W Stripe włącz karty, BLIK i Przelewy24. Dodaj webhook `https://kursdopolicji.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
+
+### Przed sprzedażą
+
+1. Ustaw repozytorium i pakiet na GitHubie jako prywatne. `server/questions-pro.json` zawiera płatne pytania.
 2. Wpisz dane sprzedawcy i e-mail w `src/app/core/config/site.config.ts`. Bez nich zakup jest zablokowany.
-3. `npx wrangler login`, potem `npx wrangler d1 create kursdopolicji` i wklej `database_id` do `wrangler.jsonc`.
-4. W `wrangler.jsonc` ustaw `MAIL_FROM` i cenę `PRO_PRICE` (w groszach).
-5. W Resend zweryfikuj domenę i utwórz klucz API. Sprawdź dzienny limit planu, bo przypomnienia o nauce to do jednej wiadomości dziennie na osobę.
-6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://kursdopolicji.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
-7. Zapisz sekrety, po jednym poleceniu: `npx wrangler secret put STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` oraz `GOOGLE_CLIENT_ID` i `GOOGLE_CLIENT_SECRET` (niżej). Zacznij od kluczy testowych Stripe.
-8. Włącz płatny plan Workers. Sprawdzanie hasła zużywa więcej czasu procesora, niż pozwala plan darmowy.
-9. `SITE_URL=https://kursdopolicji.pl npm run deploy` i podłącz domenę w panelu Cloudflare.
-10. Zrób zakup testowy, odstąp od umowy i dopiero wtedy wstaw klucze produkcyjne.
-11. Dodaj domenę w Google Search Console i zgłoś `sitemap.xml`.
+3. Zrób zakup kluczami testowymi, odstąp od umowy i dopiero wtedy wstaw klucze produkcyjne.
+4. Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to projekty. Powinien je sprawdzić prawnik.
+5. Dodaj domenę w Google Search Console i zgłoś `sitemap.xml`.
 
-Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to projekty. Przed sprzedażą powinien je sprawdzić prawnik. Porównaj też liczby w poradnikach ze źródłami pod tekstem.
+### Kopie
+
+Co godzinę powstaje spójna kopia `data/kopia.db`. `backup.sh` z AsystentPracy pakuje co noc cały katalog `data`, więc obejmie też tę aplikację. Przy odtwarzaniu zatrzymaj kontener, usuń `baza.db`, `baza.db-wal` i `baza.db-shm`, a `kopia.db` zapisz jako `baza.db`.
+
+### Inne sposoby
+
+`server/node` uruchamia ten sam kod co worker. Aplikacja nadal działa też na Cloudflare Workers z bazą D1 (`wrangler.jsonc`, `npm run deploy`), ale sprawdzanie haseł wymaga tam płatnego planu.
 
 ## Logowanie przez Google
 
@@ -49,7 +85,7 @@ Bez kluczy przycisk się nie pokazuje, a logowanie hasłem działa dalej.
 3. Utwórz klienta typu „Web application”. Dodaj adresy powrotu:
    - `https://kursdopolicji.pl/api/auth/google/callback`
    - `http://localhost:4200/api/auth/google/callback` do testów
-4. Lokalnie wpisz klucze do `.dev.vars`, a na serwerze zapisz je przez `npx wrangler secret put`.
+4. Lokalnie wpisz klucze do `.dev.vars`, a na serwerze do `/srv/apps/kursdopolicji/.env`.
 5. Opublikuj aplikację w zakładce „Audience”. Do tego czasu zalogują się tylko dodani testerzy.
 
 Google loguje na to samo konto co hasło. Działa dla adresów Gmail i Google Workspace. Przy innym adresie trzeba założyć konto z hasłem.

@@ -1,13 +1,20 @@
 import { build } from 'esbuild';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { Miniflare, Response, convertV4MiniflareOptions } from 'miniflare';
 import Stripe from 'stripe';
 
 const SECRET = 'whsec_test';
 const here = (p) => new URL(p, import.meta.url);
 
+/** SERVER=node sprawdza to samo na serwerze Node (server/node), czyli tak, jak działa w Dockerze. */
+const NODE = process.env.SERVER === 'node';
+const realFetch = globalThis.fetch;
+
 /** Worker w workerd z podstawionym Stripe i Resend. `assets` podaje pliki strony (testy w przeglądarce). */
 export async function startServer({
+  node = NODE,
   operator = 'Test sp. z o.o.',
   port,
   site = 'https://test.example',
@@ -15,7 +22,7 @@ export async function startServer({
   googleId = 'klient.apps.googleusercontent.com',
 } = {}) {
   const { outputFiles } = await build({
-    entryPoints: [here('worker.ts').pathname],
+    entryPoints: [here(node ? 'node/app.mjs' : 'worker.ts').pathname],
     bundle: true,
     write: false,
     format: 'esm',
@@ -67,6 +74,21 @@ export async function startServer({
     throw new Error(`Nieoczekiwane połączenie: ${url.host}`);
   };
 
+  const bindings = {
+    SITE_URL: site,
+    MAIL_FROM: 'test@test.example',
+    PRO_PRICE: 9900,
+    RESEND_API_KEY: 're_test',
+    ...(googleId && { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: 'tajne' }),
+    STRIPE_SECRET_KEY: 'sk_test_x',
+    STRIPE_WEBHOOK_SECRET: SECRET,
+  };
+
+  if (node) {
+    const app = await startNode(outputFiles[0].text, bindings, outbound);
+    return { ...api({ ...app, db: app.env.DB }), app };
+  }
+
   const mf = new Miniflare(
     convertV4MiniflareOptions({
       port,
@@ -74,15 +96,7 @@ export async function startServer({
       script: outputFiles[0].text,
       compatibilityDate: '2026-12-01',
       d1Databases: ['DB'],
-      bindings: {
-        SITE_URL: site,
-        MAIL_FROM: 'test@test.example',
-        PRO_PRICE: 9900,
-        RESEND_API_KEY: 're_test',
-        ...(googleId && { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: 'tajne' }),
-        STRIPE_SECRET_KEY: 'sk_test_x',
-        STRIPE_WEBHOOK_SECRET: SECRET,
-      },
+      bindings,
       serviceBindings: { ASSETS: assets ?? (() => new Response('assets')) },
       outboundService: outbound,
     }),
@@ -94,98 +108,152 @@ export async function startServer({
       .split(';'))
       if (sql.trim()) await db.prepare(sql).run();
 
-  const call = (path, init) => mf.dispatchFetch(site + path, init);
-  const client = () => ({
-    cookie: '',
-    get(path) {
-      return call(path, { headers: { Cookie: this.cookie } });
-    },
-    async me() {
-      return (await this.get('/api/me')).json();
-    },
-    async post(path, body = {}, headers = {}) {
-      const all = {
-        Origin: site,
-        Cookie: this.cookie,
-        'Content-Type': 'application/json',
-        ...headers,
-      };
-      for (const k of Object.keys(all)) if (all[k] === undefined) delete all[k];
-      const res = await call(path, { method: 'POST', body: JSON.stringify(body), headers: all });
-      const set = res.headers.get('set-cookie');
-      if (set) this.cookie = set.split(';')[0];
-      return res;
-    },
+  return api({
+    mf,
+    db,
+    dispatch: (path, init) => mf.dispatchFetch(site + path, init),
+    cron: async (time) =>
+      (await mf.getWorker()).scheduled({ scheduledTime: new Date(time), cron: '0 * * * *' }),
+    stop: () => mf.dispose(),
   });
-  const TOKEN = /#token=([\w-]+)/;
-  const lastToken = (email) =>
-    mails.findLast((m) => TOKEN.test(m.text) && (!email || m.to === email)).text.match(TOKEN)[1];
 
-  const hook = async (type, object, { secret = SECRET } = {}) => {
-    const payload = JSON.stringify({
-      id: 'evt',
-      object: 'event',
-      type,
-      created: Math.floor(Date.now() / 1000),
-      data: { object },
+  function api({ mf, db, dispatch, cron, stop }) {
+    const call = dispatch;
+    const client = () => ({
+      cookie: '',
+      get(path) {
+        return call(path, { headers: { Cookie: this.cookie } });
+      },
+      async me() {
+        return (await this.get('/api/me')).json();
+      },
+      async post(path, body = {}, headers = {}) {
+        const all = {
+          Origin: site,
+          Cookie: this.cookie,
+          'Content-Type': 'application/json',
+          ...headers,
+        };
+        for (const k of Object.keys(all)) if (all[k] === undefined) delete all[k];
+        const res = await call(path, { method: 'POST', body: JSON.stringify(body), headers: all });
+        const set = res.headers.get('set-cookie');
+        if (set) this.cookie = set.split(';')[0];
+        return res;
+      },
     });
-    const header = await Stripe.webhooks.generateTestHeaderStringAsync({ payload, secret });
-    return call('/api/stripe/webhook', {
-      method: 'POST',
-      body: payload,
-      headers: { 'Stripe-Signature': header },
+    const TOKEN = /#token=([\w-]+)/;
+    const lastToken = (email) =>
+      mails.findLast((m) => TOKEN.test(m.text) && (!email || m.to === email)).text.match(TOKEN)[1];
+
+    const hook = async (type, object, { secret = SECRET } = {}) => {
+      const payload = JSON.stringify({
+        id: 'evt',
+        object: 'event',
+        type,
+        created: Math.floor(Date.now() / 1000),
+        data: { object },
+      });
+      const header = await Stripe.webhooks.generateTestHeaderStringAsync({ payload, secret });
+      return call('/api/stripe/webhook', {
+        method: 'POST',
+        body: payload,
+        headers: { 'Stripe-Signature': header },
+      });
+    };
+
+    return {
+      mf,
+      mails,
+      stripe,
+      google,
+      call,
+      down,
+      client,
+      lastToken,
+      rows: async (table) => (await db.prepare(`SELECT * FROM ${table}`).all()).results,
+      exec: (sql) => db.prepare(sql).run(),
+      async login(email, password = 'tajne haslo 1') {
+        const c = client();
+        await c.post('/api/auth/request', { email });
+        await c.post('/api/auth/password', { token: lastToken(email), password });
+        return c;
+      },
+      paid: ({ id, intent, status = 'paid', type = 'checkout.session.completed' }, opts) =>
+        hook(
+          type,
+          {
+            object: 'checkout.session',
+            client_reference_id: id,
+            payment_intent: intent,
+            payment_status: status,
+          },
+          opts,
+        ),
+      refunded: (intent) =>
+        hook('charge.refunded', { object: 'charge', payment_intent: intent, refunded: true }),
+      async reset() {
+        for (const t of [
+          'progress',
+          'reminders',
+          'sessions',
+          'login_tokens',
+          'login_attempts',
+          'orders',
+          'users',
+        ])
+          await db.prepare(`DELETE FROM ${t}`).run();
+        mails.length = stripe.sessions.length = stripe.refunds.length = 0;
+        down.stripe = down.mail = google.down = false;
+        google.claims = {};
+      },
+      cron,
+      stop,
+    };
+  }
+}
+
+/** Prawdziwy serwer HTTP i plik SQLite. Połączenia na zewnątrz trafiają do `outbound`. */
+async function startNode(code, bindings, outbound) {
+  const dir = mkdtempSync(join(tmpdir(), 'serwer-'));
+  writeFileSync(join(dir, 'app.mjs'), code);
+  const site = join(dir, 'browser');
+  mkdirSync(join(site, 'poradniki'), { recursive: true });
+  writeFileSync(join(site, '_headers'), '/*\n  X-Test: tak\n/sw.js\n  Cache-Control: no-cache\n');
+  for (const f of ['index.html', 'index.csr.html', '404.html', 'poradniki/index.html', 'sw.js'])
+    writeFileSync(join(site, f), f);
+  writeFileSync(join(site, 'chunk-Ab3_d-9Z.js'), 'js');
+  writeFileSync(join(dir, 'tajne.txt'), 'tajne');
+
+  const { createApp, openDatabase, runHourly, worker } = await import(join(dir, 'app.mjs'));
+  const open = () => openDatabase(join(dir, 'baza.db'), here('migrations').pathname);
+  const env = { ...bindings, DB: open() };
+  const server = createApp({ env, dir: site, shell: ['/api/*', '/konto', '/raport/*'] });
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const previous = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    const req = new Request(input, init);
+    if (new URL(req.url).hostname === '127.0.0.1') return realFetch(input, init);
+    // Miniflare ma własną klasę Response, a kod serwera oczekuje wbudowanej.
+    const res = await outbound(req);
+    return new globalThis.Response(await res.text(), {
+      status: res.status,
+      headers: [...res.headers],
     });
   };
-
   return {
-    mf,
-    mails,
-    stripe,
-    google,
-    call,
-    down,
-    client,
-    lastToken,
-    rows: async (table) => (await db.prepare(`SELECT * FROM ${table}`).all()).results,
-    exec: (sql) => db.prepare(sql).run(),
-    async login(email, password = 'tajne haslo 1') {
-      const c = client();
-      await c.post('/api/auth/request', { email });
-      await c.post('/api/auth/password', { token: lastToken(email), password });
-      return c;
+    env,
+    dir,
+    open,
+    runHourly,
+    dispatch: (path, init) => realFetch(origin + path, init),
+    cron: (time) => worker.scheduled({ scheduledTime: +new Date(time) }, env),
+    async stop() {
+      globalThis.fetch = previous;
+      server.closeAllConnections();
+      await new Promise((ok) => server.close(ok));
+      env.DB.close();
+      rmSync(dir, { recursive: true, force: true });
     },
-    paid: ({ id, intent, status = 'paid', type = 'checkout.session.completed' }, opts) =>
-      hook(
-        type,
-        {
-          object: 'checkout.session',
-          client_reference_id: id,
-          payment_intent: intent,
-          payment_status: status,
-        },
-        opts,
-      ),
-    refunded: (intent) =>
-      hook('charge.refunded', { object: 'charge', payment_intent: intent, refunded: true }),
-    async reset() {
-      for (const t of [
-        'progress',
-        'reminders',
-        'sessions',
-        'login_tokens',
-        'login_attempts',
-        'orders',
-        'users',
-      ])
-        await db.prepare(`DELETE FROM ${t}`).run();
-      mails.length = stripe.sessions.length = stripe.refunds.length = 0;
-      down.stripe = down.mail = google.down = false;
-      google.claims = {};
-    },
-    async cron(time) {
-      const worker = await mf.getWorker();
-      return worker.scheduled({ scheduledTime: new Date(time), cron: '0 * * * *' });
-    },
-    stop: () => mf.dispose(),
   };
 }

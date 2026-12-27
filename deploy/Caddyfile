@@ -1,0 +1,16 @@
+
+# ---------------- KursDoPolicji.pl ----------------
+www.kursdopolicji.pl {
+	redir https://kursdopolicji.pl{uri} permanent
+}
+
+kursdopolicji.pl {
+	encode zstd gzip
+	header -Server
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy kursdopolicji:4000 {
+		# Przy aktualizacji Caddy czeka na nowy kontener zamiast zwracać błąd 502.
+		lb_try_duration 30s
+		lb_try_interval 500ms
+	}
+}

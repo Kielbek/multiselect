@@ -1,0 +1,32 @@
+# Na serwerze: /srv/apps/kursdopolicji/docker-compose.yml, obok .env i data/
+services:
+  app:
+    image: ${APP_IMAGE:-ghcr.io/kielbek/kursdopolicji:latest}
+    container_name: kursdopolicji
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: '4000'
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data # baza kont i zakupów
+    networks:
+      - web
+    # Bez `ports`: ruch idzie tylko przez Caddy.
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 200
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options: { max-size: '10m', max-file: '3' }
+
+networks:
+  web:
+    external: true

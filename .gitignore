@@ -46,3 +46,7 @@ Thumbs.db
 # Cloudflare
 /.wrangler
 .dev.vars
+
+# Serwer Node
+/data
+.env
