@@ -11,11 +11,12 @@ import { RouterLink } from '@angular/router';
 import { RecruitmentService } from '../../core/services/recruitment.service';
 import { CommandCardComponent } from './command-card.component';
 import { Order, findCommand, guidePath, ordered } from './commands';
+import { SelectComponent } from '../../shared/ui/select.component';
 import { PolandMapComponent } from './poland-map.component';
 
 @Component({
   selector: 'app-commands',
-  imports: [RouterLink, PolandMapComponent, CommandCardComponent],
+  imports: [RouterLink, SelectComponent, PolandMapComponent, CommandCardComponent],
   template: `
     <div class="page">
       <h1 class="max-w-3xl text-4xl leading-none sm:text-6xl">Nabór do Policji w Twojej okolicy</h1>
@@ -25,17 +26,14 @@ import { PolandMapComponent } from './poland-map.component';
 
       <div class="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
         <div>
-          <label class="block max-w-sm">
-            <span class="font-medium">Województwo lub miasto</span>
-            <select class="field mt-2 text-base" (change)="pick($any($event.target).value)">
-              <option value="" disabled [selected]="!selected()">Wybierz z listy</option>
-              @for (c of byRegion; track c.id) {
-                <option [value]="c.id" [selected]="c.id === selected()">
-                  {{ c.region }}{{ c.id === 'warszawa' ? '' : ', ' + c.city }}
-                </option>
-              }
-            </select>
-          </label>
+          <app-select
+            class="flex max-w-sm flex-col gap-2"
+            label="Województwo lub miasto"
+            labelClass="font-medium"
+            [options]="options"
+            [value]="selected()"
+            (changed)="pick($event)"
+          />
           <app-poland-map
             class="mt-5 max-w-xl"
             [selected]="selected()"
@@ -155,7 +153,10 @@ export class CommandsComponent {
   protected readonly service = inject(RecruitmentService);
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
 
-  protected readonly byRegion = ordered('region');
+  protected readonly options = ordered('region').map((c) => ({
+    value: c.id,
+    label: c.region + (c.id === 'warszawa' ? '' : `, ${c.city}`),
+  }));
   protected readonly orders: { id: Order; name: string }[] = [
     { id: 'region', name: 'Alfabetycznie' },
     { id: 'median', name: 'Najniższe wyniki' },

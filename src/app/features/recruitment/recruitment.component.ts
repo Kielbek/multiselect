@@ -12,11 +12,24 @@ import {
 import { RecruitmentService } from '../../core/services/recruitment.service';
 import { dayKey } from '../../core/logic/study';
 import { findCommand, guidePath } from '../tools/commands';
+import { DateComponent } from '../../shared/ui/date.component';
+import { SelectComponent, SelectOption } from '../../shared/ui/select.component';
 import { daysTo } from '../../shared/ui/format';
+
+const time = (t: string): SelectOption<string> => ({ value: t, label: t.replace(/^0/, '') });
+/** Co kwadrans od 6:00 do 20:00. */
+const TIMES = [
+  { value: '', label: 'Nie wiem' },
+  ...Array.from({ length: 57 }, (_, i) =>
+    time(
+      `${String(6 + Math.floor(i / 4)).padStart(2, '0')}:${String((i % 4) * 15).padStart(2, '0')}`,
+    ),
+  ),
+];
 
 @Component({
   selector: 'app-recruitment',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, SelectComponent, DateComponent],
   template: `
     <div class="page space-y-5">
       <h1 class="text-3xl">Moja rekrutacja</h1>
@@ -82,55 +95,38 @@ import { daysTo } from '../../shared/ui/format';
                       role="group"
                       [attr.aria-labelledby]="'s-' + s.id"
                     >
-                      <label
-                        >Data
-                        <input
-                          type="date"
-                          class="field mt-1 block w-40"
-                          [value]="state.date ?? ''"
-                          (change)="service.update(s.id, { date: value($event) })"
-                        />
-                      </label>
+                      <app-date
+                        class="flex w-40 flex-col gap-1"
+                        label="Data"
+                        [value]="state.date ?? null"
+                        (changed)="service.update(s.id, { date: $event ?? '' })"
+                      />
                       @if (s.id !== 'documents' && s.id !== 'clearance') {
-                        <label
-                          >Godzina
-                          <input
-                            type="time"
-                            class="field mt-1 block w-28"
-                            [value]="state.time ?? ''"
-                            (change)="service.update(s.id, { time: value($event) })"
-                          />
-                        </label>
+                        <app-select
+                          class="flex w-36 flex-col gap-1"
+                          label="Godzina"
+                          placeholder="Wybierz"
+                          [options]="times(state.time)"
+                          [value]="state.time || null"
+                          (changed)="service.update(s.id, { time: $event })"
+                        />
                       }
-                      <label
-                        >Wynik
-                        <select
-                          class="field mt-1 block w-auto"
-                          (change)="service.update(s.id, { result: $any(value($event)) })"
-                        >
-                          <option value="" [selected]="!state.result">Przede mną</option>
-                          <option value="ok" [selected]="state.result === 'ok'">
-                            {{ s.retry ? 'Zaliczony' : 'Zrobione' }}
-                          </option>
-                          @if (s.retry) {
-                            <option value="fail" [selected]="state.result === 'fail'">
-                              Niezaliczony
-                            </option>
-                          }
-                        </select>
-                      </label>
+                      <app-select
+                        class="flex w-40 flex-col gap-1"
+                        label="Wynik"
+                        [options]="s.retry ? resultsRetry : results"
+                        [value]="state.result ?? ''"
+                        (changed)="service.update(s.id, { result: $any($event) })"
+                      />
                     </div>
                     @if (state.result === 'fail') {
                       <div class="bg-sunken mt-4 rounded-md p-4 text-sm">
-                        <label
-                          >Dzień wskazany w piśmie z komendy
-                          <input
-                            type="date"
-                            class="field mt-1 block w-40"
-                            [value]="state.letter ?? ''"
-                            (change)="service.update(s.id, { letter: value($event) })"
-                          />
-                        </label>
+                        <app-date
+                          class="flex max-w-60 flex-col gap-1"
+                          label="Dzień wskazany w piśmie z komendy"
+                          [value]="state.letter ?? null"
+                          (changed)="service.update(s.id, { letter: $event ?? '' })"
+                        />
                         @if (retry(s); as r) {
                           <p class="mt-3 text-base">
                             Nowe postępowanie najwcześniej
@@ -282,7 +278,20 @@ export class RecruitmentComponent {
     this.service.refreshDay();
   }
 
-  protected value = (e: Event) => (e.target as HTMLInputElement | HTMLSelectElement).value;
+  protected readonly results = [
+    { value: '', label: 'Przede mną' },
+    { value: 'ok', label: 'Zrobione' },
+  ];
+  protected readonly resultsRetry = [
+    { value: '', label: 'Przede mną' },
+    { value: 'ok', label: 'Zaliczony' },
+    { value: 'fail', label: 'Niezaliczony' },
+  ];
+  /** Zapisana wcześniej godzina spoza listy, na przykład 9:20, musi na niej zostać. */
+  protected times = (saved?: string): SelectOption<string>[] =>
+    !saved || TIMES.some((t) => t.value === saved)
+      ? TIMES
+      : [...TIMES, time(saved)].sort((a, b) => a.value.localeCompare(b.value));
   protected retry = (s: Step) => retryDates(s, this.service.steps()[s.id] ?? {});
 
   protected download(): void {

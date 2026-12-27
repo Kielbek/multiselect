@@ -14,6 +14,7 @@ import {
 } from '../../core/logic/points';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { SceneComponent } from '../../shared/ui/scene.component';
+import { SelectComponent } from '../../shared/ui/select.component';
 import { plural } from '../../shared/ui/format';
 
 const number = (raw: string): number | null => {
@@ -23,7 +24,7 @@ const number = (raw: string): number | null => {
 
 @Component({
   selector: 'app-calculator',
-  imports: [RouterLink, SceneComponent],
+  imports: [RouterLink, SelectComponent, SceneComponent],
   template: `
     <div class="page">
       <h1 class="max-w-3xl text-4xl leading-none sm:text-6xl">Kalkulator punktów do Policji</h1>
@@ -105,16 +106,14 @@ const number = (raw: string): number | null => {
 
           <fieldset class="panel">
             <legend class="float-left w-full text-xl font-bold">Dodatkowe punkty</legend>
-            <label class="clear-both block pt-4">
-              <span class="font-medium">Wykształcenie</span>
-              <select class="field mt-2" (change)="education.set($any($event.target).value)">
-                @for (e of educationList; track e.id) {
-                  <option [value]="e.id">
-                    {{ e.name }}{{ e.points ? ', ' + e.points + ' pkt' : '' }}
-                  </option>
-                }
-              </select>
-            </label>
+            <app-select
+              class="clear-both flex flex-col gap-2 pt-4"
+              label="Wykształcenie"
+              labelClass="font-medium"
+              [options]="educationOptions"
+              [value]="education()"
+              (changed)="education.set($event)"
+            />
             <p class="mt-5 font-medium" id="skills">Umiejętności potwierdzone dokumentem</p>
             <ul class="mt-1 grid gap-x-8 sm:grid-cols-2" aria-labelledby="skills">
               @for (s of skillList; track s.id) {
@@ -274,7 +273,11 @@ export class CalculatorComponent {
     turns: 'zmiana',
     poles: 'stojaki',
   } as const;
-  protected readonly educationList = EDUCATION;
+  protected readonly educationOptions = EDUCATION.map((e) => ({
+    value: e.id as string,
+    label: e.name,
+    hint: e.points ? `${e.points} pkt` : undefined,
+  }));
   protected readonly skillList = SKILLS;
   protected readonly interviewPass = INTERVIEW_PASS;
 

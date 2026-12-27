@@ -255,6 +255,31 @@
   .field {
     @apply border-line bg-raised text-ink min-h-11 w-full rounded-md border px-3 py-2 text-sm;
   }
+  .field-button {
+    @apply hover:border-muted aria-expanded:border-accent flex cursor-pointer items-center justify-between gap-3 text-left;
+  }
+  /* Okienko listy i kalendarza. */
+  .pop {
+    @apply border-line bg-raised text-ink fixed inset-auto m-0 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-lg border shadow-lg;
+  }
+  .pop-option {
+    @apply flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md py-2 pr-4 pl-2.5 text-sm select-none;
+  }
+  .pop-option.on {
+    @apply bg-accent-soft;
+  }
+  .pop-option[aria-selected='true'] {
+    @apply font-semibold;
+  }
+  .pop-day {
+    @apply hover:bg-accent-soft mx-auto grid size-10 place-items-center rounded-md disabled:pointer-events-none disabled:opacity-35;
+  }
+  .pop-day.today {
+    @apply outline-line font-bold outline;
+  }
+  .pop-day.on {
+    @apply bg-primary text-primary-ink hover:bg-primary font-bold;
+  }
   /* Przełącznik widoków. */
   .tabs {
     @apply border-line flex flex-wrap gap-x-6 border-b;

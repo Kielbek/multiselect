@@ -5,25 +5,27 @@ import { CATEGORY_LABELS, Category } from '../../core/models/question.model';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { dayKey } from '../../core/logic/study';
+import { DateComponent } from '../../shared/ui/date.component';
+import { SelectComponent } from '../../shared/ui/select.component';
 import { plural } from '../../shared/ui/format';
 
 @Component({
   selector: 'app-study-panel',
   host: { class: 'block' },
-  imports: [RouterLink],
+  imports: [RouterLink, SelectComponent, DateComponent],
   template: `
     <section class="block-lead grid gap-8 md:grid-cols-2" aria-labelledby="study-title">
       <div>
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <h2 id="study-title" class="text-lg">Dzisiejsza nauka</h2>
-          <label class="flex items-center gap-2 text-sm">
-            <span class="sr-only">Czego się uczę</span>
-            <select class="field w-auto" (change)="study.setFocus($any($event.target).value)">
-              @for (f of focuses; track f.id) {
-                <option [value]="f.id" [selected]="f.id === study.focus()">{{ f.name }}</option>
-              }
-            </select>
-          </label>
+          <app-select
+            class="w-52 text-sm"
+            label="Czego się uczę"
+            labelClass="sr-only"
+            [options]="focuses"
+            [value]="study.focus()"
+            (changed)="study.setFocus($event)"
+          />
         </div>
         @if (study.plan().ids.length; as n) {
           <p class="mt-3 text-5xl leading-none font-bold sm:text-6xl">
@@ -88,16 +90,14 @@ import { plural } from '../../shared/ui/format';
           }
         </ol>
         <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-          <label class="flex items-center gap-3">
-            Data testu
-            <input
-              type="date"
-              class="field w-40"
-              [min]="today"
-              [value]="study.exam() ?? ''"
-              (change)="setExam($event)"
-            />
-          </label>
+          <app-date
+            class="flex items-center gap-3"
+            label="Data testu"
+            labelClass="whitespace-nowrap"
+            [min]="today"
+            [value]="study.exam()"
+            (changed)="study.setExam($event)"
+          />
           @if (!reminders.current()) {
             <a routerLink="/konto" class="text-accent inline-flex min-h-11 items-center underline"
               >Przypominaj mi mailem</a
@@ -153,9 +153,9 @@ export class StudyPanelComponent {
     verbal: 'tone-coral',
   };
   protected readonly focuses = [
-    { id: 'all', name: 'Wszystkie testy' },
-    { id: 'knowledge', name: 'Test wiedzy' },
-    { id: 'psych', name: 'Test psychologiczny' },
+    { value: 'all', label: 'Wszystkie testy' },
+    { value: 'knowledge', label: 'Test wiedzy' },
+    { value: 'psych', label: 'Test psychologiczny' },
   ] as const;
   protected readonly today = dayKey(new Date());
 
@@ -172,7 +172,4 @@ export class StudyPanelComponent {
   protected days = (n: number) => plural(n, 'dzień', 'dni', 'dni');
   protected cells = (p: { total: number; seen: number; mastered: number }) =>
     Array.from({ length: p.total }, (_, i) => (i < p.mastered ? 'done' : i < p.seen ? 'seen' : ''));
-  protected setExam(e: Event): void {
-    this.study.setExam((e.target as HTMLInputElement).value || null);
-  }
 }

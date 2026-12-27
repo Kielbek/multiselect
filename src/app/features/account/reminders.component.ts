@@ -3,11 +3,12 @@ import { Component, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Reminder } from '../../core/services/account.service';
 import { ReminderService } from '../../core/services/reminder.service';
+import { SelectComponent, SelectOption } from '../../shared/ui/select.component';
 
 @Component({
   selector: 'app-reminders',
   host: { class: 'block' },
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, SelectComponent],
   template: `
     <section id="przypomnienia" class="panel" aria-labelledby="reminders">
       <h2 id="reminders" class="text-lg">Przypomnienia o nauce</h2>
@@ -21,22 +22,20 @@ import { ReminderService } from '../../core/services/reminder.service';
         }
       </p>
       <div class="mt-4 flex flex-wrap items-end gap-3">
-        <label class="text-sm"
-          >Dni
-          <select class="field mt-1 block w-auto" (change)="freq.set($any($event.target).value)">
-            @for (f of freqs; track f.id) {
-              <option [value]="f.id" [selected]="f.id === freq()">{{ f.name }}</option>
-            }
-          </select>
-        </label>
-        <label class="text-sm"
-          >Godzina
-          <select class="field mt-1 block w-auto" (change)="hour.set(+$any($event.target).value)">
-            @for (h of hours; track h) {
-              <option [value]="h" [selected]="h === hour()">{{ h }}:00</option>
-            }
-          </select>
-        </label>
+        <app-select
+          class="flex flex-col gap-1 text-sm"
+          label="Dni"
+          [options]="freqs"
+          [value]="freq()"
+          (changed)="freq.set($event)"
+        />
+        <app-select
+          class="flex flex-col gap-1 text-sm"
+          label="Godzina"
+          [options]="hours"
+          [value]="hour()"
+          (changed)="hour.set($event)"
+        />
         @if (service.current(); as c) {
           @if (c.freq !== freq() || c.hour !== hour()) {
             <button
@@ -70,12 +69,12 @@ import { ReminderService } from '../../core/services/reminder.service';
 })
 export class RemindersComponent {
   protected readonly service = inject(ReminderService);
-  protected readonly freqs: { id: Reminder['freq']; name: string }[] = [
-    { id: 'daily', name: 'Codziennie' },
-    { id: 'workdays', name: 'Od poniedziałku do piątku' },
-    { id: 'three', name: 'Poniedziałek, środa, piątek' },
+  protected readonly freqs: SelectOption<Reminder['freq']>[] = [
+    { value: 'daily', label: 'Codziennie' },
+    { value: 'workdays', label: 'Od poniedziałku do piątku' },
+    { value: 'three', label: 'Poniedziałek, środa, piątek' },
   ];
-  protected readonly hours = [7, 12, 17, 20];
+  protected readonly hours = [7, 12, 17, 20].map((h) => ({ value: h, label: `${h}:00` }));
   protected readonly freq = signal<Reminder['freq']>('daily');
   protected readonly hour = signal(17);
   protected readonly busy = signal(false);

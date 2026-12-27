@@ -9,10 +9,12 @@ import {
 } from '../../core/models/question.model';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
+import { SelectComponent } from '../../shared/ui/select.component';
 import { questionsLabel } from '../../shared/ui/format';
 
 @Component({
   selector: 'app-session-setup',
+  imports: [SelectComponent],
   template: `
     <div class="page max-w-4xl">
       <h1 class="text-2xl">Własny trening</h1>
@@ -60,26 +62,23 @@ import { questionsLabel } from '../../shared/ui/format';
         </fieldset>
 
         <div class="grid gap-5 sm:grid-cols-2">
-          <label class="block">
-            <span class="font-semibold">Liczba pytań</span>
-            <select class="field mt-2" (change)="count.set(+$any($event.target).value)">
-              @for (n of counts(); track n) {
-                <option [value]="n" [selected]="n === effectiveCount()">
-                  {{ n === pool().length ? 'Wszystkie (' + n + ')' : n }}
-                </option>
-              }
-            </select>
-          </label>
+          <app-select
+            class="flex flex-col gap-2"
+            label="Liczba pytań"
+            labelClass="font-semibold"
+            [options]="countOptions()"
+            [value]="effectiveCount()"
+            (changed)="count.set($event)"
+          />
           @if (mode() === 'exam') {
-            <label class="block">
-              <span class="font-semibold">Tempo</span>
-              <select class="field mt-2" (change)="factor.set(+$any($event.target).value)">
-                <option value="1" [selected]="factor() === 1">Standardowe</option>
-                <option value="0.75" [selected]="factor() === 0.75">
-                  Szybkie (o 25% mniej czasu)
-                </option>
-              </select>
-            </label>
+            <app-select
+              class="flex flex-col gap-2"
+              label="Tempo"
+              labelClass="font-semibold"
+              [options]="paces"
+              [value]="factor()"
+              (changed)="factor.set($event)"
+            />
           }
         </div>
 
@@ -134,6 +133,16 @@ export class SessionSetupComponent {
     const max = this.pool().length;
     return [...[20, 40, 60, 100, 200, 400].filter((n) => n < max), ...(max ? [max] : [])];
   });
+  protected readonly countOptions = computed(() =>
+    this.counts().map((n) => ({
+      value: n,
+      label: n === this.pool().length ? `Wszystkie (${n})` : String(n),
+    })),
+  );
+  protected readonly paces = [
+    { value: 1, label: 'Standardowe' },
+    { value: 0.75, label: 'Szybkie (o 25% mniej czasu)' },
+  ];
   protected readonly effectiveCount = computed(() => {
     const c = this.counts();
     return c.find((n) => n >= this.count()) ?? c.at(-1) ?? 0;
