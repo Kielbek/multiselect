@@ -53,10 +53,85 @@ Komendy udostępniają bazę pytań w PDF, na przykład KWP we Wrocławiu. [^wro
 4. Do pytań z błędem wróć następnego dnia, potem po 3 i po 7 dniach.
 5. Co kilka dni zrób próbny test: 40 pytań w 40 minut. Pierwszy zestaw jest u nas za darmo.
 
+## Plan na dwa tygodnie
+| Dni | Temat |
+| 1–3 | Ustawa o Policji: organizacja, służba, uprawnienia |
+| 4 | Zatrzymanie i legitymowanie |
+| 5 | Wykroczenia i mandaty |
+| 6 | Środki przymusu i broń |
+| 7 | Próbny test, 40 pytań |
+| 8 | Kontrola drogowa i prawo jazdy |
+| 9 | Etyka i hierarchia |
+| 10 | Stopnie, mundur i czas służby |
+| 11 | Konstytucja |
+| 12–13 | Tylko pytania z błędami |
+| 14 | Drugi próbny test i odpoczynek |
+
+Masz cztery tygodnie? Wydłuż każdy blok dwa razy. Nie dokładaj nowych materiałów w ostatnich dwóch dniach.
+
+## Co robić na samym teście
+1. **Pierwsze przejście, około 20 minut.** Odpowiadasz na to, co wiesz od razu.
+2. **Drugie przejście, około 15 minut.** Wracasz do trudnych. Skreśl dwie najsłabsze odpowiedzi i wybierz z pozostałych.
+3. **Ostatnie 5 minut.** Sprawdzasz, czy każde pytanie ma jedną odpowiedź.
+
+Uważaj na słowo „NIE” w pytaniu. Na oficjalnej liście jest sporo takich pytań. [^wroclaw-pytania] Zmień je w głowie na „wskaż fałszywe” i sprawdzaj odpowiedzi po kolei.
+
 ## Trzy pułapki w pytaniach
 1. **Słowa „zawsze” i „tylko”.** Przepisy mają wyjątki, więc takie odpowiedzi sprawdź dwa razy.
 2. **Podobne liczby.** 48 godzin na przekazanie do sądu i 24 godziny na decyzję sądu. 7 dni i 14 dni przy odwołaniach. Zrób z nich osobną kartkę.
 3. **Kto wydaje akt.** Ustawę uchwala Sejm, rozporządzenie wydaje minister, zarządzenie Komendant Główny.
+
+## Przykładowe pytania z każdego działu
+Ułożyliśmy je sami z aktualnych przepisów. Odpowiedz głośno, zanim przeczytasz rozwiązanie.
+
+### Organizacja Policji
+**Kto powołuje Komendanta Głównego Policji?** Prezes Rady Ministrów, na wniosek ministra spraw wewnętrznych (art. 5). [^ustawa] Pułapka: zastępców powołuje już minister.
+
+**Ile rodzajów służb wymienia ustawa?** Osiem: kryminalną, śledczą, spraw wewnętrznych, prewencyjną, kontrterrorystyczną, zwalczania cyberprzestępczości, wspomagającą i lotniczą (art. 4). [^ustawa]
+
+**Kiedy jest Święto Policji?** 24 lipca (art. 13b). [^ustawa]
+
+### Służba i dyscyplina
+**Ile trwa urlop wypoczynkowy?** 26 dni roboczych (art. 82). [^ustawa] Po 6 miesiącach należy się połowa.
+
+**Co zrobić z rozkazem, który oznacza przestępstwo?** Odmówić i zameldować Komendantowi Głównemu, z pominięciem drogi służbowej (art. 58). [^ustawa]
+
+**Czy grzywna jest karą dyscyplinarną?** Nie. Kary to upomnienie, nagana, dwa rodzaje ostrzeżenia, niższe stanowisko, niższy stopień i wydalenie (art. 134). [^ustawa]
+
+### Zatrzymanie
+**Do kogo składa się zażalenie na zatrzymanie?** Do sądu (art. 246). [^kpk]
+
+**Ile czasu ma sąd po przekazaniu zatrzymanego?** 24 godziny na doręczenie lub ogłoszenie postanowienia o areszcie (art. 248). Wcześniejsze 48 godzin liczy się od chwili zatrzymania. [^kpk]
+
+### Wykroczenia i mandaty
+**Czy sprawca może odmówić przyjęcia mandatu?** Tak, a policjant musi go o tym pouczyć (art. 97). [^kpw]
+
+**Jaki jest najniższy wiek odpowiedzialności za wykroczenie?** 17 lat (art. 8). [^kw]
+
+### Środki przymusu
+**Jak używa się środków przymusu?** Tak, żeby wyrządzić możliwie najmniejszą szkodę (art. 7). Gdy cel jest osiągnięty, trzeba przestać. [^spb]
+
+**Jak zakłada się kajdanki?** Na ręce trzymane z tyłu, z wyjątkami opisanymi w ustawie (art. 15). [^spb]
+
+### Kontrola drogowa
+**Gdzie policjant bez munduru może zatrzymać auto?** Tylko na obszarze zabudowanym. [^kontrola]
+
+Więcej pytań, z odpowiedziami do kliknięcia, jest w [osobnym poradniku](/poradniki/pytania-do-testu-wiedzy-z-odpowiedziami).
+
+## Karta z liczbami
+Liczby mylą się najczęściej. Przepisz tę tabelę ręcznie i zakryj prawą kolumnę.
+
+| Czego dotyczy | Liczba |
+| Służba przygotowawcza | 3 lata |
+| Urlop | 26 dni |
+| Zatrzymanie do przekazania sądowi | 48 godzin |
+| Decyzja sądu po przekazaniu | 24 godziny |
+| Zatrzymanie za wykroczenie, gdy nie znamy tożsamości | 24 godziny |
+| Zatrzymanie za wykroczenie, tryb przyspieszony | 48 godzin |
+| Areszt za wykroczenie | Od 5 do 30 dni |
+| Wiek przy wykroczeniach | 17 lat |
+
+Podstawa: [^ustawa] [^kpk] [^kpw] [^kw].
 
 ## Pytania w tym serwisie
 Mamy własne pytania ułożone na podstawie aktualnych przepisów. Przy każdej odpowiedzi jest artykuł, w którym możesz ją sprawdzić. To nie jest kopia oficjalnej bazy, dlatego przejrzyj też plik ze swojej komendy.
@@ -77,3 +152,9 @@ Większość tematów mieści się w kilku przepisach. Z [planem na 4 tygodnie](
 
 ### Czy test wiedzy zdają wszyscy?
 Nie. Zwolnieni są między innymi byli policjanci, absolwenci klas mundurowych po spełnieniu warunków i kandydaci na stanowiska dla specjalistów. [^ustawa]
+
+### Ile punktów to dobry wynik?
+Każdy punkt przesuwa Cię w rankingu. Celuj w co najmniej 35, bo te pytania da się przygotować w całości, a w innych etapach punkty zdobywa się trudniej.
+
+### Czy uczyć się dawnych numerów artykułów?
+Nie. Ważniejsza jest treść. Numer przydaje się tylko do szybkiego sprawdzenia odpowiedzi w ustawie.

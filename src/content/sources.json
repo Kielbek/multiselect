@@ -594,5 +594,13 @@
   "ksp-broszura": {
     "name": "Komenda Stołeczna Policji: Poradnik dla kandydatów, 2017",
     "url": "https://www.policja.pl/download/168/76578/broszuraABC2.pdf"
+  },
+  "uposazenie": {
+    "name": "Rozporządzenie w sprawie uposażenia zasadniczego i dodatków policjantów (Dz.U. 2015 poz. 1236, ze zmianami do 2025 r.)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20011521732"
+  },
+  "budzet": {
+    "name": "Ustawa budżetowa na rok 2026 (Dz.U. 2026 poz. 62)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000062"
   }
 }

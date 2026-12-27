@@ -26,6 +26,59 @@ To skrót dla osób, które nie służyły wcześniej w Policji. [^wykaz-chorob]
 
 > Tabela nie zastąpi badania. O zdolności do służby decyduje tylko komisja. Przy wzroku liczy się też astygmatyzm: dopuszczalna korekcja to najwyżej 2 dioptrie cylindryczne.
 
+## Choroby i wady: co mówi wykaz
+Wykaz ma 119 pozycji. Poniżej jest nasz wybór, a nie cała lista. Kategorie są dla nowych kandydatów do Policji. [^wykaz-chorob]
+
+### Serce, ciśnienie i krew
+| Sprawa | Kategoria |
+| Nadciśnienie tętnicze, każdy stopień | N |
+| Zaburzenia rytmu serca | Z lub N |
+| Stan po ablacji | Z lub N |
+| Wypadanie płatka zastawki bez objawów | Z |
+| Wada serca całkowicie skorygowana | Z |
+| Niedokrwistość z niedoboru | N |
+| Stałe leki przeciwzakrzepowe | N |
+
+### Kręgosłup, stawy i stopy
+| Sprawa | Kategoria |
+| Skrzywienie kręgosłupa, które nie ogranicza sprawności | Z |
+| Skrzywienie, które ją ogranicza lub źle rokuje | N |
+| Choroba zwyrodnieniowa kręgosłupa | N |
+| Płaskostopie ograniczające sprawność | N |
+| Nawykowe zwichnięcia, także po operacji | N |
+| Stare złamanie bez wpływu na sprawność | Z |
+
+### Alergie, nos i słuch
+| Sprawa | Kategoria |
+| Katar alergiczny, który nie ogranicza sprawności | Z |
+| Katar alergiczny, który ją ogranicza | N |
+| Krzywa przegroda, ale nos jest drożny | Z |
+| Krzywa przegroda, która blokuje oddychanie | N |
+| Bezdech senny | N |
+| Niedosłuch wysokich tonów w jednym uchu | Z lub N |
+| Niedosłuch wysokich tonów w obu uszach | N |
+
+### Tarczyca, nerki i brzuch
+| Sprawa | Kategoria |
+| Tarczyca wyrównana stałymi lekami | Z lub N |
+| Choroba Gravesa-Basedowa | N |
+| Kamica nerkowa lub żółciowa | N |
+| Stan po usunięciu pęcherzyka żółciowego | Z |
+| Przepuklina brzuszna | N |
+
+### Głowa i psychika
+| Sprawa | Kategoria |
+| Migrena | N |
+| Zaburzenia nerwicowe, także w przeszłości | N |
+| Zaburzenia osobowości | N |
+| Przebyty zespół stresu pourazowego | Z |
+| Uzależnienie od alkoholu, narkotyków lub hazardu | N |
+
+> „N” dotyczy stanu, który komisja stwierdzi w dniu badania. Część problemów, na przykład kamicę, przepuklinę lub niedokrwistość z niedoboru, da się leczyć. Zapytaj lekarza, czy i kiedy warto wrócić.
+
+## Zęby też się liczą
+Kandydat, który stracił ponad połowę zdolności żucia i jej nie uzupełnił, dostaje kategorię N. Nie wystarczy obietnica leczenia. Protezy i implanty liczą się jak własne zęby, jeśli mają zęby naprzeciwko. [^wykaz-chorob] Wizytę u dentysty zaplanuj więc przed komisją.
+
 ## Laserowa korekcja wzroku
 Wzrok po zabiegu ocenia się tak samo jak u innych, ale dopiero po co najmniej 6 tygodniach. [^wykaz-chorob] Zaplanuj zabieg przed złożeniem dokumentów, a nie w trakcie rekrutacji.
 
@@ -45,6 +98,24 @@ O tym, czy tatuaż przeszkadza w służbie, decyduje komendant. W mundurze nie w
 3. Weź okulary lub soczewki i ostatnią receptę na nie.
 4. Zaplanuj kilka dni. W Łodzi i Gdańsku komisja trwa 3–5 dni. [^lodz-informator] [^gdansk-checklista]
 5. Nie zaczynaj w tym tygodniu ciężkich treningów, bo zmieniają niektóre wyniki krwi.
+
+## Co znaczy „Z lub N”
+To nie jest odmowa. Przepis zostawia decyzję komisji, bo ten sam problem może mieć różny wpływ na dwie osoby. Pomóc mogą trzy rzeczy:
+
+- aktualne wyniki badań,
+- opinia specjalisty, który Cię prowadzi,
+- dowód, że sprawność jest pełna, na przykład zaliczony test sprawności.
+
+Po operacji zaćmy ocena jest możliwa po 3 miesiącach. Ciąża wstrzymuje orzekanie, ale nie przekreśla szans. [^wykaz-chorob]
+
+## Trzy przykładowe osoby
+**Ola, −2,5 dioptrii w obu oczach.** Bez okularów widzi słabo, w soczewkach ma pełną ostrość. Korekcja mieści się w granicy 4 dioptrii, więc możliwe jest Z. Decyduje komisja.
+
+**Bartek, leczone nadciśnienie pierwszego stopnia.** Czuje się dobrze i dużo biega. Wykaz daje kandydatowi N, nawet gdy leki działają. Policjant z tą samą chorobą może służyć dalej, bo dla niego kategorie są łagodniejsze.
+
+**Iga, tarczyca wyrównana lekami.** Kategoria to Z lub N. Zabiera wyniki z ostatnich miesięcy i opinię endokrynologa.
+
+To zmyślone osoby. Pokazują, jak czytać wykaz, a nie jak zakończy się Twoje badanie.
 
 ## Przykład: policz swoje BMI
 Wagę w kilogramach dzielisz przez wzrost w metrach do kwadratu. Przy 180 cm i 90 kg to 90 : 3,24, czyli 27,8. To nadwaga, ale poniżej granicy 30. Ta sama osoba przekracza granicę przy około 97,2 kg.
@@ -66,3 +137,12 @@ Nie. Komisja MSWiA ocenia Cię według innych zasad niż wojsko. [^faq] [^wykaz-
 
 ### Czy ortopeda i okulista są zawsze?
 Zakres badań ustala komisja. Może skierować Cię do każdego specjalisty, którego uzna za potrzebnego. [^komisje]
+
+### Czy branie leków dyskwalifikuje?
+Wykaz ocenia chorobę i jej skutki, a nie samą tabletkę. Wyjątkiem są stałe leki przeciwzakrzepowe, które mają osobny punkt i kategorię N. [^wykaz-chorob] Nigdy nie odstawiaj leków przed komisją bez zgody lekarza.
+
+### Czy depresja z przeszłości zamyka drogę?
+Wykaz nie ma osobnego punktu z tą nazwą. Ocenia między innymi zaburzenia nerwicowe, w tym przebyte, i inne zaburzenia, które utrudniają funkcjonowanie. [^wykaz-chorob] O kwalifikacji decyduje komisja na podstawie badania i dokumentacji.
+
+### Czy Straż Graniczna ma te same zasady?
+Wykaz jest wspólny, ale zdarzają się różnice. Lekkie zaburzenie widzenia barw zawsze oznacza tam N. [^wykaz-chorob]

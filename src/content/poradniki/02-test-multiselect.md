@@ -42,6 +42,41 @@ KWP w Poznaniu wymienia też inne testy, na przykład matryce Ravena. Listę oma
 
 > Nasze zadania ćwiczą ten sam rodzaj myślenia. Nie są kopią żadnego z tych testów.
 
+## Dziewięć zadań na rozgrzewkę
+Ułożyliśmy je sami. Najpierw rozwiąż, potem czytaj odpowiedzi.
+
+### Słowa
+1. Które słowo znaczy to samo co „awersja”? Ciekawość, niechęć, ucieczka, zgoda.
+2. Które słowo jest przeciwieństwem „skrupulatny”? Dokładny, niedbały, surowy, cichy.
+3. Pióro ma się do pisania jak nóż do … Ostrza, krojenia, kuchni, stali.
+
+**Odpowiedzi:** 1. Niechęć. 2. Niedbały. 3. Krojenia. W trzecim zadaniu liczy się związek „do czego służy”. Ostrze i kuchnia też kojarzą się z nożem, ale nie pasują do tego związku.
+
+### Liczby
+4. Jaka liczba jest następna: 5, 10, 8, 16, 14, 28?
+5. Trzy osoby sprawdzają 90 dokumentów w 2 godziny. Ile dokumentów sprawdzi jedna osoba w godzinę?
+6. Bilet kosztował 80 zł i zdrożał o 15 procent. Ile kosztuje teraz?
+
+**Odpowiedzi:** 4. **26**, bo na zmianę mnożymy przez 2 i odejmujemy 2. 5. **15**, bo 90 podzielone przez 3 osoby i 2 godziny. 6. **92 zł**, bo 10 procent to 8 zł, a 5 procent to 4 zł.
+
+### Wnioskowanie
+7. Każdy, kto ma przepustkę, może wejść. Marek wszedł. Czy ma przepustkę?
+8. Ania jest wyższa od Oli, a Ola od Igi. Kto jest najniższy?
+9. Jeśli pada, mecz jest odwołany. Mecz się odbył. Czy padało?
+
+**Odpowiedzi:** 7. Nie wiadomo, bo mogła go wpuścić ochrona. 8. Iga. 9. Nie. Gdyby padało, meczu by nie było.
+
+## Gdzie tracisz czas
+Policz błędy i zmierz, ile trwało każde zadanie. Potem wybierz jedno miejsce do poprawy.
+
+| Co się dzieje | Co ćwiczyć |
+| Znasz metodę, ale liczysz długo | Procenty i tabliczkę mnożenia w pamięci |
+| Liczysz szybko, ale mylisz się w drobiazgach | Czytanie ostatniego zdania dwa razy |
+| Nie wiesz, od czego zacząć | Rozwiązane przykłady, bez zegara |
+| Pod koniec wszystko idzie gorzej | Dłuższe serie, po 40–60 minut |
+
+Ostatni wiersz jest ważny. Badanie trwa cały dzień, więc koncentracja po trzech godzinach liczy się tak samo jak pierwsza godzina.
+
 ## Mity o MultiSelect
 | Mit | Co wiadomo |
 | „Są klucze odpowiedzi” | Klucz nie jest publiczny, a sprzedawcy nie pokazują źródła |
@@ -55,10 +90,41 @@ Odpowiadaj zgodnie z prawdą i nie upiększaj. Tak radzi sama Policja. [^poznan-
 
 Przykład: raz pada zdanie „zawsze mówię prawdę”, a dużo później „zdarzyło mi się skłamać, żeby komuś nie zrobić przykrości”. Osoba, która chce dobrze wypaść, zaznacza dwa „święte” warianty i sama sobie przeczy. To zdania ułożone przez nas, tylko po to, żeby pokazać zasadę.
 
+## Trzy style odpowiadania, które szkodzą
+**Ideał.** Zaznacza, że nigdy się nie złości, nie spóźnia i nie kłamie. Tacy ludzie nie istnieją, a Policja wprost prosi, żeby się nie wybielać. [^poznan-test]
+
+**Strateg.** Przy każdym zdaniu zgaduje, co chciałby usłyszeć psycholog. Szybko się męczy, a jego odpowiedzi przestają do siebie pasować.
+
+**Środek skali.** Wszędzie wybiera „trochę tak, trochę nie”. Taki wynik mało mówi o człowieku, więc może rodzić dodatkowe pytania w rozmowie.
+
+Lepsza jest zwykła zasada: przeczytaj, przypomnij sobie ostatnie miesiące i zaznacz to, co było najczęściej. To nasza rada, a nie instrukcja autorów testu.
+
 ## Dzień przed testem
 Odpocznij i wyśpij się. Nie zaczynaj wtedy nowego materiału. [^poznan-test]
 
 Nie pij alkoholu przez 24 godziny przed badaniem. Na miejscu podpiszesz o tym oświadczenie, a przy złym stanie dostaniesz inny termin. [^rozporzadzenie]
+
+## Jak wygląda cały dzień
+Tak możesz go zaplanować. Dokładne godziny podaje wezwanie.
+
+1. **Rano.** Śniadanie, dowód, długopis, jedzenie i woda. Przyjedź 20 minut wcześniej.
+2. **Przed startem.** Psycholog wyjaśnia przebieg badania, a Ty podpisujesz oświadczenie o swoim stanie. [^rozporzadzenie]
+3. **Test.** Pilnuj tempa w zadaniach z limitem, a w pytaniach o siebie odpowiadaj równo i bez pośpiechu.
+4. **Przerwa.** Zjedz coś małego. Nie analizuj z innymi odpowiedzi, bo i tak ich nie zmienisz.
+5. **Rozmowa z psychologiem.** Może wrócić do odpowiedzi z testu. Mów to samo, co w kwestionariuszu.
+6. **Po wszystkim.** Zapisz datę badania. Od niej liczy się 24 miesiące ważności. [^rozporzadzenie]
+
+## Trening na dwa tygodnie
+| Dni | Co robić |
+| 1–3 | 15 minut dziennie: słowa i liczby, bez limitu czasu |
+| 4–6 | 20 minut: wnioskowanie i matryce, zapisuj błędy |
+| 7 | Dłuższa seria na czas, około 45 minut |
+| 8–11 | Tylko to, co wyszło najgorzej |
+| 12 | Druga długa seria i porównanie wyników |
+| 13 | Lekka powtórka, 10 minut |
+| 14 | Odpoczynek |
+
+Części o osobowości nie trenuj na odpowiedzi. Możesz za to przypomnieć sobie kilka prawdziwych sytuacji, w których było Ci trudno. Przydadzą się w [rozmowie z psychologiem](/poradniki/rozmowa-z-psychologiem-policja).
 
 ## Częste pytania
 ### Czy można wyjść w trakcie?
@@ -72,5 +138,11 @@ Pozytywny wynik jest ważny 24 miesiące. [^rozporzadzenie] Przy zmianie komendy
 
 ### Czy da się oblać przez same zdolności?
 Psycholog ocenia i zdolności, i osobowość. Słaby wynik w jednej części nie zawsze przesądza, ale nie podaje się, ile czego potrzeba.
+
+### Czy test jest taki sam w całym kraju?
+Nie da się tego potwierdzić. Komendy opisują podobny przebieg, ale podają różny czas. Poznań wymienia też inne metody niż MultiSelect. [^poznan-test] Dlatego zawsze czytaj informację swojej komendy.
+
+### Czy można oblać, bo ktoś jest nieśmiały?
+Nie ma listy cech, które przekreślają kandydata. Psycholog patrzy na całość: test, kwestionariusz, wywiad i obserwację. [^rozporzadzenie]
 
 O tym, kto ocenia badanie i ile jest ważne, przeczytasz w poradniku [wynik testu MultiSelect](/poradniki/wynik-testu-multiselect).

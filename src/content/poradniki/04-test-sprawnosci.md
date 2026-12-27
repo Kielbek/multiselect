@@ -86,6 +86,47 @@ To ogólne wskazówki, nie plan od trenera. Jeśli masz kontuzję lub chorobę, 
 - **Stojaki:** biegaj interwały po 90 sekund z pełnym odpoczynkiem.
 - Raz w tygodniu zrób wszystkie cztery próby jedna po drugiej i zapisz wyniki.
 
+## Plan treningu na 8 tygodni
+Trzy treningi w tygodniu, z dniem przerwy między nimi. Każdy zacznij od 10 minut rozgrzewki. Ułożyliśmy ten plan sami, pod cztery próby z testu. Nie zastępuje trenera.
+
+| Tydzień | Trening A: siady i rzut | Trening B: biegi |
+| 1 | Siady 4 × 20 s, rzut 3 × 6 | Stojaki 3 × 60 s |
+| 2 | Siady 5 × 20 s, rzut 4 × 6 | Stojaki 4 × 60 s |
+| 3 | Siady 4 × 30 s, rzut 4 × 6 | Stojaki 3 × 90 s |
+| 4 | Lżej: połowa serii | Lżej: połowa serii i pomiar |
+| 5 | Siady 5 × 30 s, rzut 5 × 5 | Zmiana kierunku 5 ×, stojaki 3 × 90 s |
+| 6 | Siady 6 × 30 s, rzut 5 × 5 | Zmiana kierunku 6 ×, stojaki 4 × 90 s |
+| 7 | Siady 5 × 30 s na maksa | Cały test w kolejności |
+| 8 | Lekko, dwa krótkie treningi | Odpoczynek przed testem |
+
+**Trening C** to jeden dzień w tygodniu na nogi i brzuch: przysiady, wykroki, deska i skoki z miejsca. Po trzy serie, bez ciężarów, jeśli dopiero zaczynasz.
+
+Odpoczywaj 2–3 minuty między seriami siadów i rzutów, a po 90 sekundach biegu tyle, ile potrzebujesz, żeby spokojnie mówić. Ból stawu to sygnał, żeby przerwać.
+
+### Rozgrzewka w 10 minut
+1. Trzy minuty truchtu.
+2. Krążenia ramion, bioder i kolan.
+3. Dziesięć przysiadów i dziesięć wykroków.
+4. Trzy krótkie przyspieszenia po 10 metrów.
+5. Dwa lekkie rzuty albo pięć spokojnych siadów.
+
+## Jak sprawdzić się w domu
+| Próba | Czego potrzebujesz |
+| Rzut | Piłka lekarska 3 kg, miarka, kreda na linię |
+| Siady | Mata i mebel, pod który wsuniesz stopy, stoper |
+| Zmiana kierunku | Pięć butelek z wodą, prostokąt 5 na 3 metry |
+| Stojaki | Dwie butelki co 10 metrów, stoper |
+
+Poproś kogoś o liczenie i nagranie telefonem. Na filmie widać, czy łokcie dotykają kolan i czy nie przekraczasz linii. Samodzielny pomiar bywa zbyt łaskawy, więc dolicz mały zapas. Zapisuj wyniki po czwartym i siódmym tygodniu.
+
+## Dzień testu
+- Zjedz lekki posiłek 2–3 godziny wcześniej i pij wodę małymi łykami.
+- Weź drugie skarpetki, dres na przerwy i buty z dobrą przyczepnością na sali.
+- Rozgrzej się przed pierwszą próbą i utrzymuj ciepło w przerwach.
+- W stojakach pierwsze 30 sekund biegnij trochę wolniej, niż chcesz.
+- Drugi rzut wykonaj nawet wtedy, gdy pierwszy był dobry. Liczy się dłuższy.
+- Zanim wyjdziesz, zdecyduj, czy chcesz powtórkę. Trzeba o niej powiedzieć od razu. [^rozporzadzenie]
+
 ## Co zabrać
 - Dokument tożsamości. [^rozporzadzenie]
 - Strój i buty sportowe.
@@ -105,3 +146,12 @@ Nie, liczy się lepszy z dwóch testów. [^rozporzadzenie]
 
 ### Kiedy zacząć trening?
 Najlepiej w dniu, w którym myślisz o złożeniu dokumentów. Dwa lub trzy miesiące regularnych ćwiczeń dają zapas na choroby i przerwy.
+
+### Czy test jest na dworze?
+Zapytaj w komendzie o miejsce i nawierzchnię. Od tego zależy wybór butów, a śliska podłoga mocno zmienia bieg ze zmianą kierunku.
+
+### Mam kontuzję tuż przed testem. Co zrobić?
+Zadzwoń przed terminem i zapytaj o inny. Nie podpisuj oświadczenia o braku przeciwwskazań, jeśli to nieprawda.
+
+### Czy muszę mieć maksa w każdej próbie?
+Nie. W wielu komendach środkowa suma z całej rekrutacji to 116–139 punktów. Zobacz, [ile punktów mieli kandydaci](/poradniki/ile-punktow-do-policji).
