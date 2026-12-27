@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { CanActivateFn, ResolveFn, Router, Routes } from '@angular/router';
 import { Seo } from '../../core/services/seo.strategy';
 import { ArticleComponent } from './article.component';
-import { Article, SECTIONS, SectionKey, articleSeo } from './content';
+import { Article, SECTIONS, SectionKey, articleSeo, loadArticle } from './content';
 import { GuideListComponent } from './guide-list.component';
 import { UnitListComponent } from './unit-list.component';
 
@@ -12,8 +12,10 @@ const find = (key: SectionKey, slug: string | null) =>
 const page = (key: SectionKey) => {
   const exists: CanActivateFn = (route) =>
     !!find(key, route.paramMap.get('slug')) || inject(Router).createUrlTree(['/404']);
-  const article: ResolveFn<Article> = (route) => find(key, route.paramMap.get('slug'))!;
-  const seo: ResolveFn<Seo> = (route) => articleSeo(find(key, route.paramMap.get('slug'))!, key);
+  const article: ResolveFn<Article> = (route) =>
+    loadArticle(find(key, route.paramMap.get('slug'))!);
+  const seo: ResolveFn<Seo> = async (route) =>
+    articleSeo(await loadArticle(find(key, route.paramMap.get('slug'))!), key);
   return {
     path: ':slug',
     canActivate: [exists],

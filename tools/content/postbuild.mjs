@@ -23,6 +23,21 @@ for (const f of files.filter((f) => f.endsWith('.html'))) {
 if (existsSync(join(out, '404/index.html')))
   copyFileSync(join(out, '404/index.html'), join(out, '404.html'));
 
+// Czcionka ma tylko polskie znaki i wybrane symbole (tools/fonts/build.py).
+const css = readFileSync('src/styles.css', 'utf8');
+const ranges = [...css.matchAll(/unicode-range:([^;]+);/g)].flatMap((m) =>
+  [...m[1].matchAll(/U\+([\dA-F]+)(?:-([\dA-F]+))?/g)].map((r) => [
+    parseInt(r[1], 16),
+    parseInt(r[2] ?? r[1], 16),
+  ]),
+);
+const missing = new Set();
+for (const f of files.filter((f) => f.endsWith('.html') || f.endsWith('questions.json')))
+  for (const c of readFileSync(join(out, f), 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/g, ''))
+    if (!ranges.some(([a, b]) => c.codePointAt(0) >= a && c.codePointAt(0) <= b)) missing.add(c);
+if (missing.size)
+  console.warn(`Znaki spoza czcionki, dodaj je w tools/fonts/build.py: ${[...missing].join(' ')}`);
+
 const robots = ['User-agent: *', 'Allow: /'];
 if (site) {
   const { guides, units } = JSON.parse(readFileSync('src/content/content.json', 'utf8'));
@@ -57,6 +72,10 @@ const offline = files
     ),
   )
   .filter((f) => f !== 'sw.js')
+  // Bez internetu działa nauka. Teksty poradników tylko wydłużałyby instalację.
+  .filter(
+    (f) => !f.endsWith('.js') || !readFileSync(join(out, f), 'utf8').includes('tresc-artykulu'),
+  )
   .sort();
 const hash = createHash('sha256');
 for (const f of offline) hash.update(f).update(readFileSync(join(out, f)));

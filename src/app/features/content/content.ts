@@ -1,4 +1,5 @@
-import raw from '../../../content/content.json';
+import raw from '../../../content/gen/index.json';
+import { BODIES } from '../../../content/gen/bodies';
 import { Scene } from '../../shared/ui/scene.component';
 import { Seo } from '../../core/services/seo.strategy';
 import { Question } from '../../core/models/question.model';
@@ -29,7 +30,8 @@ export interface AnsweredQuestion {
 }
 
 export type Topic = 'nabor' | 'miasta' | 'testy' | 'kariera' | 'sluzba';
-export interface Article {
+/** Dane do list i linków. Treść wczytuje dopiero otwarta strona. */
+export interface ArticleInfo {
   slug: string;
   path: string;
   title: string;
@@ -47,13 +49,15 @@ export interface Article {
   short?: string;
   who?: string;
   difference?: string;
+}
+export interface Article extends ArticleInfo {
   blocks: Block[];
   sources: { name: string; url: string }[];
 }
 
 const data = raw as unknown as {
-  guides: Article[];
-  units: Article[];
+  guides: ArticleInfo[];
+  units: ArticleInfo[];
   demo: Question;
 };
 export const GUIDES = data.guides;
@@ -75,6 +79,11 @@ export const SECTIONS = {
   jednostki: { name: 'Jednostki', path: '/jednostki', items: UNITS },
 } as const;
 export type SectionKey = keyof typeof SECTIONS;
+
+export async function loadArticle(info: ArticleInfo): Promise<Article> {
+  const body = (await BODIES[info.path]()).default as Pick<Article, 'blocks' | 'sources'>;
+  return { ...info, blocks: body.blocks, sources: body.sources };
+}
 
 export function articleSeo(a: Article, section: SectionKey): Seo {
   const { name, path } = SECTIONS[section];

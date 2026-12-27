@@ -50,3 +50,6 @@ Thumbs.db
 # Serwer Node
 /data
 .env
+
+# Tworzone z src/content/*.md
+/src/content/gen

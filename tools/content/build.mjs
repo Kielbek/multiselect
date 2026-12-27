@@ -1,6 +1,6 @@
 // Zamienia src/content/**/*.md na dane dla aplikacji i przerywa, gdy treść ma błąd:
 // nieznane źródło, martwy link wewnętrzny, zły opis dla wyszukiwarki.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -223,4 +223,24 @@ if (stale.length)
   );
 const demo = bank.find((q) => q.id === 'grafika-001');
 writeFileSync(new URL('src/content/content.json', root), JSON.stringify({ guides, units, demo }));
+// Strona ładuje spis i jeden otwarty tekst, a nie całą treść naraz.
+const gen = new URL('src/content/gen/', root);
+rmSync(gen, { recursive: true, force: true });
+mkdirSync(gen, { recursive: true });
+const brief = ({ blocks: _blocks, sources: _sources, ...meta }) => meta;
+writeFileSync(
+  new URL('index.json', gen),
+  JSON.stringify({ guides: guides.map(brief), units: units.map(brief), demo }),
+);
+const loaders = [...guides, ...units].map((a) => {
+  const file = `${a.path.slice(1).replace('/', '-')}.json`;
+  // `kind` pozwala rozpoznać te pliki po zbudowaniu strony.
+  const body = { kind: 'tresc-artykulu', blocks: a.blocks, sources: a.sources };
+  writeFileSync(new URL(file, gen), JSON.stringify(body));
+  return `  '${a.path}': () => import('./${file}'),`;
+});
+writeFileSync(
+  new URL('bodies.ts', gen),
+  `// Plik tworzy tools/content/build.mjs.\nexport const BODIES: Record<string, () => Promise<{ default: unknown }>> = {\n${loaders.join('\n')}\n};\n`,
+);
 console.log(`Treść: ${guides.length} poradników, ${units.length} jednostek`);
