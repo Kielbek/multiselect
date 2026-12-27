@@ -5,6 +5,9 @@ const SHELL = '/index.csr.html';
 const APP = `naboro-${VERSION}`;
 /** Pytania z opłaconego planu. Znikają po wylogowaniu, zwrocie i odmowie serwera. */
 const PRO = 'naboro-pro';
+/** Zdjęcia do treningu wzrokowego (prawie 5 MB). Zapisują się dopiero przy pierwszym użyciu. */
+const PHOTOS = 'naboro-zdjecia';
+const PHOTO = /^\/assets\/(krakow|warszawa)-\d+\.jpg$/;
 const ENDS_PRO = ['/api/auth/logout', '/api/account/delete', '/api/withdraw'];
 const TIMEOUT = 5000;
 
@@ -28,7 +31,8 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
       for (const key of await caches.keys())
-        if (key.startsWith('naboro-') && key !== APP && key !== PRO) await caches.delete(key);
+        if (key.startsWith('naboro-') && ![APP, PRO, PHOTOS].includes(key))
+          await caches.delete(key);
       await self.clients.claim();
     })(),
   );
@@ -70,6 +74,15 @@ async function proQuestions(request) {
   return res;
 }
 
+async function photo(request) {
+  const cache = await caches.open(PHOTOS);
+  const hit = await cache.match(request.url);
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (res.ok) await cache.put(request.url, res.clone());
+  return res;
+}
+
 self.addEventListener('fetch', (e) => {
   const { request } = e;
   const url = new URL(request.url);
@@ -78,6 +91,7 @@ self.addEventListener('fetch', (e) => {
   if (request.method !== 'GET') return;
   if (url.pathname === '/api/questions') return e.respondWith(proQuestions(request));
   if (url.pathname.startsWith('/api/')) return;
+  if (PHOTO.test(url.pathname)) return e.respondWith(photo(request));
   if (request.mode === 'navigate') return e.respondWith(networkFirst(request, SHELL));
   if (!FILES.includes(url.pathname)) return;
   // Pliki z odciskiem w nazwie nigdy się nie zmieniają.

@@ -1,5 +1,6 @@
 // Testy API w prawdziwym środowisku Workers (workerd) z bazą D1. Stripe i Resend są podstawione.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { after, before, beforeEach, test } from 'node:test';
 import { startServer } from './harness.mjs';
 
@@ -286,4 +287,13 @@ test('bez danych sprzedawcy sprzedaż jest zamknięta', async () => {
   } finally {
     await closed.stop();
   }
+});
+
+test('każda strona treningu jest na liście adresów, które obsługuje worker', () => {
+  const routes = readFileSync('src/app/app.routes.ts', 'utf8');
+  const training = routes.slice(routes.indexOf('const APP_ROUTES'), routes.indexOf('\n];'));
+  const paths = [...training.matchAll(/path: '([^']+)'/g)].map((m) => m[1]);
+  assert.ok(paths.length > 5);
+  const config = readFileSync('wrangler.jsonc', 'utf8');
+  for (const path of paths) assert.ok(config.includes(`"/${path.replace(':id', '*')}"`), path);
 });
