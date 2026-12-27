@@ -163,6 +163,21 @@ export const routes: Routes = [
     loadComponent: () => import('./features/landing/help.component').then((m) => m.HelpComponent),
   },
   {
+    path: 'kontakt',
+    title: 'Kontakt',
+    // Bez adresu e-mail strona nie ma czego dać osobie z wyszukiwarki.
+    data: SITE.email
+      ? seo(
+          'Kontakt',
+          'Napisz do KursDoPolicji.pl w sprawie konta, płatności, reklamacji, danych albo błędu w pytaniu. Sprawdź też gotowe odpowiedzi.',
+          'Kontakt',
+          '/kontakt',
+        )
+      : {},
+    loadComponent: () =>
+      import('./features/landing/contact.component').then((m) => m.ContactComponent),
+  },
+  {
     path: 'o-nas',
     data: seo(
       'O nas: jak powstają poradniki',

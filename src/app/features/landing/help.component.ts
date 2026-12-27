@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE } from '../../core/config/site.config';
 
 interface Help {
   q: string;
@@ -40,20 +39,15 @@ interface Help {
       }
       <section class="block-lead mt-10" aria-labelledby="kontakt">
         <h2 id="kontakt" class="text-lg">Nie ma tu odpowiedzi?</h2>
-        @if (site.email; as email) {
-          <p class="mt-2">
-            Napisz na <a [href]="'mailto:' + email" class="underline">{{ email }}</a>. Przy sprawach
-            z zakupem podaj adres e-mail z konta.
-          </p>
-        } @else {
-          <p class="mt-2">Adres e-mail do kontaktu pojawi się tu przed startem sprzedaży.</p>
-        }
+        <p class="mt-2">
+          Napisz do nas. Na stronie
+          <a routerLink="/kontakt" class="underline">Kontakt</a> wybierzesz temat.
+        </p>
       </section>
     </div>
   `,
 })
 export class HelpComponent {
-  protected readonly site = SITE;
   protected readonly groups: { id: string; name: string; items: Help[] }[] = [
     {
       id: 'logowanie',
