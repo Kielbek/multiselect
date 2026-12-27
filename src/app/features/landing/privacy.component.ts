@@ -51,7 +51,7 @@ import { SITE } from '../../core/config/site.config';
         <section>
           <h2 class="text-lg">Komu powierzamy dane</h2>
           <ul class="mt-3 list-disc space-y-2 pl-5">
-            <li>Cloudflare: strona, baza kont i standardowe logi, na przykład adres IP.</li>
+            <li>Firma hostingowa, u której wynajmujemy serwer: strona, baza kont i jej kopie.</li>
             <li>
               Google: tylko gdy wybierzesz logowanie przez Google. Dostajemy z niego adres e-mail, a
               nie hasło ani kontakty.
