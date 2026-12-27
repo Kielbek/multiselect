@@ -297,3 +297,93 @@ test('każda strona treningu jest na liście adresów, które obsługuje worker'
   const config = readFileSync('wrangler.jsonc', 'utf8');
   for (const path of paths) assert.ok(config.includes(`"/${path.replace(':id', '*')}"`), path);
 });
+
+/** Całe logowanie przez Google. Zwraca odpowiedź po powrocie. */
+async function google(claims = {}, { state, cookie } = {}) {
+  const start = await s.call('/api/auth/google', { redirect: 'manual' });
+  assert.equal(start.status, 302);
+  const to = new URL(start.headers.get('location'));
+  const saved = start.headers.get('set-cookie').split(';')[0];
+  s.google.claims = {
+    iss: 'https://accounts.google.com',
+    aud: 'klient.apps.googleusercontent.com',
+    exp: Date.now() / 1000 + 3600,
+    nonce: to.searchParams.get('nonce'),
+    email: 'Jan@Gmail.com',
+    email_verified: true,
+    ...claims,
+  };
+  const query = new URLSearchParams({ code: 'kod', state: state ?? to.searchParams.get('state') });
+  const res = await s.call(`/api/auth/google/callback?${query}`, {
+    headers: { Cookie: cookie ?? saved },
+    redirect: 'manual',
+  });
+  const session = res.headers.getSetCookie().find((c) => c.startsWith('__Host-session='));
+  return { start, to, res, session, location: res.headers.get('location') };
+}
+
+test('Google: loguje na to samo konto co link z maila', async () => {
+  const mail = await s.login('jan@gmail.com');
+  await buy(mail);
+  const { start, to, session, location } = await google();
+  assert.equal(to.origin, 'https://accounts.google.com');
+  assert.equal(to.searchParams.get('scope'), 'openid email');
+  assert.equal(
+    to.searchParams.get('redirect_uri'),
+    'https://test.example/api/auth/google/callback',
+  );
+  for (const flag of ['HttpOnly', 'Secure', 'SameSite=Lax'])
+    assert.match(start.headers.get('set-cookie'), new RegExp(flag));
+  assert.equal(location, 'https://test.example/konto');
+  const user = s.client();
+  user.cookie = session.split(';')[0];
+  const me = await user.me();
+  assert.equal(me.user.email, 'jan@gmail.com');
+  assert.equal(me.user.active, true);
+  assert.equal((await s.rows('users')).length, 1);
+
+  // Kod z Google bez pasującego sekretu tej przeglądarki jest bezużyteczny (PKCE).
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(s.google.last.code_verifier),
+  );
+  assert.equal(Buffer.from(digest).toString('base64url'), to.searchParams.get('code_challenge'));
+});
+
+test('Google: odrzuca cudze, stare i niepotwierdzone dane', async () => {
+  const cases = [
+    [{ aud: 'inna-aplikacja' }],
+    [{ iss: 'https://evil.example' }],
+    [{ nonce: 'inny' }],
+    [{ exp: Date.now() / 1000 - 1 }],
+    [{ exp: undefined }],
+    [{}, { state: 'obcy' }],
+    [{}, { cookie: '' }],
+    [{ email_verified: false }, {}, 'adres'],
+    [{ email: undefined }, {}, 'adres'],
+    // Adres spoza Google mógł zmienić właściciela.
+    [{ email: 'jan@firma.example' }, {}, 'adres'],
+    [{ email: 'jan@gmail.com.evil.example' }, {}, 'adres'],
+  ];
+  for (const [claims, opts, reason = 'blad'] of cases) {
+    const r = await google(claims, opts);
+    assert.equal(r.session, undefined, JSON.stringify(claims));
+    assert.equal(r.location, `https://test.example/konto#google=${reason}`);
+  }
+  s.google.down = true;
+  assert.equal((await google()).session, undefined);
+  assert.equal((await s.rows('users')).length, 0);
+  s.google.down = false;
+  assert.ok((await google({ email: 'jan@firma.example', hd: 'firma.example' })).session);
+});
+
+test('Google: bez kluczy przycisk i adres są wyłączone', async () => {
+  assert.equal((await s.client().me()).google, true);
+  const off = await startServer({ googleId: '' });
+  try {
+    assert.equal((await off.client().me()).google, false);
+    assert.equal((await off.call('/api/auth/google', { redirect: 'manual' })).status, 404);
+  } finally {
+    await off.stop();
+  }
+});

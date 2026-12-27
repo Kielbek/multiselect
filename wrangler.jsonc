@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "naboro",
+  "name": "kursdopolicji",
   "main": "server/worker.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   "assets": {
-    "directory": "dist/naboro/browser",
+    "directory": "dist/kursdopolicji/browser",
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
@@ -17,8 +17,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "naboro",
-      // Wklej identyfikator z `npx wrangler d1 create naboro`.
+      "database_name": "kursdopolicji",
+      // Wklej identyfikator z `npx wrangler d1 create kursdopolicji`.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "server/migrations"
     }
@@ -28,9 +28,10 @@
   "vars": {
     "SITE_URL": "https://example.com",
     // Nadawca musi być w domenie zweryfikowanej w Resend.
-    "MAIL_FROM": "Trening <logowanie@example.com>",
+    "MAIL_FROM": "KursDoPolicji.pl <logowanie@example.com>",
     // Cena brutto w groszach. Płatność jest jedna, a dostęp nie ma daty końca.
     "PRO_PRICE": 9900
   }
-  // Sekrety: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY (npx wrangler secret put NAZWA).
+  // Sekrety: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY,
+  // GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (npx wrangler secret put NAZWA).
 }

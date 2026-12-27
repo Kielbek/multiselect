@@ -190,12 +190,12 @@ function fold(line: string): string {
 /** Plik kalendarza z przypomnieniem dzień wcześniej. Godziny są czasem lokalnym. */
 export function toCalendar(events: readonly Upcoming[], now: Date): string {
   const stamp = now.toISOString().replace(/[-:]|\.\d+/g, '');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Naboro//Rekrutacja//PL'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KursDoPolicji.pl//Rekrutacja//PL'];
   for (const e of events) {
     const day = e.date.replaceAll('-', '');
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${e.step.id}@naboro`,
+      `UID:${e.step.id}@kursdopolicji.pl`,
       `DTSTAMP:${stamp}`,
       ...(e.time
         ? [`DTSTART:${day}T${e.time.replace(':', '')}00`, 'DURATION:PT2H']

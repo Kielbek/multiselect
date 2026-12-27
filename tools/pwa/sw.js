@@ -2,11 +2,11 @@
 const VERSION = '__VERSION__';
 const FILES = __FILES__;
 const SHELL = '/index.csr.html';
-const APP = `naboro-${VERSION}`;
+const APP = `kursdopolicji-${VERSION}`;
 /** Pytania z opłaconego planu. Znikają po wylogowaniu, zwrocie i odmowie serwera. */
-const PRO = 'naboro-pro';
+const PRO = 'kursdopolicji-pro';
 /** Zdjęcia do treningu wzrokowego (prawie 5 MB). Zapisują się dopiero przy pierwszym użyciu. */
-const PHOTOS = 'naboro-zdjecia';
+const PHOTOS = 'kursdopolicji-zdjecia';
 const PHOTO = /^\/assets\/(krakow|warszawa)-\d+\.jpg$/;
 const ENDS_PRO = ['/api/auth/logout', '/api/account/delete', '/api/withdraw'];
 const TIMEOUT = 5000;
@@ -31,7 +31,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
       for (const key of await caches.keys())
-        if (key.startsWith('naboro-') && ![APP, PRO, PHOTOS].includes(key))
+        if (key.startsWith('kursdopolicji-') && ![APP, PRO, PHOTOS].includes(key))
           await caches.delete(key);
       await self.clients.claim();
     })(),

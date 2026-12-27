@@ -12,6 +12,7 @@ export async function startServer({
   port,
   site = 'https://test.example',
   assets,
+  googleId = 'klient.apps.googleusercontent.com',
 } = {}) {
   const { outputFiles } = await build({
     entryPoints: [here('worker.ts').pathname],
@@ -36,6 +37,8 @@ export async function startServer({
 
   const mails = [];
   const stripe = { sessions: [], refunds: [] };
+  /** Dane, które „Google” wpisze do tokenu, i ostatnie żądanie o token. */
+  const google = { claims: {}, last: null, down: false };
   const down = { stripe: false, mail: false };
   const outbound = async (req) => {
     const url = new URL(req.url);
@@ -44,6 +47,12 @@ export async function startServer({
       if (down.mail) return new Response('{}', { status: 500 });
       mails.push(...[JSON.parse(text)].flat());
       return Response.json({ id: 'mail' });
+    }
+    if (url.href === 'https://oauth2.googleapis.com/token') {
+      google.last = Object.fromEntries(new URLSearchParams(text));
+      if (google.down) return Response.json({ error: 'invalid_grant' }, { status: 400 });
+      const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+      return Response.json({ id_token: `${part({ alg: 'RS256' })}.${part(google.claims)}.x` });
     }
     if (url.host === 'api.stripe.com') {
       if (down.stripe) return Response.json({ error: { message: 'down' } }, { status: 400 });
@@ -70,6 +79,7 @@ export async function startServer({
         MAIL_FROM: 'test@test.example',
         PRO_PRICE: 9900,
         RESEND_API_KEY: 're_test',
+        ...(googleId && { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: 'tajne' }),
         STRIPE_SECRET_KEY: 'sk_test_x',
         STRIPE_WEBHOOK_SECRET: SECRET,
       },
@@ -131,6 +141,8 @@ export async function startServer({
     mf,
     mails,
     stripe,
+    google,
+    call,
     down,
     client,
     lastToken,
@@ -159,7 +171,8 @@ export async function startServer({
       for (const t of ['progress', 'reminders', 'sessions', 'login_tokens', 'orders', 'users'])
         await db.prepare(`DELETE FROM ${t}`).run();
       mails.length = stripe.sessions.length = stripe.refunds.length = 0;
-      down.stripe = down.mail = false;
+      down.stripe = down.mail = google.down = false;
+      google.claims = {};
     },
     async cron(time) {
       const worker = await mf.getWorker();

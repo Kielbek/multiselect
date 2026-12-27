@@ -4,6 +4,7 @@ import { ApiError, Env, json } from './env';
 import { MAX_PROGRESS, deleteProgress, getProgress, saveProgress } from './progress';
 import { sendWeeklyReport } from './report';
 import { getReminder, saveReminder, sendReminders, stopReminder } from './reminders';
+import { googleCallback, googleOn, googleStart } from './google';
 import proBank from './questions-pro.json';
 
 const MAX_BODY = 4096;
@@ -11,6 +12,7 @@ const MAX_BODY = 4096;
 async function me(req: Request, env: Env) {
   const user = await currentUser(req, env);
   return json({
+    google: googleOn(env),
     price: { amount: Number(env.PRO_PRICE), open: salesOpen(env) },
     user: user && {
       email: user.email,
@@ -32,6 +34,8 @@ async function questions(req: Request, env: Env) {
 async function api(req: Request, env: Env, path: string): Promise<Response> {
   const route = `${req.method} ${path}`;
   if (route === 'GET /api/me') return me(req, env);
+  if (route === 'GET /api/auth/google') return googleStart(env);
+  if (route === 'GET /api/auth/google/callback') return googleCallback(req, env);
   if (route === 'GET /api/questions') return questions(req, env);
   if (route === 'GET /api/progress') return getProgress(req, env);
   if (route === 'POST /api/stripe/webhook') return webhook(req, env);

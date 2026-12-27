@@ -2,6 +2,9 @@
 SITE_URL=http://localhost:4200
 # Linki logowania wypisują się w terminalu zamiast iść mailem.
 MAIL_LOG=1
+# Logowanie przez Google, jeśli chcesz je sprawdzić (README, „Logowanie przez Google”):
+# GOOGLE_CLIENT_ID=...apps.googleusercontent.com
+# GOOGLE_CLIENT_SECRET=...
 # Klucze testowe Stripe, jeśli chcesz sprawdzić płatność:
 # STRIPE_SECRET_KEY=sk_test_...
 # STRIPE_WEBHOOK_SECRET=whsec_...

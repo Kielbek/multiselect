@@ -39,13 +39,20 @@ import { SITE } from '../../core/config/site.config';
               Skrót adresu IP przy prośbie o link do logowania. Chroni przed nadużyciami i jest
               usuwany przy kolejnych logowaniach po upływie doby.
             </li>
-            <li>Jeden niezbędny plik cookie, który pamięta logowanie do 60 dni.</li>
+            <li>
+              Niezbędny plik cookie, który pamięta logowanie do 60 dni. Przy logowaniu przez Google
+              także drugi, na 10 minut.
+            </li>
           </ul>
         </section>
         <section>
           <h2 class="text-lg">Komu powierzamy dane</h2>
           <ul class="mt-3 list-disc space-y-2 pl-5">
             <li>Cloudflare: strona, baza kont i standardowe logi, na przykład adres IP.</li>
+            <li>
+              Google: tylko gdy wybierzesz logowanie przez Google. Dostajemy z niego adres e-mail, a
+              nie hasło ani kontakty.
+            </li>
             <li>Stripe: płatność. Danych karty nie widzimy.</li>
             <li>Resend: wysyłka wiadomości e-mail.</li>
           </ul>

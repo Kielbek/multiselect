@@ -17,6 +17,8 @@ export interface Reminder {
   exam: string | null;
 }
 interface Me {
+  /** Czy właściciel włączył logowanie przez Google. */
+  google?: boolean;
   price: { amount: number; open: boolean };
   user: {
     email: string;
@@ -40,6 +42,7 @@ export class AccountService {
 
   readonly status = signal<'loading' | 'ready' | 'unavailable'>('loading');
   readonly user = computed(() => this.me()?.user ?? null);
+  readonly google = computed(() => this.me()?.google === true);
   readonly salesOpen = computed(() => this.me()?.price.open ?? false);
   readonly price = computed(() => (this.salesOpen() ? zl(this.me()!.price.amount) : null));
 

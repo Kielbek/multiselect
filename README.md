@@ -1,4 +1,4 @@
-# Naboro
+# KursDoPolicji.pl
 
 Serwis dla kandydatów do Policji: test wiedzy, trening przed badaniem psychologicznym, nauka z powtórkami, kalkulator punktów, terminy rekrutacji i poradniki ze źródłami. Działa też bez internetu. Angular (standalone, Signals, prerendering), TypeScript, Tailwind CSS 4.
 
@@ -10,7 +10,7 @@ Serwis dla kandydatów do Policji: test wiedzy, trening przed badaniem psycholog
 npm install
 npm start          # http://localhost:4200
 npm test           # testy jednostkowe (Vitest)
-npm run build      # dist/naboro
+npm run build      # dist/kursdopolicji
 ```
 
 ## Konta i płatności lokalnie
@@ -28,7 +28,7 @@ Strona i API działają razem na Cloudflare Workers, z bazą D1.
 
 1. Ustaw repozytorium jako prywatne. `server/questions-pro.json` zawiera płatne pytania.
 2. Wpisz dane sprzedawcy i e-mail w `src/app/core/config/site.config.ts`. Bez nich zakup jest zablokowany.
-3. `npx wrangler login`, potem `npx wrangler d1 create naboro` i wklej `database_id` do `wrangler.jsonc`.
+3. `npx wrangler login`, potem `npx wrangler d1 create kursdopolicji` i wklej `database_id` do `wrangler.jsonc`.
 4. W `wrangler.jsonc` ustaw `MAIL_FROM` i cenę `PRO_PRICE` (w groszach).
 5. W Resend zweryfikuj domenę i utwórz klucz API. Sprawdź dzienny limit planu, bo przypomnienia o nauce to do jednej wiadomości dziennie na osobę.
 6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://twoja-domena.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.

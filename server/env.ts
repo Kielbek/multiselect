@@ -7,6 +7,9 @@ export interface Env {
   /** Tylko lokalnie: wypisz mail w konsoli. */
   MAIL_LOG?: string;
   RESEND_API_KEY?: string;
+  /** Logowanie przez Google. Bez obu wartości przycisk się nie pokazuje. */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
 }

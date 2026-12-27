@@ -102,18 +102,24 @@ export async function verify(env: Env, body: { token?: unknown }) {
     .first<{ email: string }>();
   if (!used) throw new ApiError(400, 'Link wygasł albo był już użyty. Poproś o nowy.');
 
+  return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, used.email) });
+}
+
+/** Zakłada konto, jeśli go nie ma, i zwraca ciasteczko sesji. Adres musi być już potwierdzony. */
+export async function startSession(env: Env, email: string): Promise<string> {
+  const now = Date.now();
   await env.DB.prepare(
     'INSERT INTO users (id, email, created_at) VALUES (?, ?, ?) ON CONFLICT (email) DO NOTHING',
   )
-    .bind(crypto.randomUUID(), used.email, now)
+    .bind(crypto.randomUUID(), email, now)
     .run();
   const session = randomToken();
   await env.DB.prepare(
     'INSERT INTO sessions (hash, user_id, expires_at) SELECT ?, id, ? FROM users WHERE email = ?',
   )
-    .bind(await sha256(session), now + SESSION_DAYS * DAY, used.email)
+    .bind(await sha256(session), now + SESSION_DAYS * DAY, email)
     .run();
-  return json({ ok: true }, 200, { 'Set-Cookie': cookie(session, SESSION_DAYS * 86_400) });
+  return cookie(session, SESSION_DAYS * 86_400);
 }
 
 export async function logout(req: Request, env: Env) {

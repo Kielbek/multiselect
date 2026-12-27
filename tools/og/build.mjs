@@ -24,9 +24,11 @@ const tools = [
   },
   { slug: 'kalkulator-punktow-policja', title: 'Kalkulator punktów do Policji', art: 'punkty' },
 ];
+/** Obrazek strony głównej i wszystkich stron bez własnego. Trafia do public/og.png. */
+const home = { slug: '../og', title: 'Przygotuj się do testów do Policji', art: 'test' };
 const pages = [...guides, ...units, ...tools];
 
-const fonts = 'node_modules/@fontsource-variable/public-sans/files/';
+const fonts = 'node_modules/@fontsource-variable/inter/files/';
 const face = (file, range) =>
   `@font-face{font-family:A;font-weight:100 900;unicode-range:${range};src:url(data:font/woff2;base64,${read(fonts + file, 'base64')})}`;
 const tones = [...read('src/styles.css').matchAll(/^\.tone-(\w+) \{([^}]*)\}/gm)]
@@ -36,7 +38,7 @@ const toneOf = (art) =>
   read('src/app/shared/ui/scene.component.ts').match(
     new RegExp(`(\\w+):\\s*'[^']*\\b${art}\\b[^']*'`),
   )[1];
-const css = `${face('public-sans-latin-wght-normal.woff2', 'U+0000-00FF,U+2000-206F')}${face('public-sans-latin-ext-wght-normal.woff2', 'U+0100-02FF')}${tones}
+const css = `${face('inter-latin-wght-normal.woff2', 'U+0000-00FF,U+2000-206F')}${face('inter-latin-ext-wght-normal.woff2', 'U+0100-02FF')}${tones}
 body{margin:0;width:1200px;height:630px;display:flex;font-family:A;color:#14243a;background:#fff}
 main{width:600px;box-sizing:border-box;padding:64px 40px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
 h1{margin:0;font-weight:700;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
@@ -47,7 +49,7 @@ const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-for (const { slug, title, art } of pages) {
+for (const { slug, title, art } of [...pages, home]) {
   await page.setContent(
     `<style>${css}</style><main><h1>${escape(title)}</h1><div class="brand">${read('tools/og/brand.svg.html')}</div></main><aside class="${toneOf(art)}"><svg viewBox="0 0 160 120">${SCENES[art]}</svg></aside>`,
   );

@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "naboro": {
+    "kursdopolicji": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -59,10 +59,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "naboro:build:production"
+              "buildTarget": "kursdopolicji:build:production"
             },
             "development": {
-              "buildTarget": "naboro:build:development"
+              "buildTarget": "kursdopolicji:build:development"
             }
           },
           "defaultConfiguration": "development"

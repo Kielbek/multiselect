@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } fr
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
-const out = 'dist/naboro/browser';
+const out = 'dist/kursdopolicji/browser';
 const TOKEN = 'https://site-url.invalid';
 const site = process.env.SITE_URL?.replace(/\/+$/, '');
 if (site && !/^https?:\/\/[^/]+$/.test(site))
