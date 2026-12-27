@@ -53,7 +53,23 @@ export async function requireUser(req: Request, env: Env): Promise<User> {
 const cleanEmail = (value: unknown) =>
   typeof value === 'string' ? value.trim().toLowerCase().slice(0, 255) : '';
 
-const clientIp = (req: Request) => sha256(req.headers.get('CF-Connecting-IP') ?? 'local');
+/**
+ * Klucz limitów. Jedno łącze IPv6 ma całą sieć /64, więc liczy się jej początek,
+ * bo inaczej zmiana końcówki adresu omijałaby limit.
+ */
+export function network(ip: string): string {
+  if (!ip.includes(':') || ip.includes('.')) return ip.replace(/^::ffff:/i, '');
+  const [head, tail] = ip.toLowerCase().split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const zeros = tail === undefined ? 0 : Math.max(0, 8 - left.length - right.length);
+  return [...left, ...Array<string>(zeros).fill('0'), ...right]
+    .slice(0, 4)
+    .map((part) => part.replace(/^0+(?=.)/, ''))
+    .join(':');
+}
+
+const clientIp = (req: Request) => sha256(network(req.headers.get('CF-Connecting-IP') ?? 'local'));
 
 /** Link do ustawienia hasła. Ten sam dla nowego konta i zapomnianego hasła, żeby nie zdradzać, czy konto istnieje. */
 export async function requestLink(req: Request, env: Env, body: { email?: unknown }) {
@@ -102,15 +118,22 @@ export async function requestLink(req: Request, env: Env, body: { email?: unknow
 /** Ustawia hasło po kliknięciu w link z maila i loguje. Zakłada też nowe konto. */
 export async function setPassword(env: Env, body: { token?: unknown; password?: unknown }) {
   // Najpierw hasło, żeby za krótkie nie zużyło jednorazowego linku.
-  const password = await hashPassword(validPassword(body.password));
-  const token = typeof body.token === 'string' ? body.token : '';
+  const plain = validPassword(body.password);
+  const hash = await sha256(typeof body.token === 'string' ? body.token : '');
+  const expired = () => new ApiError(400, 'Link wygasł albo był już użyty. Poproś o nowy.');
+  // Skrót hasła jest celowo kosztowny, więc liczymy go tylko dla prawdziwego linku.
+  const known = await env.DB.prepare('SELECT 1 FROM login_tokens WHERE hash = ? AND expires_at > ?')
+    .bind(hash, Date.now())
+    .first();
+  if (!known) throw expired();
+  const password = await hashPassword(plain);
   // Usunięcie z RETURNING: link zadziała dokładnie raz.
   const used = await env.DB.prepare(
     'DELETE FROM login_tokens WHERE hash = ? AND expires_at > ? RETURNING email',
   )
-    .bind(await sha256(token), Date.now())
+    .bind(hash, Date.now())
     .first<{ email: string }>();
-  if (!used) throw new ApiError(400, 'Link wygasł albo był już użyty. Poproś o nowy.');
+  if (!used) throw expired();
 
   const { email } = used;
   // Nowe hasło wylogowuje wszędzie i unieważnia pozostałe linki.

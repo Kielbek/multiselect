@@ -32,7 +32,8 @@ interface Me {
 }
 
 export const zl = (grosze: number): string =>
-  `${(grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: grosze % 100 ? 2 : 0 })}\u00a0zł`;
+  // Bez toLocaleString, bo pierwsze użycie ładuje dane językowe i na chwilę blokuje telefon.
+  `${(grosze / 100).toFixed(grosze % 100 ? 2 : 0).replace('.', ',')}\u00a0zł`;
 
 /** Konto, zakup i uprawnienia. O planie PRO decyduje wyłącznie serwer. */
 @Injectable({ providedIn: 'root' })

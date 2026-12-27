@@ -38,6 +38,18 @@ for (const f of files.filter((f) => f.endsWith('.html') || f.endsWith('questions
 if (missing.size)
   console.warn(`Znaki spoza czcionki, dodaj je w tools/fonts/build.py: ${[...missing].join(' ')}`);
 
+// Przeglądarka uruchomi tylko te skrypty wpisane w stronę, które są tu teraz.
+const inline = new Set();
+for (const f of files.filter((f) => f.endsWith('.html')))
+  for (const [, attrs, code] of readFileSync(join(out, f), 'utf8').matchAll(
+    /<script([^>]*)>([\s\S]*?)<\/script>/g,
+  ))
+    if (code && !/\ssrc=|json/.test(attrs))
+      inline.add(`'sha256-${createHash('sha256').update(code).digest('base64')}'`);
+const rules = readFileSync(join(out, '_headers'), 'utf8');
+if (!rules.includes('__SKRYPTY__')) throw new Error('_headers: brak miejsca na skróty skryptów');
+writeFileSync(join(out, '_headers'), rules.replace('__SKRYPTY__', [...inline].join(' ')));
+
 const robots = ['User-agent: *', 'Allow: /'];
 if (site) {
   const { guides, units } = JSON.parse(readFileSync('src/content/content.json', 'utf8'));
@@ -72,10 +84,6 @@ const offline = files
     ),
   )
   .filter((f) => f !== 'sw.js')
-  // Bez internetu działa nauka. Teksty poradników tylko wydłużałyby instalację.
-  .filter(
-    (f) => !f.endsWith('.js') || !readFileSync(join(out, f), 'utf8').includes('tresc-artykulu'),
-  )
   .sort();
 const hash = createHash('sha256');
 for (const f of offline) hash.update(f).update(readFileSync(join(out, f)));

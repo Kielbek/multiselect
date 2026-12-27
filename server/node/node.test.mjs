@@ -62,6 +62,75 @@ test('limit prób liczy adres od Caddy, a nie nagłówek od klienta', async () =
   assert.equal(all.filter((r) => r.status === 429).length, 2);
 });
 
+test('limit prób liczy całą sieć IPv6, a nie pojedynczy adres', async () => {
+  const login = (ip, i) =>
+    s
+      .client()
+      .post(
+        '/api/auth/login',
+        { email: `osoba${i}@b.pl`, password: 'zgaduję hasło' },
+        { 'X-Forwarded-For': ip },
+      );
+  const same = await Promise.all(
+    Array.from({ length: 31 }, (_, i) =>
+      login(i % 2 ? `2001:db8::${i}` : `2001:0db8:0:0:${i + 1}::1`, i),
+    ),
+  );
+  assert.equal(same.filter((r) => r.status === 429).length, 1);
+  assert.equal((await login('2001:db8:0:1::1', 99)).status, 401, 'inna sieć');
+});
+
+test('zły link do hasła nie uruchamia kosztownego liczenia skrótu', async () => {
+  const { subtle } = crypto;
+  const real = subtle.deriveBits;
+  let calls = 0;
+  subtle.deriveBits = function (...args) {
+    calls++;
+    return real.apply(this, args);
+  };
+  try {
+    const res = await s
+      .client()
+      .post('/api/auth/password', { token: 'zmyslony', password: 'dobre-dlugie-haslo' });
+    assert.equal(res.status, 400);
+    assert.equal(calls, 0);
+  } finally {
+    delete subtle.deriveBits;
+  }
+});
+
+test('liczba zapytań do bazy nie rośnie z liczbą zamówień i osób', async () => {
+  const c = await s.login('a@b.pl');
+  const { env, runHourly } = s.app;
+  const real = env.DB.prepare;
+  const count = async (work) => {
+    let n = 0;
+    env.DB.prepare = (sql) => (n++, real(sql));
+    try {
+      await work();
+    } finally {
+      env.DB.prepare = real;
+    }
+    return n;
+  };
+  const add = async (sql) => real(sql).run();
+  const now = Date.UTC(2027, 0, 4, 12);
+  const me = await count(() => c.me());
+  await add(`INSERT INTO reminders SELECT id, 'daily', 7, NULL, '2027-02-01', NULL, id FROM users`);
+  const cron = await count(() => runHourly(env, () => {}, now));
+
+  await add(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 60)
+    INSERT INTO orders (id, user_id, status, amount, created_at, paid_at)
+    SELECT 'z' || i, (SELECT id FROM users), 'paid', 9900, i, i FROM n`);
+  await add(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 60)
+    INSERT INTO users (id, email, created_at) SELECT 'u' || i, i || '@b.pl', i FROM n`);
+  await add(`INSERT INTO reminders SELECT id, 'daily', 7, NULL, '2027-02-01', NULL, 't' || id
+    FROM users WHERE id LIKE 'u%'`);
+  assert.equal(await count(() => c.me()), me);
+  assert.equal(await count(() => runHourly(env, () => {}, now + 3_600_000)), cron);
+  assert.ok(me <= 3, `konto: ${me}`);
+});
+
 test('za duże żądanie', async () => {
   const res = await s.client().post('/api/progress', { data: 'x'.repeat(1_100_000) });
   assert.equal(res.status, 413);

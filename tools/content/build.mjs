@@ -234,8 +234,7 @@ writeFileSync(
 );
 const loaders = [...guides, ...units].map((a) => {
   const file = `${a.path.slice(1).replace('/', '-')}.json`;
-  // `kind` pozwala rozpoznać te pliki po zbudowaniu strony.
-  const body = { kind: 'tresc-artykulu', blocks: a.blocks, sources: a.sources };
+  const body = { blocks: a.blocks, sources: a.sources };
   writeFileSync(new URL(file, gen), JSON.stringify(body));
   return `  '${a.path}': () => import('./${file}'),`;
 });
