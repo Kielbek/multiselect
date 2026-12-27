@@ -363,6 +363,7 @@ export class App {
         { path: '/pulpit', label: 'Trening' },
         { path: '/cennik', label: 'Cennik' },
         { path: '/pomoc', label: 'Pomoc' },
+        { path: '/o-nas', label: 'O nas' },
         { path: '/metodologia', label: 'Metodologia i źródła' },
         { path: '/regulamin', label: 'Regulamin' },
         { path: '/prywatnosc', label: 'Prywatność' },

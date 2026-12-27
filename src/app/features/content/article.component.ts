@@ -53,10 +53,29 @@ const CTA = {
         </nav>
         <h1 class="mt-2 text-4xl leading-none sm:text-5xl">{{ article().title }}</h1>
         <p class="text-muted mt-3 text-sm">
-          Stan na {{ article().updated | date: 'dd.MM.yyyy' }} · {{ article().minutes }} min
+          <a routerLink="/o-nas" class="hover:text-ink underline">Redakcja KursDoPolicji.pl</a> ·
+          aktualizacja {{ article().updated | date: 'dd.MM.yyyy' }} · {{ article().minutes }} min
           czytania
         </p>
         <app-scene class="mt-6 h-40 overflow-hidden rounded-lg sm:h-52" [name]="article().art" />
+
+        @if (toc().length > 3) {
+          <nav class="border-line mt-6 border-y py-4 text-base" aria-labelledby="toc">
+            <h2 id="toc" class="text-base">W tym poradniku</h2>
+            <ul class="mt-1 gap-x-8 sm:columns-2">
+              @for (h of toc(); track h.id) {
+                <li class="break-inside-avoid">
+                  <a
+                    [routerLink]="[]"
+                    [fragment]="h.id"
+                    class="hover:text-accent inline-block py-1.5 underline"
+                    >{{ h.text }}</a
+                  >
+                </li>
+              }
+            </ul>
+          </nav>
+        }
 
         @for (b of article().blocks; track $index) {
           @switch (b.k) {
@@ -173,10 +192,21 @@ const CTA = {
                 </li>
               }
             </ol>
-            <p class="text-muted mt-4">
-              To niezależny poradnik, nie strona Policji. Zasady naboru się zmieniają, więc przed
-              złożeniem dokumentów sprawdź ogłoszenie swojej jednostki.
+          </section>
+          <section class="bg-page border-line mt-8 rounded-md border p-5 text-sm">
+            <h2 class="text-base">Kto to przygotował</h2>
+            <p class="mt-2">
+              Redakcja KursDoPolicji.pl, niezależnie od Policji. Fakty bierzemy z przepisów i
+              materiałów Policji podanych wyżej. Ostatnia aktualizacja tekstu:
+              {{ article().updated | date: 'dd.MM.yyyy' }}.
             </p>
+            <p class="mt-2">
+              Zasady naboru się zmieniają. Przed złożeniem dokumentów sprawdź ogłoszenie swojej
+              jednostki.
+            </p>
+            <a routerLink="/o-nas" class="text-accent mt-1 inline-block py-2 underline"
+              >Jak pracujemy i skąd bierzemy fakty</a
+            >
           </section>
         }
       </article>
@@ -231,6 +261,7 @@ export class ArticleComponent {
   protected readonly parent = computed(() => SECTIONS[this.section()]);
   protected readonly preset = computed(() => this.article().cta ?? 'diagnostic');
   protected readonly cta = computed(() => CTA[this.preset()]);
+  protected readonly toc = computed(() => this.article().blocks.filter((b) => b.k === 'h2'));
   protected readonly more = computed(() => {
     const { items } = this.parent();
     const at = items.findIndex((a) => a.path === this.article().path);

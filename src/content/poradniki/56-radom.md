@@ -2,7 +2,8 @@
 slug: praca-w-policji-radom
 title: Praca w Policji Radom i Mazowsze: jak się dostać
 description: Radom prowadzi nabór do Policji dla Mazowsza poza okolicami Warszawy. Zobacz, gdzie złożyć dokumenty, ile punktów mieli kandydaci i ile zarobisz.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: radom
 topic: miasta
 cta: knowledge-exam
@@ -38,6 +39,22 @@ To zwykły nabór według obecnych zasad. [^radom-listy]
 
 Trudniej było 19 października, gdy przyjmowano do Oddziału Prewencji w Radomiu. Było 8 miejsc i 23 osoby, a ósma osoba na liście miała **141 punktów**. [^radom-listy] Zobacz [inne miasta](/poradniki/ile-punktow-do-policji).
 
+| Lista z 9 lipca | Ile osób ze 160 |
+| 120 lub więcej | 102 |
+| 130 lub więcej | 55 |
+| 140 lub więcej | 21 |
+| 150 lub więcej | 5 |
+
+To nasze wyliczenie. [^radom-listy] Wynik 141, potrzebny w październiku do oddziału prewencji, miałoby w lipcu tylko około 20 osób. Mały limit miejsc potrafi więc podnieść poprzeczkę o kilkanaście punktów.
+
+## Radom czy Warszawa
+| Nabór w Radomiu | Nabór w Warszawie |
+| Płock, Siedlce, Ostrołęka, Radom i powiaty dalej od stolicy | Warszawa i dziewięć powiatów wokół niej |
+| Bez dodatku stołecznego | Z dodatkiem stołecznym |
+| Mieszkanie: do 1230 zł | Mieszkanie: do 1800 zł |
+
+O tym, do którego naboru należysz, decyduje jednostka, w której chcesz służyć, a nie adres zameldowania.
+
 ## Ile zarobisz na start
 Komenda podaje kwoty na rękę: [^radom-zarobki]
 
@@ -60,3 +77,13 @@ Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-
 
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] Dokumenty złożysz przez cały rok. [^radom-dokumenty] Sprawdź, [ile trwa rekrutacja](/poradniki/terminy-przyjec-do-policji-2027).
+
+## Częste pytania o nabór w Radomiu
+### Nie zdążę na trening 11 stycznia. Co wtedy?
+Zapytaj o następny termin. Możesz też skorzystać z próbnego testu, który odbywa się co najmniej 7 dni przed właściwym. [^rozporzadzenie]
+
+### Mieszkam w Płocku. Czy muszę jechać do Radomia?
+Dokumenty złożysz w Płocku albo przez ePUAP. [^radom-dokumenty] Na etapy przygotuj się jednak na dojazd i zapytaj o adresy przy składaniu.
+
+### Czy we wtorek mogę przyjść po pracy?
+Tak, w Radomiu do 18.00. Najpierw umów termin. [^radom-dokumenty]

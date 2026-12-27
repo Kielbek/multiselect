@@ -2,7 +2,8 @@
 slug: wykroczenia-kary-i-srodki-wychowawcze
 title: Wykroczenia: kary, pouczenie i różnica od przestępstwa
 description: Jakie są kary za wykroczenia, kiedy wystarczy pouczenie, od ilu lat się odpowiada i kiedy kradzież to już przestępstwo. Z Kodeksu wykroczeń.
-updated: 2026-12-24
+published: 2026-12-24
+updated: 2026-12-27
 art: wykroczenia
 topic: testy
 cta: mini-knowledge
@@ -30,6 +31,13 @@ Zaraz po ujawnieniu wykroczenia decyduje o tym policjant, który je ujawnił. Na
 | Nagana | Bez kwoty i bez dni | art. 18 |
 
 Za część wykroczeń drogowych grzywna może wynieść do 30 000 zł. Dotyczy to na przykład jazdy autem po użyciu alkoholu.
+
+## Trzy przykłady
+**Pouczenie.** Starsza osoba przechodzi na czerwonym świetle na pustej ulicy i przeprasza. Policjant może zakończyć sprawę rozmową.
+
+**Mandat.** Ktoś zaśmieca park i nie chce posprzątać. Zwrócenie uwagi nie działa, więc wchodzi w grę grzywna.
+
+**Wniosek do sądu.** Ta sama osoba odmawia przyjęcia mandatu. O karze zdecyduje sąd. [^kpw]
 
 ## Kto odpowiada
 - Osoba, która w chwili czynu ma ukończone **17 lat** (art. 8).
@@ -62,6 +70,22 @@ Policja może zatrzymać osobę ujętą na gorącym uczynku lub zaraz potem, gdy
 Zatrzymany dostaje odpis protokołu i może złożyć zażalenie do sądu.
 
 Podstawa: art. 45–47 Kodeksu postępowania w sprawach o wykroczenia. [^kpw]
+
+## Pułapki w pytaniach
+- **17 czy 18 lat?** Za wykroczenie odpowiada się od 17. roku życia, nie od pełnoletności.
+- **800 zł równo.** Rzecz warta dokładnie 800 zł to jeszcze wykroczenie, bo granica brzmi „do 800 zł”.
+- **Areszt nie jest karą więzienia.** Trwa najwyżej 30 dni i dotyczy wykroczeń.
+- **Upomnienie i nagana.** Nagana jest karą. Upomnienia na liście kar nie ma.
+
+## Częste pytania
+### Czy można odmówić mandatu?
+Tak. Policjant musi o tym prawie pouczyć, a sprawa trafia potem do sądu. [^kpw]
+
+### Czy mandat przekreśla szanse na służbę w Policji?
+Nie z góry. To nie wyrok za przestępstwo. Zobacz [wymagania do Policji](/poradniki/wymagania-do-policji).
+
+### Co grozi osobie, która ma 16 lat?
+Nie odpowiada według Kodeksu wykroczeń. [^kw] Jej sprawą może zająć się sąd rodzinny.
 
 > To materiał do nauki przed testem, a nie porada prawna.
 

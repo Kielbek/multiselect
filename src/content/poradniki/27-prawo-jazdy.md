@@ -2,7 +2,8 @@
 slug: kiedy-policja-zatrzymuje-prawo-jazdy
 title: Kiedy Policja zatrzymuje prawo jazdy: zasady od 2026 roku
 description: Prędkość, alkohol, przejazd kolejowy, drift. Kiedy policjant zatrzymuje prawo jazdy i ile można jeździć na pokwitowaniu. Stan na 2026 rok.
-updated: 2026-12-24
+published: 2026-12-24
+updated: 2026-12-27
 art: prawoJazdy
 topic: testy
 cta: mini-knowledge
@@ -32,6 +33,11 @@ Gdy podejrzewa przestępstwo lub wykroczenie, za które może być orzeczony zak
 
 Podstawa: art. 135 ust. 4 i 5. [^prd]
 
+## Dwa przykłady z liczbami
+**Przykład pierwszy.** W mieście obowiązuje 50 km/h, a pomiar pokazuje 101. To 51 km/h za dużo, więc policjant musi zatrzymać prawo jazdy. Kierowca może jechać na pokwitowaniu przez 24 godziny, żeby odstawić auto. Potem są 3 miesiące przerwy.
+
+**Przykład drugi.** Ten sam kierowca jedzie 100 km/h. To dokładnie 50 za dużo, a przepis mówi o **ponad** 50. Będzie mandat, ale zatrzymania z tego powodu nie ma.
+
 ## Co dzieje się potem
 1. Policjant wpisuje zatrzymanie do centralnej ewidencji kierowców. Polskiego dokumentu nie trzeba odbierać.
 2. Starosta dostaje informację najpóźniej tego samego dnia.
@@ -42,6 +48,23 @@ Podstawa: art. 135b–137. [^prd]
 
 ## Dowód rejestracyjny to inna sprawa
 Policjant zatrzymuje go na przykład wtedy, gdy auto nie ma ważnego badania technicznego albo zagraża bezpieczeństwu. Może pozwolić używać auta najwyżej przez 7 dni. Nie zrobi tego, gdy auto zagraża bezpieczeństwu lub narusza wymagania ochrony środowiska. Podstawa: art. 132. [^prd]
+
+## Jak nie pomylić terminów
+| Liczba | Czego dotyczy |
+| 24 godziny | Jazda na pokwitowaniu po prędkości, przejeździe, drifcie |
+| 7 dni | Jazda po utracie ważności dokumentu albo przy możliwym zakazie |
+| 3 miesiące | Zatrzymanie przez starostę |
+| 0 | Jazda po alkoholu |
+
+## Częste pytania
+### Mam prawo jazdy w telefonie. Co wtedy zatrzymują?
+Policjant wpisuje zatrzymanie do ewidencji. Przy polskim dokumencie nie musi zabierać plastiku. [^prd]
+
+### Kto oddaje prawo jazdy po 3 miesiącach?
+Starosta, bo to on wydaje decyzję o zatrzymaniu za prędkość i podobne naruszenia. [^kierujacy]
+
+### Czy każde zatrzymanie to 3 miesiące?
+Nie. Po alkoholu decyduje prokurator albo sąd, a po utracie ważności wystarczy odnowić dokument.
 
 > To materiał do nauki przed testem, a nie porada prawna.
 

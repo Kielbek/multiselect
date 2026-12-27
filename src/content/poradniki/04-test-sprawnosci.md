@@ -2,7 +2,8 @@
 slug: test-sprawnosci-fizycznej-policja
 title: Test sprawności fizycznej do Policji: normy i punkty
 description: Cztery próby, tabela punktów i próg 32 z 60. Sprawdź, ile powtórzeń i sekund daje maksimum, co zabrać i jak trenować.
-updated: 2026-12-24
+published: 2026-12-23
+updated: 2026-12-27
 art: bieg
 topic: testy
 ---
@@ -56,10 +57,26 @@ Musisz zaliczyć każdą próbę i zebrać co najmniej 32 punkty z 60. [^rozporz
 
 Najłatwiej zyskać na siadach: dwa powtórzenia więcej to zwykle kolejny punkt.
 
+## Przykład: gdzie szukać punktów
+| Próba | Dziś | Po treningu |
+| Rzut | 7 m, 11 pkt | 8 m, 12 pkt |
+| Siady | 19, 10 pkt | 25, 13 pkt |
+| Zmiana kierunku | 29 s, 11 pkt | 28 s, 12 pkt |
+| Stojaki | 22, 10 pkt | 24, 12 pkt |
+| Razem | 42 punkty | 49 punktów |
+
+Siedem punktów więcej to tyle, ile daje licencjat w punktach dodatkowych. Największy skok dały siady, bo tam najłatwiej poprawić technikę i tempo.
+
 ## Druga szansa
 - Możesz powtórzyć test raz w tym samym postępowaniu. Musisz to powiedzieć od razu po jego zakończeniu. Liczy się lepszy wynik. [^rozporzadzenie]
 - Po ostatecznym negatywnym wyniku możesz zacząć nowe postępowanie po 14 dniach. [^faq]
 - Komendy organizują testy próbne, co najmniej 7 dni przed właściwym. Skorzystaj, jeśli możesz. [^etapy]
+
+## Najczęstsze błędy
+- **Rzut:** przekroczenie linii po wyrzucie i rzucanie samymi rękami.
+- **Siady:** rozplecione palce, łokcie, które nie dochodzą do kolan, odrywanie bioder. Takie powtórzenie się nie liczy.
+- **Zmiana kierunku:** pomylona kolejność stojaków. Przejdź trasę w głowie, zanim ruszysz.
+- **Stojaki:** za szybki początek. Po minucie brakuje sił na ostatnie odcinki.
 
 ## Jak trenować
 To ogólne wskazówki, nie plan od trenera. Jeśli masz kontuzję lub chorobę, najpierw zapytaj lekarza.
@@ -75,3 +92,16 @@ To ogólne wskazówki, nie plan od trenera. Jeśli masz kontuzję lub chorobę, 
 - Pisemne oświadczenie, że nie masz przeciwwskazań zdrowotnych do ćwiczeń. Składasz je w dniu testu. To nie jest zaświadczenie od lekarza. [^rozporzadzenie]
 
 > Jeśli nie masz pewności co do swojego zdrowia, idź do lekarza przed treningiem, a nie dopiero przed testem.
+
+## Częste pytania
+### Czy kobiety mają inne normy?
+Nie. Normy i punkty są takie same dla wszystkich. [^etapy]
+
+### Mam 40 punktów, ale nie zaliczam rzutu. Czy zdaję?
+Nie. Trzeba zaliczyć każdą próbę osobno i mieć razem co najmniej 32 punkty. [^rozporzadzenie]
+
+### Czy powtórka może pogorszyć wynik?
+Nie, liczy się lepszy z dwóch testów. [^rozporzadzenie]
+
+### Kiedy zacząć trening?
+Najlepiej w dniu, w którym myślisz o złożeniu dokumentów. Dwa lub trzy miesiące regularnych ćwiczeń dają zapas na choroby i przerwy.

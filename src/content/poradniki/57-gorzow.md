@@ -2,7 +2,8 @@
 slug: praca-w-policji-gorzow-wielkopolski
 title: Praca w Policji Gorzów i Zielona Góra: nabór i punkty
 description: Lubuska Policja w 2026 roku na trzy miesiące wstrzymała podania do dziewięciu komend. Zobacz, co sprawdzić, gdzie iść i ile mieli punktów kandydaci.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: gorzow
 topic: miasta
 cta: diagnostic
@@ -43,6 +44,11 @@ To zwykły nabór. [^gorzow-listy] W lipcu środkowy wynik był tu najniższy z 
 
 We wrześniu listy były już tylko dla Słubic, Sulęcina i pododdziału prewencji w Gorzowie. Razem 9 osób. [^gorzow-listy]
 
+## Co mówią niższe wyniki
+W lipcu co najmniej 120 punktów miały 34 osoby z 85, a co najmniej 130 tylko 10. [^gorzow-listy] W Krakowie w tym samym terminie 130 punktów przekroczyło trzy czwarte listy.
+
+Nie wynika z tego, że w Lubuskiem łatwiej o przyjęcie. Wstrzymanie podań w dziewięciu komendach pokazuje, że wakatów czasem po prostu nie ma. Zysk jest inny: z wynikiem 130 od razu jesteś w czołówce.
+
 ## Kiedy możesz spróbować jeszcze raz
 | Etap, który się nie udał | Ile czekasz |
 | Test sprawności | 14 dni |
@@ -58,3 +64,20 @@ Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-
 
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] Sprawdź, [ile trwa rekrutacja](/poradniki/terminy-przyjec-do-policji-2027).
+
+## Dwa miasta, jeden nabór
+| Co | Gorzów | Zielona Góra |
+| Dokumenty | Kwiatowa 10 lub komenda miejska | Komenda miejska |
+| Trening sprawności | Tak | Tak |
+| Test wiedzy i sprawności | Tak | Nie, dojazd do Gorzowa |
+| Świadczenie mieszkaniowe | 1140 zł | 1140 zł |
+
+## Częste pytania o nabór w Lubuskiem
+### Komenda nie przyjmuje podań. Co mogę zrobić?
+Wskaż inną jednostkę albo poczekaj na koniec wstrzymania. Informacja o nim musi mieć podany okres i jest w biuletynie komendy. [^rozporzadzenie]
+
+### Czy na trening mogę przyjść przed złożeniem dokumentów?
+Nie. Zajęcia są dla osób, które już je złożyły. [^gorzow-sprawnosc]
+
+### Mam 116 punktów. Czy to dobrze?
+To środek lipcowej listy. Najłatwiej dołożyć punkty w [teście wiedzy](/poradniki/test-wiedzy-do-policji), bo tematy są znane z góry.

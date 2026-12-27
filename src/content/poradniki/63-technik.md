@@ -2,7 +2,8 @@
 slug: technik-kryminalistyki
 title: Jak zostać technikiem kryminalistyki w Policji
 description: Technik zabezpiecza ślady na miejscu zdarzenia. Jakie są wymagania, czy trzeba mieć studia i kiedy można wejść prosto do laboratorium.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: walizka
 topic: kariera
 ---
@@ -30,6 +31,15 @@ Lista etapów była krótsza niż zwykle: badanie psychologiczne, rozmowa, komis
 
 > To było jedno miejsce dla osoby z dużym doświadczeniem. Podobnych ogłoszeń szukaj na stronach komend wojewódzkich.
 
+## Technik a ekspert z laboratorium
+| Technik kryminalistyki | Ekspert w laboratorium |
+| Pracuje na miejscu zdarzenia | Pracuje w pracowni |
+| Szuka i zabezpiecza ślady | Bada ślady i pisze opinię dla sądu |
+| Wystarczy wykształcenie średnie | Zwykle potrzebne studia z danej dziedziny |
+| Noce, pogoda, wyjazdy | Stałe miejsce i aparatura |
+
+Najważniejsze laboratorium to Centralne Laboratorium Kryminalistyczne Policji. Ma własny dobór, w którym może być też [wariograf](/poradniki/wariograf-w-policji). [^ustawa]
+
 ## Co robi technik
 - szuka odcisków palców, śladów butów, śladów biologicznych i innych dowodów,
 - robi zdjęcia i filmy,
@@ -38,9 +48,27 @@ Lista etapów była krótsza niż zwykle: badanie psychologiczne, rozmowa, komis
 
 Podstawa: [^wybor-drogi]. To praca dla osób dokładnych i odpornych psychicznie.
 
+## Przykład: włamanie do piwnicy
+1. Technik fotografuje miejsce, zanim ktokolwiek czegoś dotknie.
+2. Szuka śladów narzędzi przy zamku i odcisków na drzwiach.
+3. Zabezpiecza je i opisuje, gdzie dokładnie były.
+4. Przekazuje ślady do badań, a dokumentację dołącza do sprawy.
+
+Pomyłka w opisie potrafi zepsuć dowód. Stąd nacisk na dokładność i cierpliwość.
+
 ## Jak się przygotować
 1. Ćwicz uwagę do szczegółów na [matrycach i ciągach figur](/poradniki/matryce-i-ciagi-figur).
 2. Fotografia, biologia i chemia to dobry kierunek nauki, nawet jeśli nikt ich nie wymaga.
 3. Na [rozmowie](/poradniki/rozmowa-kwalifikacyjna-policja) powiedz uczciwie, że wiesz o latach służby po drodze.
+
+## Częste pytania
+### Czy wystarczy skończyć kryminologię albo kryminalistykę?
+Studia pomagają zrozumieć pracę, ale nie zastępują stażu. Stanowisko technika wymaga 3 lat służby i szkolenia aspiranckiego. [^stanowiska]
+
+### Czy pracownik cywilny może pracować w laboratorium?
+Policja zatrudnia też pracowników cywilnych. Takie oferty mają osobne ogłoszenia i inne wymagania niż służba.
+
+### Czy ta praca wygląda jak w serialach?
+Raczej nie. Większość spraw to włamania i wypadki, a sporo czasu zajmuje dokumentacja.
 
 Bliska tej pracy jest [służba kryminalna](/poradniki/jak-zostac-policjantem-kryminalnym). Wszystkie wymagania porównasz w poradniku [stanowiska w Policji](/poradniki/stanowiska-w-policji).

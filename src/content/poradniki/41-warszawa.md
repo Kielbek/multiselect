@@ -2,7 +2,8 @@
 slug: praca-w-policji-warszawa
 title: Praca w Policji Warszawa: nabór, adres i zarobki
 description: Gdzie złożyć dokumenty do Komendy Stołecznej Policji, w jakich godzinach i ile zarabia policjant w Warszawie. Dane ze strony komendy.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: warszawa
 topic: miasta
 cta: knowledge-exam
@@ -34,6 +35,15 @@ Najpierw obsadzany jest **Oddział Prewencji Policji w Warszawie**. Przyjęcia d
 
 W podaniu wpisujesz jedną jednostkę. Pozostałe, które Cię interesują, wymieniasz w punkcie 30 części A kwestionariusza. [^ksp-krok]
 
+## Jak wypełnić podanie w Warszawie
+Załóżmy, że mieszkasz w Wołominie, ale możesz też dojeżdżać na Pragę.
+
+1. W podaniu wpisz jedną jednostkę, na przykład Komendę Powiatową w Wołominie.
+2. W punkcie 30 kwestionariusza dopisz pozostałe, na przykład komendę rejonową i oddział prewencji.
+3. Zastanów się nad oddziałem prewencji. Trafia tam pierwsza część przyjętych osób, więc rezygnacja z niego zmniejsza szanse.
+
+Jeśli masz wątpliwości, dokumenty możesz wypełnić na miejscu, z pomocą pracowników. [^ksp-kontakt]
+
 ## Ile zarabia policjant w Warszawie
 Kwoty na rękę podane przez komendę: [^ksp-zarobki]
 
@@ -48,6 +58,20 @@ To kwoty przybliżone. Po szkoleniu możesz dostać też [świadczenie mieszkani
 - **Kategoria wojskowa D?** Nie zamyka drogi do Policji. O zdrowiu decyduje [komisja lekarska](/poradniki/komisja-lekarska-do-policji). [^ksp-faq]
 - **Studia zaoczne?** Można studiować w czasie rekrutacji. [^ksp-faq]
 - **Podwójne obywatelstwo?** Nie przeszkadza, jeśli jedno z nich jest polskie. [^ksp-faq]
+
+- **Ile trzeba punktów?** Nie znaleźliśmy aktualnej listy z punktami z Warszawy. Zobacz [wyniki z reszty kraju](/poradniki/ile-punktow-do-policji).
+- **Dojazd spoza Warszawy?** Można dostać zwrot za dojazdy, ale nie razem ze świadczeniem mieszkaniowym liczonym według miejsca służby. [^ustawa]
+- **Prosto do drogówki lub kryminalnych?** W 2026 roku były takie nabory. Opisują je poradniki o [drogówce](/poradniki/jak-dostac-sie-do-drogowki) i [służbie kryminalnej](/poradniki/jak-zostac-policjantem-kryminalnym).
+- **Ostatnia klasa szkoły?** Po 18. urodzinach możesz zacząć nabór, a świadectwo donieść przed przyjęciem. [^ksp-nabor]
+
+## Ile naprawdę zostaje w kieszeni
+Porównaj dwie osoby po szkoleniu, obie w wieku 24 lat.
+
+| Warszawa, oddział prewencji | Bydgoszcz, zwykła komenda |
+| 7300 zł na rękę | około 6340 zł na rękę |
+| do 1800 zł na mieszkanie | do 1080 zł na mieszkanie |
+
+Różnica to około 1700 zł miesięcznie. Wynajem w Warszawie też jest droższy, więc policz swój przypadek, zanim wybierzesz stolicę dla pieniędzy. [^ksp-zarobki] [^zarobki] [^mieszkaniowe]
 
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] Sprawdź, [kiedy złożyć dokumenty](/poradniki/terminy-przyjec-do-policji-2027) i [jakie](/poradniki/dokumenty-do-policji).

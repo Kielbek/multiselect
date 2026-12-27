@@ -2,7 +2,8 @@
 slug: jak-dostac-sie-do-policji
 title: Jak dostać się do Policji krok po kroku
 description: Wymagania, etapy rekrutacji i punkty za każdy z nich. Sprawdź, co Cię czeka od złożenia dokumentów do komisji lekarskiej.
-updated: 2026-12-25
+published: 2026-12-23
+updated: 2026-12-27
 art: droga
 topic: nabor
 cta: diagnostic
@@ -46,6 +47,17 @@ Razem to 160 punktów. [^rozporzadzenie] Dodatkowe dostaniesz za wykształcenie 
 
 To najczęstsze pozycje. [^preferencje] Resztę znajdziesz w [tabeli punktów dodatkowych](/poradniki/punkty-dodatkowe-do-policji), a sumę policzysz w [kalkulatorze punktów](/kalkulator-punktow-policja).
 
+## Przykład od pierwszego dnia do listy
+Kasia ma 24 lata, średnie wykształcenie, prawo jazdy B i pracuje w sklepie.
+
+1. **Styczeń.** Składa dokumenty i dostaje numer identyfikacyjny. Od tej pory wszędzie posługuje się tym numerem.
+2. **Luty.** Test wiedzy: 34 punkty. Tego samego dnia sprawność: 46 punktów.
+3. **Marzec.** Rozmowa: 45 punktów. Potem badanie psychologiczne z wynikiem pozytywnym.
+4. **Kwiecień i maj.** Komisja lekarska i sprawdzenie danych.
+5. **Czerwiec.** Na liście ma 125 punktów i czeka na decyzję.
+
+W wielu komendach to środek listy. Gdyby Kasia miała certyfikat B2, byłoby 129. Historia jest wymyślona, ale punkty liczone są tak jak w prawdziwym naborze. [Wyniki z poszczególnych komend](/poradniki/ile-punktow-do-policji) pokazują, gdzie taki rezultat wystarcza.
+
 ## Gdy odpadniesz
 | Etap | Kiedy można zacząć od nowa |
 | Test sprawności lub rozmowa | Po 14 dniach |
@@ -54,9 +66,28 @@ To najczęstsze pozycje. [^preferencje] Resztę znajdziesz w [tabeli punktów do
 
 Terminy liczą się od dnia wskazanego w piśmie z komendy. [^rozporzadzenie] Resztę przypadków opisuje [ponowna rekrutacja](/poradniki/ponowna-rekrutacja-do-policji).
 
+## Najczęstsze błędy
+- **Zatajenie mandatu lub sprawy karnej.** Dane są sprawdzane w rejestrach, a po nieprawdziwych informacjach czeka się 12 miesięcy. [^rozporzadzenie]
+- **Trening tylko do minimum.** Zaliczenie wystarcza, ale słaby wynik obniża miejsce na liście.
+- **Czekanie z powtórką testu sprawności.** O drugiej próbie trzeba powiedzieć od razu po pierwszej. [^rozporzadzenie]
+- **Składanie dokumentów miesiąc przed terminem.** Etapów jest za dużo, żeby zdążyć.
+
 ## Od czego zacząć
 - Wybierz [termin przyjęcia na 2027 rok](/poradniki/terminy-przyjec-do-policji-2027).
 - Zapisz etapy i terminy w [Mojej rekrutacji](/rekrutacja).
 - Pobierz aktualny kwestionariusz i sprawdź terminy w swojej komendzie wojewódzkiej.
 - Najpierw poćwicz sprawność. Forma rośnie tygodniami, a tego etapu nie da się nadrobić w weekend.
 - Test wiedzy powtarzaj codziennie po trochu. [Plan nauki na 4 tygodnie](/poradniki/plan-nauki-4-tygodnie) podpowie, jak to rozłożyć.
+
+## Częste pytania
+### Ile trwa cała rekrutacja?
+Przepisy nie podają jednego terminu. Zależy to od komendy, komisji lekarskiej i sprawdzenia danych. Zaplanuj co najmniej kilka miesięcy.
+
+### Czy jest limit wieku?
+W ustawie nie ma górnej granicy wieku. [^ustawa] Test sprawności jest taki sam dla wszystkich.
+
+### Czy tatuaż przekreśla szanse?
+Nie. Nie może być jednak widoczny na głowie, szyi i dłoniach osoby w mundurze, a jego treść ocenia komendant. [^faq]
+
+### Czy rekrutacja kosztuje?
+Ogłoszenia komend nie wymieniają opłat za udział. Licz się z kosztem dojazdów, kopii i ewentualnych tłumaczeń.

@@ -34,6 +34,8 @@ export interface Article {
   path: string;
   title: string;
   description: string;
+  /** Dzień pierwszej publikacji i ostatniego sprawdzenia ze źródłami. */
+  published: string;
   updated: string;
   minutes: number;
   /** Rysunek na liście i pod tytułem. */
@@ -79,7 +81,9 @@ export function articleSeo(a: Article, section: SectionKey): Seo {
   return {
     title: a.title,
     description: a.description,
+    published: a.published,
     updated: a.updated,
+    citations: a.sources.map((s) => s.url),
     image: `/og/${a.slug}.png`,
     trail: [
       { name, path },

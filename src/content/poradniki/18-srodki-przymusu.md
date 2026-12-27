@@ -2,7 +2,8 @@
 slug: srodki-przymusu-bezposredniego
 title: Środki przymusu bezpośredniego: lista i zasady
 description: Co należy do środków przymusu, kiedy wolno ich użyć i jaka jest kolejność przed strzałem. Skrót ustawy do testu wiedzy.
-updated: 2026-12-25
+published: 2026-12-24
+updated: 2026-12-27
 art: kajdanki
 topic: testy
 cta: mini-knowledge
@@ -32,6 +33,16 @@ Lista z art. 12 ma 23 punkty. Trzy z nich, czyli cela zabezpieczająca, izba izo
 
 Podstawa: art. 6 i 7. [^spb]
 
+## Przykład na cztery zasady
+Mężczyzna nie chce wyjść ze sklepu i trzyma się lady. Nie atakuje nikogo.
+
+- **Niezbędność:** najpierw polecenie i ostrzeżenie. Jeśli wyjdzie sam, siła nie jest potrzebna.
+- **Proporcja:** wystarczy chwyt transportowy. Paralizator byłby zbyt dolegliwy.
+- **Najmniejsza szkoda:** odrywa się dłoń od lady, a nie uderza w ramię.
+- **Koniec w porę:** gdy mężczyzna idzie sam, chwyt się puszcza.
+
+W pytaniach testowych szukaj odpowiedzi, która łączy te cztery rzeczy.
+
 ## Kogo chroni osobny przepis
 Wobec kobiety w widocznej ciąży, osoby wyglądającej na najwyżej 13 lat i osoby z widoczną niepełnosprawnością wolno użyć tylko technik obezwładnienia. Wyjątek to odparcie bezpośredniego zamachu na życie lub zdrowie, gdy sama siła nie wystarcza. [^spb]
 
@@ -43,8 +54,21 @@ Wobec kobiety w widocznej ciąży, osoby wyglądającej na najwyżej 13 lat i os
 
 Kroki można pominąć, gdy groziłyby życiu lub zdrowiu albo gdy trzeba zapobiec zdarzeniu terrorystycznemu, a inne środki mogą nie wystarczyć. [^spb]
 
+## Co robi policjant po użyciu siły
+Najpierw pomoc. Gdy widać obrażenia albo ktoś mówi, że źle się czuje, trzeba jak najszybciej udzielić pierwszej pomocy, a w razie potrzeby wezwać pogotowie. Potem jest meldunek do przełożonego i dokumentacja. [^spb]
+
 > W ustawie są dwa podobne słowa. „Użycie” środka przymusu dotyczy człowieka, a „wykorzystanie” zwierzęcia, pojazdu, przeszkody albo drona.
 
 Przypadki, w których wolno strzelać, opisuje [użycie broni palnej](/poradniki/uzycie-broni-palnej-przez-policjanta).
+
+## Częste pytania
+### Czy przed użyciem siły trzeba ostrzec?
+Tak. Policjant wzywa do zachowania zgodnego z prawem i uprzedza o użyciu środka. Można to pominąć przy bezpośrednim zagrożeniu życia, zdrowia lub wolności albo gdy zwłoka byłaby niebezpieczna. [^spb]
+
+### Czy kajdanki to środek przymusu?
+Tak, są na liście z art. 12. Można ich też użyć zapobiegawczo, na przykład żeby ktoś nie uciekł. [^spb]
+
+### Czy to jest na teście wiedzy?
+Tak, środki przymusu należą do oficjalnych tematów. [^wroclaw-pytania] Pełny zakres opisuje [test wiedzy do Policji](/poradniki/test-wiedzy-do-policji).
 
 Potem przećwicz [legitymowanie i zatrzymanie](/poradniki/legitymowanie-i-zatrzymanie).

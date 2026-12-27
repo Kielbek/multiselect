@@ -2,7 +2,8 @@
 slug: punkty-dodatkowe-do-policji
 title: Punkty dodatkowe do Policji: studia, prawo jazdy, języki
 description: Ile punktów w naborze daje magister, prawo jazdy kategorii C, język na B2 i tytuł ratownika. Pełna tabela preferencji i lista dokumentów.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: punkty
 cta: knowledge-exam
 topic: nabor
@@ -46,7 +47,30 @@ Sama deklaracja nie wystarczy. Uznawane są między innymi:
 
 Pełny wykaz jest w załączniku nr 9 do rozporządzenia. [^rozporzadzenie]
 
+## Najczęstsze pomyłki
+- **Dwa dyplomy.** Licencjat i magister to ta sama kategoria. Liczy się wyższy wynik.
+- **Certyfikat B1.** Nie daje punktów. Próg to B2.
+- **Uprawnienia w trakcie.** Dokument musi istnieć, gdy go składasz. Zapis na kurs nie wystarczy.
+- **Zagraniczny dyplom.** Potrzebne jest tłumaczenie.
+
+## Dwa przykłady
+**Anna** ma licencjat z pedagogiki, prawo jazdy B i certyfikat C1 z angielskiego. Dostaje 7 + 0 + 4, czyli 11 punktów.
+
+**Marek** skończył klasę policyjną, ma prawo jazdy C i kurs ratownika. Dostaje 7 + 5 + 6, czyli 18 punktów. Bez studiów wyprzedza Annę o 7 punktów.
+
 ## Czy warto robić kurs dla punktów
 Porównaj koszt z tym, co możesz zyskać na testach. Test wiedzy daje do 40 punktów, a test sprawności i rozmowa po 60. [^rozporzadzenie] Kilka dodatkowych poprawnych odpowiedzi w teście wiedzy daje tyle samo, co certyfikat językowy.
+
+Jest jeszcze jedno porównanie. Poprawa rzutu piłką czy biegu nic nie kosztuje, a w [teście sprawności](/poradniki/test-sprawnosci-fizycznej-policja) każda próba daje osobne punkty.
+
+## Częste pytania
+### Czy punkty dodatkowe pomogą, gdy zabraknie mi punktów do progu?
+Nie. Próg w teście sprawności i w rozmowie liczy się osobno dla każdego etapu. Punkty dodatkowe dolicza się do sumy.
+
+### Czy można donieść certyfikat później?
+Zapytaj w komórce doboru, zanim lista zostanie zatwierdzona. Bezpieczniej złożyć wszystko od razu.
+
+### Czy służba wojskowa daje punkty?
+W wykazie nie ma osobnej pozycji za samą służbę. Punkty mogą dać uprawnienia zdobyte w wojsku, na przykład prawo jazdy C albo język. [^rozporzadzenie]
 
 Policz swoje punkty w [kalkulatorze](/kalkulator-punktow-policja) i sprawdź, [jakie dokumenty złożyć](/poradniki/dokumenty-do-policji).

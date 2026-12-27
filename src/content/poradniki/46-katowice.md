@@ -2,7 +2,8 @@
 slug: praca-w-policji-katowice
 title: Praca w Policji Katowice: nabór na Śląsku i zarobki
 description: Na Śląsku wizytę z dokumentami do Policji trzeba umówić przez telefon. Zobacz adresy, zarobki na start i punkty kandydatów z listy.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: katowice
 topic: miasta
 cta: knowledge-exam
@@ -39,5 +40,30 @@ To szacunki. Jeśli masz co najmniej 2 lata stażu pracy, dochodzi dodatek za wy
 ## Ile punktów mieli kandydaci
 Na liście z 2 kwietnia 2026 roku było 271 osób na **300 miejsc**. Najwyższy wynik to 164 punkty, środkowy 122, a najniższy 97. [^katowice-lista] Miejsc było więcej niż kandydatów, ale kolejne terminy mogą wyglądać inaczej. Zobacz [porównanie komend](/poradniki/ile-punktow-do-policji).
 
+## Rozkład wyników
+| Punkty | Ile osób z 271 |
+| 120 lub więcej | 169 |
+| 130 lub więcej | 70 |
+| 140 lub więcej | 30 |
+| 150 lub więcej | 8 |
+
+To nasze wyliczenie z tej samej listy. [^katowice-lista] Wynik 130 punktów dawał miejsce w najlepszej czwartej części. Osiągniesz go na przykład z 32 punktami za wiedzę, 50 za sprawność i 48 za rozmowę.
+
+## O czym łatwo zapomnieć na Śląsku
+- **Kopia prawa jazdy i dowodu.** Katowice chcą ich razem z dokumentami, a oryginały do wglądu. [^katowice-nabor]
+- **Kwestionariusz.** Niepotrzebne odpowiedzi skreślasz, a właściwych nie podkreślasz ani nie zaznaczasz dodatkowo. [^katowice-nabor]
+- **Strój i oświadczenie zdrowotne.** Skoro wiedza i sprawność są jednego dnia, zabierz jedno i drugie od razu.
+- **Tatuaże.** Nie mogą być widoczne na głowie, szyi i dłoniach. [^katowice-nabor]
+
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] Sprawdź, [ile trwa rekrutacja](/poradniki/terminy-przyjec-do-policji-2027).
+
+## Częste pytania o nabór w Katowicach
+### Czy dokumenty wyślę pocztą albo przez ePUAP?
+Śląska Policja pisze, że przyjmuje je wyłącznie osobiście i po umówieniu terminu. [^katowice-nabor]
+
+### Zabrakło mi punktów. Co dalej?
+Możesz zostać przyjęty lub przyjęta w kolejnym terminie, dopóki ważne jest badanie psychologiczne. [^katowice-nabor]
+
+### Kto prowadzi rozmowę?
+Przedstawiciel komórki doboru i policjanci prewencji. [^katowice-nabor] Przygotuj się więc na pytania o codzienną służbę.

@@ -2,7 +2,8 @@
 slug: zadania-logiczne-do-policji
 title: Zadania logiczne: przykłady z rozwiązaniami i metodą
 description: Ciągi liczb i liter, szyfry, wnioskowanie i analogie słowne. Metoda na każdy typ zadania oraz przykłady z rozwiązaniem krok po kroku.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: logika
 cta: diagnostic
 topic: testy
@@ -46,6 +47,21 @@ Przykład: zawsze gdy pada, trening jest w hali.
 
 Najczęstszy błąd to trzeci wiersz. Skutek nie dowodzi przyczyny.
 
+## Zadania z tekstem
+**Metoda:** wypisz dane, zanim zaczniesz liczyć. Sprawdź, o co pyta ostatnie zdanie.
+
+Przykład: 6 policjantów zabezpiecza mecz przez 4 godziny. Ilu potrzeba, żeby zrobić tę samą liczbę roboczogodzin w 3 godziny?
+
+1. 6 osób razy 4 godziny to 24 roboczogodziny.
+2. 24 podzielone przez 3 to **8 osób**.
+
+Częsty błąd to odpowiedź 4,5, czyli liczenie w złą stronę. Mniej czasu oznacza więcej ludzi.
+
+## Procenty w pamięci
+**Metoda:** zacznij od 10 procent i składaj resztę.
+
+Przykład: ile to 15 procent z 260? 10 procent to 26, a 5 procent to połowa, czyli 13. Razem **39**.
+
 ## Dni tygodnia
 **Metoda:** odejmij pełne tygodnie i licz tylko resztę.
 
@@ -56,9 +72,25 @@ Przykład: dziś jest środa. Jaki dzień będzie za 17 dni? 17 to dwa tygodnie 
 
 Przykład: lekarz – szpital, nauczyciel – … Lekarz pracuje w szpitalu, a nauczyciel w **szkole**. „Uczeń” też kojarzy się z nauczycielem, ale nie pasuje do zdania.
 
+## Sprawdź się
+1. Jaka liczba jest następna: 2, 6, 18, 54?
+2. Dziś jest piątek. Jaki dzień był 10 dni temu?
+3. Żaden kot nie jest psem. Burek jest psem. Czy Burek może być kotem?
+4. Zawsze gdy dzwoni alarm, zamyka się brama. Brama jest zamknięta. Czy dzwoni alarm?
+5. Ile to 35 procent z 80?
+
+**Odpowiedzi:** 162, bo każda liczba jest trzy razy większa. Wtorek. Nie. Nie wiadomo. 28.
+
 ## Czego unikać
 - Zgadywania po pierwszym skojarzeniu. Błędne odpowiedzi zwykle dobrze się kojarzą.
 - Dopowiadania. Liczy się tylko to, co jest w treści.
 - Utknięcia na jednym zadaniu. Pomiń je i wróć na końcu, jeśli test na to pozwala.
 
 Zobacz też [matryce i ciągi figur](/poradniki/matryce-i-ciagi-figur) oraz [synonimy i antonimy](/poradniki/synonimy-i-antonimy).
+
+## Częste pytania
+### Czy można mieć kartkę do liczenia?
+Zapytaj o to przed testem. Ćwicz też bez kartki, wtedy nic Cię nie zaskoczy.
+
+### Ile zadań dziennie wystarczy?
+Dziesięć, jeśli po każdym błędzie sprawdzisz, skąd się wziął. Zobacz [plan nauki](/poradniki/plan-nauki-4-tygodnie).

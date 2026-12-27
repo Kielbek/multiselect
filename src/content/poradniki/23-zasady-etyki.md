@@ -2,7 +2,8 @@
 slug: zasady-etyki-zawodowej-policjanta
 title: Zasady etyki zawodowej policjanta: skrót do testu
 description: Zarządzenie nr 805 po ludzku: 24 krótkie paragrafy, typowe sytuacje z testu wiedzy i to, co najłatwiej pomylić.
-updated: 2026-12-24
+published: 2026-12-24
+updated: 2026-12-27
 art: etyka
 topic: testy
 cta: mini-knowledge
@@ -37,11 +38,29 @@ Zasady etyki to załącznik do zarządzenia nr 805 Komendanta Głównego Policji
 3. **Podwładny prosi przełożonego o dyskrecję w sprawie rozwodu.** Przełożony ma go wysłuchać, wesprzeć i zachować dyskrecję.
 4. **Kolega z patrolu przyjmuje pieniądze.** Zasady nie pozwalają tego tolerować ani lekceważyć.
 
+## Trudniejsze sytuacje
+5. **Sąsiad proponuje darmową naprawę auta „za tamtą pomoc”.** To korzyść związana ze służbą, więc policjant odmawia.
+6. **Osoba na przesłuchaniu słabo mówi po polsku.** Policjant dostosowuje sposób rozmowy i dba o tłumacza, zamiast się niecierpliwić.
+7. **Przełożony ocenia dwie osoby według zasad, których nikt nie zna.** Kryteria oceny mają być znane. To naruszenie zasad po stronie szefa.
+
 ## Co łatwo pomylić
 - **Godność** jest w § 4, a **życzliwość i bezstronność** w § 6. Pierwsze to obowiązek „we wszystkich działaniach”, drugie dotyczy kontaktów z ludźmi.
 - **Rozwaga** łączy się z bronią i środkami przymusu, a **takt** z ofiarami i ich rodzinami.
 - **Tolerancja** wobec innych policjantów kończy się tam, gdzie zaczyna się łamanie prawa.
 - Zasady wprowadziło **zarządzenie** Komendanta Głównego, a nie ustawa. Sama ustawa o Policji wymienia przestrzeganie zasad etyki w rocie ślubowania. [^ustawa]
+
+## Etyka na rozmowie kwalifikacyjnej
+Zasady przydają się drugi raz. Jednym z kryteriów rozmowy są godność i zasady etyczne. [^rozporzadzenie] Nie cytuj paragrafów. Opowiedz o sytuacji, w której trudniej było zachować się uczciwie niż wygodnie.
+
+## Częste pytania
+### Czy zasady obowiązują po służbie?
+Policjant ma dbać o społeczny wizerunek Policji i budować zaufanie do niej. [^etyka] Zachowanie po pracy też na to wpływa.
+
+### Czy trzeba uczyć się paragrafów na pamięć?
+Ważniejsze jest, które słowo łączy się z którym tematem. Numer paragrafu pomaga szybko sprawdzić odpowiedź.
+
+### Kto odpowiada za naruszenie zasad na polecenie?
+Polecenie nie zdejmuje odpowiedzialności, gdy oznacza przestępstwo. Trzeba wtedy odmówić. [^ustawa]
 
 > Naucz się słów z tabeli, a potem sprawdź się na pytaniach. W aplikacji jest osobny temat „Etyka zawodowa”.
 

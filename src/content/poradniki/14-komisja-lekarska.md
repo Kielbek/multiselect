@@ -2,7 +2,8 @@
 slug: komisja-lekarska-do-policji
 title: Komisja lekarska do Policji: wzrok, waga i tatuaże
 description: Jaka wada wzroku przechodzi, co z BMI, astmą i tatuażem oraz jak odwołać się w 14 dni. Według wykazu chorób z 2025 roku.
-updated: 2026-12-24
+published: 2026-12-24
+updated: 2026-12-27
 art: lekarz
 topic: nabor
 ---
@@ -38,7 +39,30 @@ O tym, czy tatuaż przeszkadza w służbie, decyduje komendant. W mundurze nie w
 - Jeśli zażąda dokumentów, masz 14 dni na ich dostarczenie. [^komisje]
 - Przy ostrej chorobie, rehabilitacji lub ciąży orzeczenie czeka do końca leczenia albo urlopu macierzyńskiego. [^komisje]
 
+## Jak przygotować się do wizyty
+1. Zamów kopię dokumentacji z przychodni. Łódź prosi o ostatnie 5 lat, potwierdzone za zgodność z oryginałem. [^lodz-informator]
+2. Zapisz leki, operacje i pobyty w szpitalu z datami.
+3. Weź okulary lub soczewki i ostatnią receptę na nie.
+4. Zaplanuj kilka dni. W Łodzi i Gdańsku komisja trwa 3–5 dni. [^lodz-informator] [^gdansk-checklista]
+5. Nie zaczynaj w tym tygodniu ciężkich treningów, bo zmieniają niektóre wyniki krwi.
+
+## Przykład: policz swoje BMI
+Wagę w kilogramach dzielisz przez wzrost w metrach do kwadratu. Przy 180 cm i 90 kg to 90 : 3,24, czyli 27,8. To nadwaga, ale poniżej granicy 30. Ta sama osoba przekracza granicę przy około 97,2 kg.
+
 ## Odwołanie
 Masz 14 dni od doręczenia orzeczenia. Pismo kierujesz do Centralnej Komisji Lekarskiej, ale składasz w rejonowej, która wydała orzeczenie. Nie musisz pisać długiego uzasadnienia. [^komisje]
 
 Gdy orzeczenie N zostanie, nowe postępowanie jest możliwe po 4 miesiącach. [^rozporzadzenie]
+
+## Częste pytania
+### Na którym etapie jest komisja?
+Pod koniec. Kieruje się na nią osoby z pozytywnym badaniem psychologicznym i największą liczbą punktów, zależnie od liczby miejsc. [^rozporzadzenie]
+
+### Czy można powiedzieć o chorobie dopiero, gdy zapytają?
+Lepiej od razu. Komisja może zażądać dokumentacji, a zatajenie wyjdzie na jaw. [^komisje]
+
+### Mam kategorię wojskową D. Czy to koniec?
+Nie. Komisja MSWiA ocenia Cię według innych zasad niż wojsko. [^faq] [^wykaz-chorob]
+
+### Czy ortopeda i okulista są zawsze?
+Zakres badań ustala komisja. Może skierować Cię do każdego specjalisty, którego uzna za potrzebnego. [^komisje]

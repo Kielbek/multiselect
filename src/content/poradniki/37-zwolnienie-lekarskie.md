@@ -2,7 +2,8 @@
 slug: zwolnienie-lekarskie-policjanta
 title: Zwolnienie lekarskie policjanta: ile płatne, ciąża i kontrola
 description: 80 procent pensji na zwykłym L4, a 100 procent przy wypadku na służbie i w ciąży. Zobacz też limity opieki nad dzieckiem.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: zwolnienie
 topic: sluzba
 ---
@@ -19,6 +20,15 @@ Na zwolnieniu lekarskim policjant dostaje **80 procent uposażenia**. W kilku sy
 - Uraz po umyślnym czynie innej osoby, na przykład napaści w czasie interwencji. Musi to potwierdzić orzeczenie uprawnionego organu.
 
 To najczęstsze przypadki. Pełna lista jest w art. 121b ustawy o Policji. [^ustawa]
+
+## Przykład: ile ubywa z pensji
+Policjant ma 6900 zł brutto uposażenia i choruje przez 10 dni w miesiącu, który ma 30 dni.
+
+1. Jeden dzień to 230 zł.
+2. Na zwolnieniu płacone jest 80 procent, czyli 184 zł za dzień.
+3. Strata to 46 zł dziennie, a za 10 dni **460 zł brutto**.
+
+Gdy przyczyną jest wypadek na służbie, strata wynosi zero. Dlatego każdy uraz od razu zgłoś przełożonemu, nawet gdy wydaje się drobny.
 
 ## Opieka nad bliskimi
 Taka opieka też jest zwolnieniem lekarskim, płatnym 80 procent.
@@ -44,3 +54,16 @@ Po 12 miesiącach od przerwania służby z powodu choroby policjanta można zwol
 
 ## Co z trzynastką
 Nagroda roczna to 1/12 uposażenia otrzymanego w roku. Niższa wypłata na zwolnieniu oznacza więc trochę niższą nagrodę. [^ustawa] Resztę dodatków opisuje [trzynastka i dodatki policjanta](/poradniki/trzynastka-i-dodatki-policjanta).
+
+## Częste pytania
+### Czy w Policji pierwsze dni choroby są płatne?
+Tak. Za cały czas zwolnienia należy się co najmniej 80 procent. [^ustawa]
+
+### Czy można dostać zwolnienie w czasie szkolenia podstawowego?
+Choroba może się zdarzyć każdemu. Długa choroba oznacza jednak usunięcie ze szkolenia. Można je dokończyć, jeśli przyczyna ustanie przed upływem 12 miesięcy. [^ustawa]
+
+### Czy zwolnienie szkodzi opinii służbowej?
+Samo zwolnienie nie jest przewinieniem. Problemem jest wykorzystywanie go do czegoś innego niż leczenie, na przykład do pracy zarobkowej. [^ustawa]
+
+### Kto sprawdza zwolnienie?
+Przełożony albo komisja lekarska podległa ministrowi. [^ustawa] Zakres pracy takiej komisji opisuje poradnik o [komisji lekarskiej](/poradniki/komisja-lekarska-do-policji).

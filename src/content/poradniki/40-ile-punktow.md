@@ -2,7 +2,8 @@
 slug: ile-punktow-do-policji
 title: Ile punktów trzeba, żeby dostać się do Policji
 description: Policja nie ma stałego progu. Sprawdziliśmy listy rankingowe z czternastu komend z 2026 roku. Zobacz, gdzie wystarczyło 97 punktów, a gdzie trzeba było 160.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: ranking
 topic: nabor
 cta: knowledge-exam
@@ -47,6 +48,31 @@ Liczy się też komenda. W tym samym grudniowym naborze w Szczytnie było 7 osó
 
 Gdy zabraknie miejsca, przechodzisz na [kolejną listę](/poradniki/terminy-przyjec-do-policji-2027). [^rozporzadzenie]
 
+## Ile osób przekracza 130 i 140 punktów
+Środkowy wynik nie mówi wszystkiego. Policzyliśmy też, jaka część listy ma co najmniej 130 i 140 punktów. To te same listy co wyżej.
+
+| Komenda | 130 lub więcej | 140 lub więcej |
+| Lublin, grudzień | 89% | 76% |
+| Kraków, lipiec | 77% | 49% |
+| Bydgoszcz, grudzień | 67% | 40% |
+| Opole, grudzień | 62% | 27% |
+| Olsztyn, grudzień | 56% | 31% |
+| Szczecin, październik | 50% | 18% |
+| Łódź, październik | 43% | 15% |
+| Wrocław, listopad | 37% | 20% |
+| Radom, lipiec | 34% | 13% |
+| Katowice, kwiecień | 26% | 11% |
+| Gorzów, lipiec | 12% | 5% |
+
+Z wynikiem 140 punktów w Katowicach jesteś wśród 11 procent najlepszych, a w Lublinie poniżej środka. Dlatego pytanie „czy 140 wystarczy” nie ma jednej odpowiedzi.
+
+## Jak to policzyliśmy
+1. Wzięliśmy listy, które komendy publikują na swoich stronach.
+2. Zostawiliśmy tylko zwykły nabór, bez byłych policjantów i klas mundurowych.
+3. Ułożyliśmy wyniki od najniższego i odczytaliśmy środkowy. Procenty zaokrągliliśmy do całości.
+
+Nie zapisujemy numerów kandydatów. Listy mają różne daty, więc porównanie pokazuje skalę, a nie dokładny ranking miast.
+
 ## Skąd biorą się punkty
 | Etap | Najwyżej | Minimum |
 | Test wiedzy | 40 | Brak |
@@ -64,5 +90,15 @@ Najłatwiej zdobyć je w tej kolejności:
 1. **Test wiedzy.** Oficjalne pytania są publiczne. Ucz się ich z [poradnikiem o teście wiedzy](/poradniki/test-wiedzy-do-policji).
 2. **Test sprawności.** Sprawdź [normy i punkty](/poradniki/test-sprawnosci-fizycznej-policja), a potem trenuj najsłabszą próbę.
 3. **Rozmowa.** Przećwicz [typowe pytania](/poradniki/rozmowa-kwalifikacyjna-policja) na głos.
+
+## Częste pytania
+### Czy 120 punktów wystarczy?
+W Katowicach tyle miała ponad połowa listy, a miejsc było więcej niż osób. W Lublinie to wynik z samego dołu. Najpierw sprawdź swoją komendę.
+
+### Czy można mieć więcej niż 160 punktów?
+Tak, dzięki punktom dodatkowym. W Lublinie i Rzeszowie najlepsi mieli ponad 170.
+
+### Czy lista z zeszłego roku coś mówi o tym?
+Pokazuje poziom, ale nie próg. Liczba miejsc i kandydatów zmienia się przy każdym terminie.
 
 Dane swojej komendy znajdziesz na [mapie](/nabor-do-policji-wojewodztwa). Swój wynik policzysz w [kalkulatorze punktów](/kalkulator-punktow-policja).

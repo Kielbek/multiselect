@@ -117,6 +117,7 @@ export class MobileNavComponent {
     { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów', pro: false },
     { path: '/quiz-stanowiska-w-policji', label: 'Quiz o stanowiskach', pro: false },
     { path: '/jednostki', label: 'Jednostki', pro: false },
+    { path: '/o-nas', label: 'O nas', pro: false },
     { path: '/metodologia', label: 'Metodologia i źródła', pro: false },
   ];
 

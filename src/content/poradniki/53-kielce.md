@@ -2,7 +2,8 @@
 slug: praca-w-policji-kielce
 title: Praca w Policji Kielce: dokumenty, etapy i zarobki
 description: W Kielcach dokumenty do Policji złożysz tylko w dwa dni tygodnia. Sprawdź godziny, adresy etapów i komisji lekarskiej oraz zarobki na start.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: kielce
 topic: miasta
 cta: diagnostic
@@ -30,10 +31,20 @@ W Kielcach jeździsz pod trzy adresy: [^kielce-informator]
 
 Badanie psychologiczne trwa około 4–5 godzin. Najpierw rozwiązujesz MultiSelect-R przy komputerze, potem są inne testy. [^kielce-informator] Zarezerwuj cały dzień i zobacz wcześniej, [jak wygląda ten test](/poradniki/test-multiselect-policja).
 
+## Zaplanuj rekrutację przy pracy na etacie
+Godziny w Kielcach są krótkie, więc warto wszystko ustalić z góry.
+
+1. **Dokumenty.** Pierwszy roboczy poniedziałek miesiąca, po 12.00. W 2027 roku to na przykład 1 lutego, 1 marca i 5 kwietnia, jeśli żaden z tych dni nie będzie wolny.
+2. **Badanie psychologiczne.** Cały dzień urlopu.
+3. **Rozmowa.** Ten sam adres co dokumenty, zwykle do pół godziny.
+4. **Komisja lekarska.** Inny koniec miasta i kilka badań, więc zostaw sobie zapas.
+
 ## Co, jeśli w wybranej komendzie nie ma miejsca
 Komenda Wojewódzka może zaproponować Ci inną jednostkę w województwie. Jeśli zabraknie miejsc, przechodzisz na kolejną listę i nadal liczą się Twoje punkty. [^kielce-informator]
 
 W sprawdzonych działach strony nie ma listy z punktami. Dlatego nie podajemy, ile mieli kandydaci w Kielcach. Zobacz [wyniki z innych miast](/poradniki/ile-punktow-do-policji).
+
+Możesz jednak ocenić swój wynik bez lokalnej listy. W sąsiednich województwach środkowe wyniki były bardzo różne: 125 punktów w Radomiu, 127 w Łodzi, 139 w Krakowie i 157 w Lublinie. [^radom-listy] [^lodz-lista] [^krakow-lista] [^lublin-listy] Cel na poziomie 135–140 daje rozsądny zapas.
 
 ## Ile zarobisz na start
 Komenda podaje kwoty na rękę: [^kielce-sluzba]
@@ -51,3 +62,13 @@ Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-
 
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] To dni rozpoczęcia służby, więc dokumenty złóż [kilka miesięcy wcześniej](/poradniki/terminy-przyjec-do-policji-2027).
+
+## Częste pytania o nabór w Kielcach
+### Czy mogę przyjść w środę?
+Według godzin z października 2026 roku nie. Dokumenty przyjmują w poniedziałek i wtorek. [^kielce-godziny]
+
+### Czy muszę zgodzić się na inną jednostkę?
+To propozycja, a nie przymus. Odmowa może jednak oznaczać dłuższe czekanie na miejsce w wybranej komendzie.
+
+### Ile trwa badanie w Komisariacie IV?
+Około 4–5 godzin. [^kielce-informator] Weź jedzenie i nie umawiaj nic na popołudnie.

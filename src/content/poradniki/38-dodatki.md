@@ -2,7 +2,8 @@
 slug: trzynastka-i-dodatki-policjanta
 title: Trzynastka i dodatki policjanta: co dochodzi do pensji
 description: Nagroda roczna, mundurówka, dopłata do wypoczynku, nagrody za staż i świadczenie 1500 lub 2500 zł. Kiedy i komu się należą.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: dodatki
 topic: sluzba
 ---
@@ -30,6 +31,18 @@ Przewinienie dyscyplinarne obniża nagrodę o 20 do 50 procent, a poważniejsza 
 - **Wysługa lat.** Od 2 procent po dwóch latach stażu. [^benefity]
 - **Świadczenie mieszkaniowe.** Od 900 do 1800 zł, [zależnie od powiatu](/poradniki/swiadczenie-mieszkaniowe-policjanta). [^mieszkaniowe]
 
+## Przykład: pierwszy pełny rok
+Osoba po szkoleniu, w zwykłej komendzie w Łodzi. Kwoty brutto z tabel na 2026 rok.
+
+| Składnik | W skali roku |
+| Pensja, 12 razy 6966,50 zł | 83 598 zł |
+| Trzynastka | około 6966 zł |
+| Mundurówka | 1638,90 zł |
+| Świadczenie mieszkaniowe, 12 razy 1200 zł | 14 400 zł |
+| Razem | około 106 600 zł |
+
+To daje średnio 8880 zł miesięcznie, choć sama pensja to niecałe 7000 zł. Nie doliczyliśmy dopłaty do wypoczynku ani nadgodzin. [^zarobki] [^benefity] [^mieszkaniowe]
+
 ## Jednorazowo po 3 latach
 Po mianowaniu na stałe dostajesz zasiłek na zagospodarowanie. To jedna miesięczna pensja zasadnicza ze stałymi dodatkami. Zwykle dzieje się to po 3 latach służby przygotowawczej. [^ustawa]
 
@@ -52,3 +65,16 @@ Podstawa: art. 111, 120a i 120d. [^ustawa]
 > Na kontrakcie nie ma nagród jubileuszowych ani dodatków za długą służbę. Różnice opisuje [służba kontraktowa](/poradniki/sluzba-kontraktowa-w-policji).
 
 Kwoty podstawowe na start znajdziesz w poradniku [ile zarabia policjant](/poradniki/ile-zarabia-policjant).
+
+## Częste pytania
+### Kiedy wypłaca się trzynastkę?
+Należy się za dany rok, więc wypłata jest po jego zakończeniu. O dokładny dzień zapytaj w komendzie.
+
+### Czy dodatek służbowy jest na stałe?
+Nie. Zależy od oceny przełożonego, więc może rosnąć i maleć.
+
+### Czy mundurówkę trzeba rozliczyć?
+To pieniądze na uzupełnienie umundurowania. [^benefity] Zasady rozliczenia sprawdź w swojej jednostce, bo mundur i tak ma być kompletny.
+
+### Od jakiego stażu liczy się wysługa?
+Od 2 lat udokumentowanego stażu pracy. [^benefity] Zachowaj więc świadectwa z poprzednich miejsc.

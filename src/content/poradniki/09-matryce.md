@@ -2,6 +2,7 @@
 slug: matryce-i-ciagi-figur
 title: Matryce i ciągi figur: jak je rozwiązywać
 description: Metoda krok po kroku na matryce 3 na 3, ciągi figur i analogie. Trzy zadania z rozwiązaniem i lista najczęstszych pułapek.
+published: 2026-12-23
 updated: 2026-12-27
 art: matryca
 topic: testy
@@ -20,6 +21,17 @@ Spróbuj:
 
 ![pytanie](grafika-001)
 
+## Reguły, które wracają najczęściej
+| Reguła | Po czym ją poznasz |
+| Obrót | Ta sama figura, zmienia się tylko kierunek |
+| Liczba | W każdym polu przybywa lub ubywa elementów |
+| Dodawanie | Trzecie pole to pierwsze i drugie nałożone na siebie |
+| Znikanie | W trzecim polu zostaje tylko to, co się nie powtarza |
+| Zmiana wypełnienia | Puste, szare i czarne idą po kolei |
+| Każdy raz | W każdym wierszu są te same trzy figury w innej kolejności |
+
+Gdy utkniesz, przejdź tabelę od góry do dołu. Po kilkunastu zadaniach będziesz to robić bez patrzenia.
+
 ## Metoda na ciągi
 Każdy element ma zwykle własny rytm. Zasłoń resztę i śledź tylko jeden: najpierw duży kształt, potem mały.
 
@@ -35,4 +47,23 @@ Powiedz pełnym zdaniem, co zmieniło się między pierwszą a drugą figurą. T
 - **Dwie reguły naraz.** Jeśli zostały dwie odpowiedzi, brakuje Ci jeszcze jednej cechy.
 - **Za długie siedzenie.** Gdy po minucie nie widzisz reguły, zaznacz najlepszy strzał i idź dalej.
 
+## Ćwiczenie na dwa tygodnie
+1. **Dni 1–4.** Pięć zadań dziennie bez zegara. Po każdym powiedz regułę na głos.
+2. **Dni 5–9.** Dziesięć zadań dziennie. Zapisuj, której reguły nie widzisz.
+3. **Dni 10–14.** Dziesięć zadań z limitem minuty na każde.
+
+Po błędnej odpowiedzi nie przechodź dalej od razu. Znajdź cechę, która wyklucza Twój wybór.
+
 > To typowe zadania z testów zdolności, ułożone przez nas. Nie pochodzą z testu Ravena ani z innego testu Policji. Listę używanych testów omawia poradnik [testy psychologiczne w Policji](/poradniki/testy-psychologiczne-w-policji).
+
+## Częste pytania
+### Czy da się poprawić wynik ćwiczeniem?
+Ćwiczenie pomaga poznać typowe reguły i nie tracić czasu na zrozumienie polecenia. Dlatego Policja zachęca, żeby przed testem rozwiązywać zadania, sudoku i szarady. [^poznan-test]
+
+### Czy w teście jest limit czasu?
+KWP w Poznaniu podaje, że część pytań testu komputerowego ma ograniczony czas odpowiedzi. [^poznan-test]
+
+### Zgadywać czy zostawić puste?
+Najpierw przeczytaj instrukcję. Jeśli nie ma w niej mowy o punktach ujemnych, skreśl odpowiedzi, które na pewno nie pasują, i wybierz jedną z reszty.
+
+Podobną metodą rozwiązuje się [zadania logiczne](/poradniki/zadania-logiczne-do-policji).

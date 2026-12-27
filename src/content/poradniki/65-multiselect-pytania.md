@@ -2,6 +2,7 @@
 slug: multiselect-przykladowe-pytania
 title: MultiSelect: przykładowe pytania i zadania do ćwiczeń
 description: Przykładowe zadania przed testem MultiSelect do Policji: synonimy, ciągi, matryce, pamięć i zdania o sobie. Z rozwiązaniami, za darmo i bez konta.
+published: 2026-12-27
 updated: 2026-12-27
 art: pytania
 topic: testy
@@ -28,6 +29,10 @@ Odpowiedź: **18 km**. W 10 minut pokonuje 9 km.
 
 Odpowiedź: **nie wiadomo**. Pływać umieją też inni. Metodę na takie zadania opisuje poradnik [zadania logiczne](/poradniki/zadania-logiczne-do-policji).
 
+**Wszystkie radiowozy w garażu są sprawne. Ten samochód nie jest sprawny. Czy to radiowóz z garażu?**
+
+Odpowiedź: **nie**. Gdyby nim był, byłby sprawny. Tu odpowiedź jest pewna, inaczej niż w zadaniu z ratownikiem.
+
 ## 4. Matryce
 Znajdź figurę, która pasuje w puste miejsce. KWP w Poznaniu wymienia test matryc wśród metod używanych w badaniu. [^poznan-test]
 
@@ -44,6 +49,11 @@ Przeczytaj raz, zasłoń tekst i odpowiedz na pytania.
 
 Odpowiedzi: zielona, strażnikowi, **nie wiadomo**. Trzecie pytanie sprawdza, czy nie dopowiadasz faktów. Dłuższa seria czeka w ćwiczeniu [pamięć zdarzeń](/trening-zdarzenia).
 
+### Uwaga na szczegóły
+**Porównaj numery: WX 4837K i WX 4873K. Czy są takie same?**
+
+Odpowiedź: **nie**. Zamienione są dwie środkowe cyfry. Porównuj po dwa znaki, a nie całość naraz.
+
 ## 6. Zdania o Tobie
 W teście są też pytania osobowościowe. [^poznan-test] Mogą brzmieć na przykład tak:
 
@@ -53,9 +63,27 @@ W teście są też pytania osobowościowe. [^poznan-test] Mogą brzmieć na przy
 
 Tu nie ma klucza do nauczenia. Pierwsze i trzecie zdanie pytają o to samo innymi słowami. Kto odpowiada szczerze, odpowie podobnie. KWP w Poznaniu pisze wprost: nie wybielaj się. [^poznan-test]
 
+## Po czym poznać nieuczciwą ofertę
+- Obiecuje „oryginalne pytania” albo „klucz odpowiedzi 2027”.
+- Nie podaje, kto za nią stoi i skąd ma materiały.
+- Gwarantuje zaliczenie.
+- Uczy, jakie cechy udawać w części osobowości.
+
+Pieniądze lepiej wydać na coś, co da się sprawdzić, na przykład kurs językowy z certyfikatem albo trening sprawności.
+
 ## Jak ćwiczyć dalej
 1. Zrób darmowy test diagnostyczny. Ma 24 pytania na czas.
 2. Sprawdź w raporcie, co sprawia Ci kłopot.
 3. Wróć do tych zadań według [planu na 4 tygodnie](/poradniki/plan-nauki-4-tygodnie).
 
 Przebieg badania opisuje poradnik [test MultiSelect do Policji](/poradniki/test-multiselect-policja).
+
+## Częste pytania
+### Ile pytań ma prawdziwy test?
+Około 400, a część z nich ma limit czasu. [^poznan-test]
+
+### Czy zadania z tej strony pojawią się na teście?
+Nie. Ćwiczą podobny sposób myślenia, ale nie są kopią żadnego testu.
+
+### Które ćwiczyć najpierw?
+Te, w których popełniasz najwięcej błędów. Jeśli nie wiesz które, zacznij od testu diagnostycznego.

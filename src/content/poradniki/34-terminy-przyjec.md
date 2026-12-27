@@ -2,7 +2,8 @@
 slug: terminy-przyjec-do-policji-2027
 title: Terminy przyjęć do Policji w 2027 roku i ile trwa rekrutacja
 description: 15 czerwca, 29 września i 30 grudnia 2027 r. Sprawdź limit miejsc, kiedy złożyć dokumenty i co się dzieje, gdy zabraknie miejsca.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: terminy
 topic: nabor
 cta: diagnostic
@@ -32,6 +33,16 @@ Przepisy nie podają jednego czasu. Zależy on od liczby kandydatów, terminów 
 - **Wyniki badań lekarskich.** Komisja może zlecić dodatkowe badania. [^komisje]
 - **Zaliczenie za pierwszym razem.** Powtórka potrafi przesunąć przyjęcie o kilka miesięcy.
 
+## Bezpieczny plan na każdy termin
+Komendy nie podają jednej daty granicznej. To nasza propozycja z zapasem na powtórki i badania.
+
+| Termin | Dokumenty | Testy | Badania i sprawdzenie |
+| 15 czerwca | Do końca stycznia | Luty i marzec | Od marca do maja |
+| 29 września | Do końca kwietnia | Maj i czerwiec | Od czerwca do sierpnia |
+| 30 grudnia | Do końca lipca | Sierpień i wrzesień | Od września do listopada |
+
+Jeśli czytasz to później, i tak złóż dokumenty. Zaliczone etapy przydadzą się przy następnym terminie.
+
 ## Gdy coś nie wyjdzie
 Policz, na który termin jeszcze zdążysz:
 
@@ -45,9 +56,22 @@ Policz, na który termin jeszcze zdążysz:
 ## Gdy zabraknie miejsca
 O kolejności decyduje suma punktów. Gdy zaliczysz wszystko, ale zabraknie miejsc, przechodzisz na kolejną listę. Nie powtarzasz rekrutacji, ale znowu liczy się miejsce w rankingu. Działa to, dopóki ważny jest wynik badania psychologicznego, czyli przez 24 miesiące. [^rozporzadzenie]
 
-Dlatego warto zebrać więcej niż minimum. Sprawdź [punkty dodatkowe](/poradniki/punkty-dodatkowe-do-policji) i policz wynik w [kalkulatorze](/kalkulator-punktow-policja). Zobacz też, [ile punktów mieli kandydaci](/poradniki/ile-punktow-do-policji) w pięciu komendach.
+Dlatego warto zebrać więcej niż minimum. Sprawdź [punkty dodatkowe](/poradniki/punkty-dodatkowe-do-policji) i policz wynik w [kalkulatorze](/kalkulator-punktow-policja). Zobacz też, [ile punktów mieli kandydaci](/poradniki/ile-punktow-do-policji) w poszczególnych komendach.
 
 ## Ile miejsc ma moja komenda
 Komenda Główna nie podaje stałego podziału na województwa. Limity ustala na bieżąco, według wolnych etatów. [^terminy]
+
+## Dlaczego 2027 jest inny niż 2026
+W 2026 roku terminów było więcej. Wrocław na przykład publikował listy na sześć dat, od lutego do listopada, a kolejne przyjęcia zaplanowano na 30 grudnia. [^wroclaw-listy] [^terminy] W 2027 roku są trzy. Przerwa między nimi to ponad trzy miesiące, więc jedno spóźnienie kosztuje więcej.
+
+## Częste pytania
+### Czy 2800 osób to dużo?
+To minimum na cały kraj i cały rok. Średnio około 930 osób na termin. Jak to wygląda w poszczególnych miastach, pokazuje poradnik [ile punktów do Policji](/poradniki/ile-punktow-do-policji).
+
+### Czy mogę wybrać termin?
+Możesz powiedzieć, na który celujesz. O przyjęciu decydują zaliczone etapy, punkty i wolne miejsca.
+
+### Co z wypowiedzeniem w obecnej pracy?
+Nie składaj go po samym zaliczeniu testów. Poczekaj na potwierdzenie przyjęcia i zapytaj komendę, ile wcześniej je dostaniesz.
 
 > Terminy mogą się zmienić. Przed złożeniem dokumentów sprawdź je na praca.policja.pl.

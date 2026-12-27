@@ -7,7 +7,10 @@ import { SITE } from '../config/site.config';
 export interface Seo {
   title: string;
   description: string;
+  published?: string;
   updated?: string;
+  /** Adresy źródeł artykułu. */
+  citations?: string[];
   /** Własny obrazek do udostępniania, ścieżka od „/”. */
   image?: string;
   /** Okruszki od strony głównej, bez niej samej. */
@@ -79,6 +82,7 @@ export class SeoStrategy extends TitleStrategy {
       name: SITE.name,
       url: this.origin,
       logo: this.origin + '/icons/512.png',
+      publishingPrinciples: this.origin + '/o-nas',
     };
     const main = seo.updated
       ? {
@@ -86,12 +90,13 @@ export class SeoStrategy extends TitleStrategy {
           headline: seo.title,
           description: seo.description,
           dateModified: seo.updated,
-          datePublished: seo.updated,
+          datePublished: seo.published ?? seo.updated,
           inLanguage: 'pl',
           image: this.origin + (seo.image ?? '/og.png'),
           mainEntityOfPage: url,
-          author: org,
+          author: { ...org, url: this.origin + '/o-nas' },
           publisher: org,
+          citation: seo.citations,
         }
       : {
           '@type': 'WebPage',

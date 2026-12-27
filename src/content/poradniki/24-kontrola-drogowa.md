@@ -2,7 +2,8 @@
 slug: kontrola-drogowa-prawa-i-obowiazki
 title: Kontrola drogowa: co musi policjant, a co kierowca
 description: Kiedy policjant pokazuje legitymację, gdzie może zatrzymać bez munduru i czy trzeba trzymać ręce na kierownicy. Z rozporządzenia.
-updated: 2026-12-24
+published: 2026-12-24
+updated: 2026-12-27
 art: kontrolaDrogowa
 topic: testy
 cta: mini-knowledge
@@ -36,6 +37,14 @@ Podstawa: § 24 w brzmieniu od 2022 roku. [^kontrola-2022]
 
 Podstawa: § 2 i 4 rozporządzenia. [^kontrola]
 
+## Przykład: rutynowa kontrola
+1. Policjantka w mundurze daje znak tarczą. Kierowca zjeżdża i zostaje w aucie z rękami na kierownicy.
+2. Słyszy: „Dzień dobry, młodszy aspirant Nowak, Komenda Powiatowa Policji. Zatrzymałam pana, bo nie świeci lewe światło”.
+3. Kierowca może poprosić o legitymację. Policjantka ją pokazuje, bo jest o to proszona.
+4. Kierowca pyta, czy może wysiąść i sprawdzić żarówkę. Robi to dopiero za zgodą.
+
+W tym opisie wszystko się zgadza z przepisami. Zmień jeden szczegół, na przykład mundur na strój cywilny, i sprawdź, co byłoby inaczej.
+
 ## Wyjątki, o które łatwo zapytać
 - **Pościg.** Po pościgu policjant nie musi się przedstawiać. Tak samo, gdy podejrzewa, że auto pochodzi z przestępstwa albo jadą nim sprawcy przestępstwa.
 - **Masowe badanie trzeźwości.** Umundurowany policjant podaje tylko przyczynę zatrzymania. Legitymację nadal okazuje na żądanie.
@@ -54,6 +63,21 @@ Tylko w razie konieczności. Lista z § 4 jest zamknięta i obejmuje: [^kontrola
 - zapłatę mandatu kartą,
 - zapobieganie ucieczce,
 - ochronę przed zagrożeniem życia lub zdrowia.
+
+## Jak uczyć się tego tematu
+- Zacznij od tabeli „w mundurze i bez munduru”. Z niej najłatwiej ułożyć pytanie.
+- Potem zapamiętaj trzy wyjątki od przedstawiania się: pościg, podejrzenie przestępstwa i masowe badanie trzeźwości.
+- Na koniec naucz się listy z radiowozem. Pytania często podają powód, którego na niej nie ma, na przykład deszcz albo wygodę.
+
+## Częste pytania
+### Czy policjant po cywilnemu może zatrzymać auto poza miastem?
+Nie, tylko na obszarze zabudowanym. [^kontrola]
+
+### Czy można nagrywać kontrolę?
+Rozporządzenie o kontroli nie zawiera takiego zakazu. [^kontrola] Nagrywanie nie może jednak przeszkadzać w czynnościach, a publikacja czyjegoś wizerunku to osobna sprawa.
+
+### Czy pasażer może wysiąść od razu?
+Nie. Potrzebuje zgody, tak samo jak kierowca. [^kontrola-2022]
 
 > To materiał do nauki przed testem, a nie porada prawna.
 

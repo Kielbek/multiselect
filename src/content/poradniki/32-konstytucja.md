@@ -2,7 +2,8 @@
 slug: konstytucja-do-testu-wiedzy
 title: Konstytucja do testu wiedzy: najważniejsze artykuły
 description: Godność, 48 godzin zatrzymania, domniemanie niewinności i przeszukanie. Artykuły Konstytucji, które przydają się w teście wiedzy do Policji.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: konstytucja
 cta: mini-knowledge
 topic: testy
@@ -33,6 +34,9 @@ Artykuł 42. [^konstytucja]
 ## Czego nie wolno nigdy
 Tortury oraz okrutne, nieludzkie i poniżające traktowanie są zakazane bez wyjątków. To samo dotyczy kar cielesnych. Artykuł 40. [^konstytucja]
 
+## Przykład: zatrzymanie w piątek wieczorem
+Policja zatrzymuje kogoś w piątek o 20.00. Do niedzieli do 20.00 musi przekazać go do dyspozycji sądu razem z wnioskiem o areszt. Weekend nie wydłuża terminu. Sąd ma potem 24 godziny na doręczenie decyzji, czyli najpóźniej do poniedziałku do 20.00. Jeśli któryś termin minie, człowiek wychodzi na wolność.
+
 ## Co można ograniczyć, ale tylko ustawą
 - Wolność osobistą. Artykuł 41.
 - Tajemnicę rozmów i listów. Artykuł 49.
@@ -41,9 +45,32 @@ Tortury oraz okrutne, nieludzkie i poniżające traktowanie są zakazane bez wyj
 
 Ograniczenie musi być konieczne i nie może naruszać istoty danego prawa. Artykuł 31. [^konstytucja]
 
+Przykład: ustawa pozwala przeszukać mieszkanie. Rozporządzenie może opisać formularz protokołu, ale nie może dodać nowego powodu przeszukania.
+
 ## Co najłatwiej pomylić
 - **48 i 24 godziny.** Pierwszy czas ma Policja i prokurator na przekazanie sprawy do sądu, a drugi ma sąd.
 - **Każdy i obywatel.** Większość praw osobistych ma każdy, także cudzoziemiec. Dostęp do służby publicznej mają obywatele polscy.
 - **Ustawa i rozporządzenie.** Wolności i prawa można ograniczyć tylko w ustawie.
+
+## Inne artykuły, które warto znać
+| Artykuł | O czym mówi |
+| 5 | Państwo zapewnia wolności, prawa i bezpieczeństwo obywateli |
+| 32 | Wszyscy są równi wobec prawa |
+| 38 | Każdy człowiek ma prawną ochronę życia |
+| 47 | Każdy ma prawo do ochrony życia prywatnego |
+| 60 | Obywatele mają dostęp do służby publicznej na jednakowych zasadach |
+| 77 | Należy się odszkodowanie za bezprawne działanie władzy |
+
+Podstawa: [^konstytucja]. Artykuł 60 dotyczy Cię już teraz: z niego wynika, że nabór musi być równy dla wszystkich.
+
+## Częste pytania
+### Ile pytań o Konstytucję będzie na teście?
+Tego nikt nie podaje. Test ma 40 pytań z wielu tematów, więc spodziewaj się najwyżej kilku.
+
+### Czy trzeba znać numery artykułów?
+Ważniejsza jest treść. Numer pomaga tylko szybko znaleźć przepis i sprawdzić odpowiedź.
+
+### Czym Konstytucja różni się od Konwencji praw człowieka?
+Konstytucja jest polska, a Konwencja to umowa międzynarodowa. Obie zakazują tortur i obie są w tematach dla kandydatów.
 
 Przećwicz to na pytaniach, a potem przeczytaj, [jak wygląda legitymowanie i zatrzymanie](/poradniki/legitymowanie-i-zatrzymanie).

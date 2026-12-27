@@ -2,7 +2,8 @@
 slug: praca-w-policji-olsztyn
 title: Praca w Policji Olsztyn: wolne miejsca w komendach
 description: W Szczytnie na 1 miejsce było 7 osób, a w Ełku na 6 miejsc nikt. Sprawdź punkty, wolne miejsca i godziny składania dokumentów w Olsztynie.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: olsztyn
 topic: miasta
 cta: knowledge-exam
@@ -27,8 +28,21 @@ W całym województwie było 107 osób na 83 miejsca. [^olsztyn-lista]
 
 > Liczby zmieniają się przy każdym naborze. Zanim wybierzesz jednostkę, zapytaj w Sekcji Doboru, gdzie są teraz wolne miejsca.
 
+## Jak czytać tę tabelę
+**Mało chętnych nie oznacza łatwej służby.** Oznacza tylko, że w tym terminie łatwiej było o miejsce. Ełk miał 6 wolnych miejsc i nikogo na liście, a Szczytno 7 osób na jedno.
+
+Osoba z Mrągowa, która wpisała Szczytno, konkurowała z sześcioma innymi. W swojej komendzie miałaby dwa razy więcej miejsc niż chętnych. Dlatego jedno pytanie o wakaty może dać więcej niż dziesięć dodatkowych punktów.
+
 ## Ile punktów mieli kandydaci
 Najwyższy wynik to 173 punkty, środkowy 131, a najniższy 99. [^olsztyn-lista] W Komendzie Miejskiej w Olsztynie nikt nie miał mniej niż 126. Zobacz [porównanie komend](/poradniki/ile-punktow-do-policji).
+
+| Punkty | Ile osób ze 107 |
+| 120 lub więcej | 90 |
+| 130 lub więcej | 60 |
+| 140 lub więcej | 33 |
+| 150 lub więcej | 11 |
+
+To nasze wyliczenie dla całego województwa. [^olsztyn-lista]
 
 ## Gdzie złożyć dokumenty
 Komenda Wojewódzka Policji, al. Piłsudskiego 5 w Olsztynie. [^olsztyn-nabor]
@@ -54,3 +68,13 @@ Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-
 
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] Dokumenty możesz złożyć przez cały rok. [^olsztyn-nabor] Sprawdź, [ile trwa rekrutacja](/poradniki/terminy-przyjec-do-policji-2027).
+
+## Częste pytania o nabór w Olsztynie
+### Czy mogę wskazać dwie komendy?
+W kwestionariuszu wpisujesz jedną i zaznaczasz, czy zgadzasz się na inną w garnizonie. [^rozporzadzenie] Zgoda zwiększa szanse, ale możesz trafić daleko od domu.
+
+### Mieszkam pod Olsztynem. Gdzie idę z dokumentami?
+Do Komendy Wojewódzkiej. Składanie w swojej komendzie dotyczy osób spoza Olsztyna i powiatu olsztyńskiego. [^olsztyn-nabor]
+
+### Czy praca w Szczytnie ma związek z Akademią Policji?
+To dwie różne instytucje w jednym mieście. Komenda Powiatowa ma zwykłą służbę, a Akademia kształci. O nauce przeczytasz w poradniku [studia w Szczytnie](/poradniki/studia-w-szczytnie-akademia-policji).

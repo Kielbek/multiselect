@@ -2,7 +2,8 @@
 slug: wymagania-do-policji
 title: Wymagania do Policji: wiek, wykształcenie i karalność
 description: Czy trzeba mieć maturę, do ilu lat można wstąpić i czy mandat przeszkadza. Krótkie odpowiedzi z ustawy o Policji.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: wymagania
 topic: nabor
 cta: diagnostic
@@ -39,6 +40,17 @@ Podstawa: [^faq] [^ustawa]. Studia nie są wymagane, ale dają [punkty w ranking
 
 **Sprawę w toku** trzeba podać w kwestionariuszu. Zatajenie kończy rekrutację i oznacza 12 miesięcy czekania. [^rozporzadzenie]
 
+## Czym jest nieposzlakowana opinia
+Ustawa nie podaje definicji ani listy zakazów. Komenda patrzy na całość: rejestry, wcześniejszą służbę i to, co podajesz w dokumentach. [^ustawa] [^rozporzadzenie]
+
+| Sytuacja | Jak do niej podejść |
+| Jeden mandat za prędkość | Zwykle bez znaczenia, ale nie kłam, gdy zapytają |
+| Kilka spraw o zakłócanie porządku | Przygotuj uczciwe wyjaśnienie |
+| Zwolnienie dyscyplinarne z pracy | Będzie widać w świadectwie pracy, więc powiedz o nim |
+| Nagrania w internecie | Przejrzyj profile, bo świadczą o Tobie |
+
+To nasze wskazówki, a nie oficjalna lista.
+
 ## Wojsko i kategoria D
 Nie musisz mieć za sobą służby wojskowej. Kategoria D też oznacza uregulowany stosunek do wojska, więc pozwala przystąpić do rekrutacji. [^faq] O zdrowiu i tak zdecyduje osobna komisja.
 
@@ -49,5 +61,25 @@ Nie musisz mieć za sobą służby wojskowej. Kategoria D też oznacza uregulowa
 
 ## Czego ustawa nie wymaga
 Nie ma w niej minimalnego wzrostu, prawa jazdy ani znajomości języka. Prawo jazdy A, C i C+E oraz język na poziomie B2 dają za to dodatkowe punkty.
+
+## Lista do szybkiego sprawdzenia
+1. Mam polskie obywatelstwo i co najmniej 18 lat.
+2. Mam świadectwo szkoły średniej albo kończę ją w tym roku.
+3. Nie mam wyroku za przestępstwo i nie toczy się przeciwko mnie sprawa karna.
+4. Mam dokument z wojska, jeśli dotyczy mnie ewidencja.
+5. Zaliczam cztery próby sprawności choćby na minimum.
+6. Wiem, że mogę trafić do innej jednostki i służyć w nocy.
+
+Trzy lub więcej odpowiedzi „nie wiem” to sygnał, żeby najpierw zadzwonić do komórki doboru.
+
+## Częste pytania
+### Czy noszenie okularów wyklucza?
+Nie zawsze. Liczy się ostrość wzroku i siła korekcji. Granice podaje poradnik o [komisji lekarskiej](/poradniki/komisja-lekarska-do-policji).
+
+### Czy zadłużenie przeszkadza?
+Nie ma go wśród warunków z ustawy. Jeśli ankieta bezpieczeństwa zapyta o finanse, odpowiedz zgodnie z prawdą.
+
+### Czy cudzoziemiec może służyć w Policji?
+Nie bez polskiego obywatelstwa. [^ustawa]
 
 Spełniasz warunki? Sprawdź [terminy przyjęć w 2027 roku](/poradniki/terminy-przyjec-do-policji-2027) i [całą rekrutację krok po kroku](/poradniki/jak-dostac-sie-do-policji).

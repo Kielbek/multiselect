@@ -2,7 +2,8 @@
 slug: praca-w-policji-bialystok
 title: Praca w Policji Białystok: etapy, adresy i punkty
 description: W Białymstoku test wiedzy i sprawności odbywa się w dwóch turach, o 8.00 i 11.00. Zobacz adresy wszystkich etapów i punkty z list z 2026 roku.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: bialystok
 topic: miasta
 cta: diagnostic
@@ -41,6 +42,13 @@ Trwa około 30 minut. Żeby ją zaliczyć, potrzebujesz co najmniej 36 punktów 
 
 Na liście grudniowej środkowy wynik to 129 punktów. Są na niej też osoby z wcześniejszych naborów. [^bialystok-grudzien] Zobacz [porównanie komend](/poradniki/ile-punktow-do-policji).
 
+Liczba osób rosła przez cały rok: 22 w kwietniu, 39 we wrześniu i 62 w grudniu. Najwyższy wynik też był coraz lepszy. Jeśli możesz wybierać, nie odkładaj naboru na koniec roku.
+
+## Dwie wizyty, dwa plany dnia
+**Dzień z testami.** Wybierz turę o 8.00, jeśli chcesz mieć wolne popołudnie. Tura o 11.00 pasuje osobom z Suwałk i Łomży, które muszą dojechać. Najpierw zapytaj, czy możesz wybrać godzinę.
+
+**Dzień u psychologa.** Budynek jest inny niż przy testach. Zgłaszasz się do dyżurnego Komisariatu II, więc przyjdź kilkanaście minut wcześniej. Zarezerwuj czas do popołudnia.
+
 ## Gdzie trafiają nowe osoby
 Lista z kwietnia podaje też jednostkę. Większość osób miała przydział do **oddziału prewencji w Białymstoku**. [^bialystok-kwiecien] Do domu może więc być dalej, niż zakładasz.
 
@@ -49,3 +57,13 @@ Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-
 
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] Sprawdź, [ile trwa rekrutacja](/poradniki/terminy-przyjec-do-policji-2027).
+
+## Częste pytania o nabór w Białymstoku
+### Czy dokumenty wyślę pocztą?
+Ogłoszenie mówi o składaniu osobiście, w sekcji doboru albo w najbliższej komendzie. [^bialystok-nabor] O inne sposoby zapytaj przez telefon.
+
+### Czy 96 punktów wystarczy?
+To najniższy wynik z grudniowej listy, a nie próg przyjęcia. Środkowy to 129, więc lepiej celować w co najmniej 130. Na przykład: 32 za wiedzę, 52 za sprawność i 46 za rozmowę.
+
+### Chcę służyć w Suwałkach. Czy to możliwe?
+Możesz wskazać tę jednostkę. Pamiętaj jednak, że na liście z kwietnia większość osób miała przydział do oddziału prewencji w Białymstoku. [^bialystok-kwiecien]

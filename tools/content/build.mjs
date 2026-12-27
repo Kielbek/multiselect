@@ -73,7 +73,7 @@ function parse(dir, name) {
       .map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]),
   );
   const page = { file, refs: [] };
-  for (const key of ['slug', 'title', 'description', 'updated'])
+  for (const key of ['slug', 'title', 'description', 'published', 'updated'])
     if (!meta[key]) errors.push(`${file}: brak pola ${key}`);
   if (meta.description?.length > 160 || meta.description?.length < 70)
     errors.push(`${file}: opis ma ${meta.description.length} znaków, powinien mieć 70–160`);
@@ -83,6 +83,8 @@ function parse(dir, name) {
     errors.push(`${file}: topic ma być jednym z: ${TOPICS.join(', ')}`);
 
   if (!scenes.has(meta.art)) errors.push(`${file}: nieznany rysunek art „${meta.art}”`);
+
+  if (meta.published > meta.updated) errors.push(`${file}: published jest po updated`);
 
   const blocks = [];
   const last = () => blocks.at(-1);
@@ -165,6 +167,7 @@ const units = load('jednostki');
 const paths = new Set([...guides, ...units].map((a) => a.path));
 const tools = [
   '/jednostki',
+  '/o-nas',
   '/nabor-do-policji-wojewodztwa',
   '/kalkulator-punktow-policja',
   '/quiz-stanowiska-w-policji',

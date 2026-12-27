@@ -2,7 +2,8 @@
 slug: test-wiedzy-do-policji
 title: Test wiedzy do Policji: zasady, punkty i oficjalne pytania
 description: 40 pytań, 40 minut i brak progu zaliczenia. Sprawdź, skąd wziąć oficjalne pytania do testu wiedzy i jak uczyć się ich skutecznie.
-updated: 2026-12-24
+published: 2026-12-23
+updated: 2026-12-27
 art: wiedza
 topic: testy
 cta: knowledge-exam
@@ -52,9 +53,27 @@ Komendy udostępniają bazę pytań w PDF, na przykład KWP we Wrocławiu. [^wro
 4. Do pytań z błędem wróć następnego dnia, potem po 3 i po 7 dniach.
 5. Co kilka dni zrób próbny test: 40 pytań w 40 minut. Pierwszy zestaw jest u nas za darmo.
 
+## Trzy pułapki w pytaniach
+1. **Słowa „zawsze” i „tylko”.** Przepisy mają wyjątki, więc takie odpowiedzi sprawdź dwa razy.
+2. **Podobne liczby.** 48 godzin na przekazanie do sądu i 24 godziny na decyzję sądu. 7 dni i 14 dni przy odwołaniach. Zrób z nich osobną kartkę.
+3. **Kto wydaje akt.** Ustawę uchwala Sejm, rozporządzenie wydaje minister, zarządzenie Komendant Główny.
+
 ## Pytania w tym serwisie
 Mamy własne pytania ułożone na podstawie aktualnych przepisów. Przy każdej odpowiedzi jest artykuł, w którym możesz ją sprawdzić. To nie jest kopia oficjalnej bazy, dlatego przejrzyj też plik ze swojej komendy.
 
 Zacznij od [przykładowych pytań z odpowiedziami](/poradniki/pytania-do-testu-wiedzy-z-odpowiedziami).
 
 Ile dają punkty z testu wiedzy na tle całego naboru, pokaże [kalkulator punktów](/kalkulator-punktow-policja).
+
+## Częste pytania
+### Czy pytania mogą się zmienić przed moim testem?
+Tak, ale po zmianie wykazu przepisów nowe pytania wchodzą najwcześniej po 30 dniach. [^rozporzadzenie]
+
+### Czy zaznaczenie dwóch odpowiedzi daje pół punktu?
+Nie, daje 0. [^rozporzadzenie]
+
+### Ile czasu potrzeba na naukę?
+Większość tematów mieści się w kilku przepisach. Z [planem na 4 tygodnie](/poradniki/plan-nauki-4-tygodnie) wystarczy około 20 minut dziennie.
+
+### Czy test wiedzy zdają wszyscy?
+Nie. Zwolnieni są między innymi byli policjanci, absolwenci klas mundurowych po spełnieniu warunków i kandydaci na stanowiska dla specjalistów. [^ustawa]

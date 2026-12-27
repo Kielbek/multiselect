@@ -163,6 +163,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/landing/help.component').then((m) => m.HelpComponent),
   },
   {
+    path: 'o-nas',
+    data: seo(
+      'O nas: jak powstają poradniki',
+      'Kto przygotowuje poradniki KursDoPolicji.pl, z jakich źródeł korzystamy, jak sprawdzamy fakty i czego nie robimy.',
+      'O nas',
+      '/o-nas',
+    ),
+    loadComponent: () => import('./features/landing/about.component').then((m) => m.AboutComponent),
+  },
+  {
     path: 'metodologia',
     data: seo(
       'Metodologia i źródła',

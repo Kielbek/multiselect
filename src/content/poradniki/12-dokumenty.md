@@ -2,7 +2,8 @@
 slug: dokumenty-do-policji
 title: Dokumenty do Policji: lista i kwestionariusz osobowy
 description: Co złożyć, żeby zacząć rekrutację do Policji, o co pyta kwestionariusz osobowy i jaki błąd kosztuje 12 miesięcy czekania.
-updated: 2026-12-25
+published: 2026-12-24
+updated: 2026-12-27
 art: dokumenty
 topic: nabor
 ---
@@ -30,6 +31,16 @@ Do kopii papierowych dołącz oryginały do wglądu. Lista pochodzi z rozporząd
 
 Wzór jest w załączniku nr 1 do rozporządzenia. [^rozporzadzenie]
 
+## Co wpisać, gdy nie masz pewności
+| Sytuacja | Co zrobić |
+| Stara sprawa karna, nie pamiętasz końca | Zapytaj w Krajowym Rejestrze Karnym przed złożeniem |
+| Wyrok uległ zatarciu | Formularz pozwala go nie wpisywać [^rozporzadzenie] |
+| Rekrutacja kilka lat temu | Podaj rok i jednostkę, nawet gdy kończyła się rezygnacją |
+| Mały, zakryty tatuaż | Wpisz go tak samo jak duży |
+| Kurs bez certyfikatu | Nie zaznaczaj go jako uprawnienia |
+
+Policja sprawdza dane w swoich zbiorach, w rejestrze karnym i w rejestrze PESEL. Robi to jeszcze raz, zanim zatwierdzi listę. [^rozporzadzenie]
+
 ## Najdroższy błąd
 Zatajenie albo nieprawdziwe dane kończą postępowanie. Wrócić można dopiero po 12 miesiącach. [^rozporzadzenie] Policja porównuje odpowiedzi z rejestrami, więc jeśli czegoś nie pamiętasz, najpierw to sprawdź.
 
@@ -40,5 +51,21 @@ Zobacz też, [kiedy złożyć dokumenty na 2027 rok](/poradniki/terminy-przyjec-
 2. Sprawdź podpis i datę pod częścią A i B.
 3. Zrób kopię całości. Do tych samych odpowiedzi możesz wrócić przed rozmową.
 4. Gdy zmienisz adres lub pracę, zgłoś to w komórce doboru. Zobowiązujesz się do tego podpisem.
+
+## Gdzie i jak złożyć
+Zasady różnią się między komendami. Katowice i Kraków chcą wizyty osobistej, Wrocław i Łódź przyjmują też przez ePUAP, a Bydgoszcz kieruje do komend miejskich i powiatowych. Adres swojej komendy znajdziesz na [mapie województw](/nabor-do-policji-wojewodztwa).
+
+## Częste pytania
+### Czy komenda zwraca dokumenty?
+Kwestionariusz nie podlega zwrotowi. [^rozporzadzenie] Dlatego składaj kopie, a oryginały zabierz ze sobą.
+
+### Czy trzeba od razu składać ankietę bezpieczeństwa?
+Zwykle później. W Katowicach dopiero po zaliczeniu testu sprawności. [^katowice-nabor]
+
+### Czy potrzebne jest zaświadczenie o niekaralności?
+Nie ma go na liście z rozporządzenia. Policja sama sprawdza rejestr. [^rozporzadzenie]
+
+### Co, jeśli nie przyjdę na wyznaczony termin?
+Zobowiązujesz się wyjaśnić powód na piśmie w ciągu 14 dni. [^rozporzadzenie]
 
 Które dokumenty już masz, odhaczysz w [Mojej rekrutacji](/rekrutacja).

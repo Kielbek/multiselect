@@ -2,7 +2,8 @@
 slug: praca-w-policji-opole
 title: Praca w Policji Opole: nabór 2027, punkty i zarobki
 description: Opole ogłosiło już nabór do Policji na 2027 rok. Zobacz terminy, ile punktów mieli kandydaci, gdzie złożyć dokumenty i ile zarobisz na start.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: opole
 topic: miasta
 cta: knowledge-exam
@@ -38,6 +39,8 @@ Policzyliśmy punkty z list na 2026 rok, tylko ze zwykłego naboru: [^opole-list
 
 Wyniki prawie się nie zmieniają. Celuj w co najmniej **130 punktów**. Swój wynik policzysz w [kalkulatorze](/kalkulator-punktow-policja).
 
+W grudniu 60 z 66 osób miało co najmniej 120 punktów, 41 co najmniej 130, a 18 co najmniej 140. [^opole-listy] Tylko 8 osób przekroczyło 150. Kto dojdzie do 140, znajdzie się więc w najlepszej trzeciej części listy.
+
 ## Lista to jeszcze nie przyjęcie
 Na liście z grudnia są 33 osoby, które były już na liście z września. [^opole-listy] Jeśli więc nie dostaniesz się od razu, możesz przejść na kolejną listę. [^rozporzadzenie] Im więcej masz punktów, tym wyżej jesteś.
 
@@ -47,6 +50,14 @@ Punkty dodatkowe są między innymi za studia, prawo jazdy A i C oraz język. [^
 Po niezdanym teście sprawności albo rozmowie czekasz co najmniej 14 dni. Po negatywnej decyzji komisji lekarskiej 4 miesiące. [^opole]
 
 Nowe badanie psychologiczne może się odbyć najwcześniej po 6 miesiącach od poprzedniego. [^opole] Przygotuj się do niego [z naszym poradnikiem](/poradniki/test-multiselect-policja).
+
+## Plan na przyjęcie 15 czerwca 2027
+1. **Styczeń.** Złóż dokumenty i umów późną godzinę, jeśli pracujesz.
+2. **Luty.** Testy wiedzy i sprawności.
+3. **Marzec i kwiecień.** Rozmowa, badanie psychologiczne i komisja lekarska.
+4. **Maj.** Sprawdzenie danych i lista kandydatów.
+
+To nasza propozycja z zapasem, a nie harmonogram komendy. Terminy wyznacza Zespół Doboru.
 
 ## Ile zarobisz na start
 Komenda podaje kwoty na rękę: [^opole-nabor]
@@ -58,3 +69,13 @@ Komenda podaje kwoty na rękę: [^opole-nabor]
 
 ## Dodatek do mieszkania
 Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta). W Opolu to 1140 zł miesięcznie. [^mieszkaniowe] W innych powiatach województwa od 900 zł. [^opole-nabor]
+
+## Częste pytania o nabór w Opolu
+### Czy mogę przyjść po 15.30?
+Tak, do 17.00, ale po umówieniu przez telefon. [^opole-ogloszenie]
+
+### Połowa osób z listy czekała od września. Czy to normalne?
+Pokazuje to, że miejsc bywa za mało. Lepszy wynik skraca czekanie, bo nowe osoby z większą liczbą punktów wchodzą przed Ciebie.
+
+### Czym różni się pododdział prewencji od komendy?
+Pododdział działa w grupie i jeździ na zabezpieczenia. Płaci też trochę więcej na start. Opisuje to poradnik o [oddziale prewencji](/poradniki/oddzial-prewencji-policji).

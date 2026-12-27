@@ -2,7 +2,8 @@
 slug: praca-w-policji-lublin
 title: Praca w Policji Lublin: ile punktów trzeba mieć naprawdę
 description: W Lublinie w grudniu 2026 roku było 117 kandydatów na 51 miejsc. Zobacz, ile punktów dawało miejsce, gdzie złożyć dokumenty i do kogo dzwonić.
-updated: 2026-12-25
+published: 2026-12-25
+updated: 2026-12-27
 art: lublin
 topic: miasta
 cta: knowledge-exam
@@ -20,6 +21,15 @@ W grudniu najwyższy wynik to 177 punktów, środkowy 157, a najniższy 111. [^l
 
 > Limit zmienia się przy każdym przyjęciu. Te liczby pokazują skalę, a nie stały próg.
 
+## Jak rozkładają się wyniki
+| Punkty | Ile osób ze 117 w grudniu |
+| 130 lub więcej | 104 |
+| 140 lub więcej | 89 |
+| 150 lub więcej | 78 |
+| 160 lub więcej | 52 |
+
+Dwie trzecie listy ma co najmniej 150 punktów. Dla porównania: we Wrocławiu w listopadzie takich osób było 6 na 123. [^lublin-listy] [^wroclaw-listy]
+
 ## Czy warto czekać na kolejną listę
 Kandydaci, którzy się nie zmieszczą, przechodzą na następną listę. Samo czekanie rzadko jednak pomaga. W grudniu wśród pierwszych 51 osób były tylko **2 osoby** z listy lipcowej. [^lublin-listy] Resztę zajęły nowe osoby z wyższymi wynikami.
 
@@ -30,6 +40,17 @@ Za etapy możesz dostać najwyżej 160 punktów. [^etapy] Taki wynik bez dodatk�
 - język obcy na poziomie B2: 4. [^lublin-nabor]
 
 Zobacz [całą listę punktów dodatkowych](/poradniki/punkty-dodatkowe-do-policji) i policz swój wynik w [kalkulatorze](/kalkulator-punktow-policja).
+
+### Przykład wyniku, który mieścił się w limicie
+| Za co | Punkty |
+| Test wiedzy | 38 |
+| Test sprawności | 58 |
+| Rozmowa | 54 |
+| Licencjat | 7 |
+| Język na B2 | 4 |
+| Razem | 161 |
+
+Każda z tych liczb jest osiągalna, ale wszystkie naraz wymagają kilku miesięcy pracy. Jeśli jedna wypada słabo, plan przestaje działać.
 
 ## Gdzie złożyć dokumenty
 Sekcja Doboru, ul. Narutowicza 73 w Lublinie, pokój 111D. [^lublin-kontakt]
@@ -57,3 +78,13 @@ Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-
 
 ## Najbliższe terminy
 Komenda w Lublinie podaje na 2027 rok 15 czerwca, 29 września i 30 grudnia. [^lublin-nabor] Sprawdź, [ile trwa rekrutacja](/poradniki/terminy-przyjec-do-policji-2027).
+
+## Częste pytania o nabór w Lublinie
+### Czy lepiej próbować w innym województwie?
+To możliwe. W kujawsko-pomorskim w 2026 roku było więcej [wakatów niż kandydatów](/poradniki/praca-w-policji-bydgoszcz). Pamiętaj jednak, że tam potem służysz, a przeniesienie nie jest szybkie ani pewne.
+
+### Nie mam średniego wykształcenia. Czy mam szansę?
+Możesz starać się o [służbę kontraktową](/poradniki/sluzba-kontraktowa-w-policji), jeśli masz przydatne kwalifikacje. [^ustawa]
+
+### Jak długo ważne są moje wyniki?
+Czekasz na kolejnych listach do końca ważności badania psychologicznego, a więc najwyżej 24 miesiące od badania. [^rozporzadzenie]
