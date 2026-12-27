@@ -74,7 +74,12 @@ export class SeoStrategy extends TitleStrategy {
   }
 
   private schema(seo: Seo, url: string): unknown {
-    const org = { '@type': 'Organization', name: SITE.name, url: this.origin };
+    const org = {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: this.origin,
+      logo: this.origin + '/icons/512.png',
+    };
     const main = seo.updated
       ? {
           '@type': 'Article',
@@ -100,6 +105,18 @@ export class SeoStrategy extends TitleStrategy {
       '@context': 'https://schema.org',
       '@graph': [
         main,
+        // Nazwa serwisu, którą Google pokazuje nad wynikiem. Bierze ją tylko ze strony głównej.
+        ...(seo.trail?.length
+          ? []
+          : [
+              {
+                '@type': 'WebSite',
+                name: SITE.name,
+                alternateName: 'Kurs do Policji',
+                url: this.origin + '/',
+                publisher: org,
+              },
+            ]),
         {
           '@type': 'BreadcrumbList',
           itemListElement: crumbs.map((c, i) => ({

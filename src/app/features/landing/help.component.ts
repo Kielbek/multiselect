@@ -74,7 +74,7 @@ export class HelpComponent {
         {
           q: 'Mam ikonę na iPhonie, a link otwiera się w Safari',
           a: [
-            'Przytrzymaj link w mailu i wybierz kopiowanie. Potem otwórz aplikację z ikony, wejdź w Konto i użyj opcji „Wklej link z maila”.',
+            'Przytrzymaj link w mailu i wybierz kopiowanie. Potem otwórz KursDoPolicji.pl z ikony, wejdź w Konto i użyj opcji „Wklej link z maila”.',
           ],
         },
         {

@@ -1,6 +1,6 @@
 ---
 slug: swiadczenie-mieszkaniowe-policjanta
-title: Świadczenie mieszkaniowe policjanta: ile wynosi i komu przysługuje
+title: Świadczenie mieszkaniowe policjanta: ile wynosi i dla kogo
 description: Od 900 do 1800 zł miesięcznie, zależnie od powiatu. Sprawdź kwoty dla dużych miast, kto dostaje świadczenie i kiedy złożyć wniosek.
 updated: 2026-12-25
 art: mieszkanie

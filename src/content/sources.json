@@ -586,5 +586,13 @@
   "opp-gdansk": {
     "name": "Policja Pomorska: Oddział Prewencji Policji w Gdańsku",
     "url": "https://pomorska.policja.gov.pl/pom/komenda/struktura/oddzial-prewencji-polic/522,Oddzial-Prewencji-Policji-w-Gdansku.html"
+  },
+  "wroclaw-psychologiczny": {
+    "name": "KMP we Wrocławiu: Test psychologiczny",
+    "url": "https://wroclaw.policja.gov.pl/download/412/168310/TestPsychologiczny.pdf"
+  },
+  "ksp-broszura": {
+    "name": "Komenda Stołeczna Policji: Poradnik dla kandydatów, 2017",
+    "url": "https://www.policja.pl/download/168/76578/broszuraABC2.pdf"
   }
 }

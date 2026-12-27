@@ -6,7 +6,7 @@ updated: 2026-12-23
 art: psycholog
 topic: nabor
 ---
-W rekrutacji czekają Cię dwie rozmowy. Kwalifikacyjna daje punkty, a rozmowa z psychologiem jest częścią badania. Obie wymagają tego samego: żeby umieć mówić o sobie konkretnie.
+W rekrutacji czekają Cię dwie rozmowy. Kwalifikacyjna daje punkty, a rozmowa z psychologiem jest częścią [badania psychologicznego](/poradniki/testy-psychologiczne-w-policji). Obie wymagają tego samego: żeby umieć mówić o sobie konkretnie.
 
 ## Co radzi Policja
 KWP w Poznaniu proponuje, żeby przygotować krótki życiorys i przećwiczyć opowiadanie o sobie z kimś bliskim. Radzi też przemyśleć swoje zalety, wady, czas wolny i powody, dla których chcesz wstąpić do Policji. [^poznan-test]

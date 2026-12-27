@@ -92,8 +92,8 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     data: seo(
-      'Testy do Policji: trening, poradniki i plan nauki',
-      'Test wiedzy z podstawą prawną i zadania przed testem psychologicznym do Policji. Codzienne powtórki, kalkulator punktów i poradniki ze źródłami.',
+      'Testy do Policji i MultiSelect: trening online',
+      'Darmowy trening do testu wiedzy i badania psychologicznego MultiSelect w Policji. Zadania z rozwiązaniami, kalkulator punktów i poradniki ze źródłami.',
     ),
     loadComponent: () =>
       import('./features/landing/landing.component').then((m) => m.LandingComponent),

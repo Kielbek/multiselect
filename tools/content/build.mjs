@@ -169,6 +169,8 @@ const tools = [
   '/kalkulator-punktow-policja',
   '/quiz-stanowiska-w-policji',
   '/rekrutacja',
+  '/trening-zdarzenia',
+  '/trening-wzrokowy',
 ];
 for (const [file, href] of links)
   if (!paths.has(href) && !tools.includes(href)) errors.push(`${file}: martwy link ${href}`);

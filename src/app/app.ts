@@ -63,10 +63,20 @@ const SKELETONS: Record<string, SkeletonKind> = {
         aria-label="KursDoPolicji.pl, strona główna"
         class="flex min-h-11 items-center gap-2.5"
       >
-        <img src="/favicon.svg" alt="" class="size-8" />
-        <span class="text-lg leading-none font-extrabold tracking-[-0.035em]" aria-hidden="true"
-          >kursdopolicji<span class="text-accent">.pl</span></span
-        >
+        <img
+          src="/logo.svg"
+          width="595"
+          height="98"
+          alt=""
+          class="w-[clamp(150px,17vw,205px)] max-w-full dark:hidden"
+        />
+        <img
+          src="/logo-dark.svg"
+          width="595"
+          height="98"
+          alt=""
+          class="hidden w-[clamp(150px,17vw,205px)] max-w-full dark:block"
+        />
       </a>
     </ng-template>
 

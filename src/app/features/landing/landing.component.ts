@@ -51,7 +51,13 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         <div class="relative mx-auto w-full max-w-sm self-end lg:mt-10 lg:max-w-[29rem]">
           <img
             class="relative block w-full"
-            src="/assets/patrol.webp"
+            src="/assets/patrol-800.webp"
+            srcset="
+              /assets/patrol-480.webp  480w,
+              /assets/patrol-800.webp  800w,
+              /assets/patrol.webp     1254w
+            "
+            sizes="(min-width: 1024px) 464px, 384px"
             width="1254"
             height="1254"
             fetchpriority="high"
@@ -252,6 +258,11 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
 export class LandingComponent {
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly shortcuts = [
+    { path: '/poradniki/test-multiselect-policja', title: 'Test MultiSelect: jak wygląda' },
+    {
+      path: '/poradniki/multiselect-przykladowe-pytania',
+      title: 'MultiSelect: przykładowe pytania',
+    },
     { path: '/trening-zdarzenia', title: 'Pamięć zdarzeń' },
     { path: '/poradniki/jak-dostac-sie-do-policji', title: 'Etapy rekrutacji do Policji' },
     { path: '/kalkulator-punktow-policja', title: 'Kalkulator punktów za sprawność' },

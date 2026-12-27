@@ -46,8 +46,9 @@ import { Component } from '@angular/core';
           </p>
           <p class="mt-3">
             Zadania graficzne i logiczne mają typowe formaty testów zdolności: matryce, ciągi,
-            analogie i obroty figur. Układa je generator, który zna regułę. Nie znaleźliśmy
-            materiału Policji, który opisuje, czy i jakie grafiki pojawiają się w badaniu.
+            analogie i obroty figur. Układa je generator, który zna regułę. KWP w Poznaniu podaje,
+            że używa też testu matryc Ravena. Nasze zadania nie pochodzą z niego ani z żadnego
+            innego testu Policji.
           </p>
         </section>
 

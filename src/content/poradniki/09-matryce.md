@@ -2,12 +2,12 @@
 slug: matryce-i-ciagi-figur
 title: Matryce i ciągi figur: jak je rozwiązywać
 description: Metoda krok po kroku na matryce 3 na 3, ciągi figur i analogie. Trzy zadania z rozwiązaniem i lista najczęstszych pułapek.
-updated: 2026-12-23
+updated: 2026-12-27
 art: matryca
 topic: testy
 cta: mini-figural
 ---
-W zadaniach graficznych prawie nigdy nie chodzi o „dobre oko”. Chodzi o to, żeby śledzić jedną cechę naraz.
+W zadaniach graficznych prawie nigdy nie chodzi o „dobre oko”. Chodzi o to, żeby śledzić jedną cechę naraz. KWP w Poznaniu wymienia test matryc Ravena wśród metod badania kandydatów. [^poznan-test]
 
 ## Metoda na matryce
 1. Nazwij cechy: kształt, wypełnienie, liczba, obrót, położenie.
@@ -35,4 +35,4 @@ Powiedz pełnym zdaniem, co zmieniło się między pierwszą a drugą figurą. T
 - **Dwie reguły naraz.** Jeśli zostały dwie odpowiedzi, brakuje Ci jeszcze jednej cechy.
 - **Za długie siedzenie.** Gdy po minucie nie widzisz reguły, zaznacz najlepszy strzał i idź dalej.
 
-> To typowe zadania z testów zdolności, ułożone przez nas. Policja nie opisuje publicznie, jakie grafiki są w jej teście.
+> To typowe zadania z testów zdolności, ułożone przez nas. Nie pochodzą z testu Ravena ani z innego testu Policji. Listę używanych testów omawia poradnik [testy psychologiczne w Policji](/poradniki/testy-psychologiczne-w-policji).

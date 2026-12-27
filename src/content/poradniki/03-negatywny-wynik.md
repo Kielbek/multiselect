@@ -2,7 +2,7 @@
 slug: negatywny-wynik-testu-psychologicznego
 title: Negatywny wynik testu psychologicznego do Policji: co dalej
 description: Po ilu miesiącach można znów przystąpić do rekrutacji i kiedy da się powtórzyć badanie. Aktualne terminy i plan na czas oczekiwania.
-updated: 2026-12-24
+updated: 2026-12-27
 art: list
 topic: nabor
 cta: diagnostic
@@ -19,7 +19,7 @@ Tak podają Policja i Komenda Stołeczna. [^faq] [^ksp-faq]
 > W sieci nadal krąży termin 12 miesięcy. Pochodzi ze starszych zasad.
 
 ## Przykład
-Badanie miało miejsce 10 stycznia, a postępowanie zamknięto 20 stycznia. Dokumenty złożysz ponownie od 21 maja, ale badanie powtórzysz dopiero od 11 lipca. Taką datę policzy też [Moja rekrutacja](/rekrutacja). Dokładną datę potwierdź w komendzie, która prowadziła Twoje postępowanie.
+Badanie miało miejsce 10 stycznia, a postępowanie zamknięto 20 stycznia. Dokumenty złożysz ponownie od 21 maja, ale badanie powtórzysz dopiero od 11 lipca. Taką datę policzy też [Moja rekrutacja](/rekrutacja). Jak powstaje opinia psychologa, opisuje poradnik [wynik testu MultiSelect](/poradniki/wynik-testu-multiselect). Dokładną datę potwierdź w komendzie, która prowadziła Twoje postępowanie.
 
 ## Jak wykorzystać ten czas
 1. **Zapytaj o wynik.** Dowiedz się w komórce doboru, czy i w jakiej formie możesz go omówić.

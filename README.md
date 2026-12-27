@@ -31,13 +31,27 @@ Strona i API działają razem na Cloudflare Workers, z bazą D1.
 3. `npx wrangler login`, potem `npx wrangler d1 create kursdopolicji` i wklej `database_id` do `wrangler.jsonc`.
 4. W `wrangler.jsonc` ustaw `MAIL_FROM` i cenę `PRO_PRICE` (w groszach).
 5. W Resend zweryfikuj domenę i utwórz klucz API. Sprawdź dzienny limit planu, bo przypomnienia o nauce to do jednej wiadomości dziennie na osobę.
-6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://twoja-domena.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
-7. Zapisz sekrety, po jednym poleceniu: `npx wrangler secret put STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`. Zacznij od kluczy testowych Stripe.
-8. `SITE_URL=https://twoja-domena.pl npm run deploy` i podłącz domenę w panelu Cloudflare.
+6. W Stripe włącz metody płatności (karty, BLIK, Przelewy24). Dodaj webhook `https://kursdopolicji.pl/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`, `checkout.session.async_payment_succeeded` i `charge.refunded`.
+7. Zapisz sekrety, po jednym poleceniu: `npx wrangler secret put STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` oraz `GOOGLE_CLIENT_ID` i `GOOGLE_CLIENT_SECRET` (niżej). Zacznij od kluczy testowych Stripe.
+8. `SITE_URL=https://kursdopolicji.pl npm run deploy` i podłącz domenę w panelu Cloudflare.
 9. Zrób zakup testowy, odstąp od umowy i dopiero wtedy wstaw klucze produkcyjne.
 10. Dodaj domenę w Google Search Console i zgłoś `sitemap.xml`.
 
 Regulamin (`terms.component.ts`) i prywatność (`privacy.component.ts`) to projekty. Przed sprzedażą powinien je sprawdzić prawnik. Porównaj też liczby w poradnikach ze źródłami pod tekstem.
+
+## Logowanie przez Google
+
+Bez kluczy przycisk się nie pokazuje, a logowanie linkiem z maila działa dalej.
+
+1. Wejdź na https://console.cloud.google.com i utwórz projekt.
+2. W „Google Auth Platform” uzupełnij nazwę, e-mail, stronę, adres `/prywatnosc` i `/regulamin`. Zakres to tylko `openid` i `email`.
+3. Utwórz klienta typu „Web application”. Dodaj adresy powrotu:
+   - `https://kursdopolicji.pl/api/auth/google/callback`
+   - `http://localhost:4200/api/auth/google/callback` do testów
+4. Lokalnie wpisz klucze do `.dev.vars`, a na serwerze zapisz je przez `npx wrangler secret put`.
+5. Opublikuj aplikację w zakładce „Audience”. Do tego czasu zalogują się tylko dodani testerzy.
+
+Google loguje na to samo konto co link z maila. Działa dla adresów Gmail i Google Workspace. Przy innym adresie strona prosi o link z maila.
 
 ## Nowy poradnik
 
