@@ -2,9 +2,10 @@ import { SITE } from '../config/site.config';
 import { PRO_BENEFITS } from '../../shared/ui/format';
 import { LegalDoc } from './legal';
 
-const seller = SITE.operator ?? '[nazwa, adres i NIP sprzedawcy]';
+const seller = SITE.operator ?? '[imię, nazwisko i adres sprzedawcy]';
 const email = SITE.email ?? '[adres e-mail]';
-const phone = SITE.phone ?? '[numer telefonu]';
+/** Bez numeru wiersz się nie pokazuje. */
+const phone: [string, string][] = SITE.phone ? [['Telefon', SITE.phone]] : [];
 
 export const TERMS: LegalDoc = {
   title: 'Regulamin',
@@ -15,11 +16,7 @@ export const TERMS: LegalDoc = {
       title: 'Kto prowadzi serwis',
       blocks: [
         {
-          rows: [
-            ['Sprzedawca i usługodawca', seller],
-            ['E-mail', email],
-            ['Telefon', phone],
-          ],
+          rows: [['Sprzedawca i usługodawca', seller], ['E-mail', email], ...phone],
         },
         'Pod tymi danymi załatwisz każdą sprawę, także reklamację i odstąpienie od umowy.',
         `${SITE.name} to prywatny serwis. Nie jest prowadzony przez Policję, MSWiA ani autorów testu MultiSelect i nie jest z nimi powiązany.`,

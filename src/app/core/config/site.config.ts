@@ -3,11 +3,14 @@ export const SITE = {
   /** Podmieniany po buildzie na adres ze zmiennej SITE_URL. */
   url: 'https://site-url.invalid',
   /**
-   * Dane sprzedawcy i administratora danych: nazwa, adres i rejestr, np. „Jan Kowalski, ul. …,
-   * NIP …, wpis do CEIDG”. Bez nazwy, e-maila i telefonu sprzedaż się nie włączy.
+   * Dane sprzedawcy i administratora danych: imię, nazwisko i adres, a przy firmie
+   * także NIP i rejestr. Bez nich i bez e-maila sprzedaż się nie włączy.
    */
   operator: null as string | null,
   email: null as string | null,
-  /** Wymagany przed sprzedażą przez art. 12 ustawy o prawach konsumenta. */
+  /**
+   * Może zostać pusty, wtedy nigdzie się nie pokazuje. Sprzedaż włączy się dopiero z numerem,
+   * bo wymaga go art. 12 ustawy o prawach konsumenta.
+   */
   phone: null as string | null,
 };

@@ -13,7 +13,7 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         {
           rows: [
-            ['Administrator danych', SITE.operator ?? '[nazwa i adres sprzedawcy]'],
+            ['Administrator danych', SITE.operator ?? '[imię, nazwisko i adres]'],
             ['Kontakt w sprawie danych', email],
           ],
         },

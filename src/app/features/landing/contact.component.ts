@@ -61,8 +61,7 @@ interface Topic {
         </section>
       } @else {
         <p class="bg-warn-soft text-warn mt-5 rounded-md p-4">
-          Adres e-mail i telefon pojawią się tu przed startem sprzedaży. Na razie sprawdź odpowiedzi
-          poniżej.
+          Adres e-mail pojawi się tu wkrótce. Na razie sprawdź odpowiedzi poniżej.
         </p>
       }
 
