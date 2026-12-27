@@ -65,5 +65,19 @@ if ! grep -q 'kursdopolicji:4000' "$PROXY/Caddyfile"; then
   fi
 fi
 
+# Podmieniony plik (edytor, git) ma nowy numer, a działający kontener nadal czyta stary.
+# Wtedy `caddy reload` się udaje, ale niczego nie zmienia. Pomaga dopiero restart.
+if ! docker exec caddy cat /etc/caddy/Caddyfile | cmp -s - "$PROXY/Caddyfile"; then
+  log "Caddy czyta starą wersję pliku, więc uruchamiam go ponownie"
+  IMAGE="$(docker inspect -f '{{.Config.Image}}' caddy)"
+  if docker run --rm --env-file "$PROXY/.env" -v "$PROXY/Caddyfile:/etc/caddy/Caddyfile:ro" \
+    "$IMAGE" caddy validate --config /etc/caddy/Caddyfile; then
+    docker restart caddy
+  else
+    echo "Plik $PROXY/Caddyfile ma błąd. Caddy działa dalej na starej wersji, ale bez nowej domeny." >&2
+    exit 1
+  fi
+fi
+
 log "Gotowe. Sprawdź https://kursdopolicji.pl"
 echo "Klucze wpisz w $APP/.env, potem: cd $APP && docker compose up -d"
