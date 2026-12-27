@@ -41,15 +41,15 @@ body{margin:0;width:1200px;height:630px;display:flex;font-family:A;color:#14243a
 main{width:600px;box-sizing:border-box;padding:64px 40px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
 h1{margin:0;font-weight:700;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
 .brand{display:flex;align-items:center;gap:18px}
-aside{width:600px;background:var(--i-bg)}aside svg{display:block;width:100%;height:100%}aside text{font-weight:700}`;
+.brand svg{width:360px;height:auto}aside{width:600px;background:var(--i-bg)}aside svg{display:block;width:100%;height:100%}aside text{font-weight:700}`;
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const { slug, title, art } of pages) {
   await page.setContent(
-    `<style>${css}</style><main><h1>${escape(title)}</h1><div class="brand">${read('tools/og/brand.svg.html')}</div></main><aside class="${toneOf(art)}"><svg viewBox="0 0 160 120">${SCENES[art]}</svg></aside>`,
+    `<style>${css}</style><main><h1>${escape(title)}</h1><div class="brand">${read('public/logo.svg')}</div></main><aside class="${toneOf(art)}"><svg viewBox="0 0 160 120">${SCENES[art]}</svg></aside>`,
   );
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -62,6 +62,12 @@ for (const { slug, title, art } of pages) {
   });
   await page.screenshot({ path: new URL(`${slug}.png`, out).pathname });
 }
+await page.setContent(
+  `<style>body{margin:0;background:#e6eef7;color:#0b2341;font-family:A}${css.slice(0,css.indexOf('body{'))}main{padding:105px 0 0 76px;width:575px}svg{width:370px;height:auto}h1{font-size:72px;letter-spacing:-.05em;line-height:1.04;margin-top:64px}img{position:absolute;right:15px;bottom:0;width:570px}</style>
+  <main>${read('public/logo.svg')}<h1>Przygotuj się do testów do Policji</h1></main><img src="data:image/webp;base64,${read('public/assets/patrol.webp','base64')}">`,
+);
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({path:new URL('public/og.png',root).pathname});
 await browser.close();
 const names = new Set(pages.map((p) => `${p.slug}.png`));
 for (const f of readdirSync(out)) if (!names.has(f)) rmSync(new URL(f, out));

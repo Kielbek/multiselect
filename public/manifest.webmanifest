@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Naboro: testy do Policji",
-  "short_name": "Naboro",
+  "name": "KursDoPolicji.pl: testy do Policji",
+  "short_name": "KursDoPolicji.pl",
   "description": "Nauka do testu wiedzy i badania psychologicznego, także bez internetu.",
   "lang": "pl",
   "start_url": "/pulpit",

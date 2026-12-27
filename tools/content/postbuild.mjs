@@ -52,7 +52,7 @@ writeFileSync(join(out, 'robots.txt'), robots.join('\n') + '\n');
 const offline = files
   .map((f) => f.replaceAll('\\', '/'))
   .filter((f) =>
-    /^([^/]+\.(js|css)|media\/.+|icons\/192\.png|index\.csr\.html|favicon\.svg|manifest\.webmanifest|assets\/(?:krakow|warszawa)-\d+\.jpg|assets\/questions\.json)$/.test(
+    /^([^/]+\.(js|css)|media\/.+|icons\/192\.png|index\.csr\.html|favicon\.svg|logo(-dark)?\.svg|manifest\.webmanifest|assets\/(?:krakow|warszawa)-\d+\.jpg|assets\/questions\.json)$/.test(
       f,
     ),
   )
