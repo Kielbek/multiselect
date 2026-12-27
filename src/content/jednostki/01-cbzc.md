@@ -2,63 +2,159 @@
 slug: cbzc
 short: CBZC
 title: Jak dostać się do CBZC: rekrutacja do cyberpolicji
-description: Test z informatyki i języka, zadania praktyczne i brak testu sprawności. Zobacz etapy rekrutacji do Centralnego Biura Zwalczania Cyberprzestępczości.
+description: Test z informatyki i języka, trzy zadania praktyczne i brak testu sprawności. Sprawdź etapy, progi punktowe, dokumenty i terminy naboru do CBZC.
 published: 2026-12-23
 updated: 2026-12-27
 art: cyber
 who: Także osoby spoza Policji
 difference: Test z informatyki zamiast testu sprawności
 ---
-Centralne Biuro Zwalczania Cyberprzestępczości ściga przestępstwa popełniane przy użyciu systemów informatycznych. Działa w całym kraju, a jego początki sięgają 2022 roku. [^cbzc-historia]
+Centralne Biuro Zwalczania Cyberprzestępczości to jednostka Policji, która zajmuje się przestępstwami popełnianymi przy użyciu komputerów i sieci. Działa w całym kraju. [^ustawa] Można się do niej dostać prosto z cywila, a najważniejszym egzaminem jest test z informatyki.
+
+## Najważniejsze w skrócie
+- Nie ma testu sprawności ani ogólnego testu wiedzy o Policji. [^cbzc-etapy]
+- Test ma trzy części: teorię, zadania praktyczne i język obcy. Każdą trzeba zaliczyć osobno. [^cbzc-ogloszenie]
+- Studia informatyczne nie są wymagane, ale dają 10 dodatkowych punktów. [^cbzc-ogloszenie]
+- Po szkoleniu podstawowym nie ma około trzymiesięcznej adaptacji w oddziale prewencji. [^cbzc-info]
+
+## Czym zajmuje się CBZC
+Ustawa daje biuru dwa zadania. [^ustawa]
+
+1. Rozpoznaje i zwalcza przestępstwa popełniane przy użyciu systemów informatycznych i sieci, zapobiega im oraz ściga sprawców.
+2. Wspiera w takich sprawach inne jednostki Policji.
+
+Biurem kieruje Komendant CBZC, który podlega Komendantowi Głównemu Policji. [^ustawa] Przepisy o biurze obowiązują od 12 stycznia 2022 roku. Za prawdziwy start CBZC uważa jednak 12 lipca 2022 roku. Tego dnia przeszli do niego policjanci od cyberprzestępczości z komend wojewódzkich i Komendy Głównej. [^cbzc-historia]
+
+## Dwa nabory: wybierz właściwy
+CBZC prowadzi dwa osobne nabory. Łatwo je pomylić, bo ogłoszenia wyglądają podobnie.
+
+| Co porównujemy | Zwalczanie cyberprzestępczości | Służba wspomagająca |
+| Test z informatyki | Tak | Nie |
+| Test wiedzy o Policji | Nie | Tak, 40 pytań |
+| Test sprawności | Nie | Tak, 4 próby |
+| Miejsce służby | Cały kraj | Warszawa |
+
+Podstawa: [^cbzc-ogloszenie] [^cbzc-wsparcie]. Nabór do służby wspomagającej wygląda jak [zwykła rekrutacja do Policji](/poradniki/jak-dostac-sie-do-policji). Dalej opisujemy ten pierwszy.
 
 ## Kto może się zgłosić
-Obowiązują podstawowe wymagania dla policjantów, w tym co najmniej wykształcenie średnie lub średnie branżowe. [^cbzc-info] Zobacz [pełną listę wymagań](/poradniki/jak-dostac-sie-do-policji).
+Potrzebujesz: [^cbzc-ogloszenie]
+- polskiego obywatelstwa i pełni praw publicznych,
+- nieposzlakowanej opinii i braku wyroku za przestępstwo, także skarbowe,
+- co najmniej wykształcenia średniego lub średniego branżowego,
+- zdrowia, które pozwala na służbę w uzbrojonej formacji,
+- uregulowanego stosunku do służby wojskowej, jeśli podlegasz kwalifikacji.
 
-## Etapy
-1. **Test z informatyki, część teoretyczna.** 40 pytań w 40 minut, punkt za poprawną odpowiedź. [^cbzc-ogloszenie]
-2. **Część praktyczna.** Trzy zadania z systemów informatycznych lub sieci, 120 minut. [^cbzc-ogloszenie]
-3. **Język obcy.** Wybierasz jeden z listy w ogłoszeniu. [^cbzc-ogloszenie]
-4. **Badanie psychologiczne.** [^cbzc-etapy]
-5. **Badanie psychofizjologiczne,** czyli poligraf. [^cbzc-etapy]
-6. **Rozmowa kwalifikacyjna.** [^cbzc-etapy]
-7. **Komisja lekarska i sprawdzenie bezpieczeństwa.** [^cbzc-etapy]
+Zanim złożysz podanie, sprawdź [wymagania do Policji](/poradniki/wymagania-do-policji) i to, co ocenia [komisja lekarska](/poradniki/komisja-lekarska-do-policji).
 
-W tym naborze nie ma testu sprawności fizycznej ani ogólnego testu wiedzy o Policji. [^cbzc-etapy]
+## Etapy naboru
+1. **Dokumenty.** Składasz je osobiście. [^cbzc-ogloszenie]
+2. **Test z informatyki i języka.** Od niego zależy, czy przejdziesz dalej. [^rozporzadzenie]
+3. **Badanie psychologiczne.** Odbywa się dopiero po zdanym teście. [^rozporzadzenie]
+4. **Badanie psychofizjologiczne,** czyli poligraf. [^cbzc-etapy]
+5. **Rozmowa kwalifikacyjna.** Do 60 punktów, trzeba mieć co najmniej 36. [^rozporzadzenie]
+6. **Komisja lekarska.** [^cbzc-etapy]
+7. **Sprawdzenie danych i postępowanie sprawdzające.** Chodzi o dostęp do informacji niejawnych. [^cbzc-ogloszenie]
 
-## Ile punktów trzeba zdobyć
-| Część testu | Maksimum | Minimum |
-| Teoria | 40 | 25 |
-| Trzy zadania praktyczne | 30 | 20 |
-| Język obcy | 40 | 21 |
-| Cały test | 110 | 66 |
+## Test z informatyki krok po kroku
+| Część | Czas | Maksimum | Minimum |
+| Teoria, 40 pytań | 40 minut | 40 | 25 |
+| Praktyka, 3 zadania | 120 minut | 30 | 20 |
+| Język obcy, 40 pytań | 50 minut | 40 | 21 |
+| Razem | 210 minut | 110 | 66 |
 
-Musisz mieć minimum z każdej części. Bardzo dobra teoria nie naprawi słabego języka. Za rozmowę można dostać kolejne 60 punktów, więc cały nabór daje najwyżej 170. [^rozporzadzenie]
+Podstawa: [^cbzc-ogloszenie]. Zwróć uwagę na trzy rzeczy.
 
-Test językowy też dotyczy informatyki. To 40 pytań w 50 minut: czytanie tekstu, uzupełnianie zdań i krótkie wypowiedzi. [^rozporzadzenie]
+**Zgadywanie nie szkodzi.** Zła odpowiedź i brak odpowiedzi dają po prostu 0 punktów. Zaznaczenie dwóch odpowiedzi też. [^cbzc-ogloszenie]
 
-> CBZC prowadzi też nabór do służby wspomagającej. Ma on osobne ogłoszenie i inne zasady. [^cbzc-wsparcie]
+**Praktyka jest najtrudniejsza do nadrobienia.** Potrzebujesz 20 z 30 punktów. Nawet dwa zadania zrobione na maksimum i trzecie na zero dają dokładnie próg. Średnio masz 40 minut na zadanie. To nasze wyliczenie.
 
-## Zakres testu z informatyki
-Rozporządzenie wymienia konkretne tematy. [^rozporzadzenie] Możesz potraktować je jak listę do odhaczenia:
+**Język dotyczy informatyki.** Czytasz tekst i odpowiadasz na pytania, uzupełniasz zdania i piszesz krótkie wypowiedzi. Do wyboru jest angielski, niemiecki albo rosyjski. [^cbzc-ogloszenie]
+
+> Przykład: 38 punktów z teorii, 18 z praktyki i 35 z języka to razem 91. Suma jest dużo wyższa niż 66, ale wynik jest negatywny, bo w praktyce zabrakło 2 punktów.
+
+## Czego się uczyć
+Zakres testu podaje rozporządzenie. Dokładny wybór tematów zależy od stanowiska. [^rozporzadzenie] Potraktuj listę jak plan do odhaczenia:
 
 - **Sieci:** TCP/IP, adresy IPv4 i IPv6, maska, routing, sieci LAN i WAN, zarządzanie siecią.
-- **Internet:** domeny, WHOIS, rola dostawców usług, anonimizacja.
-- **Szukanie informacji:** dane z otwartych źródeł, czyli OSINT, i metadane plików.
-- **Przestępstwa:** wyłudzenia, szyfrowanie danych dla okupu, socjotechnika, kryptowaluty.
+- **Internet:** domeny, WHOIS, rola dostawców usług, techniki anonimizacji.
+- **Szukanie informacji:** OSINT, czyli dane z otwartych źródeł, oraz metadane plików.
+- **Metody przestępców:** wyłudzanie i szyfrowanie danych, socjotechnika, kryptowaluty.
 - **Systemy:** Windows, Linux, iOS, Android i wirtualizacja.
-- **Programowanie i dane:** bazy danych i języki programowania.
+- **Dane i programowanie:** bazy danych i języki programowania.
+- **Telekomunikacja** i techniczny język obcy.
+
+## Dodatkowe punkty
+Test i rozmowa dają razem najwyżej 170 punktów. Do tego dochodzą punkty za wykształcenie i umiejętności. [^cbzc-ogloszenie]
+
+| Za co | Punkty |
+| Studia informatyczne, na przykład cyberbezpieczeństwo | 10 |
+| Magister na innym kierunku | 8 |
+| Licencjat lub inżynier na innym kierunku | 7 |
+| Klasa o profilu policyjnym | 7 |
+| Ratownik medyczny | 6 |
+| Prawo jazdy A, C lub C+E | 5 |
+| Język obcy na poziomie B2 | 4 |
+| Drugi język na poziomie B2 | 2 |
+
+To najczęstsze pozycje. Pełną listę i zasady łączenia opisuje poradnik o [punktach dodatkowych](/poradniki/punkty-dodatkowe-do-policji).
+
+## Dokumenty i miejsce składania
+Przygotuj: [^cbzc-ogloszenie]
+- podanie do Komendanta CBZC,
+- kwestionariusz osobowy, tylko części A i B,
+- kopie świadectw szkolnych, dyplomów i certyfikatów,
+- kopie świadectw pracy lub służby,
+- kopię książeczki wojskowej, jeśli Cię dotyczy.
+
+Oryginały zabierz do pokazania. Ankietę Bezpieczeństwa Osobowego oddaje się później, w terminie, który wyznaczy CBZC. Dokumenty przyjmuje 17 punktów w kraju, między innymi w Warszawie, Krakowie, Wrocławiu, Gdańsku i Sosnowcu. Godziny są różne, a w części miast trzeba wcześniej zadzwonić. Adresy znajdziesz w ogłoszeniu. [^cbzc-ogloszenie]
+
+Pytania o nabór: telefon 47 725 16 57 lub 47 725 16 68, e-mail dobor@cbzc.policja.gov.pl. [^cbzc-ogloszenie]
+
+## Terminy przyjęć
+Ogłoszenie na 2026 rok podawało dwa terminy: 16 września i 30 grudnia. Komendant Główny może je zmieniać, a liczba miejsc zależy od potrzeb kadrowych. [^cbzc-ogloszenie] Gdy sprawdzaliśmy stronę 27 grudnia 2026 roku, terminów na 2027 rok jeszcze tam nie było.
+
+Ogólny plan przyjęć do Policji opisuje poradnik [terminy przyjęć w 2027 roku](/poradniki/terminy-przyjec-do-policji-2027). O to, czy obejmuje też CBZC, zapytaj w biurze.
+
+## Gdy coś się nie uda
+| Negatywny wynik | Kiedy możesz wrócić |
+| Rozmowa kwalifikacyjna | Po 14 dniach |
+| Komisja lekarska | Po 4 miesiącach |
+| Badanie psychologiczne | Nabór po 4 miesiącach, samo badanie po 6 |
+| Poligraf albo rezygnacja z niego | Po 6 miesiącach |
+| Postępowanie sprawdzające | Po 12 miesiącach |
+
+Podstawa: [^rozporzadzenie]. Niezdanego testu z informatyki nie ma na tej liście, dlatego o termin powrotu zapytaj w CBZC.
+
+## Plan przygotowań na 8 tygodni
+To nasza propozycja, a nie oficjalny program.
+
+1. **Tydzień 1.** Zrób listę tematów z rozporządzenia i zaznacz te, których nie umiesz.
+2. **Tygodnie 2–3.** Sieci i protokoły. Licz maski i podsieci na kartce.
+3. **Tygodnie 4–5.** Linux, Windows i maszyny wirtualne. Ćwicz na własnym komputerze.
+4. **Tydzień 6.** Bazy danych, metadane, OSINT i kryptowaluty.
+5. **Tydzień 7.** Teksty techniczne w wybranym języku, z limitem 50 minut.
+6. **Tydzień 8.** Próba całości na czas i [zadania logiczne](/poradniki/zadania-logiczne-do-policji) przed badaniem psychologicznym.
+
+> Ćwicz tylko na własnym sprzęcie i we własnej sieci. Wchodzenie do cudzych systemów bez zgody może być przestępstwem.
 
 ## Częste pytania
 ### Czy trzeba mieć studia informatyczne?
-Nie. Wymagane jest co najmniej wykształcenie średnie lub średnie branżowe. [^cbzc-info] Wiedzę sprawdza test, a nie dyplom.
+Nie. Wystarczy wykształcenie średnie lub średnie branżowe. [^cbzc-ogloszenie] Dyplom pomaga w rankingu, ale testu za Ciebie nie zda.
+
+### Co bada psycholog?
+Oprócz tego, co w zwykłym naborze, ocenia się rozumowanie logiczne, zdolności werbalne i nastawienie na realizację zadań. [^rozporzadzenie] Zobacz, jak wyglądają [testy psychologiczne w Policji](/poradniki/testy-psychologiczne-w-policji).
+
+### Czy poligraf jest obowiązkowy?
+CBZC wymienia go wśród etapów naboru. [^cbzc-etapy] Możesz odmówić albo przerwać badanie, ale wtedy wrócisz najwcześniej po 6 miesiącach. Opinia jest ważna 12 miesięcy. [^rozporzadzenie] Przebieg opisuje poradnik [wariograf w Policji](/poradniki/wariograf-w-policji).
+
+### Czy tatuaż przeszkadza?
+Komisja lekarska nie ocenia tatuaży. W mundurze nie wolno jednak mieć widocznego tatuażu na głowie, szyi i dłoniach. [^cbzc-info]
+
+### Czy w CBZC zarabia się więcej?
+Ogłoszenie o naborze nie podaje pensji. Podstawy są takie same jak u innych policjantów i opisuje je poradnik [ile zarabia policjant](/poradniki/ile-zarabia-policjant). Ustawa pozwala też przyznać osobom, które w Policji zapewniają cyberbezpieczeństwo, osobne świadczenie teleinformatyczne. [^cyber-pensje] To możliwość, a nie obietnica, więc o warunki zapytaj w biurze.
+
+### Czy z CBZC można potem przejść do innej jednostki?
+Tak, ale trzeba nadrobić pominięte etapy zwykłego naboru, czyli test wiedzy i test sprawności, i uzyskać z nich pozytywny wynik. [^ustawa]
 
 ### Co, jeśli nie zdam testu z informatyki?
-Możesz przejść do zwykłego naboru. Pozostałe zaliczone etapy da się wtedy uznać, ale podanie trzeba złożyć w ciągu 7 dni od zakończenia pierwszego postępowania. [^rozporzadzenie] [^ustawa]
-
-### Jak długo ważne jest badanie poligrafem?
-Opinia jest ważna 12 miesięcy. Przebieg i swoje prawa poznasz w poradniku [wariograf w Policji](/poradniki/wariograf-w-policji).
-
-## Jak się przygotować
-- Przerób podstawy sieci, systemów operacyjnych i bezpieczeństwa. Zakres sprawdź w ogłoszeniu.
-- Część praktyczną ćwicz na czas, na własnym komputerze lub maszynie wirtualnej.
-- Przed badaniem psychologicznym poćwicz [zadania graficzne i logiczne](/poradniki/matryce-i-ciagi-figur).
+Możesz przejść do zwykłego naboru. Zaliczone etapy da się wtedy uznać, ale podanie trzeba złożyć w ciągu 7 dni od zakończenia pierwszego postępowania. [^rozporzadzenie] [^ustawa]

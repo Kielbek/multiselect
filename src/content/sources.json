@@ -104,7 +104,7 @@
     "url": "https://wssg.strazgraniczna.pl/wss/uczelnia/nabor-do-sluzby/sluzba-przygotowawcza-i-stala/nabor-do-sluzby/64452,Nabor-do-sluzby.html"
   },
   "sg-rozporzadzenie": {
-    "name": "Rozporządzenie MSWiA z 17 stycznia 2025 r. w sprawie naboru do Straży Granicznej",
+    "name": "Rozporządzenie MSWiA z 17 stycznia 2025 r. w sprawie naboru do Straży Granicznej (Dz.U. 2025 poz. 78)",
     "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000078"
   },
   "ustawa": {
@@ -602,5 +602,29 @@
   "budzet": {
     "name": "Ustawa budżetowa na rok 2026 (Dz.U. 2026 poz. 62)",
     "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000062"
+  },
+  "cyber-pensje": {
+    "name": "Ustawa o szczególnych zasadach wynagradzania osób realizujących zadania z zakresu cyberbezpieczeństwa (Dz.U. 2026 poz. 1363)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1363/text.pdf"
+  },
+  "cbsp-test": {
+    "name": "Rozporządzenie MSWiA z 27 sierpnia 2026 r. o określaniu predyspozycji policjantów, w tym test CBŚP (Dz.U. 2026 poz. 1174)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1174/text.pdf"
+  },
+  "sg-ustawa": {
+    "name": "Ustawa z 12 października 1990 r. o Straży Granicznej (tekst jednolity, Dz.U. 2026 poz. 367)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/367/text.pdf"
+  },
+  "sg-oddzialy": {
+    "name": "Rozporządzenie MSWiA z 16 czerwca 2026 r. w sprawie utworzenia oddziałów Straży Granicznej (Dz.U. 2026 poz. 804)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/804/text.pdf"
+  },
+  "sg-dodatki": {
+    "name": "Rozporządzenie MSWiA z 28 października 2025 r. w sprawie dodatków funkcjonariuszy Straży Granicznej (Dz.U. 2025 poz. 1494)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1494/text.pdf"
+  },
+  "sg-dodatki-2026": {
+    "name": "Zmiana rozporządzenia o dodatkach w Straży Granicznej: kwoty na 2026 r. (Dz.U. 2026 poz. 361)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/361/text.pdf"
   }
 }

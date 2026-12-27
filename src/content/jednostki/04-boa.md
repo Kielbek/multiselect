@@ -1,67 +1,128 @@
 ---
 slug: boa-kontrterrorysci
 short: BOA
-title: Jak zostać kontrterrorystą w BOA
-description: Do policyjnych kontrterrorystów można zgłosić się także z cywila. Sprawdź etapy, 13 prób sprawnościowych i drogę po przyjęciu do BOA.
+title: Jak zostać kontrterrorystą w BOA: test i etapy
+description: Do BOA można zgłosić się także z cywila. Sprawdź minima z 13 prób sprawnościowych, punkty, etapy naboru, dokumenty i drogę po przyjęciu do służby.
 published: 2026-12-23
 updated: 2026-12-27
 art: lina
 who: Policjanci i osoby spoza Policji
-difference: 13 prób sprawnościowych jednego dnia
+difference: 13 prób sprawnościowych w ciągu doby
 ---
-Centralny Pododdział Kontrterrorystyczny Policji „BOA” prowadzi osobny nabór do działań bojowych. Można zgłosić się także spoza Policji. [^boa-cywil]
+Centralny Pododdział Kontrterrorystyczny Policji „BOA” prowadzi nabór do działań bojowych także wśród osób spoza Policji. [^boa-dobor] O wyniku decyduje przede wszystkim test sprawności: 13 prób, z których trzeba zaliczyć każdą. [^rozporzadzenie]
 
-## Etapy
-1. Podanie, kwestionariusz i dokumenty. [^boa-dobor]
-2. Test wiedzy, taki jak w zwykłym naborze: 40 pytań w 40 minut, bez progu. [^boa-dobor]
-3. Test sprawności dla kontrterrorystów. [^boa-dobor]
-4. Badanie psychologiczne i rozmowa kwalifikacyjna. [^boa-dobor]
-5. Komisja lekarska i sprawdzenie danych. [^boa-dobor]
+## Najważniejsze w skrócie
+- Możesz zgłosić się z cywila, ale do BOA trafisz dopiero po szkoleniu i adaptacji. [^boa-cywil]
+- Jedna niezaliczona próba kończy cały test sprawności. [^rozporzadzenie]
+- Rozmowa odbywa się zaraz po teście sprawności, więc rozmawiasz po ogromnym wysiłku. [^rozporzadzenie]
+- Dokumenty składa się w Komendzie Głównej Policji, a nie w komendzie w swoim mieście. [^boa-dobor]
 
-## Test sprawności
-To 13 prób jednego dnia. Są wśród nich: [^boa-dobor]
-- bieg przez 12 minut,
-- pływanie na 200 m i nurkowanie na 25 m,
-- skok do wody z wieży 10 m,
-- podciąganie i tor przeszkód,
-- wejście na podest z obciążeniem,
-- walka w stójce i w parterze.
+## Czym zajmuje się BOA
+BOA razem z samodzielnymi pododdziałami w województwach tworzy służbę kontrterrorystyczną. Prowadzi ona działania kontrterrorystyczne. Wspiera też inne jednostki, gdy zagrożenie jest szczególne albo potrzeba specjalnego sprzętu i taktyki. [^ustawa]
 
-Niezaliczenie jednej próby kończy cały test. [^boa-dobor]
+| | BOA | Samodzielne pododdziały |
+| Komu podlegają | Komendantowi Głównemu Policji | Komendantom wojewódzkim i Stołecznemu |
+| Gdzie szukać naboru | Strona BOA na policja.pl | Strony komend wojewódzkich |
 
-Pełna lista to jeszcze wspinanie po linie, pompki na poręczach, wyciskanie sztangi, siady przez 2 minuty i próba wysokościowa. [^boa-cywil]
+Podległość określa ustawa. [^ustawa]
+
+## Kto może się zgłosić
+Wymagania formalne są takie same jak w całej Policji: polskie obywatelstwo, nieposzlakowana opinia, brak wyroku, pełnia praw publicznych i co najmniej wykształcenie średnie lub średnie branżowe. [^boa-dobor] Szczegóły zebraliśmy w poradniku [wymagania do Policji](/poradniki/wymagania-do-policji).
+
+## Etapy naboru
+1. **Dokumenty.** Podanie, kwestionariusz i kopie świadectw. [^boa-dobor]
+2. **Test wiedzy.** 40 pytań w 40 minut, taki jak w zwykłym naborze. Nie ma progu. [^boa-cywil]
+3. **Test sprawności.** 13 prób w ciągu 24 godzin. [^rozporzadzenie]
+4. **Rozmowa kwalifikacyjna.** Bezpośrednio po zaliczonym teście sprawności. [^rozporzadzenie]
+5. **Badanie psychologiczne.** Ocenia się także sprawność uwagi, pracę w zespole i skłonność do agresji. [^rozporzadzenie]
+6. **Komisja lekarska.** [^boa-dobor]
+7. **Sprawdzenie danych i dostępu do informacji niejawnych.** [^boa-dobor]
+
+## Minima w 13 próbach
+To najważniejsza tabela na tej stronie. Podajemy próg zaliczenia i wynik, który daje najwięcej punktów. [^rozporzadzenie]
+
+| Próba | Minimum | Najwyższa ocena |
+| Pływanie 200 m | 4:30 | 4:10 |
+| Pływanie pod wodą | 25 m | Zaliczone |
+| Skok do wody z 10 m | W ciągu 5 sekund | Zaliczone |
+| Tor przeszkód, dwa razy | 16:00 | 14:40 |
+| Lina 6 m bez pomocy nóg | 2 wejścia | Zaliczone |
+| Bieg przez 12 minut | 2800 m | 3200 m |
+| Wyciskanie sztangi o wadze ciała | 6 razy | 14 razy |
+| Podciąganie nachwytem | 15 razy | 23 razy |
+| Pompki na poręczach | 25 razy | 33 razy |
+| Siady przez 2 minuty | 80 razy | 100 razy |
+| Wejścia na podest z 20 kg, 2 minuty | 35 razy | 47 razy |
+| Ćwiczenia i walka | Bez rezygnacji | Zaliczone |
+| Próba wysokościowa | Skok w ciągu 5 sekund | Zaliczone |
+
+Kilka szczegółów, na których łatwo się potknąć: [^rozporzadzenie]
+- **Sztanga** ma wagę Twojego ciała zaokrągloną w górę do 2,5 kg. Przy 83 kg wyciskasz 85 kg.
+- **Lina** to dwa wejścia. Między nimi masz 5 sekund.
+- **Podciąganie** jest siłowe. Praca nóg i tułowia unieważnia powtórzenie.
+- **Pod wodą** nie może wynurzyć się żadna część ciała.
+- **Tor przeszkód** ma 20 przeszkód. Każdą pokonujesz do skutku, a zegar biegnie dalej.
+- **Walka** trwa godzinę: 30 minut w stójce i 30 w parterze. Wcześniej jest godzina rozgrzewki i ćwiczeń. Ochraniacz na zęby przynosisz własny.
 
 ## Ile punktów można zdobyć
 | Etap | Maksimum | Minimum |
 | Test wiedzy | 40 | Brak progu |
-| Test sprawności, działania bojowe | 65 | 33 |
-| Rozmowa, działania bojowe | 80 | 48 |
+| Test sprawności | 65 | 33 |
+| Rozmowa | 80 | 48 |
+| Razem | 185 | Każdy etap osobno |
 
-Rozmowa trwa do 40 minut. Ocenia się w niej dodatkowo, jak radzisz sobie ze stresem, gdy jesteś po wysiłku. Można za to dostać do 20 punktów. [^rozporzadzenie]
+W rozmowie do 20 punktów daje ocena, jak radzisz sobie ze stresem przy skrajnym zmęczeniu. Z tej części trzeba mieć co najmniej 12 punktów. Rozmowa trwa do 40 minut. [^rozporzadzenie]
 
-Na stanowiska wsparcia działań bojowych test jest inny. Ma 4 próby i najwyżej 20 punktów. [^rozporzadzenie]
+**Zaliczenie to nie to samo co dobry wynik.** Kto zrobi wszystkie próby na minimum, dostanie dokładnie 33 punkty z 65. Osiem prób jest ocenianych od 1 do 5, a pięć tylko na „zaliczone” za 5 punktów. To nasze wyliczenie z tabeli w rozporządzeniu.
 
-> W jednym z naborów z cywila do prób stanęło 13 osób. Wszystkie próby i rozmowę zaliczyły dwie. [^boa-cywil]
+## Stanowiska wsparcia: łatwiejszy test
+Przepisy przewidują osobny test dla komórki wsparcia działań bojowych. Ma 4 próby. [^rozporzadzenie]
+
+| Próba | Minimum |
+| Pływanie 50 m | 1:30 |
+| Bieg 1000 m | 5:30 |
+| Podciąganie | 4 razy |
+| Siady przez minutę | 30 razy |
+
+Ogłoszenie, które sprawdziliśmy 27 grudnia 2026 roku, dotyczy jednak tylko działań bojowych. [^boa-dobor]
+
+## Dokumenty i kontakt
+Przygotuj podanie do Komendanta Głównego Policji, kwestionariusz osobowy w częściach A i B oraz kopie dokumentów o wykształceniu, pracy i stosunku do służby wojskowej. [^boa-dobor]
+
+Wyślij je pocztą albo zanieś osobiście: Komenda Główna Policji, Biuro Kadr, Szkolenia i Obsługi Prawnej, Wydział Koordynacji Doboru i Szkolenia, ul. Puławska 148/150, 02-624 Warszawa. Telefony: 47 72 136 51, 47 72 564 46 i 47 72 126 50. [^boa-dobor]
+
+Ogłoszenie na 2026 rok podawało terminy 16 września i 30 grudnia. Liczba miejsc zależy od wakatów. [^boa-dobor] Terminów na 2027 rok jeszcze tam nie było, więc zadzwoń, zanim zaplanujesz przygotowania.
+
+## Dodatkowe punkty
+Najbardziej pasują do BOA uprawnienia ratownika medycznego i prac podwodnych, po 6 punktów. Po 5 punktów dają uprawnienia ratownika wodnego lub górskiego oraz prawo jazdy A, C i C+E, a 4 punkty uprawnienia instruktora sportów walki, strzelectwa lub nurkowania. [^boa-dobor] Resztę znajdziesz w poradniku o [punktach dodatkowych](/poradniki/punkty-dodatkowe-do-policji).
 
 ## Po przyjęciu
-Osoba z cywila przechodzi najpierw szkolenie podstawowe i adaptację w prewencji. Dopiero potem trafia do BOA. [^boa-cywil]
+Osoba z cywila przechodzi najpierw [szkolenie podstawowe](/poradniki/szkolenie-podstawowe-w-policji), a potem adaptację w [oddziale prewencji](/poradniki/oddzial-prewencji-policji). To obowiązuje wszystkich nowych policjantów, także przyszłych kontrterrorystów. Dopiero potem trafia się do BOA. [^boa-cywil]
 
-## Co warto wiedzieć wcześniej
-- Dodatkowe punkty mogą dać między innymi uprawnienia ratownika, prawo jazdy A, C lub C+E i języki. Aktualną listę podaje ogłoszenie. [^boa-dobor]
-- Samodzielne pododdziały kontrterrorystyczne przy komendach wojewódzkich ogłaszają swoje nabory osobno.
+> W naborze z czerwca 2024 roku do prób stanęło 13 osób. Wszystkie próby i rozmowę zaliczyły dwie. [^boa-cywil] To jeden nabór, więc nie traktuj go jak stałej zdawalności.
 
 ## Jak się przygotować
-- Zacznij od wody. Pływanie, nurkowanie i skok z wieży trudno wyćwiczyć w miesiąc.
-- Ćwicz próby jedną po drugiej, bo na teście wszystkie wypadają tego samego dnia.
-- Przygotuj się do rozmowy. BOA radzi, żeby znać podstawy działania jednostki i Policji. [^boa-cywil]
-- Nie odpuszczaj testu wiedzy. Nie ma progu, ale punkty liczą się do miejsca na liście.
+To nasze wskazówki, a nie oficjalny plan treningowy. Przed startem porozmawiaj z lekarzem i trenerem.
+
+1. **Najpierw sprawdź się.** W jednym tygodniu zmierz wszystko, co da się zmierzyć bez toru: bieg, basen, drążek, poręcze, siady i podest.
+2. **Zacznij od najsłabszej próby.** Jedna niezaliczona kończy test, więc 25 podciągnięć nie pomoże, gdy nie przepłyniesz 200 m.
+3. **Oswój wodę i wysokość.** Skok z 10 m trzeba wykonać w 5 sekund od komendy. Nurkowania nigdy nie ćwicz bez osoby, która Cię pilnuje.
+4. **Ćwicz na zmęczeniu.** Na teście próby idą jedna po drugiej. Raz w tygodniu połącz trzy lub cztery w jednym treningu.
+5. **Zostaw zapas.** Celuj w wynik o 10–15 procent lepszy od minimum, bo na teście będzie gorzej niż na treningu.
+6. **Naucz się mówić po wysiłku.** Zaraz po teście jest rozmowa. Poczytaj o Policji i BOA, a potem przećwicz [rozmowę kwalifikacyjną](/poradniki/rozmowa-kwalifikacyjna-policja).
+
+## Gdy się nie uda
+Po niezaliczonym teście sprawności albo rozmowie możesz zgłosić się znowu po 14 dniach. Po badaniu psychologicznym nabór można zacząć po 4 miesiącach, a samo badanie powtórzyć po 6. [^rozporzadzenie]
 
 ## Częste pytania
 ### Czy trzeba być wybitnym sportowcem?
-Według naczelnika z BOA nie trzeba wybitnych wyników w jednej dyscyplinie. Potrzebna jest wysoka sprawność we wszystkich próbach. [^boa-cywil]
+Według naczelnika z BOA nie trzeba być wybitnym w jednej dyscyplinie. Potrzebna jest wysoka sprawność we wszystkich próbach. [^boa-cywil]
 
-### Czy kobiety służą w BOA?
-Tak. Według artykułu Policji służą głównie w sztabie i zabezpieczeniu medycznym, czyli w komórkach wsparcia. [^boa-cywil] Przepisy nie zamykają kobietom drogi do zespołów bojowych.
+### Czy kobiety mogą służyć w BOA?
+Tak. Normy i próby są takie same dla wszystkich. [^rozporzadzenie] W lipcu 2024 roku kobiety służyły głównie w sztabie i zabezpieczeniu medycznym, a w zespołach bojowych nie było żadnej. [^boa-cywil]
 
-### Czym BOA różni się od pododdziałów wojewódzkich?
-BOA podlega Komendantowi Głównemu Policji. Samodzielne pododdziały podlegają komendantom wojewódzkim. [^ustawa]
+### Pracuję już w Policji. Czy mam ten sam test?
+Podobny, ale z innych przepisów. Dla policjantów, którzy chcą przejść do działań bojowych, test ma 14 prób, a do wsparcia 4. [^cbsp-test] Zapytaj o szczegóły w BOA.
+
+### Czy test wiedzy ma znaczenie, skoro nie ma progu?
+Tak. Jego punkty liczą się do miejsca na liście, a można zdobyć ich 40. [^rozporzadzenie] To więcej, niż zyskasz, poprawiając kilka prób z minimum na średni wynik. Zacznij od [pytań z odpowiedziami](/poradniki/pytania-do-testu-wiedzy-z-odpowiedziami).
