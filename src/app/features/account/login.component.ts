@@ -66,7 +66,24 @@ const TITLES: Record<Mode, string> = {
           <button type="button" class="btn mt-4" (click)="sentTo.set(null)">Zmień adres</button>
         </app-empty>
       } @else {
-        <h2 id="login" class="text-xl">{{ titles[mode()] }}</h2>
+        @if (mode() !== 'forgot') {
+          <div class="bg-sunken grid grid-cols-2 gap-1 rounded-md p-1">
+            @for (m of tabs; track m) {
+              <button
+                type="button"
+                class="min-h-11 rounded-md font-medium"
+                [class]="mode() === m ? 'bg-surface shadow-sm' : 'text-muted hover:text-ink'"
+                [attr.aria-pressed]="mode() === m"
+                (click)="show(m)"
+              >
+                {{ titles[m] }}
+              </button>
+            }
+          </div>
+        }
+        <h2 id="login" class="text-xl" [class.sr-only]="mode() !== 'forgot'">
+          {{ titles[mode()] }}
+        </h2>
         @if (mode() !== 'forgot' && account.google()) {
           <!-- Zwykły odnośnik: serwer od razu przekierowuje do Google. Wygląd według zasad Google. -->
           <a
@@ -91,7 +108,7 @@ const TITLES: Record<Mode, string> = {
                 d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
               />
             </svg>
-            Zaloguj się przez Google
+            {{ mode() === 'new' ? 'Załóż konto przez Google' : 'Zaloguj się przez Google' }}
           </a>
           <p class="text-muted mt-5 flex items-center gap-3 text-sm">
             <span class="border-line flex-1 border-t"></span>albo<span
@@ -134,12 +151,10 @@ const TITLES: Record<Mode, string> = {
           >
             Nie pamiętam hasła
           </button>
-          <div class="border-line mt-3 border-t pt-5">
-            <button type="button" class="btn w-full" (click)="show('new')">Załóż konto</button>
-            <p class="text-muted mt-3 text-sm">
-              Konto jest potrzebne do planu PRO, przypomnień i nauki na kilku urządzeniach.
-            </p>
-          </div>
+          <p class="border-line text-muted mt-3 border-t pt-4 text-sm">
+            Darmowy trening działa bez konta. Konto jest potrzebne do planu PRO, przypomnień i nauki
+            na kilku urządzeniach.
+          </p>
         } @else {
           <p class="text-muted mt-4">
             {{
@@ -170,13 +185,15 @@ const TITLES: Record<Mode, string> = {
               <a routerLink="/prywatnosc" class="text-accent underline">Prywatność</a>.
             </p>
           }
-          <button
-            type="button"
-            class="text-accent mt-2 min-h-11 text-sm underline"
-            (click)="show('login')"
-          >
-            Mam konto i hasło
-          </button>
+          @if (mode() === 'forgot') {
+            <button
+              type="button"
+              class="text-accent mt-2 min-h-11 text-sm underline"
+              (click)="show('login')"
+            >
+              Wróć do logowania
+            </button>
+          }
         }
       }
     </section>
@@ -188,12 +205,16 @@ export class LoginComponent {
   /** Powód nieudanego logowania przez Google. */
   readonly problem = input<string | null>(null);
 
+  /** Zacznij od zakładania konta. */
+  readonly create = input(false);
+
   protected readonly account = inject(AccountService);
   private readonly document = inject(DOCUMENT);
   protected readonly titles = TITLES;
+  protected readonly tabs = ['login', 'new'] as const;
   protected readonly link = linkedSignal(() => this.token());
   protected readonly error = linkedSignal(() => this.problem());
-  protected readonly mode = signal<Mode>('login');
+  protected readonly mode = linkedSignal<Mode>(() => (this.create() ? 'new' : 'login'));
   protected readonly sentTo = signal<string | null>(null);
   protected readonly visible = signal(false);
   protected readonly busy = signal(false);

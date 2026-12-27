@@ -44,6 +44,10 @@ export class AccountService {
 
   readonly status = signal<'loading' | 'ready' | 'unavailable'>('loading');
   readonly user = computed(() => this.me()?.user ?? null);
+  /** Napis na przycisku w nawigacji. Bez sieci nie wiemy, czy ktoś jest zalogowany. */
+  readonly label = computed(() =>
+    this.user() ? 'Moje konto' : this.status() === 'unavailable' ? 'Konto' : 'Zaloguj się',
+  );
   readonly google = computed(() => this.me()?.google === true);
   readonly salesOpen = computed(() => this.me()?.price.open ?? false);
   readonly price = computed(() => (this.salesOpen() ? zl(this.me()!.price.amount) : null));

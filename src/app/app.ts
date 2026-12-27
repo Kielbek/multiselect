@@ -1,8 +1,9 @@
 import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
-import { Component, DOCUMENT, computed, effect, inject } from '@angular/core';
+import { Component, DOCUMENT, afterNextRender, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { AccountService } from './core/services/account.service';
 import { PlanService } from './core/services/plan.service';
 import { PaywallService } from './core/services/paywall.service';
 import { QuestionBankService } from './core/services/question-bank.service';
@@ -135,11 +136,12 @@ const SKELETONS: Record<string, SkeletonKind> = {
             <div class="flex items-center gap-1">
               <a
                 routerLink="/konto"
-                routerLinkActive="side-on"
+                [routerLinkActive]="account.user() ? 'side-on' : ''"
                 ariaCurrentWhenActive="page"
-                class="side-link min-h-11 flex-1"
+                class="min-h-11 flex-1"
+                [class]="account.user() ? 'side-link' : 'btn btn-primary'"
               >
-                Konto
+                {{ account.label() }}
                 @if (plan.isPro() && !plan.isDemo()) {
                   <app-pro-badge class="ml-auto" />
                 }
@@ -187,14 +189,18 @@ const SKELETONS: Record<string, SkeletonKind> = {
                   <button
                     type="button"
                     class="btn gap-1 whitespace-nowrap"
+                    [class.max-sm:hidden]="!account.user()"
                     (click)="paywall.open('fullBank')"
                   >
                     <span class="max-sm:sr-only">Poznaj</span> PRO
                   </button>
                 }
-                <ng-container [ngTemplateOutlet]="themeButton" />
+                <!-- Na telefonie zmiana motywu jest w menu, żeby zmieścić logowanie. -->
+                <div class="max-sm:hidden">
+                  <ng-container [ngTemplateOutlet]="themeButton" />
+                </div>
+                <a routerLink="/konto" class="btn whitespace-nowrap">{{ account.label() }}</a>
                 @if (!shell()) {
-                  <a routerLink="/konto" class="side-link min-h-11 max-lg:hidden">Konto</a>
                   <a routerLink="/pulpit" class="btn btn-primary whitespace-nowrap max-sm:hidden"
                     >Otwórz trening</a
                   >
@@ -291,6 +297,7 @@ const SKELETONS: Record<string, SkeletonKind> = {
   `,
 })
 export class App {
+  protected readonly account = inject(AccountService);
   protected readonly plan = inject(PlanService);
   protected readonly paywall = inject(PaywallService);
   protected readonly bank = inject(QuestionBankService);
@@ -409,6 +416,7 @@ export class App {
   constructor() {
     // Nagłówek strony jest przyklejony, więc cel linku „#” musi stanąć pod nim.
     inject(ViewportScroller).setOffset([0, 80]);
+    afterNextRender(() => void this.account.ensure());
     effect(() => {
       if (this.shell()) this.install.start();
     });

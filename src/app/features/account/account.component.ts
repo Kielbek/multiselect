@@ -29,7 +29,9 @@ const GOOGLE: Record<string, string> = {
   ],
   template: `
     <div class="page max-w-3xl space-y-5">
-      <h1 class="text-2xl">Konto</h1>
+      <h1 class="text-2xl">
+        {{ account.status() === 'ready' && !account.user() ? 'Logowanie' : 'Konto' }}
+      </h1>
 
       @if (error(); as text) {
         <p role="alert" class="bg-bad-soft text-bad rounded-md p-4">{{ text }}</p>
@@ -53,7 +55,7 @@ const GOOGLE: Record<string, string> = {
           </div>
         </app-empty>
       } @else if (!account.user()) {
-        <app-login [problem]="problem()" />
+        <app-login [problem]="problem()" [create]="tryb() === 'nowe'" />
       } @else {
         @if (account.user(); as user) {
           @if (platnosc() === 'ok' && !user.active) {
@@ -73,8 +75,8 @@ const GOOGLE: Record<string, string> = {
             <p class="text-muted mt-1 break-all">{{ user.email }}</p>
             @if (user.active) {
               <p class="mt-2">Dostęp nie ma limitu czasu.</p>
-              <a routerLink="/pulpit" class="btn btn-primary mt-4">Otwórz trening</a>
             }
+            <a routerLink="/pulpit" class="btn btn-primary mt-4">Otwórz trening</a>
           </section>
 
           @if (!user.active) {
@@ -226,6 +228,8 @@ const GOOGLE: Record<string, string> = {
 export class AccountComponent implements OnInit {
   /** Z adresu po powrocie z płatności. */
   readonly platnosc = input<string>();
+  /** „nowe” otwiera od razu zakładanie konta. */
+  readonly tryb = input<string>();
   protected readonly account = inject(AccountService);
   private readonly document = inject(DOCUMENT);
 

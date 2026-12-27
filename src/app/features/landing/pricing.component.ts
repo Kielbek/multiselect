@@ -53,9 +53,12 @@ import STATS from '../../../content/stats.json';
       </table>
       <div class="mt-8 flex flex-wrap gap-3 sm:justify-end">
         <a routerLink="/pulpit" class="btn px-6 max-sm:w-full">Zacznij za darmo</a>
-        <a routerLink="/konto" class="btn btn-primary px-6 max-sm:w-full">{{
-          account.salesOpen() ? 'Kup PRO' : 'Załóż konto'
-        }}</a>
+        <a
+          routerLink="/konto"
+          [queryParams]="account.user() ? {} : { tryb: 'nowe' }"
+          class="btn btn-primary px-6 max-sm:w-full"
+          >{{ account.salesOpen() ? 'Kup PRO' : 'Załóż konto' }}</a
+        >
       </div>
     </div>
   `,

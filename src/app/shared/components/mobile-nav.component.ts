@@ -2,7 +2,9 @@ import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { InstallService } from '../../core/services/install.service';
+import { AccountService } from '../../core/services/account.service';
 import { PlanService } from '../../core/services/plan.service';
+import { ThemeService } from '../../core/services/theme.service';
 import { IconComponent } from '../ui/icon.component';
 import { ProBadgeComponent } from '../ui/pro-badge.component';
 
@@ -61,7 +63,16 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
             <app-icon class="size-6" name="close" />
           </button>
         </div>
-        <ul class="divide-line border-line mt-1 divide-y border-t">
+        @if (account.user(); as user) {
+          <a routerLink="/konto" class="btn mt-2 w-full">Moje konto</a>
+          <p class="text-muted mt-2 truncate text-center text-sm">{{ user.email }}</p>
+        } @else {
+          <div class="mt-2 grid grid-cols-2 gap-3">
+            <a routerLink="/konto" class="btn btn-primary">Zaloguj się</a>
+            <a routerLink="/konto" [queryParams]="{ tryb: 'nowe' }" class="btn">Załóż konto</a>
+          </div>
+        }
+        <ul class="divide-line border-line mt-4 divide-y border-t">
           @for (l of more; track l.path) {
             <li>
               <a
@@ -77,6 +88,16 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
               </a>
             </li>
           }
+          <li class="sm:hidden">
+            <button
+              type="button"
+              class="flex min-h-12 w-full items-center justify-between"
+              (click)="theme.toggle()"
+            >
+              {{ theme.dark() ? 'Włącz jasny motyw' : 'Włącz ciemny motyw' }}
+              <app-icon [name]="theme.dark() ? 'sun' : 'moon'" />
+            </button>
+          </li>
         </ul>
         @if (install.mode() === 'button') {
           <button
@@ -97,6 +118,8 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
   `,
 })
 export class MobileNavComponent {
+  protected readonly account = inject(AccountService);
+  protected readonly theme = inject(ThemeService);
   protected readonly plan = inject(PlanService);
   protected readonly install = inject(InstallService);
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('sheet');
@@ -109,7 +132,6 @@ export class MobileNavComponent {
   ] as const;
   protected readonly more = [
     { path: '/rekrutacja', label: 'Moja rekrutacja', pro: false },
-    { path: '/konto', label: 'Konto', pro: false },
     { path: '/cennik', label: 'Cennik', pro: false },
     { path: '/rozmowa', label: 'Rozmowa z psychologiem', pro: true },
     { path: '/baza', label: 'Baza pytań', pro: false },
