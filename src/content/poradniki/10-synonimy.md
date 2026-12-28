@@ -3,7 +3,7 @@ slug: synonimy-i-antonimy
 title: Synonimy i antonimy do testu do Policji: jak ćwiczyć
 description: Policja zaleca ćwiczenie synonimów i antonimów przed testem. Zobacz przykłady, metodę na trudne słowa i zacznij krótki trening.
 published: 2026-12-23
-updated: 2026-12-27
+updated: 2026-12-29
 art: slowa
 topic: testy
 cta: mini-verbal
@@ -36,6 +36,34 @@ Najwięcej punktów ucieka na pomyleniu poleceń. Synonim znaczy to samo, antoni
 | powściągliwy | opanowany | wylewny |
 | marginalny | drugorzędny | kluczowy |
 
+### Słowa o ludziach
+| Słowo | Synonim | Antonim |
+| arogancki | wyniosły | pokorny |
+| elokwentny | wymowny | małomówny |
+| empatyczny | współczujący | nieczuły |
+| infantylny | dziecinny | dojrzały |
+| rygorystyczny | surowy | łagodny |
+| apatia | zobojętnienie | zapał |
+
+### Słowa o sprawach i sytuacjach
+| Słowo | Synonim | Antonim |
+| enigmatyczny | zagadkowy | jednoznaczny |
+| ewidentny | oczywisty | wątpliwy |
+| jawny | otwarty | tajny |
+| precyzyjny | dokładny | nieścisły |
+| prozaiczny | zwyczajny | niezwykły |
+| unikatowy | wyjątkowy | pospolity |
+| deficyt | niedobór | nadmiar |
+| stagnacja | zastój | rozwój |
+| konsensus | zgoda | niezgoda |
+
+### Czynności
+| Słowo | Synonim | Antonim |
+| kontynuować | ciągnąć dalej | przerwać |
+| respektować | przestrzegać | łamać |
+| aprobować | zgadzać się | sprzeciwiać się |
+| negować | zaprzeczać | potwierdzać |
+
 Zasłoń dwie prawe kolumny i odpowiadaj z pamięci. Potem odwróć: z synonimu odgadnij słowo.
 
 ## Słowa, które łatwo pomylić
@@ -43,6 +71,10 @@ Zasłoń dwie prawe kolumny i odpowiadaj z pamięci. Potem odwróć: z synonimu 
 - **Efektowny i efektywny.** Efektowny robi wrażenie, efektywny daje wynik.
 - **Bynajmniej i przynajmniej.** „Bynajmniej” znaczy „wcale nie”.
 - **Spolegliwy.** W słownikach pierwsze znaczenie to „taki, na którym można polegać”, choć wiele osób używa go w sensie „uległy”.
+- **Autorytarny i autorytatywny.** Autorytarny narzuca swoją wolę, autorytatywny jest wiarygodny i godny zaufania.
+- **Oportunista.** To ktoś, kto zmienia poglądy dla korzyści. Nie ma nic wspólnego ze stawianiem oporu.
+- **Dylemat.** To trudny wybór między dwiema możliwościami, a nie każdy problem.
+- **Pejoratywny.** Znaczy „ujemny, niepochlebny”. Mówi się tak na przykład o słowach.
 
 ## Metoda na nieznane słowo
 1. Poszukaj znanego rdzenia lub przedrostka. „Anty-” i „a-” zwykle przeczą.
@@ -59,6 +91,24 @@ Zasłoń dwie prawe kolumny i odpowiadaj z pamięci. Potem odwróć: z synonimu 
 **Wybierz antonim słowa „pobieżny”:** a) szybki, b) dokładny, c) powierzchowny, d) spóźniony.
 
 Odpowiedź „powierzchowny” kusi, bo znaczy prawie to samo. To jednak synonim. Pytanie jest o przeciwieństwo, więc poprawna jest odpowiedź b.
+
+## Sprawdź się: 10 pytań
+Czytaj uważnie, bo polecenia są pomieszane. Daj sobie 3 minuty.
+
+1. **Synonim** słowa „infantylny”: a) dojrzały, b) dziecinny, c) niewinny, d) wesoły.
+2. **Antonim** słowa „deficyt”: a) niedobór, b) strata, c) nadmiar, d) oszczędność.
+3. **Synonim** słowa „stagnacja”: a) zastój, b) rozwój, c) ruch, d) pośpiech.
+4. **Antonim** słowa „ewidentny”: a) oczywisty, b) wątpliwy, c) jasny, d) prawdziwy.
+5. **Synonim** słowa „oponent”: a) sojusznik, b) widz, c) sędzia, d) przeciwnik.
+6. **Antonim** słowa „rygorystyczny”: a) surowy, b) dokładny, c) łagodny, d) leniwy.
+7. **Synonim** słowa „enigmatyczny”: a) zagadkowy, b) energiczny, c) jednoznaczny, d) smutny.
+8. **Antonim** słowa „apatia”: a) zobojętnienie, b) zapał, c) smutek, d) choroba.
+9. **Synonim** słowa „respektować”: a) łamać, b) omijać, c) odpoczywać, d) przestrzegać.
+10. **Antonim** słowa „prozaiczny”: a) zwyczajny, b) nudny, c) niezwykły, d) długi.
+
+**Odpowiedzi:** 1b, 2c, 3a, 4b, 5d, 6c, 7a, 8b, 9d, 10c.
+
+Jeśli błąd wziął się z pomylenia synonimu z antonimem, popraw czytanie poleceń, a nie słownictwo. Jeśli z nieznanego słowa, dopisz je do swojej listy.
 
 ## Częste pytania
 ### Ile takich zadań jest na teście?

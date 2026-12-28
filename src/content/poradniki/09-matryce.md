@@ -1,9 +1,9 @@
 ---
 slug: matryce-i-ciagi-figur
 title: Matryce i ciągi figur: jak je rozwiązywać
-description: Metoda krok po kroku na matryce 3 na 3, ciągi figur i analogie. Trzy zadania z rozwiązaniem i lista najczęstszych pułapek.
+description: Metoda krok po kroku na matryce 3 na 3, ciągi figur i analogie. Pięć zadań z rozwiązaniem i lista najczęstszych pułapek.
 published: 2026-12-23
-updated: 2026-12-27
+updated: 2026-12-29
 art: matryca
 topic: testy
 cta: mini-figural
@@ -21,6 +21,14 @@ Spróbuj:
 
 ![pytanie](grafika-001)
 
+### Rozwiązanie krok po kroku
+1. **Cechy.** Zmienia się kształt i wypełnienie. Liczba i wielkość są stałe, więc je pomijasz.
+2. **Kształt.** W każdym wierszu jest trójkąt, koło i kwadrat. W trzecim brakuje koła.
+3. **Wypełnienie.** W każdym wierszu jest pole puste, szare i czarne. W trzecim brakuje pustego.
+4. **Wynik.** Puste koło. Sprawdź jeszcze kolumnę: tam też każdy kształt i każde wypełnienie ma być raz.
+
+Kolumna to darmowe sprawdzenie. Jeśli wiersz i kolumna dają tę samą odpowiedź, możesz iść dalej.
+
 ## Reguły, które wracają najczęściej
 | Reguła | Po czym ją poznasz |
 | Obrót | Ta sama figura, zmienia się tylko kierunek |
@@ -32,6 +40,11 @@ Spróbuj:
 
 Gdy utkniesz, przejdź tabelę od góry do dołu. Po kilkunastu zadaniach będziesz to robić bez patrzenia.
 
+## Metoda na nakładanie figur
+Gdy pola składają się z samych linii, wyobraź sobie, że kładziesz pierwsze na drugie. Potem zadaj jedno pytanie: co się dzieje z linią, która jest w obu polach? Może zostać albo zniknąć.
+
+![pytanie](grafika-002)
+
 ## Metoda na ciągi
 Każdy element ma zwykle własny rytm. Zasłoń resztę i śledź tylko jeden: najpierw duży kształt, potem mały.
 
@@ -41,6 +54,11 @@ Każdy element ma zwykle własny rytm. Zasłoń resztę i śledź tylko jeden: n
 Powiedz pełnym zdaniem, co zmieniło się między pierwszą a drugą figurą. To samo zdanie zastosuj do trzeciej.
 
 ![pytanie](grafika-008)
+
+## Metoda na obrót i odbicie
+Wybierz w figurze jeden charakterystyczny róg i sprawdź, co leży obok niego, idąc zgodnie z ruchem wskazówek zegara. Po obrocie kolejność zostaje taka sama. Po odbiciu jest odwrotna.
+
+![pytanie](grafika-006)
 
 ## Najczęstsze pułapki
 - **Obrót i odbicie lustrzane to nie to samo.** Obróconą figurę dopasujesz bez podnoszenia kartki, odbitej nie.
@@ -55,6 +73,14 @@ Powiedz pełnym zdaniem, co zmieniło się między pierwszą a drugą figurą. T
 Po błędnej odpowiedzi nie przechodź dalej od razu. Znajdź cechę, która wyklucza Twój wybór.
 
 > To typowe zadania z testów zdolności, ułożone przez nas. Nie pochodzą z testu Ravena ani z innego testu Policji. Listę używanych testów omawia poradnik [testy psychologiczne w Policji](/poradniki/testy-psychologiczne-w-policji).
+
+## Gdy utkniesz między dwiema odpowiedziami
+| Pytanie do siebie | Co z tego wynika |
+| Czym różnią się te dwie odpowiedzi? | Tę cechę trzeba jeszcze sprawdzić |
+| Czy ta cecha zmienia się w pierwszym wierszu? | Jeśli nie, w trzecim też ma być stała |
+| Czy zgadza się w kolumnie? | Zła odpowiedź zwykle psuje kolumnę |
+
+Nie patrz wtedy na całą matrycę od nowa. Porównaj tylko te dwie odpowiedzi.
 
 ## Częste pytania
 ### Czy da się poprawić wynik ćwiczeniem?
