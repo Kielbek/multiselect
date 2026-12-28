@@ -201,8 +201,8 @@ const SKELETONS: Record<string, SkeletonKind> = {
                 </div>
                 <a routerLink="/konto" class="btn whitespace-nowrap">{{ account.label() }}</a>
                 @if (!shell()) {
-                  <a routerLink="/pulpit" class="btn btn-primary whitespace-nowrap max-sm:hidden"
-                    >Otwórz trening</a
+                  <a routerLink="/testy" class="btn btn-primary whitespace-nowrap max-sm:hidden"
+                    >Zacznij test</a
                   >
                 }
               </div>
@@ -309,6 +309,7 @@ export class App {
 
   protected readonly stats = STATS;
   protected readonly siteLinks = [
+    { path: '/testy', label: 'Testy' },
     { path: '/poradniki', label: 'Poradniki' },
     { path: '/jednostki', label: 'Jednostki' },
     { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend' },
@@ -323,7 +324,7 @@ export class App {
       name: 'Nauka',
       links: [
         { path: '/pulpit', label: 'Pulpit' },
-        { path: '/trening', label: 'Trening', pro: true },
+        { path: '/testy', label: 'Testy' },
         { path: '/powtorki', label: 'Powtórki' },
         { path: '/rozmowa', label: 'Rozmowa', pro: true },
         { path: '/baza', label: 'Baza pytań' },
@@ -367,7 +368,7 @@ export class App {
     {
       name: 'Aplikacja',
       links: [
-        { path: '/pulpit', label: 'Trening' },
+        { path: '/testy', label: 'Testy' },
         { path: '/cennik', label: 'Cennik' },
         { path: '/pomoc', label: 'Pomoc' },
         { path: '/kontakt', label: 'Kontakt' },
@@ -409,7 +410,7 @@ export class App {
   );
   /** Widoki aplikacji mają na komputerze pasek boczny, a strony z treścią nagłówek. */
   protected readonly shell = computed(
-    () => !this.focused() && (this.trainer() || /^\/(konto|rekrutacja)/.test(this.url())),
+    () => !this.focused() && (this.trainer() || /^\/(konto|rekrutacja|testy)/.test(this.url())),
   );
   /** W trakcie sesji ukrywamy nawigację, żeby nic nie rozpraszało. */
   protected readonly focused = computed(() => this.url().startsWith('/sesja'));

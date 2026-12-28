@@ -70,7 +70,7 @@ export const FREE_PRESETS = {
   'knowledge-exam': KNOWLEDGE_EXAM,
   diagnostic: {
     preset: 'diagnostic',
-    title: 'Test diagnostyczny',
+    title: 'Próbny test MultiSelect',
     mode: 'exam',
     count: 24,
     categories: PSYCH_CATEGORIES,

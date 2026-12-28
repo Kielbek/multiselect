@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { shuffle } from '../logic/sampling';
-import { SessionConfig } from '../models/question.model';
+import { PSYCH_CATEGORIES, SessionConfig } from '../models/question.model';
 import { AccountService } from './account.service';
 import { HistoryService } from './history.service';
 import { PaywallService } from './paywall.service';
@@ -32,6 +32,8 @@ export class SessionLauncherService {
       void this.router.navigate(['/pulpit']);
       return;
     }
+    // Strony z treścią nie przechodzą przez bramkę banku, więc przerwaną sesję wczytujemy tutaj.
+    this.engine.restore();
     this.start(typeof config === 'function' ? config() : config);
   }
 
@@ -50,6 +52,18 @@ export class SessionLauncherService {
 
   free(preset: keyof typeof FREE_PRESETS): void {
     void this.launch(FREE_PRESETS[preset]);
+  }
+
+  /** Długość jak w prawdziwym badaniu: około 400 pytań (KWP w Poznaniu). */
+  simulation(): void {
+    void this.launch({
+      preset: 'custom',
+      title: 'Pełna symulacja MultiSelect',
+      mode: 'exam',
+      count: 400,
+      categories: PSYCH_CATEGORIES,
+      timeFactor: 1,
+    });
   }
 
   /** Jeden temat testu wiedzy. Najpierw pytania, które idą najgorzej lub są nowe. */

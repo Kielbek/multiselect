@@ -52,7 +52,7 @@ import STATS from '../../../content/stats.json';
         </tbody>
       </table>
       <div class="mt-8 flex flex-wrap gap-3 sm:justify-end">
-        <a routerLink="/pulpit" class="btn px-6 max-sm:w-full">Zacznij za darmo</a>
+        <a routerLink="/testy" class="btn px-6 max-sm:w-full">Zacznij za darmo</a>
         <a
           routerLink="/konto"
           [queryParams]="account.user() ? {} : { tryb: 'nowe' }"
@@ -76,7 +76,7 @@ export class PricingComponent {
     ['Próbny test wiedzy, 40 pytań w 40 minut', '1 zestaw', 'nowe pytania'],
     ['Zadania graficzne', STATS.figuralFree, STATS.figural],
     ['Codzienna nauka z powtórkami', 'tak', 'tak'],
-    ['Test diagnostyczny', 'tak', 'tak'],
+    ['Próbny test MultiSelect (24 zadania)', 'tak', 'tak'],
     ['Własny trening: kategorie i długość', 'nie', 'tak'],
     ['Symulacja na czas, 400 pytań', 'nie', 'tak'],
     ['Raport par kontrolnych', '2 pary', 'wszystkie'],

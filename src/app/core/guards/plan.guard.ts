@@ -22,13 +22,13 @@ export const bankGuard: CanActivateFn = async () => {
   return true;
 };
 
-/** Wpuszcza na trasę PRO albo wraca na pulpit i otwiera okno PRO. */
+/** Wpuszcza na trasę PRO albo wraca do listy testów i otwiera okno PRO. */
 export const featureGuard =
   (feature: Feature): CanActivateFn =>
   () => {
     if (inject(PlanService).can(feature)) return true;
     inject(PaywallService).open(feature);
-    return inject(Router).createUrlTree(['/pulpit']);
+    return inject(Router).createUrlTree(['/testy']);
   };
 
 export const activeSessionGuard: CanActivateFn = () =>

@@ -125,7 +125,7 @@ export class MobileNavComponent {
 
   protected readonly tabs = [
     { path: '/pulpit', label: 'Pulpit', icon: 'home' },
-    { path: '/trening', label: 'Trening', icon: 'training' },
+    { path: '/testy', label: 'Testy', icon: 'training' },
     { path: '/powtorki', label: 'Powtórki', icon: 'repeat' },
     { path: '/poradniki', label: 'Poradniki', icon: 'book' },
   ] as const;

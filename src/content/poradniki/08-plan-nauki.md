@@ -18,7 +18,7 @@ Najlepiej pamięta się to, co przypominasz sobie w odstępach, a nie to, co czy
 W trenerze robi to za Ciebie „Dzisiejsza nauka”. Podaj datę testu, a aplikacja rozłoży nowe zadania na pozostałe dni.
 
 ## Od czego zacząć pierwszego dnia
-1. Zrób [test diagnostyczny](/poradniki/test-multiselect-policja) bez przygotowania. Wynik ma pokazać braki, a nie dać satysfakcję.
+1. Zrób [próbny test MultiSelect](/testy) bez przygotowania. Wynik ma pokazać braki, a nie dać satysfakcję.
 2. Zapisz dwa najsłabsze obszary. Od nich zaczynasz.
 3. Sprawdź jedną próbę sprawności, najlepiej tę, której się boisz.
 4. Wpisz datę testu do kalendarza i policz tygodnie.
@@ -34,7 +34,7 @@ Tak dzieli punkty rozporządzenie. [^rozporzadzenie] Wniosek jest prosty: sprawn
 
 ## Rozkład
 | Tydzień | Codziennie | Raz w tygodniu |
-| 1 | 15 minut zadań bez limitu czasu | Test diagnostyczny na początek |
+| 1 | 15 minut zadań bez limitu czasu | Próbny test MultiSelect na początek |
 | 2 | 15 minut zadań i 10 minut testu wiedzy | Słabe obszary z raportu |
 | 3 | 15 minut powtórek i 15 minut testu wiedzy | Symulacja na czas |
 | 4 | Same powtórki, bez nowego materiału | Symulacja 4 dni przed testem |

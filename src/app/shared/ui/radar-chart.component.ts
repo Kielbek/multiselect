@@ -13,7 +13,7 @@ const point = (i: number, n: number, r: number) => {
   template: `
     <div class="relative">
       <svg
-        viewBox="-165 -128 330 256"
+        viewBox="-185 -128 370 256"
         class="mx-auto block w-full max-w-md"
         role="img"
         [attr.aria-label]="summary()"

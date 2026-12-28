@@ -27,8 +27,8 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
             Przygotuj się do<br />testów do Policji
           </h1>
           <p class="text-muted mt-5 max-w-lg text-base leading-relaxed sm:text-lg">
-            Rozwiąż 24 zadania na czas. W raporcie sprawdzisz swoje odpowiedzi i zobaczysz, co
-            jeszcze warto przećwiczyć.
+            Zrób próbny test MultiSelect: 24 zadania na czas. W raporcie sprawdzisz odpowiedzi i
+            zobaczysz, co jeszcze przećwiczyć.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
             <button
@@ -36,12 +36,12 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
               class="btn btn-primary min-h-13 px-6 text-base max-sm:w-full"
               (click)="launcher.free('diagnostic')"
             >
-              Zrób test diagnostyczny
+              Zacznij test MultiSelect
             </button>
             <a
-              routerLink="/poradniki/jak-dostac-sie-do-policji"
-              class="flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline max-sm:hidden"
-              >Etapy rekrutacji <app-icon name="arrow"
+              routerLink="/testy"
+              class="flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
+              >Wszystkie testy <app-icon name="arrow"
             /></a>
           </div>
           <p class="text-muted mt-3 text-sm max-sm:text-center">

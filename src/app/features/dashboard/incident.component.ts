@@ -30,7 +30,7 @@ function restore(): Progress {
   selector: 'app-incident',
   imports: [RouterLink],
   template: ` <div class="page max-w-3xl!">
-    <a routerLink="/pulpit" class="text-accent font-medium">← Pulpit</a>
+    <a routerLink="/testy" class="text-accent font-medium">← Testy</a>
     <h1 class="mt-4 text-3xl">Pamięć zdarzeń</h1>
     <section class="panel mt-6">
       <p class="text-muted text-sm">Zdarzenie {{ state().index + 1 }} z {{ total }}</p>

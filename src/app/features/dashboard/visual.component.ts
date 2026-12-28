@@ -60,7 +60,7 @@ export function cubeRound() {
   selector: 'app-visual',
   imports: [RouterLink, CubeComponent, PhotoComponent],
   template: ` <div class="page max-w-3xl!">
-    <a routerLink="/pulpit" class="text-accent text-sm font-medium">← Pulpit</a>
+    <a routerLink="/testy" class="text-accent text-sm font-medium">← Testy</a>
     <h1 class="mt-4 text-3xl">Trening wzrokowy</h1>
     <p class="text-muted mt-2">
       Ćwicz we własnym tempie. Wynik tej serii nie wpływa na raport diagnostyczny.

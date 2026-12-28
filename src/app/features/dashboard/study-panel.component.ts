@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReminderService } from '../../core/services/reminder.service';
 import { CATEGORY_LABELS, Category } from '../../core/models/question.model';
@@ -62,33 +62,37 @@ import { plural } from '../../shared/ui/format';
             Kiedy masz test?
           }
         </p>
-        <ol class="mt-3 grid grid-cols-7 gap-1 text-sm tabular-nums">
-          @for (d of study.calendar(); track d.day) {
-            <li
-              class="border-line grid h-11 place-items-center rounded-md border"
-              [class]="
-                (d.done
-                  ? 'bg-ink! text-page! font-bold '
-                  : d.today || d.exam
-                    ? 'bg-raised '
-                    : 'text-muted bg-raised/60 ') +
-                (d.today ? 'outline-ink outline-2 outline-offset-1 ' : '') +
-                (d.exam ? 'border-bad! text-bad! border-2 font-bold' : '')
-              "
-            >
-              @if (d.exam) {
-                <span class="sr-only">{{ +d.day.slice(8) }}</span>test
-              } @else {
-                <span
-                  >{{ +d.day.slice(8)
-                  }}<span class="sr-only"
-                    >{{ d.today ? ', dziś' : '' }}{{ d.done ? ', nauka zrobiona' : '' }}</span
-                  ></span
-                >
-              }
-            </li>
-          }
-        </ol>
+        @if (showCalendar()) {
+          <ol class="mt-3 grid grid-cols-7 gap-1 text-sm tabular-nums">
+            @for (d of study.calendar(); track d.day) {
+              <li
+                class="border-line grid h-11 place-items-center rounded-md border"
+                [class]="
+                  (d.done
+                    ? 'bg-ink! text-page! font-bold '
+                    : d.today || d.exam
+                      ? 'bg-raised '
+                      : 'text-muted bg-raised/60 ') +
+                  (d.today ? 'outline-ink outline-2 outline-offset-1 ' : '') +
+                  (d.exam ? 'border-bad! text-bad! border-2 font-bold' : '')
+                "
+              >
+                @if (d.exam) {
+                  <span class="sr-only">{{ +d.day.slice(8) }}</span>test
+                } @else {
+                  <span
+                    >{{ +d.day.slice(8)
+                    }}<span class="sr-only"
+                      >{{ d.today ? ', dziś' : '' }}{{ d.done ? ', nauka zrobiona' : '' }}</span
+                    ></span
+                  >
+                }
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="text-muted mt-2">Podaj datę, a rozłożymy naukę na dni.</p>
+        }
         <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           <app-date
             class="flex items-center gap-3"
@@ -110,39 +114,46 @@ import { plural } from '../../shared/ui/format';
       </div>
     </section>
 
-    <section class="panel mt-5" aria-labelledby="mastered">
-      <h2 id="mastered" class="text-lg">Opanowane zadania</h2>
-      <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
-        @for (p of study.progress(); track p.category) {
-          <li [class]="tones[p.category]">
-            <div class="flex justify-between gap-3">
-              <span [id]="'p-' + p.category">{{ labels[p.category] }}</span>
-              <span class="text-muted tabular-nums">{{ p.mastered }} z {{ p.total }}</span>
-            </div>
-            <div
-              class="cells mt-2.5"
-              role="progressbar"
-              [attr.aria-labelledby]="'p-' + p.category"
-              aria-valuemin="0"
-              [attr.aria-valuemax]="p.total"
-              [attr.aria-valuenow]="p.mastered"
-            >
-              @for (c of cells(p); track $index) {
-                <i [class]="c"></i>
-              }
-            </div>
-          </li>
-        }
-      </ul>
-      <p class="text-muted mt-4 text-sm">
-        Jedna kratka to jedno zadanie. Najjaśniejsza czeka, średnia jest rozpoczęta, a
-        najciemniejsza opanowana po trzech poprawnych odpowiedziach.
-      </p>
-    </section>
+    @if (started()) {
+      <section class="panel mt-5" aria-labelledby="mastered">
+        <h2 id="mastered" class="text-lg">Opanowane zadania</h2>
+        <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
+          @for (p of study.progress(); track p.category) {
+            <li [class]="tones[p.category]">
+              <div class="flex justify-between gap-3">
+                <span [id]="'p-' + p.category">{{ labels[p.category] }}</span>
+                <span class="text-muted tabular-nums">{{ p.mastered }} z {{ p.total }}</span>
+              </div>
+              <div
+                class="cells mt-2.5"
+                role="progressbar"
+                [attr.aria-labelledby]="'p-' + p.category"
+                aria-valuemin="0"
+                [attr.aria-valuemax]="p.total"
+                [attr.aria-valuenow]="p.mastered"
+              >
+                @for (c of cells(p); track $index) {
+                  <i [class]="c"></i>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+        <p class="text-muted mt-4 text-sm">
+          Jedna kratka to jedno zadanie. Najjaśniejsza czeka, średnia jest rozpoczęta, a
+          najciemniejsza opanowana po trzech poprawnych odpowiedziach.
+        </p>
+      </section>
+    }
   `,
 })
 export class StudyPanelComponent {
+  /** Nowa osoba nie widzi jeszcze pustych statystyk. */
+  readonly started = input(false);
   protected readonly study = inject(StudyService);
+  protected readonly showCalendar = computed(() =>
+    this.study.calendar().some((d) => d.done || d.exam),
+  );
   protected readonly reminders = inject(ReminderService);
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly labels = CATEGORY_LABELS;

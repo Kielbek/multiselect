@@ -51,7 +51,7 @@ const GOOGLE: Record<string, string> = {
           <p>Konta są chwilowo niedostępne. Darmowy trening działa bez nich.</p>
           <div class="mt-4 flex flex-wrap gap-3">
             <button type="button" class="btn" (click)="account.refresh()">Spróbuj ponownie</button>
-            <a routerLink="/pulpit" class="btn btn-primary">Otwórz trening</a>
+            <a routerLink="/pulpit" class="btn btn-primary">Otwórz pulpit</a>
           </div>
         </app-empty>
       } @else if (!account.user()) {
@@ -76,7 +76,7 @@ const GOOGLE: Record<string, string> = {
             @if (user.active) {
               <p class="mt-2">Dostęp nie ma limitu czasu.</p>
             }
-            <a routerLink="/pulpit" class="btn btn-primary mt-4">Otwórz trening</a>
+            <a routerLink="/pulpit" class="btn btn-primary mt-4">Otwórz pulpit</a>
           </section>
 
           @if (!user.active) {

@@ -7,6 +7,7 @@ import { appConfig } from './app.config';
 const serverRoutes: ServerRoute[] = [
   ...[
     '',
+    'testy',
     'poradniki',
     'jednostki',
     'cennik',

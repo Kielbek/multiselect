@@ -72,7 +72,7 @@ Tu nie ma klucza do nauczenia. Pierwsze i trzecie zdanie pytają o to samo innym
 Pieniądze lepiej wydać na coś, co da się sprawdzić, na przykład kurs językowy z certyfikatem albo trening sprawności.
 
 ## Jak ćwiczyć dalej
-1. Zrób darmowy test diagnostyczny. Ma 24 pytania na czas.
+1. Zrób darmowy [próbny test MultiSelect](/testy). Ma 24 pytania na czas.
 2. Sprawdź w raporcie, co sprawia Ci kłopot.
 3. Wróć do tych zadań według [planu na 4 tygodnie](/poradniki/plan-nauki-4-tygodnie).
 
@@ -86,4 +86,4 @@ Około 400, a część z nich ma limit czasu. [^poznan-test]
 Nie. Ćwiczą podobny sposób myślenia, ale nie są kopią żadnego testu.
 
 ### Które ćwiczyć najpierw?
-Te, w których popełniasz najwięcej błędów. Jeśli nie wiesz które, zacznij od testu diagnostycznego.
+Te, w których popełniasz najwięcej błędów. Jeśli nie wiesz które, zacznij od [próbnego testu](/testy).

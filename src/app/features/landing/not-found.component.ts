@@ -12,7 +12,7 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
         <p class="text-muted mt-3">Adres mógł się zmienić albo jest w nim literówka.</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a routerLink="/poradniki" class="btn btn-primary">Zobacz poradniki</a>
-          <a routerLink="/pulpit" class="btn">Otwórz trening</a>
+          <a routerLink="/testy" class="btn">Zobacz testy</a>
         </div>
       </app-empty>
     </div>

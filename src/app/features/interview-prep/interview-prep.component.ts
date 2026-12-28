@@ -136,7 +136,7 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
                   {{
                     tested()
                       ? 'W ostatnich podejściach odpowiedzi do siebie pasują.'
-                      : 'Zrób test diagnostyczny, a tematy do przemyślenia pojawią się tutaj.'
+                      : 'Zrób próbny test MultiSelect, a tematy do przemyślenia pojawią się tutaj.'
                   }}
                 </p>
               </app-empty>

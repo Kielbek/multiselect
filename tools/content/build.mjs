@@ -172,6 +172,7 @@ const tools = [
   '/kalkulator-punktow-policja',
   '/quiz-stanowiska-w-policji',
   '/rekrutacja',
+  '/testy',
   '/trening-zdarzenia',
   '/trening-wzrokowy',
 ];

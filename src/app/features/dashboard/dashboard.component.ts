@@ -1,18 +1,16 @@
+import { MainTestsComponent } from '../tests/main-tests.component';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CATEGORY_LABELS } from '../../core/models/question.model';
 import { HistoryService } from '../../core/services/history.service';
 import { PlanService } from '../../core/services/plan.service';
-import { TopicsComponent } from './topics.component';
-import STATS from '../../../content/stats.json';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
 import { StudyService } from '../../core/services/study.service';
 import { TestEngineService } from '../../core/services/test-engine.service';
 import { clock, questionsLabel } from '../../shared/ui/format';
 import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
 import { ArtComponent, EmptyStateComponent } from '../../shared/ui/empty-state.component';
-import { SceneComponent } from '../../shared/ui/scene.component';
 import { StudyPanelComponent } from './study-panel.component';
 import { NextStepComponent } from './next-step.component';
 import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
@@ -20,6 +18,7 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
 @Component({
   selector: 'app-dashboard',
   imports: [
+    MainTestsComponent,
     StudyPanelComponent,
     NextStepComponent,
     DatePipe,
@@ -27,9 +26,6 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
     RadarChartComponent,
     ProBadgeComponent,
     ArtComponent,
-    EmptyStateComponent,
-    TopicsComponent,
-    SceneComponent,
   ],
   template: `
     <div class="page space-y-5">
@@ -49,6 +45,19 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           <a routerLink="/sesja" class="btn btn-primary">Wróć do sesji</a>
         </section>
       }
+
+      @if (launcher.message(); as message) {
+        <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
+      }
+
+      <app-main-tests />
+      <a
+        routerLink="/testy"
+        class="text-accent inline-flex min-h-11 items-center font-semibold hover:underline"
+        >Wszystkie testy i ćwiczenia →</a
+      >
+
+      <app-study-panel [started]="history.attempts().length > 0" />
 
       @if (history.attempts().length) {
         <section class="panel grid gap-6 sm:grid-cols-2" aria-label="Twoje postępy">
@@ -85,27 +94,6 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
             }
           </div>
         </section>
-      }
-      @if (history.attempts().length === 0) {
-        <app-study-panel />
-        <app-next-step />
-        <section class="panel">
-          <app-empty art="timer">
-            <h2 class="text-xl">Zacznij od testu diagnostycznego</h2>
-            <p class="text-muted mt-2 max-w-2xl">
-              Pokaże, w których tematach odpowiadasz niespójnie i które zadania wymagają powtórki.
-            </p>
-            <button type="button" class="btn mt-5" (click)="launcher.free('diagnostic')">
-              Rozpocznij test diagnostyczny
-            </button>
-            <p class="text-muted mt-3 text-sm">
-              24 pytania na czas. Bez konta, wyniki zostają w tej przeglądarce.
-            </p>
-          </app-empty>
-        </section>
-      } @else {
-        <app-study-panel />
-        <app-next-step />
         <div class="grid gap-5 lg:grid-cols-5">
           <section class="panel lg:col-span-3" aria-labelledby="radar-title">
             <h2 id="radar-title" class="text-lg">Wskaźnik treningowy</h2>
@@ -182,138 +170,6 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
         </div>
       }
 
-      @if (launcher.message(); as message) {
-        <p role="alert" class="bg-warn-soft text-warn rounded-md p-3 text-sm">{{ message }}</p>
-      }
-
-      <a
-        routerLink="/trening-zdarzenia"
-        class="panel flex items-center justify-between gap-4 hover:border-accent"
-        ><span
-          ><strong>Pamięć zdarzeń</strong
-          ><span class="text-muted mt-1 block"
-            >Przeczytaj krótki opis i odpowiedz na cztery pytania bez cofania.</span
-          ></span
-        ><span class="text-accent font-semibold">Ćwicz →</span></a
-      >
-      <a
-        routerLink="/trening-wzrokowy"
-        class="panel flex items-center justify-between gap-4 hover:border-accent"
-        ><span
-          ><strong>Trening wzrokowy</strong
-          ><span class="text-muted mt-1 block"
-            >Pamięć układu pól, fragmenty zdjęć i obracanie sześcianu</span
-          ></span
-        ><span class="text-accent font-semibold">Ćwicz →</span></a
-      >
-      <section class="panel flex flex-wrap items-center gap-x-8 gap-y-4" aria-labelledby="know">
-        <div class="mr-auto max-w-xl">
-          <h2 id="know" class="text-lg">Test wiedzy</h2>
-          <p class="text-muted mt-1">
-            {{ questions(stats.knowledge) }} o Policji i przepisach, każde z podstawą prawną. Próbny
-            test ma 40 pytań i 40 minut, tak jak w naborze.
-          </p>
-          @if (locked()) {
-            <p class="text-muted mt-1 text-sm">
-              Za darmo masz jeden zestaw. W PRO każdy próbny test losuje pytania z całej bazy.
-            </p>
-          }
-          @if (best(); as b) {
-            <p class="mt-1">
-              Najlepszy próbny wynik: <strong>{{ b }} / 40</strong>
-            </p>
-          }
-        </div>
-        <div class="flex flex-wrap gap-3 max-sm:w-full">
-          <button type="button" class="btn max-sm:w-full" (click)="launcher.free('mini-knowledge')">
-            10 pytań na próbę
-          </button>
-          <button
-            type="button"
-            class="btn btn-primary max-sm:w-full"
-            (click)="launcher.free('knowledge-exam')"
-          >
-            Próbny test
-          </button>
-        </div>
-        <app-topics />
-      </section>
-
-      <div class="grid gap-5 lg:grid-cols-2">
-        <section class="panel" aria-labelledby="free-title">
-          <h2 id="free-title" class="text-lg">Plan FREE</h2>
-          <ul class="divide-line mt-2 divide-y">
-            @for (item of freeItems; track item.preset) {
-              <li class="flex items-center gap-4 py-4">
-                <app-scene
-                  class="h-12 w-16 max-sm:hidden shrink-0 overflow-hidden rounded-md"
-                  [name]="item.art"
-                  [small]="true"
-                />
-                <div class="mr-auto">
-                  <h3>{{ item.title }}</h3>
-                  <p class="text-muted text-sm">{{ item.text }}</p>
-                </div>
-                <button
-                  type="button"
-                  class="btn"
-                  [attr.aria-label]="'Rozpocznij: ' + item.title"
-                  (click)="launcher.free(item.preset)"
-                >
-                  Rozpocznij
-                </button>
-              </li>
-            }
-          </ul>
-        </section>
-
-        <section class="panel" aria-labelledby="pro-title">
-          <div class="flex items-center gap-2">
-            <h2 id="pro-title" class="text-lg">Plan PRO</h2>
-            @if (locked()) {
-              <app-pro-badge [locked]="true" />
-            }
-          </div>
-          <ul class="divide-line mt-2 divide-y">
-            <li class="flex items-center gap-4 py-4">
-              <div class="mr-auto">
-                <h3>Pełna symulacja</h3>
-                <p class="text-muted text-sm">
-                  Do {{ questions(stats.psych) }} na czas, bez cofania.
-                </p>
-              </div>
-              <a
-                routerLink="/trening"
-                [queryParams]="{ tryb: 'exam' }"
-                class="btn"
-                aria-label="Ustaw pełną symulację"
-                >Ustaw</a
-              >
-            </li>
-            <li class="flex items-center gap-4 py-4">
-              <div class="mr-auto">
-                <h3>Nauka na całej bazie</h3>
-                <p class="text-muted text-sm">
-                  Wybrane kategorie z wyjaśnieniem po każdej odpowiedzi.
-                </p>
-              </div>
-              <a routerLink="/trening" class="btn" aria-label="Ustaw naukę na całej bazie">Ustaw</a>
-            </li>
-            <li class="flex items-center gap-4 py-4">
-              <div class="mr-auto">
-                <h3>Rozmowa z psychologiem</h3>
-                <p class="text-muted text-sm">
-                  Lista tematów, które warto przemyśleć przed spotkaniem.
-                </p>
-              </div>
-              <a routerLink="/rozmowa" class="btn" aria-label="Otwórz przygotowanie do rozmowy"
-                >Otwórz</a
-              >
-            </li>
-          </ul>
-        </section>
-      </div>
-
       @if (history.attempts().length) {
         <section class="panel" aria-labelledby="history-title">
           <div class="flex items-center justify-between gap-4">
@@ -364,20 +220,19 @@ import { RadarChartComponent } from '../../shared/ui/radar-chart.component';
           </div>
         </section>
       }
+      <app-next-step />
     </div>
   `,
 })
 export class DashboardComponent {
   protected readonly history = inject(HistoryService);
   protected readonly engine = inject(TestEngineService);
-  protected readonly stats = STATS;
   protected readonly launcher = inject(SessionLauncherService);
   private readonly plan = inject(PlanService);
   private readonly study = inject(StudyService);
 
   protected readonly labels = CATEGORY_LABELS;
   protected readonly clock = clock;
-  protected readonly questions = questionsLabel;
   protected readonly mastery = computed(() => {
     const groups = this.study.progress();
     const total = groups.reduce((sum, group) => sum + group.total, 0);
@@ -392,47 +247,11 @@ export class DashboardComponent {
       .reverse()
       .map((a) => a.correct),
   );
-  protected readonly best = computed(() =>
-    Math.max(
-      0,
-      ...this.history
-        .attempts()
-        .filter((a) => a.preset === 'knowledge-exam')
-        .map((a) => a.correct),
-    ),
-  );
   protected readonly locked = computed(() => !this.plan.isPro());
   protected readonly reviewLabel = computed(() => {
     const n = this.history.reviewIds().length;
     return n ? `${questionsLabel(n)} z błędów i oznaczeń.` : 'Lista jest pusta.';
   });
-
-  protected readonly freeItems = [
-    {
-      preset: 'diagnostic',
-      art: 'pytania',
-      title: 'Test diagnostyczny',
-      text: '24 pytania na czas, tryb egzaminu.',
-    },
-    {
-      preset: 'mini-verbal',
-      art: 'slowa',
-      title: 'Zadania językowe',
-      text: '10 zadań z podpowiedzią i wyjaśnieniem.',
-    },
-    {
-      preset: 'mini-figural',
-      art: 'matryca',
-      title: 'Zadania graficzne',
-      text: '10 zadań z figurami: matryce, ciągi, obroty.',
-    },
-    {
-      preset: 'pair-preview',
-      art: 'psycholog',
-      title: 'Pary kontrolne',
-      text: '5 par. Zobaczysz, jak test porównuje odpowiedzi.',
-    },
-  ] as const;
 
   protected clear(): void {
     if (

@@ -10,7 +10,7 @@ import { TryQuestionComponent } from './try-question.component';
 const CTA = {
   diagnostic: {
     text: 'Sprawdź, od czego zacząć. 24 pytania na czas.',
-    button: 'Zrób test diagnostyczny',
+    button: 'Zrób próbny test MultiSelect',
   },
   'mini-verbal': {
     text: '10 zadań językowych z wyjaśnieniem.',

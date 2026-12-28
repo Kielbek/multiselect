@@ -1,5 +1,5 @@
 import content from '../../../content/content.json';
-import { QUESTIONS, ROLES, parseAnswers, rank } from './quiz';
+import { QUESTIONS, ROLES, parseAnswers, rank, reasons } from './quiz';
 
 const flat = (v: unknown): string =>
   Array.isArray(v)
@@ -32,6 +32,7 @@ describe('quiz o stanowiskach', () => {
         return Math.max(0, main >= 0 ? main : side);
       });
       expect(rank(answers)[0].role.id).toBe(r.id);
+      expect(reasons(answers, r.id).length).toBeGreaterThan(4);
     }
   });
 
@@ -58,7 +59,14 @@ describe('quiz o stanowiskach', () => {
 
   it('odrzuca uszkodzone odpowiedzi', () => {
     expect(parseAnswers('[0,1]')).toEqual([0, 1]);
-    for (const bad of [null, '{', '[9]', '["a"]', '[0,0,0,0,0,0,0,0]', '{"a":1}'])
+    for (const bad of [
+      null,
+      '{',
+      '[9]',
+      '["a"]',
+      JSON.stringify(Array(QUESTIONS.length + 1).fill(0)),
+      '{"a":1}',
+    ])
       expect(parseAnswers(bad)).toEqual([]);
   });
 });

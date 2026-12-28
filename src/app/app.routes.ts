@@ -98,6 +98,16 @@ export const routes: Routes = [
       import('./features/landing/landing.component').then((m) => m.LandingComponent),
   },
   {
+    path: 'testy',
+    data: seo(
+      'Test MultiSelect online i test wiedzy do Policji',
+      'Zrób próbny test MultiSelect albo próbny test wiedzy do Policji. Za darmo, na czas i bez zakładania konta. Autorskie zadania z wyjaśnieniami.',
+      'Testy',
+      '/testy',
+    ),
+    loadComponent: () => import('./features/tests/tests.component').then((m) => m.TestsComponent),
+  },
+  {
     path: 'poradniki',
     loadChildren: () => import('./features/content/content.routes').then((m) => m.GUIDE_ROUTES),
   },
@@ -133,7 +143,7 @@ export const routes: Routes = [
     path: 'quiz-stanowiska-w-policji',
     data: seo(
       'Quiz: które stanowisko w Policji do Ciebie pasuje?',
-      'Siedem pytań i wynik: dzielnicowy, drogówka, przewodnik psa, służba kryminalna, technik albo oddział prewencji. Z wymaganiami i drogą do celu.',
+      'Dziewięć pytań i wynik: dzielnicowy, drogówka, przewodnik psa, służba kryminalna, technik albo oddział prewencji. Z wymaganiami i drogą do celu.',
       'Quiz o stanowiskach',
       '/quiz-stanowiska-w-policji',
       '/og/quiz-stanowiska-w-policji.png',
