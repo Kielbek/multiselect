@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-katowice
-title: Praca w Policji Katowice: nabór na Śląsku i zarobki
+title: Praca w Policji Katowice 2027: nabór na Śląsku i zarobki
 description: Na Śląsku wizytę z dokumentami do Policji trzeba umówić przez telefon. Zobacz adresy, zarobki na start i punkty kandydatów z listy.
 published: 2026-12-25
 updated: 2026-12-28

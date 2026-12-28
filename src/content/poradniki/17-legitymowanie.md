@@ -3,7 +3,7 @@ slug: legitymowanie-i-zatrzymanie
 title: Legitymowanie i zatrzymanie: przepisy do testu wiedzy
 description: Co policjant musi powiedzieć przy legitymowaniu, jakie dokumenty wystarczą i kiedy mija 48 godzin zatrzymania. Z podstawą prawną.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 art: dowod
 topic: testy
 cta: mini-knowledge
@@ -58,6 +58,15 @@ Po upływie tych terminów trzeba zatrzymanego zwolnić. Zwalnia się go też od
 - Zażalenie do sądu na to, czy zatrzymanie było zasadne, legalne i prawidłowe.
 
 Podstawa: art. 244–248 Kodeksu postępowania karnego. [^kpk]
+
+## Zmiana od 1 marca 2027 roku
+Zatrzymanego trzeba będzie pouczyć o jeszcze jednej rzeczy: o prawie do odszkodowania i zadośćuczynienia, gdy zatrzymanie było **niewątpliwie niesłuszne**, oraz o terminie, w którym można ich dochodzić. [^kpk-2027]
+
+| Kiedy masz test | Czego się uczyć |
+| Do końca lutego 2027 | Lista praw bez tego pouczenia |
+| Od 1 marca 2027 | Lista praw z nowym pouczeniem |
+
+Wzory pouczeń, razem z tłumaczeniami na języki obce, mają być też na stronie Ministerstwa Sprawiedliwości. [^kpk-2027]
 
 ## Zatrzymanie, legitymowanie i kontrola osobista
 | Czynność | Na czym polega |

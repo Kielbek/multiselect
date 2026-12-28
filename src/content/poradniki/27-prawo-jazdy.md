@@ -1,14 +1,14 @@
 ---
 slug: kiedy-policja-zatrzymuje-prawo-jazdy
-title: Kiedy Policja zatrzymuje prawo jazdy: zasady od 2026 roku
-description: Prędkość, alkohol, przejazd kolejowy, drift. Kiedy policjant zatrzymuje prawo jazdy i ile można jeździć na pokwitowaniu. Stan na 2026 rok.
+title: Kiedy Policja zatrzymuje prawo jazdy: zasady na 2027 rok
+description: Prędkość, alkohol, przejazd kolejowy, drift. Kiedy policjant zatrzymuje prawo jazdy i ile można jeździć na pokwitowaniu. Z ostatnimi zmianami.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 art: prawoJazdy
 topic: testy
 cta: mini-knowledge
 ---
-Zatrzymanie prawa jazdy jest na oficjalnej liście tematów do testu wiedzy. [^wroclaw-pytania] W 2026 roku przepisy się zmieniły, więc stare notatki mogą być błędne.
+Zatrzymanie prawa jazdy jest na oficjalnej liście tematów do testu wiedzy. [^wroclaw-pytania] W 2026 roku przepisy zmieniały się kilka razy, więc stare notatki mogą być błędne.
 
 ## Kiedy policjant musi zatrzymać prawo jazdy
 - Podejrzewa, że kierowca jest nietrzeźwy albo po użyciu alkoholu lub podobnego środka.
@@ -16,10 +16,17 @@ Zatrzymanie prawa jazdy jest na oficjalnej liście tematów do testu wiedzy. [^w
 - Kierowca jechał za szybko o **ponad 50 km/h** w obszarze zabudowanym.
 - Tak samo jechał poza nim, na drodze dwukierunkowej z jedną jezdnią. To nowość z 2026 roku.
 - W aucie osobowym jechały więcej niż 2 osoby ponad liczbę miejsc.
-- Kierowca wjechał na przejazd kolejowy na czerwonym świetle, przy opuszczających się zaporach albo je objechał.
+- Kierowca wjechał na przejazd kolejowy na czerwonym świetle, przy opuszczających się zaporach albo je objechał. Tak samo, gdy po drugiej stronie nie było miejsca, żeby jechać dalej. [^prd-przejazdy]
 - Kierowca celowo wprowadził auto w poślizg lub jechał na jednym kole.
 
 To najważniejsze przypadki, a nie cała lista. Podstawa: art. 135. [^prd]
+
+## Co się zmieniło przed 2027 rokiem
+| Od kiedy | Nowość |
+| 3 marca 2026 | Prawo jazdy traci się też za ponad 50 km/h za dużo na dwukierunkowej drodze jednojezdniowej poza obszarem zabudowanym [^prd-predkosc] |
+| 21 listopada 2026 | Doszedł wjazd na przejazd kolejowy wbrew zakazowi albo bez miejsca po drugiej stronie [^prd-przejazdy] |
+
+W ogłoszonych zmianach, które wchodzą w życie w 2027 roku, nie znaleźliśmy nowych powodów zatrzymania prawa jazdy. Stan na 28 grudnia 2026 roku.
 
 ## Kiedy może, ale nie musi
 Gdy podejrzewa przestępstwo lub wykroczenie, za które może być orzeczony zakaz prowadzenia pojazdów. Podstawa: art. 135 ust. 1 pkt 3. [^prd]

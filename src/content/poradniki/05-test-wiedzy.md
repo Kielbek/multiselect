@@ -1,6 +1,6 @@
 ---
 slug: test-wiedzy-do-policji
-title: Test wiedzy do Policji: zasady, punkty i oficjalne pytania
+title: Test wiedzy do Policji 2027: zasady, punkty i pytania
 description: 40 pytań, 40 minut i brak progu zaliczenia. Sprawdź, skąd wziąć oficjalne pytania do testu wiedzy i jak uczyć się ich skutecznie.
 published: 2026-12-23
 updated: 2026-12-27

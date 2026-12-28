@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-gorzow-wielkopolski
-title: Praca w Policji Gorzów i Zielona Góra: nabór i punkty
+title: Praca w Policji Gorzów i Zielona Góra 2027: nabór
 description: Lubuska Policja w 2026 roku na trzy miesiące wstrzymała podania do dziewięciu komend. Zobacz, co sprawdzić, gdzie iść i ile mieli punktów kandydaci.
 published: 2026-12-25
 updated: 2026-12-27

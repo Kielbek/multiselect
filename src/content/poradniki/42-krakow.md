@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-krakow
-title: Praca w Policji Kraków: gdzie i kiedy złożyć dokumenty
+title: Praca w Policji Kraków 2027: gdzie i kiedy złożyć dokumenty
 description: W Krakowie dokumenty do Policji przyjmują tylko w poniedziałki i środy. Sprawdź adres, godziny i punkty kandydatów z listy rankingowej.
 published: 2026-12-25
 updated: 2026-12-27

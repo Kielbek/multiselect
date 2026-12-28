@@ -1,6 +1,6 @@
 ---
 slug: komisja-lekarska-do-policji
-title: Komisja lekarska do Policji: wzrok, waga i tatuaże
+title: Komisja lekarska do Policji 2027: wzrost, waga i tatuaże
 description: Jaka wada wzroku przechodzi, co z BMI, astmą i tatuażem oraz jak odwołać się w 14 dni. Według wykazu chorób z 2025 roku.
 published: 2026-12-24
 updated: 2026-12-27

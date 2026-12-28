@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-gdansk
-title: Praca w Policji Gdańsk: badanie psychologiczne na początek
+title: Praca w Policji Gdańsk 2027: nabór, etapy i terminy
 description: W Gdańsku rekrutację do Policji zaczynasz od badania psychologicznego. Zobacz adresy, telefony, próbny test sprawności i zarobki na start.
 published: 2026-12-25
 updated: 2026-12-27

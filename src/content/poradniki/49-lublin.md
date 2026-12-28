@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-lublin
-title: Praca w Policji Lublin: ile punktów trzeba mieć naprawdę
+title: Praca w Policji Lublin 2027: ile punktów trzeba mieć
 description: W Lublinie w grudniu 2026 roku było 117 kandydatów na 51 miejsc. Zobacz, ile punktów dawało miejsce, gdzie złożyć dokumenty i do kogo dzwonić.
 published: 2026-12-25
 updated: 2026-12-27

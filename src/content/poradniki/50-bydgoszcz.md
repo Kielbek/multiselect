@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-bydgoszcz
-title: Praca w Policji Bydgoszcz: więcej miejsc niż kandydatów
+title: Praca w Policji Bydgoszcz 2027: nabór i wolne miejsca
 description: W Bydgoszczy na koniec 2026 roku było 159 wolnych miejsc i 118 kandydatów. Zobacz, gdzie złożyć dokumenty, jakie były punkty i gdzie zadzwonić.
 published: 2026-12-25
 updated: 2026-12-27

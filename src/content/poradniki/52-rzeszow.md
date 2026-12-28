@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-rzeszow
-title: Praca w Policji Rzeszów: dużo chętnych, mało miejsc
+title: Praca w Policji Rzeszów 2027: nabór, punkty i miejsca
 description: Na Podkarpaciu do Policji dostaje się mało osób. Zobacz, ile punktów mieli kandydaci w 2026 roku, kiedy złożyć dokumenty i jak wybrać komendę.
 published: 2026-12-25
 updated: 2026-12-27

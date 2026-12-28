@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-warszawa
-title: Praca w Policji Warszawa: nabór, adres i zarobki
+title: Praca w Policji Warszawa 2027: nabór, adres i zarobki
 description: Gdzie złożyć dokumenty do Komendy Stołecznej Policji, w jakich godzinach i ile zarabia policjant w Warszawie. Dane ze strony komendy.
 published: 2026-12-25
 updated: 2026-12-27

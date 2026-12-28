@@ -1,9 +1,9 @@
 ---
 slug: pytania-do-testu-wiedzy-z-odpowiedziami
-title: Pytania do testu wiedzy do Policji z odpowiedziami
-description: 40 przykładowych pytań do testu wiedzy do Policji z odpowiedziami i podstawą prawną. Za darmo, bez konta, według przepisów z 2026 roku.
+title: Pytania do testu wiedzy do Policji 2027 z odpowiedziami
+description: 40 przykładowych pytań do testu wiedzy do Policji z odpowiedziami i podstawą prawną. Za darmo, bez konta, przepisy sprawdzone w grudniu 2026 roku.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 art: pytania
 topic: testy
 cta: knowledge-exam

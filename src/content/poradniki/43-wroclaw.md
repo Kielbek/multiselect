@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-wroclaw
-title: Praca w Policji Wrocław: adres naboru i lista rankingowa
+title: Praca w Policji Wrocław 2027: adres naboru i ranking
 description: Dokumenty do Policji we Wrocławiu złożysz przy ul. Połbina 1. Zobacz godziny, jednostki i punkty kandydatów z sześciu list z 2026 roku.
 published: 2026-12-25
 updated: 2026-12-27

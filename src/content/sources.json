@@ -638,5 +638,17 @@
   "budzet-2027-przebieg": {
     "name": "Sejm: przebieg prac nad ustawą budżetową na rok 2027 (druk nr 3150)",
     "url": "https://api.sejm.gov.pl/sejm/term10/processes/3150"
+  },
+  "prd-przejazdy": {
+    "name": "Ustawa z 8 października 2026 r. o zmianie Prawa o ruchu drogowym: przejazdy kolejowe (Dz.U. 2026 poz. 1466)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1466/text.pdf"
+  },
+  "prd-predkosc": {
+    "name": "Ustawa z 17 października 2025 r. o zmianie Prawa o ruchu drogowym (Dz.U. 2025 poz. 1676)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1676/text.pdf"
+  },
+  "kpk-2027": {
+    "name": "Ustawa z 22 października 2026 r. o zmianie Kodeksu postępowania karnego, od 1 marca 2027 r. (Dz.U. 2026 poz. 1657)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1657/text.pdf"
   }
 }

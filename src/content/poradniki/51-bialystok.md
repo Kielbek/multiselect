@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-bialystok
-title: Praca w Policji Białystok: etapy, adresy i punkty
+title: Praca w Policji Białystok 2027: etapy, adresy i punkty
 description: W Białymstoku test wiedzy i sprawności odbywa się w dwóch turach, o 8.00 i 11.00. Zobacz adresy wszystkich etapów i punkty z list z 2026 roku.
 published: 2026-12-25
 updated: 2026-12-27

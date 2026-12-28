@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-radom
-title: Praca w Policji Radom i Mazowsze: jak się dostać
+title: Praca w Policji Radom i Mazowsze 2027: jak się dostać
 description: Radom prowadzi nabór do Policji dla Mazowsza poza okolicami Warszawy. Zobacz, gdzie złożyć dokumenty, ile punktów mieli kandydaci i ile zarobisz.
 published: 2026-12-25
 updated: 2026-12-27

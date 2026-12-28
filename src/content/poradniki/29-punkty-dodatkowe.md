@@ -1,6 +1,6 @@
 ---
 slug: punkty-dodatkowe-do-policji
-title: Punkty dodatkowe do Policji: studia, prawo jazdy, języki
+title: Punkty dodatkowe do Policji 2027: studia, języki, kursy
 description: Ile punktów w naborze daje magister, prawo jazdy kategorii C, język na B2 i tytuł ratownika. Pełna tabela preferencji i lista dokumentów.
 published: 2026-12-25
 updated: 2026-12-27

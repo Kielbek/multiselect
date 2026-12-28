@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-szczecin
-title: Praca w Policji Szczecin: tor do ćwiczeń, zarobki i punkty
+title: Praca w Policji Szczecin 2027: nabór, zarobki i punkty
 description: W Szczecinie możesz przed testem poćwiczyć na torze Policji. Zobacz, jak się zapisać, gdzie złożyć dokumenty i ile punktów mieli kandydaci.
 published: 2026-12-25
 updated: 2026-12-27

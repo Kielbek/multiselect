@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-poznan
-title: Praca w Policji Poznań: nabór i zajęcia przed testem
+title: Praca w Policji Poznań 2027: nabór i zajęcia przed testem
 description: W Poznaniu Policja prowadzi zajęcia przed testem sprawności. Zobacz, jak się zapisać, gdzie złożyć dokumenty i gdzie odbywają się testy.
 published: 2026-12-25
 updated: 2026-12-27

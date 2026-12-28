@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-olsztyn
-title: Praca w Policji Olsztyn: wolne miejsca w komendach
+title: Praca w Policji Olsztyn 2027: wolne miejsca w komendach
 description: W Szczytnie na 1 miejsce było 7 osób, a w Ełku na 6 miejsc nikt. Sprawdź punkty, wolne miejsca i godziny składania dokumentów w Olsztynie.
 published: 2026-12-25
 updated: 2026-12-27

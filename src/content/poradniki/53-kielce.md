@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-kielce
-title: Praca w Policji Kielce: dokumenty, etapy i zarobki
+title: Praca w Policji Kielce 2027: dokumenty, etapy i zarobki
 description: W Kielcach dokumenty do Policji złożysz tylko w dwa dni tygodnia. Sprawdź godziny, adresy etapów i komisji lekarskiej oraz zarobki na start.
 published: 2026-12-25
 updated: 2026-12-27

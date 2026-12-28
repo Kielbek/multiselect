@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-lodz
-title: Praca w Policji Łódź: testy krok po kroku i adresy
+title: Praca w Policji Łódź 2027: testy krok po kroku i adresy
 description: Gdzie w Łodzi odbywa się test wiedzy, sprawności i badanie psychologiczne, ile trwa każdy etap i co zabrać. Na podstawie informatora komendy.
 published: 2026-12-25
 updated: 2026-12-27

@@ -1,6 +1,6 @@
 ---
 slug: rozmowa-kwalifikacyjna-policja
-title: Rozmowa kwalifikacyjna do Policji: za co są punkty
+title: Rozmowa kwalifikacyjna do Policji 2027: za co są punkty
 description: Cztery oceniane obszary, 60 punktów i próg 36. Sprawdź, co wpisuje do arkusza komisja i jak przygotować odpowiedzi.
 published: 2026-12-24
 updated: 2026-12-27

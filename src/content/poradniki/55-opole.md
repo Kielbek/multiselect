@@ -1,6 +1,6 @@
 ---
 slug: praca-w-policji-opole
-title: Praca w Policji Opole: nabór 2027, punkty i zarobki
+title: Praca w Policji Opole 2027: nabór, punkty i zarobki
 description: Opole ogłosiło już nabór do Policji na 2027 rok. Zobacz terminy, ile punktów mieli kandydaci, gdzie złożyć dokumenty i ile zarobisz na start.
 published: 2026-12-25
 updated: 2026-12-27
