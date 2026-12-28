@@ -3,7 +3,7 @@ slug: oddzial-prewencji-policji
 title: Oddział prewencji Policji: 63 dni po szkoleniu
 description: Po szkoleniu podstawowym czeka Cię 63 dni służby, w tym co najmniej 27 w oddziale prewencji. Co się tam robi i ile się zarabia.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-28
 art: tarcza
 topic: kariera
 ---
@@ -45,7 +45,7 @@ Po szkoleniu podstawowym stawka jest o 500 zł brutto wyższa niż w innych jedn
 | Inna jednostka, z dodatkiem stołecznym | 7678,10 zł |
 | Oddział prewencji, z dodatkiem stołecznym | 8178,10 zł |
 
-Na rękę w oddziale bez dodatku stołecznego wychodzi 6794,51 zł przed 26. urodzinami i 6228,51 zł później. Stawki z lutego 2026 roku. [^zarobki]
+Na rękę w oddziale bez dodatku stołecznego wychodzi 6794,51 zł przed 26. urodzinami i 6228,51 zł później. Stawki z lutego 2026 roku. [^zarobki] W 2027 roku pensje rosną o około 3 procent. Zobacz, [ile zarobi policjant w 2027 roku](/poradniki/ile-zarabia-policjant).
 
 ## Co jest trudne
 - **Noce i weekendy.** Imprezy i mecze są wtedy, gdy inni mają wolne.

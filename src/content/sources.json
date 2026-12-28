@@ -630,5 +630,13 @@
   "sg-zmiana": {
     "name": "Ustawa z 6 listopada 2026 r. o zmianie ustawy o Straży Granicznej (Dz.U. 2026 poz. 1646)",
     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1646/text.pdf"
+  },
+  "budzet-2027": {
+    "name": "Ustawa budżetowa na rok 2027, tekst uchwalony przez Sejm 4 grudnia 2026 r.",
+    "url": "https://api.sejm.gov.pl/sejm/term10/processes/3150/attachment/3150_u3.pdf"
+  },
+  "budzet-2027-przebieg": {
+    "name": "Sejm: przebieg prac nad ustawą budżetową na rok 2027 (druk nr 3150)",
+    "url": "https://api.sejm.gov.pl/sejm/term10/processes/3150"
   }
 }

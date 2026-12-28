@@ -127,7 +127,7 @@ Nie. To preferencja, a nie twardy warunek. [^cbsp-dobor]
 Nie. Test z dziesięcioma ćwiczeniami dotyczy komórki, która prowadzi działania z użyciem taktyki specjalnej i specjalistycznego wyposażenia. [^cbsp-test] Na innych stanowiskach decyduje ogłoszenie.
 
 ### Ile zarabia się w CBŚP?
-Ogłoszenie podaje tylko grupy zaszeregowania. [^cbsp-bojowy] Uposażenie zasadnicze w piątej grupie to w 2026 roku około 4900 zł brutto. Dochodzą do tego dodatek za stopień, dodatek służbowy i wysługa lat. [^uposazenie] Jak złożyć z tego całą pensję, pokazuje poradnik [ile zarabia policjant](/poradniki/ile-zarabia-policjant).
+Ogłoszenie podaje tylko grupy zaszeregowania. [^cbsp-bojowy] Uposażenie zasadnicze w piątej grupie to około 5040 zł brutto w 2027 roku, a w 2026 roku było 4900 zł. To nasze wyliczenie. [^budzet-2027] Dochodzą do tego dodatek za stopień, dodatek służbowy i wysługa lat. [^uposazenie] Jak złożyć z tego całą pensję, pokazuje poradnik [ile zarabia policjant](/poradniki/ile-zarabia-policjant).
 
 ### Czym CBŚP różni się od CBZC i BSWP?
 CBŚP zajmuje się grupami przestępczymi. [CBZC](/jednostki/cbzc) ściga przestępstwa popełniane przy użyciu komputerów i sieci, a [BSWP](/jednostki/bswp) przestępstwa policjantów i pracowników Policji. [^ustawa]

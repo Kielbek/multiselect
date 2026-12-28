@@ -3,7 +3,7 @@ slug: trzynastka-i-dodatki-policjanta
 title: Trzynastka i dodatki policjanta: co dochodzi do pensji
 description: Nagroda roczna, mundurówka, dopłata do wypoczynku, nagrody za staż i świadczenie 1500 lub 2500 zł. Kiedy i komu się należą.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-28
 art: dodatki
 topic: sluzba
 ---
@@ -13,10 +13,10 @@ Pensja to nie wszystko. Część pieniędzy przychodzi co miesiąc, część raz
 | Dodatek | Ile |
 | Nagroda roczna, czyli „trzynastka” | 1/12 uposażenia z całego roku |
 | Mundurówka | 1638,90 zł w 2026 roku |
-| Dopłata do wypoczynku | 26,35 procent kwoty bazowej, na policjanta i każdego uprawnionego członka rodziny |
+| Dopłata do wypoczynku | 26,35 procent kwoty bazowej na osobę: w 2027 roku około 613 zł |
 | Przejazd po kraju | Jeden bezpłatny w roku albo pieniądze w zamian |
 
-Podstawa: [^ustawa] [^benefity].
+Podstawa: [^ustawa] [^benefity] [^budzet-2027]. Dopłata należy się policjantowi i każdemu uprawnionemu członkowi rodziny. Kwotę na 2027 rok policzyliśmy sami.
 
 ## Jak działa trzynastka
 Musisz służyć co najmniej 6 miesięcy w danym roku. [^ustawa]
@@ -32,7 +32,7 @@ Przewinienie dyscyplinarne obniża nagrodę o 20 do 50 procent, a poważniejsza 
 - **Świadczenie mieszkaniowe.** Od 900 do 1800 zł, [zależnie od powiatu](/poradniki/swiadczenie-mieszkaniowe-policjanta). [^mieszkaniowe]
 
 ## Przykład: pierwszy pełny rok
-Osoba po szkoleniu, w zwykłej komendzie w Łodzi. Kwoty brutto z tabel na 2026 rok.
+Osoba po szkoleniu, w zwykłej komendzie w Łodzi. Kwoty brutto z tabel na 2026 rok, bo tabeli na 2027 rok Policja jeszcze nie podała. Zobacz [wyliczenie pensji na 2027 rok](/poradniki/ile-zarabia-policjant).
 
 | Składnik | W skali roku |
 | Pensja, 12 razy 6966,50 zł | 83 598 zł |

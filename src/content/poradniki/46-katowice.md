@@ -3,7 +3,7 @@ slug: praca-w-policji-katowice
 title: Praca w Policji Katowice: nabór na Śląsku i zarobki
 description: Na Śląsku wizytę z dokumentami do Policji trzeba umówić przez telefon. Zobacz adresy, zarobki na start i punkty kandydatów z listy.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-28
 art: katowice
 topic: miasta
 cta: knowledge-exam
@@ -30,7 +30,7 @@ Kwoty na rękę podane przez śląską Policję: [^katowice-nabor]
 | Po szkoleniu | 6339 zł | 5833 zł |
 | Po szkoleniu, oddział lub pododdział prewencji | 6620 zł | 6070 zł |
 
-To szacunki. Jeśli masz co najmniej 2 lata stażu pracy, dochodzi dodatek za wysługę. [^katowice-nabor] Po szkoleniu możesz też dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta), w Katowicach 1200 zł. [^mieszkaniowe]
+To szacunki z 2026 roku. W 2027 roku pensje [rosną o około 3 procent](/poradniki/ile-zarabia-policjant). Jeśli masz co najmniej 2 lata stażu pracy, dochodzi dodatek za wysługę. [^katowice-nabor] Po szkoleniu możesz też dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta), w Katowicach 1200 zł. [^mieszkaniowe]
 
 ## Co dzieje się po przyjęciu
 1. Około 6,5 miesiąca [szkolenia podstawowego](/poradniki/szkolenie-podstawowe-w-policji) w szkole Policji.
