@@ -342,8 +342,9 @@ test('raport tygodniowy: raz w poniedziałek o 7, same liczby', async () => {
   await s.paid({ id, intent: 'pi_raport' });
   await s.login('drugi@b.pl');
   s.mails.length = 0;
-  const monday = at(1, 0);
-  for (let h = 0; h < 48; h++) await s.cron(monday + h * HOUR);
+  // Pełny tydzień od teraz: dokładnie jeden poniedziałek o 7, niezależnie od pory uruchomienia.
+  const start = Date.now();
+  for (let h = 0; h < 7 * 24; h++) await s.cron(start + h * HOUR);
   assert.equal(s.mails.length, 1);
   const [mail] = s.mails;
   assert.equal(mail.to, 'biuro@test.example');

@@ -1,10 +1,10 @@
 ---
 slug: cbsp
 short: CBŚP
-title: Jak dostać się do CBŚP: wymagania, dobór i test
-description: Do CBŚP przyjmuje się wyłącznie policjantów. Sprawdź wymagania, drogę od zera, etapy doboru do wydziału bojowego i nowy test sprawności z 2026 roku.
+title: Jak dostać się do CBŚP w 2027: wymagania i dobór
+description: Dobór do CBŚP 2027 jest tylko dla policjantów. Sprawdź wymagania, drogę od zera, etapy naboru do wydziału bojowego i nowy test sprawności.
 published: 2026-12-23
-updated: 2026-12-27
+updated: 2026-12-28
 art: siec
 who: Wyłącznie policjanci
 difference: Oczekiwane około 4 lata w służbie kryminalnej
@@ -43,6 +43,11 @@ Formalnie to przeniesienie policjanta do innej jednostki. Może nastąpić na Tw
 4. **Przełożeni się porozumiewają.** Gdy zgadzasz się Ty i obie jednostki, przeniesienia dokonuje Komendant CBŚP. [^ustawa]
 
 Jest też delegacja, czyli czasowa służba w innej jednostce. Trwa do 6 miesięcy, a wyjątkowo do 12. [^ustawa]
+
+## Dobór do CBŚP w 2027 roku
+CBŚP nie ma stałych dat naboru jak Policja. Na stronie doboru nie było 28 grudnia 2026 roku żadnego terminu na 2027 rok. [^cbsp-dobor] Zmienia się za to test do wydziału bojowego: nowe zasady obowiązują od września 2026 roku, więc w 2027 roku ćwicz już według nich. [^cbsp-test]
+
+Zaczynasz od zera? Najbliższe przyjęcia do Policji, które da się jeszcze zaplanować, są 15 czerwca, 29 września i 30 grudnia 2027 roku. [^terminy] Zobacz, [kiedy złożyć dokumenty](/poradniki/terminy-przyjec-do-policji-2027).
 
 ## Wydział bojowy: osobny nabór
 Wydział I Zarządu III szuka ludzi do fizycznego zwalczania przestępczości zorganizowanej. W ogłoszeniu są dwa stanowiska: detektyw w piątej grupie zaszeregowania i specjalista w szóstej. [^cbsp-bojowy]

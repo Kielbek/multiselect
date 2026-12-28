@@ -626,5 +626,9 @@
   "sg-dodatki-2026": {
     "name": "Zmiana rozporządzenia o dodatkach w Straży Granicznej: kwoty na 2026 r. (Dz.U. 2026 poz. 361)",
     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/361/text.pdf"
+  },
+  "sg-zmiana": {
+    "name": "Ustawa z 6 listopada 2026 r. o zmianie ustawy o Straży Granicznej (Dz.U. 2026 poz. 1646)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1646/text.pdf"
   }
 }

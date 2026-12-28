@@ -1,10 +1,10 @@
 ---
 slug: boa-kontrterrorysci
 short: BOA
-title: Jak zostać kontrterrorystą w BOA: test i etapy
-description: Do BOA można zgłosić się także z cywila. Sprawdź minima z 13 prób sprawnościowych, punkty, etapy naboru, dokumenty i drogę po przyjęciu do służby.
+title: Jak zostać kontrterrorystą w BOA w 2027: test i normy
+description: Nabór do BOA 2027: co wiadomo o terminach, minima w 13 próbach sprawnościowych, punkty, etapy i dokumenty. Zgłosić można się także z cywila.
 published: 2026-12-23
-updated: 2026-12-27
+updated: 2026-12-28
 art: lina
 who: Policjanci i osoby spoza Policji
 difference: 13 prób sprawnościowych w ciągu doby
@@ -84,14 +84,17 @@ Przepisy przewidują osobny test dla komórki wsparcia działań bojowych. Ma 4 
 | Podciąganie | 4 razy |
 | Siady przez minutę | 30 razy |
 
-Ogłoszenie, które sprawdziliśmy 27 grudnia 2026 roku, dotyczy jednak tylko działań bojowych. [^boa-dobor]
+Ogłoszenie, które sprawdziliśmy 28 grudnia 2026 roku, dotyczy jednak tylko działań bojowych. [^boa-dobor]
 
 ## Dokumenty i kontakt
 Przygotuj podanie do Komendanta Głównego Policji, kwestionariusz osobowy w częściach A i B oraz kopie dokumentów o wykształceniu, pracy i stosunku do służby wojskowej. [^boa-dobor]
 
 Wyślij je pocztą albo zanieś osobiście: Komenda Główna Policji, Biuro Kadr, Szkolenia i Obsługi Prawnej, Wydział Koordynacji Doboru i Szkolenia, ul. Puławska 148/150, 02-624 Warszawa. Telefony: 47 72 136 51, 47 72 564 46 i 47 72 126 50. [^boa-dobor]
 
-Ogłoszenie na 2026 rok podawało terminy 16 września i 30 grudnia. Liczba miejsc zależy od wakatów. [^boa-dobor] Terminów na 2027 rok jeszcze tam nie było, więc zadzwoń, zanim zaplanujesz przygotowania.
+## Nabór do BOA w 2027 roku: co już wiadomo
+BOA nie podało jeszcze terminów na 2027 rok. W ogłoszeniu, które sprawdziliśmy 28 grudnia 2026 roku, są tylko daty z 2026 roku: 16 września i 30 grudnia. Liczba miejsc zależy od wakatów. [^boa-dobor]
+
+Policja ma już plan ogólny: co najmniej 2800 przyjęć w całym 2027 roku, w terminach 15 czerwca, 29 września i 30 grudnia. [^terminy] O to, czy obejmują też BOA, zapytaj telefonicznie. Zobacz, [jak zaplanować rekrutację na 2027 rok](/poradniki/terminy-przyjec-do-policji-2027).
 
 ## Dodatkowe punkty
 Najbardziej pasują do BOA uprawnienia ratownika medycznego i prac podwodnych, po 6 punktów. Po 5 punktów dają uprawnienia ratownika wodnego lub górskiego oraz prawo jazdy A, C i C+E, a 4 punkty uprawnienia instruktora sportów walki, strzelectwa lub nurkowania. [^boa-dobor] Resztę znajdziesz w poradniku o [punktach dodatkowych](/poradniki/punkty-dodatkowe-do-policji).

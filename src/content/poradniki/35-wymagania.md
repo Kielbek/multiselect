@@ -1,9 +1,9 @@
 ---
 slug: wymagania-do-policji
-title: Wymagania do Policji: wiek, wykształcenie i karalność
+title: Wymagania do Policji 2027: wiek, wykształcenie, karalność
 description: Czy trzeba mieć maturę, do ilu lat można wstąpić i czy mandat przeszkadza. Krótkie odpowiedzi z ustawy o Policji.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-28
 art: wymagania
 topic: nabor
 cta: diagnostic

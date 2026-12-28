@@ -1,10 +1,10 @@
 ---
 slug: cbzc
 short: CBZC
-title: Jak dostać się do CBZC: rekrutacja do cyberpolicji
-description: Test z informatyki i języka, trzy zadania praktyczne i brak testu sprawności. Sprawdź etapy, progi punktowe, dokumenty i terminy naboru do CBZC.
+title: Jak dostać się do CBZC w 2027: test i wymagania
+description: Nabór do CBZC 2027: co już wiadomo o terminach, test z informatyki i języka, progi punktowe, dokumenty i brak testu sprawności. Ze źródłami.
 published: 2026-12-23
-updated: 2026-12-27
+updated: 2026-12-28
 art: cyber
 who: Także osoby spoza Policji
 difference: Test z informatyki zamiast testu sprawności
@@ -110,10 +110,14 @@ Oryginały zabierz do pokazania. Ankietę Bezpieczeństwa Osobowego oddaje się 
 
 Pytania o nabór: telefon 47 725 16 57 lub 47 725 16 68, e-mail dobor@cbzc.policja.gov.pl. [^cbzc-ogloszenie]
 
-## Terminy przyjęć
-Ogłoszenie na 2026 rok podawało dwa terminy: 16 września i 30 grudnia. Komendant Główny może je zmieniać, a liczba miejsc zależy od potrzeb kadrowych. [^cbzc-ogloszenie] Gdy sprawdzaliśmy stronę 27 grudnia 2026 roku, terminów na 2027 rok jeszcze tam nie było.
+## Nabór do CBZC w 2027 roku: co już wiadomo
+CBZC nie podało jeszcze terminów na 2027 rok. Sprawdziliśmy ogłoszenie 28 grudnia 2026 roku i były w nim tylko dwie daty z 2026 roku: 16 września i 30 grudnia. [^cbzc-ogloszenie]
 
-Ogólny plan przyjęć do Policji opisuje poradnik [terminy przyjęć w 2027 roku](/poradniki/terminy-przyjec-do-policji-2027). O to, czy obejmuje też CBZC, zapytaj w biurze.
+Policja ma już plan ogólny: co najmniej 2800 przyjęć w całym 2027 roku, w terminach 15 czerwca, 29 września i 30 grudnia. [^terminy] Nie wiemy jeszcze, czy CBZC przyjmie te same daty. Zapytaj w biurze, a po więcej zajrzyj do poradnika [terminy przyjęć w 2027 roku](/poradniki/terminy-przyjec-do-policji-2027).
+
+Na co uważać:
+- Komendant Główny może zmienić terminy, a liczba miejsc zależy od potrzeb kadrowych. [^cbzc-ogloszenie]
+- Na ogłoszenie nie trzeba czekać z nauką. Zakres testu z informatyki jest w rozporządzeniu. [^rozporzadzenie]
 
 ## Gdy coś się nie uda
 | Negatywny wynik | Kiedy możesz wrócić |

@@ -48,7 +48,7 @@ export const UNIT_ROUTES: Routes = [
     component: UnitListComponent,
     data: list(
       'jednostki',
-      'CBZC, CBŚP, BOA, Straż Graniczna: jak się dostać',
+      'CBZC, CBŚP, BOA, Straż Graniczna: nabór 2027',
       'Porównanie rekrutacji do CBZC, CBŚP, BSWP, BOA i Straży Granicznej: kto może się zgłosić i czym różnią się testy.',
     ),
   },
