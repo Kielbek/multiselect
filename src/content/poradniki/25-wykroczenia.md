@@ -1,14 +1,41 @@
 ---
 slug: wykroczenia-kary-i-srodki-wychowawcze
-title: Wykroczenia: kary, pouczenie i różnica od przestępstwa
-description: Jakie są kary za wykroczenia, kiedy wystarczy pouczenie, od ilu lat się odpowiada i kiedy kradzież to już przestępstwo. Z Kodeksu wykroczeń.
+title: Wykroczenie a przestępstwo: różnice, kary i przykłady
+description: Czym różni się wykroczenie od przestępstwa, kiedy kradzież to już przestępstwo i jakie grożą kary. Tabela, przykłady i przepisy z obu kodeksów.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 art: wykroczenia
 topic: testy
 cta: mini-knowledge
 ---
-Pytania o wykroczenia są na oficjalnej liście do testu wiedzy. [^wroclaw-pytania] Tu masz najważniejsze zasady z aktualnego Kodeksu wykroczeń. [^kw]
+O tym, czy czyn jest wykroczeniem, czy przestępstwem, decyduje głównie kara, jaka za niego grozi. Za wykroczenie to najwyżej 30 dni aresztu albo zwykle do 5000 zł grzywny. [^kw] Za przestępstwo grozi więcej, z więzieniem włącznie. [^kk]
+
+Pytania o wykroczenia są też na oficjalnej liście do testu wiedzy do Policji. [^wroclaw-pytania]
+
+## Wykroczenie a przestępstwo: różnice
+| Co | Wykroczenie | Przestępstwo |
+| Gdzie jest opisane | Głównie Kodeks wykroczeń | Głównie Kodeks karny |
+| Co grozi | Areszt do 30 dni, ograniczenie wolności na miesiąc, grzywna lub nagana | Wyższa grzywna, ograniczenie wolności ponad miesiąc albo więzienie |
+| Czy można dostać mandat | Tak | Nie |
+| Od ilu lat | 17 lat | 17 lat, a przy najcięższych czynach nawet 15 |
+| Kiedy znika z historii | Ukaranie po 2 latach od wykonania kary | Wyrok po zatarciu, zależnie od kary |
+
+Podstawa: art. 1, 8, 18–20, 24 i 46 Kodeksu wykroczeń, art. 7, 10 i 107 Kodeksu karnego. [^kw] [^kk]
+
+### Zbrodnia i występek
+Przestępstwa dzielą się na dwa rodzaje. **Zbrodnia** to czyn, za który grozi co najmniej 3 lata więzienia. **Występek** jest lżejszy, ale nadal cięższy od wykroczenia. Zbrodnię można popełnić tylko umyślnie (art. 7 i 8). [^kk]
+
+## Kiedy ten sam czyn staje się przestępstwem
+| Sytuacja | Wykroczenie | Przestępstwo |
+| Zwykła kradzież | Rzecz warta do 800 zł | Rzecz warta więcej |
+| Umyślne zniszczenie rzeczy | Szkoda do 800 zł | Większa szkoda |
+| Jazda autem po alkoholu | Stan po użyciu alkoholu | Stan nietrzeźwości: ponad 0,5 promila we krwi lub 0,25 mg w litrze wydychanego powietrza |
+
+Podstawa: art. 87, 119 i 124 Kodeksu wykroczeń, art. 115 § 16, 178a, 278 i 288 Kodeksu karnego. [^kw] [^kk]
+
+**Przykład.** Ktoś wynosi ze sklepu słuchawki za 750 zł. To wykroczenie. Gdyby kosztowały 850 zł, byłoby to przestępstwo, za które grozi od 3 miesięcy do 5 lat więzienia.
+
+Czasem jeden czyn jest i wykroczeniem, i przestępstwem. Wtedy orzeka się za jedno i drugie, a z kar tego samego rodzaju wykonuje się surowszą (art. 10). [^kw]
 
 ## Pouczenie to nie kara
 Policjant nie musi kończyć każdej sprawy mandatem. Art. 41 pozwala poprzestać na środkach wychowawczych: [^kw]
@@ -46,14 +73,6 @@ Za część wykroczeń drogowych grzywna może wynieść do 30 000 zł. Dotyczy 
 
 Podstawa: Kodeks wykroczeń. [^kw]
 
-## Wykroczenie czy przestępstwo
-| Sytuacja | Wykroczenie | Przestępstwo |
-| Zwykła kradzież | Rzecz warta do 800 zł | Rzecz warta więcej |
-| Umyślne zniszczenie rzeczy | Szkoda do 800 zł | Większa szkoda |
-| Jazda autem po alkoholu | Stan po użyciu alkoholu | Stan nietrzeźwości |
-
-Czasem jeden czyn jest i wykroczeniem, i przestępstwem. Wtedy orzeka się za jedno i drugie, a z kar tego samego rodzaju wykonuje się surowszą (art. 10). [^kw]
-
 ## Terminy do zapamiętania
 - **1 rok:** po tym czasie ustaje karalność, jeśli nie wszczęto postępowania. Gdy je wszczęto, dochodzą 2 lata.
 - **2 lata** od wykonania kary: ukaranie uważa się za niebyłe.
@@ -78,6 +97,9 @@ Podstawa: art. 45–47 Kodeksu postępowania w sprawach o wykroczenia. [^kpw]
 - **Upomnienie i nagana.** Nagana jest karą. Upomnienia na liście kar nie ma.
 
 ## Częste pytania
+### Czy wykroczenie to przestępstwo?
+Nie. To dwa różne rodzaje czynów, opisane w dwóch kodeksach. W zwykłej rozmowie często się je miesza, a na teście to pułapka.
+
 ### Czy można odmówić mandatu?
 Tak. Policjant musi o tym prawie pouczyć, a sprawa trafia potem do sądu. [^kpw]
 

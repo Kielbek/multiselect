@@ -3,7 +3,7 @@ slug: praca-w-policji-warszawa
 title: Praca w Policji Warszawa 2027: nabór, adres i zarobki
 description: Gdzie złożyć dokumenty do Komendy Stołecznej Policji, w jakich godzinach i ile zarabia policjant w Warszawie. Dane ze strony komendy.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-29
 art: warszawa
 topic: miasta
 cta: knowledge-exam
@@ -52,7 +52,9 @@ Kwoty na rękę podane przez komendę: [^ksp-zarobki]
 | Po szkoleniu | 6790 zł | 6220 zł |
 | Po szkoleniu, Oddział Prewencji | 7300 zł | 6740 zł |
 
-To kwoty przybliżone. Po szkoleniu możesz dostać też [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta). W Warszawie wynosi 1800 zł, czyli najwięcej w kraju. [^mieszkaniowe]
+To kwoty przybliżone. Na 2027 rok policzyliśmy, że kursant z dodatkiem stołecznym dostanie 7426,80 zł brutto. To około 6758 zł na rękę przed 26. rokiem życia i 6197 zł później. [^budzet-2027] Jak to liczymy, pokazuje poradnik [ile zarabia policjant](/poradniki/ile-zarabia-policjant).
+
+Po szkoleniu możesz dostać też [świadczenie mieszkaniowe](/poradniki/swiadczenie-mieszkaniowe-policjanta). W Warszawie wynosi 1800 zł, czyli najwięcej w kraju. [^mieszkaniowe]
 
 ## Częste pytania w Warszawie
 - **Kategoria wojskowa D?** Nie zamyka drogi do Policji. O zdrowiu decyduje [komisja lekarska](/poradniki/komisja-lekarska-do-policji). [^ksp-faq]

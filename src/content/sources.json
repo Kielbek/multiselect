@@ -650,5 +650,17 @@
   "kpk-2027": {
     "name": "Ustawa z 22 października 2026 r. o zmianie Kodeksu postępowania karnego, od 1 marca 2027 r. (Dz.U. 2026 poz. 1657)",
     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1657/text.pdf"
+  },
+  "kk": {
+    "name": "Kodeks karny (tekst jednolity, Dz.U. 2026 poz. 1342)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970880553"
+  },
+  "musztra": {
+    "name": "KWP w Poznaniu: Problematyka dotycząca tatuaży (zarządzenie nr 7 Komendanta Głównego Policji o regulaminie musztry, zmienione w 2023 r.)",
+    "url": "https://wielkopolska.bip.policja.gov.pl/KWP/rekrutacja-do-sluzby-w/29977,Problematyka-dotyczaca-tatuazy.html"
+  },
+  "gdansk-tatuaze": {
+    "name": "KWP w Gdańsku: Co z tatuażami?",
+    "url": "https://pomorska.bip.policja.gov.pl/KPG/sluzba-w-policji/informacje-dla-kandydat/30600,Co-z-tatuazami.html"
   }
 }

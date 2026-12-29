@@ -3,10 +3,12 @@ slug: test-sprawnosci-fizycznej-policja
 title: Test sprawności do Policji 2027: normy i punkty
 description: Cztery próby, tabela punktów i próg 32 z 60. Sprawdź, ile powtórzeń i sekund daje maksimum, co zabrać i jak trenować.
 published: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-29
 art: bieg
 topic: testy
 ---
+Test sprawnościowy do Policji składa się z czterech prób. Musisz zaliczyć każdą i zebrać co najmniej 32 z 60 punktów. [^rozporzadzenie]
+
 Od marca 2025 roku kandydaci nie biegają już toru przeszkód na czas. Test to cztery osobne próby jednego dnia. [^lublin-test]
 
 ## Minimalne wyniki

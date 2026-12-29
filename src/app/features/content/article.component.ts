@@ -56,6 +56,12 @@ const CTA = {
           <a routerLink="/o-nas" class="hover:text-ink underline">Redakcja KursDoPolicji.pl</a> ·
           aktualizacja {{ article().updated | date: 'dd.MM.yyyy' }} · {{ article().minutes }} min
           czytania
+          @if (article().sources.length; as n) {
+            ·
+            <a [routerLink]="[]" fragment="sources" class="hover:text-ink underline"
+              >źródła: {{ n }}</a
+            >
+          }
         </p>
         <app-scene class="mt-6 h-40 overflow-hidden rounded-lg sm:h-52" [name]="article().art" />
 
@@ -182,7 +188,7 @@ const CTA = {
 
         @if (article().sources.length) {
           <section class="border-line mt-12 border-t pt-6 text-sm" aria-labelledby="sources">
-            <h2 id="sources" class="text-base">Źródła</h2>
+            <h2 id="sources" class="scroll-mt-20 text-base">Źródła</h2>
             <ol class="mt-3 list-decimal space-y-2 pl-6">
               @for (s of article().sources; track s.url) {
                 <li [id]="'zrodlo-' + ($index + 1)" class="scroll-mt-20 break-words">
@@ -204,9 +210,10 @@ const CTA = {
               Zasady naboru się zmieniają. Przed złożeniem dokumentów sprawdź ogłoszenie swojej
               jednostki.
             </p>
-            <a routerLink="/o-nas" class="text-accent mt-1 inline-block py-2 underline"
+            <a routerLink="/o-nas" class="text-accent mt-1 mr-4 inline-block py-2 underline"
               >Jak pracujemy i skąd bierzemy fakty</a
             >
+            <a routerLink="/kontakt" class="text-accent inline-block py-2 underline">Zgłoś błąd</a>
           </section>
         }
       </article>

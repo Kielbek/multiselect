@@ -1,9 +1,9 @@
 ---
 slug: komisja-lekarska-do-policji
-title: Komisja lekarska do Policji 2027: wzrost, waga i tatuaże
-description: Jaka wada wzroku przechodzi, co z BMI, astmą i tatuażem oraz jak odwołać się w 14 dni. Według wykazu chorób z 2025 roku.
+title: Komisja lekarska do Policji 2027: wzrok, waga i tatuaże
+description: Jaka wada wzroku przechodzi, co po laserowej korekcji, co z tatuażem i BMI oraz jak odwołać się w 14 dni. Według wykazu chorób z 2025 roku.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 art: lekarz
 topic: nabor
 ---
@@ -24,7 +24,7 @@ Komisja przypisuje Ci jedną z dwóch kategorii: **Z**, czyli zdolny, albo **N**
 
 To skrót dla osób, które nie służyły wcześniej w Policji. [^wykaz-chorob] Dla wracających do służby i dla kontrterrorystów kategorie bywają inne.
 
-> Tabela nie zastąpi badania. O zdolności do służby decyduje tylko komisja. Przy wzroku liczy się też astygmatyzm: dopuszczalna korekcja to najwyżej 2 dioptrie cylindryczne.
+> Tabela nie zastąpi badania. O zdolności do służby decyduje tylko komisja. Przy wzroku liczy się też astygmatyzm: dopuszczalna korekcja to najwyżej 2 dioptrie cylindryczne. Kto ma słaby wzrok w obu oczach i potrzebuje naraz 4 dioptrii sferycznych i 2 cylindrycznych, dostaje N. [^wykaz-chorob]
 
 ## Choroby i wady: co mówi wykaz
 Wykaz ma 119 pozycji. Poniżej jest nasz wybór, a nie cała lista. Kategorie są dla nowych kandydatów do Policji. [^wykaz-chorob]
@@ -79,13 +79,40 @@ Wykaz ma 119 pozycji. Poniżej jest nasz wybór, a nie cała lista. Kategorie s�
 ## Zęby też się liczą
 Kandydat, który stracił ponad połowę zdolności żucia i jej nie uzupełnił, dostaje kategorię N. Nie wystarczy obietnica leczenia. Protezy i implanty liczą się jak własne zęby, jeśli mają zęby naprzeciwko. [^wykaz-chorob] Wizytę u dentysty zaplanuj więc przed komisją.
 
-## Laserowa korekcja wzroku
-Wzrok po zabiegu ocenia się tak samo jak u innych, ale dopiero po co najmniej 6 tygodniach. [^wykaz-chorob] Zaplanuj zabieg przed złożeniem dokumentów, a nie w trakcie rekrutacji.
+## Laserowa korekcja wzroku a Policja
+Korekcja laserowa nie wyklucza ze służby. Wzrok po zabiegu ocenia się tak samo jak u innych, czyli sprawdza się jego ostrość, ale dopiero **po co najmniej 6 tygodniach**. [^wykaz-chorob]
 
-## Tatuaż
-Tatuaż nie jest chorobą i komisja go nie ocenia. Zapisuje tylko jego miejsce, wielkość, wygląd i treść. [^wykaz-chorob] Opisujesz go też w [kwestionariuszu osobowym](/poradniki/dokumenty-do-policji).
+| Wzrok po zabiegu, bez okularów | Kategoria dla kandydata |
+| 0,9–1,0 w każdym oku | Z |
+| Słabszy, ale z niewielką korekcją dochodzi do 0,9–1,0 | Z lub N, decyduje komisja |
+| Oba oczy poniżej 0,5, a korekcja nie daje 0,8 w żadnym | N |
 
-O tym, czy tatuaż przeszkadza w służbie, decyduje komendant. W mundurze nie wolno pokazywać tatuażu na głowie, szyi i dłoniach. [^faq]
+Po korekcji dużej wady komisja sprawdza też widzenie o zmierzchu i reakcję na olśnienie. Nieprawidłowy wynik oznacza u kandydata N. [^wykaz-chorob]
+
+**Jak to zaplanować:**
+1. Zabieg zrób przed złożeniem dokumentów, a nie w trakcie rekrutacji.
+2. Dolicz co najmniej 6 tygodni, a najlepiej więcej, bo wzrok może się jeszcze zmieniać. O termin zapytaj okulistę.
+3. Zachowaj kartę zabiegu i wyniki badania sprzed operacji. Weź je na komisję.
+
+> Nie rób zabiegu tylko dla Policji bez rozmowy z okulistą. Przy niewielkiej wadzie okulary lub soczewki mogą wystarczyć.
+
+## Tatuaże w Policji
+Z tatuażem można dostać się do Policji. Nie jest chorobą i komisja lekarska go nie ocenia. Zapisuje tylko jego miejsce, wielkość, wygląd i treść. [^wykaz-chorob] Decyduje komendant, osobno w każdej sprawie. [^faq]
+
+| Gdzie jest tatuaż | Co mówią zasady |
+| Głowa, szyja, dłonie | W mundurze nie wolno go pokazywać |
+| Przedramię, noga i inne widoczne miejsca | Można go mieć, ale przełożony może kazać zasłonić ten, który godzi w powagę munduru |
+| Miejsce zakryte mundurem | Zasady o wyglądzie w mundurze go nie obejmują, ale i tak wpisujesz go do kwestionariusza |
+
+Podstawa: regulamin musztry w Policji i odpowiedź na stronie Policji. [^musztra] [^gdansk-tatuaze] [^faq]
+
+**Liczy się też treść.** Regulamin mówi o symbolice, formie i treści, które szkodzą wizerunkowi Policji. [^musztra] Tatuaż obraźliwy albo nawołujący do nienawiści może więc być problemem nawet w mniej widocznym miejscu. To nasz wniosek, a nie cytat z przepisu.
+
+**Co zrobić przed złożeniem dokumentów:**
+1. Opisz w [kwestionariuszu osobowym](/poradniki/dokumenty-do-policji) wszystkie tatuaże: miejsce, wielkość, wygląd i treść. [^faq]
+2. Nie pomijaj żadnego. Komisja lekarska i tak wpisze go do orzeczenia.
+3. Masz tatuaż na szyi, dłoni lub głowie? Zapytaj w komórce doboru, zanim zapłacisz za usuwanie albo zakrywanie.
+4. Nowy tatuaż w widocznym miejscu odłóż do końca rekrutacji.
 
 ## Jak przebiega badanie
 - Komisja bada Cię i przegląda dokumentację medyczną. Może wysłać Cię do specjalisty albo zlecić badania. [^komisje]

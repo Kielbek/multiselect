@@ -3,15 +3,23 @@ slug: szkolenie-podstawowe-w-policji
 title: Szkolenie podstawowe w Policji: jak wygląda i jaki jest egzamin
 description: Gdzie się szkolisz, czy musisz mieszkać w szkole i ile punktów daje zaliczenie egzaminu końcowego. Zasady z rozporządzenia z 2025 roku.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 art: szkola
 topic: sluzba
 cta: mini-knowledge
 ---
 Po przyjęciu do służby każdy nowy policjant idzie na szkolenie zawodowe podstawowe. [^ustawa] Wyższe wykształcenie z niego nie zwalnia. [^faq] Jesteś już wtedy w służbie i dostajesz [pensję kursanta](/poradniki/ile-zarabia-policjant).
 
-## Gdzie się odbywa
-Policja szkoli w Akademii Policji w Szczytnie, Centrum Szkolenia Policji w Legionowie oraz szkołach w Słupsku, Katowicach, Pile i Sieradzu. Ma też ośrodki szkolenia w Piasecznie, Lublinie, Gnieźnie i Gdańsku. [^rozwoj]
+## Szkoły Policji w Polsce
+| Rodzaj | Gdzie |
+| Uczelnia | Akademia Policji w Szczytnie |
+| Centrum szkolenia | Legionowo |
+| Szkoły Policji | Słupsk, Katowice, Piła, Sieradz |
+| Ośrodki szkolenia | Piaseczno, Lublin, Gniezno, Gdańsk |
+
+Podstawa: strona Policji o rozwoju zawodowym. [^rozwoj]
+
+**Do szkoły Policji nie zapisujesz się samodzielnie.** Najpierw przechodzisz [rekrutację do Policji](/poradniki/jak-dostac-sie-do-policji), a po przyjęciu komenda kieruje Cię na szkolenie.
 
 ## Życie w szkole
 - **Zakwaterowanie.** Kursanci mieszkają w szkole. Jeśli mieszkasz w pobliżu, komendant szkoły może Cię z tego zwolnić po pisemnej prośbie. [^szkolenia]

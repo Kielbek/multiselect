@@ -3,7 +3,7 @@ slug: stopnie-policyjne
 title: Stopnie policyjne po kolei: od posterunkowego do generała
 description: Wszystkie 17 stopni w Policji w kolejności, sześć korpusów i najkrótszy czas do awansu. Tabela według ustawy o Policji.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 art: stopnie
 topic: sluzba
 cta: mini-knowledge
@@ -35,10 +35,18 @@ Ustawa podaje najkrótszy czas w każdym stopniu. [^ustawa]
 
 Sam upływ czasu nie wystarczy. Liczą się też stanowisko i opinia służbowa. W wyjątkowych sytuacjach awans może przyjść szybciej. [^ustawa]
 
-## Przykład: ile trwa droga do aspiranta
-Policzmy same minimalne okresy z tabeli. Posterunkowy i starszy posterunkowy to razem 2 lata. Trzy stopnie sierżantów to 6 lat. Po ośmiu latach można więc zostać młodszym aspirantem, a po kolejnych trzech aspirantem.
+## Aspirant Policji: jaki to stopień
+Aspirant to stopień między sierżantami a oficerami. Należy do korpusu aspirantów, w którym są cztery stopnie. [^ustawa]
 
-To najkrótsza droga. W praktyce awans zależy też od stanowiska, szkolenia i opinii.
+| Stopień | Najwcześniej po |
+| Młodszy aspirant | 8 latach służby |
+| Aspirant | 11 latach |
+| Starszy aspirant | 14 latach |
+| Aspirant sztabowy | 16 latach |
+
+Lata policzyliśmy sami, dodając najkrótsze okresy z tabeli wyżej, od stopnia posterunkowego. Na przykład dwa pierwsze stopnie to razem 2 lata, a trzy stopnie sierżantów 6 lat. Stąd 8 lat do młodszego aspiranta.
+
+**Czego jeszcze trzeba:** szkolenia aspiranckiego ze zdanym egzaminem, stanowiska, które przewiduje taki stopień, i dobrej opinii służbowej. [^ustawa] To najkrótsza droga, więc w praktyce często trwa dłużej.
 
 ## Co daje przejście do wyższego korpusu
 Pierwszy stopień podoficera, aspiranta i oficera wymaga odpowiednich kwalifikacji zawodowych i stanowiska, które taki stopień przewiduje. [^ustawa]

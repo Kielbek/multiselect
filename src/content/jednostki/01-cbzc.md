@@ -4,7 +4,7 @@ short: CBZC
 title: Jak dostać się do CBZC w 2027: test i wymagania
 description: Nabór do CBZC 2027: co już wiadomo o terminach, test z informatyki i języka, progi punktowe, dokumenty i brak testu sprawności. Ze źródłami.
 published: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-29
 art: cyber
 who: Także osoby spoza Policji
 difference: Test z informatyki zamiast testu sprawności
@@ -155,7 +155,17 @@ CBZC wymienia go wśród etapów naboru. [^cbzc-etapy] Możesz odmówić albo pr
 Komisja lekarska nie ocenia tatuaży. W mundurze nie wolno jednak mieć widocznego tatuażu na głowie, szyi i dłoniach. [^cbzc-info]
 
 ### Czy w CBZC zarabia się więcej?
-Ogłoszenie o naborze nie podaje pensji. Podstawy są takie same jak u innych policjantów i opisuje je poradnik [ile zarabia policjant](/poradniki/ile-zarabia-policjant). Ustawa pozwala też przyznać osobom, które w Policji zapewniają cyberbezpieczeństwo, osobne świadczenie teleinformatyczne. [^cyber-pensje] To możliwość, a nie obietnica, więc o warunki zapytaj w biurze.
+Ogłoszenie o naborze nie podaje pensji. Podstawy są takie same jak u innych policjantów i opisuje je poradnik [ile zarabia policjant](/poradniki/ile-zarabia-policjant). Do pensji może dojść świadczenie teleinformatyczne, opisane niżej.
+
+### Co to jest świadczenie teleinformatyczne?
+To dodatkowe pieniądze dla osób, które zajmują się cyberbezpieczeństwem w instytucjach państwa, także w Policji. [^cyber-pensje]
+
+- **Kto dostaje:** osoby z zadaniami z cyberbezpieczeństwa. Samo miejsce służby nie wystarczy.
+- **Kto decyduje:** kierownik jednostki. Ustawa mówi, że świadczenie „może być przyznane”, więc to nie jest gwarancja.
+- **Na jak długo:** przyznaje się je co roku, na czas wykonywania tych zadań.
+- **Kiedy się je traci:** na przykład po karze dyscyplinarnej albo po nieusprawiedliwionej nieobecności trwającej co najmniej 2 dni.
+
+Podstawa: art. 5 i 7 ustawy. [^cyber-pensje] O kwoty i warunki zapytaj w biurze.
 
 ### Czy z CBZC można potem przejść do innej jednostki?
 Tak, ale trzeba nadrobić pominięte etapy zwykłego naboru, czyli test wiedzy i test sprawności, i uzyskać z nich pozytywny wynik. [^ustawa]
