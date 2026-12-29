@@ -83,6 +83,7 @@ export class SeoStrategy extends TitleStrategy {
       url: this.origin,
       logo: this.origin + '/icons/512.png',
       publishingPrinciples: this.origin + '/o-nas',
+      sameAs: [SITE.tiktok],
     };
     const main = seo.updated
       ? {
