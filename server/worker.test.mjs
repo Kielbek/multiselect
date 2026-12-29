@@ -365,16 +365,17 @@ test('awaria Stripe i poczty daje czytelny błąd i nie zostawia śmieci', async
   assert.equal((await s.rows('login_tokens')).length, 0);
 });
 
-test('bez danych sprzedawcy sprzedaż jest zamknięta', async () => {
-  const closed = await startServer({ operator: null });
-  try {
-    const user = await closed.login('a@b.pl');
-    assert.equal((await user.me()).price.open, false);
-    assert.equal((await user.post('/api/checkout', { terms: true })).status, 503);
-  } finally {
-    await closed.stop();
-  }
-});
+for (const operator of [null, 'Jan Kowalski, ul. Przykładowa 1, 00-001 Warszawa'])
+  test(`sprzedaż jest zamknięta: ${operator ?? 'brak danych sprzedawcy'}`, async () => {
+    const closed = await startServer({ operator });
+    try {
+      const user = await closed.login('a@b.pl');
+      assert.equal((await user.me()).price.open, false);
+      assert.equal((await user.post('/api/checkout', { terms: true })).status, 503);
+    } finally {
+      await closed.stop();
+    }
+  });
 
 test('każda strona treningu jest na liście adresów, które obsługuje worker', () => {
   const routes = readFileSync('src/app/app.routes.ts', 'utf8');

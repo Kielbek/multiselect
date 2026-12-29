@@ -11,6 +11,10 @@ export function owner(env: Env): Owner | null {
     : null;
 }
 
+/** Wpis z przykładu, a nie prawdziwy sprzedawca. */
+export const isSample = (text: string): boolean =>
+  /kowalsk/i.test(text) && /przyk[łl]adow/i.test(text);
+
 const html = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Wstawia dane do gotowej strony. Bez nich strona pokazuje wersję „dane pojawią się wkrótce”. */

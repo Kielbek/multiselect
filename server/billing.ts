@@ -5,7 +5,7 @@ import { terms } from '../src/app/core/legal/terms';
 import { requireUser } from './auth';
 import { ApiError, DAY, Env, json } from './env';
 import { notifyOperator, sendMail } from './mail';
-import { owner } from './owner';
+import { isSample, owner } from './owner';
 
 export const WITHDRAW_DAYS = 14;
 
@@ -29,9 +29,16 @@ const date = (ms: number) =>
     timeStyle: 'short',
   });
 
-/** Bez danych sprzedawcy nie wolno sprzedawać, więc sprzedaż jest wtedy wyłączona. */
-export const salesOpen = (env: Env): boolean =>
-  !!(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET && owner(env)?.phone);
+/** Bez prawdziwych danych sprzedawcy nie wolno sprzedawać, więc sprzedaż jest wtedy wyłączona. */
+export function salesOpen(env: Env): boolean {
+  const seller = owner(env);
+  return !!(
+    env.STRIPE_SECRET_KEY &&
+    env.STRIPE_WEBHOOK_SECRET &&
+    seller?.phone &&
+    !isSample(seller.operator)
+  );
+}
 
 export async function listOrders(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
