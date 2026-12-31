@@ -3,7 +3,7 @@ slug: multiselect-przykladowe-pytania
 title: MultiSelect: przykładowe pytania i zadania do ćwiczeń
 description: Przykładowe zadania przed testem MultiSelect do Policji: synonimy, ciągi, matryce, pamięć i zdania o sobie. Z rozwiązaniami, za darmo i bez konta.
 published: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 art: pytania
 topic: testy
 cta: diagnostic
@@ -15,6 +15,10 @@ Prawdziwe pytania z testu MultiSelect-R nie są publiczne i tutaj ich nie ma. Za
 
 Odpowiedź: **zwięzły**. „Obszerny” to antonim i typowa pułapka. Więcej przykładów jest w poradniku [synonimy i antonimy](/poradniki/synonimy-i-antonimy).
 
+**Które słowo jest przeciwieństwem słowa „hojny”?** Szczodry, skąpy, bogaty, miły.
+
+Odpowiedź: **skąpy**. „Szczodry” to synonim. „Bogaty” dotyczy majątku, a nie charakteru.
+
 ## 2. Proste zadania z liczbami
 **Jaka liczba jest następna: 3, 6, 11, 18, 27?**
 
@@ -23,6 +27,14 @@ Odpowiedź: **38**. Różnice to 3, 5, 7 i 9, więc następna to 11.
 **Patrol przejechał 45 km w 50 minut. Ile przejedzie w 20 minut, jeśli utrzyma tempo?**
 
 Odpowiedź: **18 km**. W 10 minut pokonuje 9 km.
+
+**Radiowóz spala 8 litrów na 100 km. Ile spali na trasie 250 km?**
+
+Odpowiedź: **20 litrów**. Sto kilometrów to 8, więc dwieście to 16, a pięćdziesiąt to 4.
+
+**W komisariacie służy 40 osób, z czego 30 procent to kobiety. Ilu jest mężczyzn?**
+
+Odpowiedź: **28**. Kobiet jest 12. Pytanie jest o mężczyzn, a liczba 12 zwykle czeka wśród odpowiedzi jako pułapka.
 
 ## 3. Wnioskowanie
 **Każdy ratownik umie pływać. Tomek umie pływać. Czy Tomek jest ratownikiem?**
@@ -37,6 +49,8 @@ Odpowiedź: **nie**. Gdyby nim był, byłby sprawny. Tu odpowiedź jest pewna, i
 Znajdź figurę, która pasuje w puste miejsce. KWP w Poznaniu wymienia test matryc wśród metod używanych w badaniu. [^poznan-test]
 
 ![pytanie](grafika-001)
+
+Rozwiązanie: nazwij, co się zmienia, i sprawdź to po kolei w wierszu i w kolumnie. Pełną metodę ma poradnik [matryce i ciągi figur](/poradniki/matryce-i-ciagi-figur).
 
 ## 5. Pamięć
 Przeczytaj raz, zasłoń tekst i odpowiedz na pytania.
@@ -67,6 +81,13 @@ W teście są też pytania osobowościowe. [^poznan-test] Mogą brzmieć na przy
 - Kiedy się zdenerwuję, umiem się powstrzymać przed wybuchem.
 
 Tu nie ma klucza do nauczenia. Pierwsze i trzecie zdanie pytają o to samo innymi słowami. Kto odpowiada szczerze, odpowie podobnie. KWP w Poznaniu pisze wprost: nie wybielaj się. [^poznan-test]
+
+### Jak odpowiadać na takie zdania
+1. Przeczytaj raz i pomyśl o zwykłym tygodniu, a nie o najlepszym dniu.
+2. Zaznacz pierwszą szczerą odpowiedź.
+3. Nie wracaj, żeby coś „poprawić”.
+
+Nie szukaj podstępu w każdym zdaniu. Gdy zastanawiasz się, co chce usłyszeć Policja, tracisz czas i łatwiej o sprzeczność. Więcej piszemy w poradniku o [rozmowie z psychologiem](/poradniki/rozmowa-z-psychologiem-policja).
 
 ## 7. Zestaw na 10 minut
 Ustaw stoper i nie zaglądaj na dół. Dziesięć zadań różnego typu, żeby ćwiczyć też przeskakiwanie między nimi.
@@ -116,7 +137,10 @@ Przebieg badania opisuje poradnik [test MultiSelect do Policji](/poradniki/test-
 Około 400, a część z nich ma limit czasu. [^poznan-test]
 
 ### Czy zadania z tej strony pojawią się na teście?
-Nie. Ćwiczą podobny sposób myślenia, ale nie są kopią żadnego testu.
+Nie. Ćwiczą podobny sposób myślenia, ale nie są kopią żadnego testu. Gdyby były, nie byłoby uczciwe ich tu pokazywać.
+
+### Czy można używać kalkulatora?
+Zapytaj na miejscu, zanim zaczniesz. W domu licz w pamięci, bo wtedy brak kalkulatora Cię nie zaskoczy. Szybkie sposoby na procenty pokazuje poradnik [zadania logiczne](/poradniki/zadania-logiczne-do-policji).
 
 ### Które ćwiczyć najpierw?
-Te, w których popełniasz najwięcej błędów. Jeśli nie wiesz które, zacznij od [próbnego testu](/testy).
+Te, w których popełniasz najwięcej błędów. Jeśli nie wiesz które, zacznij od [próbnego testu](/testy). Raport pokaże wynik w każdym dziale, więc od razu zobaczysz najsłabszy.
