@@ -3,7 +3,7 @@ slug: praca-w-policji-bydgoszcz
 title: Praca w Policji Bydgoszcz 2027: nabór i wolne miejsca
 description: W Bydgoszczy na koniec 2026 roku było 159 wolnych miejsc i 118 kandydatów. Zobacz, gdzie złożyć dokumenty, jakie były punkty i gdzie zadzwonić.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-31
 art: bydgoszcz
 topic: miasta
 cta: diagnostic
@@ -22,6 +22,11 @@ Na każdej z tych list było mniej osób niż wolnych miejsc. [^bydgoszcz-listy]
 ## Ile punktów mieli kandydaci
 W grudniu najwyższy wynik to 176 punktów, środkowy 136, a najniższy 95. [^bydgoszcz-listy] Zobacz [porównanie komend](/poradniki/ile-punktow-do-policji).
 
+### Co się stało od wiosny do zimy
+Wakatów ubywało: 262 w kwietniu, 206 w lipcu, 134 we wrześniu. W grudniu było ich znów więcej, 159. [^bydgoszcz-listy] Komenda podaje, że liczba miejsc odpowiada stanowi z pierwszego dnia miesiąca, w którym jest przyjęcie. [^bydgoszcz-nabor]
+
+Dla Ciebie znaczy to dwie rzeczy. Liczby z tej strony szybko się starzeją. A o wakaty najlepiej pytać na początku miesiąca, w którym chcesz zacząć służbę.
+
 ## Rozkład grudniowych wyników
 | Punkty | Ile osób ze 118 |
 | 120 lub więcej | 100 |
@@ -36,6 +41,18 @@ Uwaga: nie w Komendzie Wojewódzkiej. Dokumenty przyjmują kadry **komend miejsk
 
 W podaniu wpisz jednostkę, w której chcesz służyć. Na miejscu pokaż dowód. [^bydgoszcz-etapy] Zobacz [listę dokumentów](/poradniki/dokumenty-do-policji).
 
+### Ułóż dokumenty w tej kolejności
+Komenda prosi, żeby teczka była ułożona tak: [^bydgoszcz-etapy]
+
+1. podanie z nazwą wybranej jednostki,
+2. kwestionariusz, tylko części A i B,
+3. kopie świadectw i dyplomów,
+4. kopie świadectw pracy lub służby,
+5. kopia dokumentu wojskowego, jeśli jesteś w ewidencji,
+6. inne kopie, jeśli wymagają ich przepisy.
+
+Oryginały trzymaj osobno, bo pokazujesz je tylko do wglądu. Chcesz do oddziału prewencji w Bydgoszczy? Papiery też składasz w komendzie miejskiej lub powiatowej. [^bydgoszcz-nabor]
+
 ## Gdzie zadzwonić
 Infolinia dla kandydatów: **477 210 997**, od poniedziałku do piątku w godzinach 8.00–15.00. [^bydgoszcz-infolinia]
 
@@ -44,6 +61,32 @@ Infolinia dla kandydatów: **477 210 997**, od poniedziałku do piątku w godzin
 | Toruń | 47 754 21 90 |
 | Włocławek | 47 753 51 22 |
 | Grudziądz | 47 754 32 19 |
+
+### Telefony w powiatach
+Mniejsze komendy mają własne numery: [^bydgoszcz-infolinia]
+
+| Komenda powiatowa | Telefon |
+| Inowrocław | 47 752 53 49 |
+| Świecie | 47 752 25 04 |
+| Nakło nad Notecią | 47 752 32 06 |
+| Brodnica | 47 754 42 35 |
+| Chełmno | 47 754 42 48 |
+| Tuchola | 47 752 62 04 |
+| Aleksandrów Kujawski | 47 753 82 30 |
+| Lipno | 47 753 86 14 |
+
+Zapytaj krótko: „Czy na najbliższe przyjęcie macie wolne miejsce i czy ktoś już na nie czeka?”. To dużo więcej mówi niż ogólna liczba wakatów w województwie.
+
+### Zanim zaczniesz: trzy progi zamiast rankingu
+Przy dużej liczbie wakatów zmienia się sposób przygotowań. Najpierw zadbaj, żeby niczego nie oblać.
+
+| Próba | Minimum, żeby zaliczyć |
+| Rzut piłką 3 kg | 4,5 m |
+| Siady w 30 sekund | 14 |
+| Bieg ze zmianą kierunku | 33 sekundy |
+| Bieg z obieganiem stojaków | 19 odcinków |
+
+Tak podaje komenda. [^bydgoszcz-etapy] Same minima dają po 8 punktów, czyli równo 32. Nie zostawia to marginesu na błąd, dlatego trenuj co najmniej o dwa szczeble wyżej. Test wiedzy nie ma progu, ale punkty z niego pomogą, gdy do Twojej komendy zgłosi się ktoś jeszcze z dobrym wynikiem.
 
 ## Gdzie odbywają się badania
 Badanie psychologiczne prowadzą psychologowie w Komendzie Wojewódzkiej w Bydgoszczy. Po negatywnym wyniku do kolejnego naboru możesz stanąć po 4 miesiącach. [^bydgoszcz-etapy]
@@ -62,6 +105,8 @@ Po szkoleniu możesz dostać [świadczenie mieszkaniowe](/poradniki/swiadczenie-
 | Włocławek | 930 zł |
 | Grudziądz | 900 zł |
 
+W powiatach nakielskim, żnińskim, chełmińskim i włocławskim to też 930 zł, a w pozostałych 900 zł. Powiat bydgoski ma stawkę Bydgoszczy, a toruński Torunia. [^mieszkaniowe] Różnica między najwyższą a najniższą kwotą to tylko 180 zł. W tym województwie lepiej więc wybierać komendę według dojazdu i wolnych miejsc niż według dodatku.
+
 ## Najbliższe terminy
 Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^terminy] Sprawdź, [ile trwa rekrutacja](/poradniki/terminy-przyjec-do-policji-2027).
 
@@ -71,12 +116,26 @@ Przyjęcia w 2027 roku zaplanowano na 15 czerwca, 29 września i 30 grudnia. [^t
 3. Skup się na progach: 32 punkty ze sprawności i 36 z rozmowy.
 4. Nie odpuszczaj badania psychologicznego. To ono, a nie punkty, zatrzymuje kandydata, gdy miejsc jest dużo.
 
+### Duże miasto czy powiat
+Dwie zmyślone osoby mają po 125 punktów.
+
+- **Pierwsza chce tylko do Bydgoszczy.** Jeśli do tej samej komendy startują osoby z wynikiem 140 lub wyższym, będzie za nimi. W grudniu takich wyników było 47 na liście. [^bydgoszcz-listy]
+- **Druga zgadza się na powiat obok.** Tam może nie być nikogo przed nią, więc te same punkty wystarczą.
+
+Zgoda na inną jednostkę to jednak zobowiązanie. Zanim ją zaznaczysz, przejedź tę trasę rano i wieczorem. Będziesz ją pokonywać także po nocnej służbie.
+
 ## Częste pytania o nabór w Bydgoszczy
 ### Czy wystarczy zaliczyć etapy, żeby dostać się do Policji?
 Tak wynika z liczb z 2026 roku dla całego województwa. Nie ma jednak gwarancji co do konkretnej komendy ani następnego roku.
 
 ### Mieszkam w Toruniu. Czy muszę jechać do Bydgoszczy?
 Dokumenty złożysz w Toruniu. Na badanie psychologiczne pojedziesz do Bydgoszczy. [^bydgoszcz-etapy]
+
+### Co, jeśli obleję test sprawności?
+Komenda pisze, że czekasz 14 dni od zakończenia postępowania i zaczynasz od nowa. [^bydgoszcz-etapy] Wykorzystaj ten czas na jedną, najsłabszą próbę. [Plan treningu](/poradniki/test-sprawnosci-fizycznej-policja) znajdziesz w osobnym poradniku.
+
+### Kto będzie na rozmowie?
+Od dwóch do czterech osób, w tym ktoś z doboru i policjant służby prewencyjnej. [^bydgoszcz-etapy]
 
 ### Czy 95 punktów to dobry wynik?
 To najniższy wynik na liście z grudnia. Osoba z takim wynikiem zaliczyła wszystko, ale przy mniejszej liczbie wakatów byłaby na końcu kolejki.

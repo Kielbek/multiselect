@@ -714,5 +714,17 @@
   "program-szp-szkoly": {
     "name": "Decyzja nr 305 Komendanta Głównego Policji z 7 września 2026 r.: gdzie prowadzi się szkolenie podstawowe (Dz.Urz. KGP 2026 poz. 92)",
     "url": "https://edziennik.policja.gov.pl/DU_KGP/2026/92/akt.pdf"
+  },
+  "ksp-strona": {
+    "name": "Komenda Stołeczna Policji: strona główna, jednostki i statystyka z 23 grudnia 2026 r.",
+    "url": "https://ksp.policja.gov.pl/"
+  },
+  "katowice-kontakt": {
+    "name": "KWP w Katowicach: Rekrutacja, kontakt i godziny",
+    "url": "https://slaska.bip.policja.gov.pl/KWK/rekrutacja-do-sluzby-w"
+  },
+  "szczecin-dalej": {
+    "name": "KWP w Szczecinie: Co dalej po postępowaniu kwalifikacyjnym",
+    "url": "https://zachodniopomorska.policja.gov.pl/sz/praca-w-policji/dobor-do-sluzby-w-policji/71554,CO-DALEJ-PO-POSTEPOWANIU-KWALIFIKACYJNYM.html"
   }
 }
