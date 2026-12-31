@@ -706,5 +706,13 @@
   "podcast-kryminalny": {
     "name": "Policja.pl: Z policjantem służby kryminalnej, część 2, zapis podcastu",
     "url": "https://www.policja.pl/download/1/39507/zpolicjantemsluzbykryminalnej-czes2transkrypcja.pdf"
+  },
+  "program-szp": {
+    "name": "Program szkolenia zawodowego podstawowego, decyzja nr 276 Komendanta Głównego Policji (Dz.Urz. KGP 2023 poz. 81)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2023/81/akt.pdf"
+  },
+  "program-szp-szkoly": {
+    "name": "Decyzja nr 305 Komendanta Głównego Policji z 7 września 2026 r.: gdzie prowadzi się szkolenie podstawowe (Dz.Urz. KGP 2026 poz. 92)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2026/92/akt.pdf"
   }
 }
