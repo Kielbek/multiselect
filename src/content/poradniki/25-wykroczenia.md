@@ -3,7 +3,7 @@ slug: wykroczenia-kary-i-srodki-wychowawcze
 title: Wykroczenie a przestępstwo: różnice, kary i przykłady
 description: Czym różni się wykroczenie od przestępstwa, kiedy kradzież to już przestępstwo i jakie grożą kary. Tabela, przykłady i przepisy z obu kodeksów.
 published: 2026-12-24
-updated: 2026-12-29
+updated: 2026-12-31
 art: wykroczenia
 topic: testy
 cta: mini-knowledge
@@ -59,6 +59,26 @@ Zaraz po ujawnieniu wykroczenia decyduje o tym policjant, który je ujawnił. Na
 
 Za część wykroczeń drogowych grzywna może wynieść do 30 000 zł. Dotyczy to na przykład jazdy autem po użyciu alkoholu.
 
+## Wykroczenia, które spotkasz najczęściej w nauce
+| Zachowanie | Artykuł |
+| Hałas w nocy, zakłócanie spokoju | 51 |
+| Fałszywe wezwanie służb, blokowanie numeru alarmowego | 66 |
+| Wprowadzenie policjanta w błąd co do nazwiska | 65 |
+| Spowodowanie zagrożenia na drodze | 86 |
+| Za szybka jazda | 92a |
+| Kradzież do 800 zł | 119 |
+| Zniszczenie rzeczy do 800 zł | 124 |
+| Zaśmiecanie | 145 |
+
+Za zaśmiecanie grzywna wynosi co najmniej 500 zł, a za prędkość przekroczoną o ponad 30 km/h co najmniej 800 zł. [^kw]
+
+## Mandat: rodzaje i terminy
+- **Kredytowany.** Zwykły mandat z pokwitowaniem. Na zapłatę jest 7 dni.
+- **Gotówkowy.** Dla osób, które są w Polsce tylko czasowo albo nie mają stałego miejsca pobytu. Płaci się od razu.
+- **Zaoczny.** Zostawiony na przykład za wycieraczką. Na zapłatę jest 14 dni.
+
+Zwykły mandat może mieć do 500 zł, a gdy jeden czyn łamie kilka przepisów, do 1000 zł. W ruchu drogowym jest to do 5000 i 6000 zł. Policjant ma na mandat 60 dni od ustalenia sprawcy. Podstawa: art. 96–98. [^kpw]
+
 ## Trzy przykłady
 **Pouczenie.** Starsza osoba przechodzi na czerwonym świetle na pustej ulicy i przeprasza. Policjant może zakończyć sprawę rozmową.
 
@@ -105,6 +125,15 @@ Tak. Policjant musi o tym prawie pouczyć, a sprawa trafia potem do sądu. [^kpw
 
 ### Czy mandat przekreśla szanse na służbę w Policji?
 Nie z góry. To nie wyrok za przestępstwo. Zobacz [wymagania do Policji](/poradniki/wymagania-do-policji).
+
+### Co, jeśli nie zapłacę mandatu?
+Pieniądze może ściągnąć urząd skarbowy. Przy mandacie zaocznym sprawa trafia do sądu. [^kpw]
+
+### Czy pouczenie widać w rejestrze karnym?
+Nie jest karą, więc nie ma wyroku, który można by tam wpisać.
+
+### Od czego zacząć naukę?
+Od pierwszej tabeli i czterech kar. Potem dodaj granicę 800 zł, wiek 17 lat i terminy.
 
 ### Co grozi osobie, która ma 16 lat?
 Nie odpowiada według Kodeksu wykroczeń. [^kw] Jej sprawą może zająć się sąd rodzinny.

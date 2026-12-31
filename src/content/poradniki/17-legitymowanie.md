@@ -3,7 +3,7 @@ slug: legitymowanie-i-zatrzymanie
 title: Legitymowanie i zatrzymanie: przepisy do testu wiedzy
 description: Co policjant musi powiedzieć przy legitymowaniu, jakie dokumenty wystarczą i kiedy mija 48 godzin zatrzymania. Z podstawą prawną.
 published: 2026-12-24
-updated: 2026-12-28
+updated: 2026-12-31
 art: dowod
 topic: testy
 cta: mini-knowledge
@@ -27,6 +27,21 @@ Te dwa uprawnienia warto znać dokładnie, bo łatwo w nich pomylić terminy i k
 
 Pełna lista jest w § 4 rozporządzenia. [^legitymowanie]
 
+Są też trzy szczegóły, o które łatwo zapytać: [^legitymowanie]
+
+- Kogo policjant **zna osobiście**, tego nie musi legitymować.
+- Osobę w aucie i jej pasażerów może poprosić o wyjście z pojazdu, jeśli wymaga tego bezpieczeństwo.
+- Gdy z tego samego powodu legitymuje kilka osób stojących obok siebie, może przedstawić się raz do wszystkich. Dotyczy to policjanta w mundurze.
+
+## Co trafia do notatki
+| Dane | Co się wpisuje |
+| Okoliczności | Data, czas, miejsce i przyczyna |
+| Osoba | Imię, nazwisko i adres |
+| Numer | PESEL, a gdy go nie ma: data i miejsce urodzenia, imiona rodziców i nazwisko rodowe matki |
+| Dokument | Rodzaj i cechy dokumentu albo inny sposób ustalenia tożsamości |
+
+Podstawa: § 7 rozporządzenia. [^legitymowanie]
+
 ## Dwa przykłady z ulicy
 **Przykład pierwszy.** Ktoś zgłasza kradzież i opisuje osobę w czerwonej kurtce. Policjantka zatrzymuje na chwilę przechodnia w takiej kurtce. Podaje stopień, imię, nazwisko i powód: zgodność z rysopisem. To prawidłowe legitymowanie.
 
@@ -41,6 +56,25 @@ Musi być uzasadnione przypuszczenie, że osoba popełniła przestępstwo, i jes
 - są podstawy do trybu przyspieszonego.
 
 Osobno ustawa o Policji pozwala zatrzymać kogoś, kto w oczywisty sposób bezpośrednio zagraża życiu, zdrowiu lub mieniu. [^ustawa]
+
+### Przemoc w domu to osobny przypadek
+Tu są dwie zasady i jedno słowo robi różnicę: [^kpk]
+
+- Policja **może** zatrzymać osobę podejrzaną o przestępstwo z użyciem przemocy wobec kogoś, z kim mieszka, gdy jest obawa, że zrobi to znowu.
+- Policja **zatrzymuje**, czyli musi, gdy użyto broni palnej, noża lub innego niebezpiecznego przedmiotu, a obawa powtórki nadal istnieje.
+
+## Zatrzymanie krok po kroku
+Tak wygląda zatrzymanie kogoś, kto w oczywisty sposób zagraża ludziom lub mieniu: [^legitymowanie]
+
+1. Policjant przedstawia się i podaje przyczynę.
+2. Sprawdza, czy osoba ma broń, niebezpieczne przedmioty albo telefon, i je odbiera.
+3. Legitymuje ją.
+4. Mówi, że jest zatrzymana, że ma wykonywać polecenia i że można użyć środków przymusu lub broni.
+5. Doprowadza ją do jednostki Policji.
+
+Jeśli osoba może mieć przy sobie broń, wszystko zaczyna się od okrzyku „Policja!”, a potem od sprawdzenia. Dopiero później są formalności.
+
+Ustawa dodaje dwie zasady. Zatrzymuje się dopiero wtedy, gdy inne środki nie działają. A kto źle się czuje, dostaje pomoc lekarską. [^ustawa]
 
 ## Terminy, które się mylą
 | Termin | Co oznacza |
@@ -77,11 +111,35 @@ Wzory pouczeń, razem z tłumaczeniami na języki obce, mają być też na stron
 
 Trzy pierwsze to uprawnienia Policji. [^ustawa] Czwarte ma każdy, na podstawie art. 243. [^kpk]
 
+### Kontrola osobista: pięć faktów na test
+1. Przeprowadza ją osoba **tej samej płci** w miejscu, którego nie widzą postronni. Wyjątek to pilna sytuacja, na przykład zagrożenie życia.
+2. Policjant podaje podstawę prawną i przyczynę **bez proszenia**. Przy legitymowaniu podstawę podaje na żądanie.
+3. Kontrolowany może wskazać osobę, która będzie obecna, jeśli nie utrudni to czynności.
+4. Protokół powstaje na żądanie albo wtedy, gdy znaleziono broń lub zakazane rzeczy.
+5. Na koniec jest pouczenie o prawie do zażalenia i protokołu.
+
+Podstawa: art. 15d ustawy. [^ustawa]
+
+## Sprawdź się
+- **Policjant w mundurze legitymuje przechodnia. Czy musi sam pokazać legitymację?** Nie. Sam robi to policjant bez munduru.
+- **Zatrzymanego nie przekazano sądowi po 49 godzinach. Co wtedy?** Trzeba go zwolnić.
+- **Czy ochroniarz w sklepie zatrzymuje złodzieja?** On go ujmuje i musi od razu oddać Policji.
+- **Kto pisze protokół zatrzymania i kto dostaje odpis?** Pisze policjant, a odpis dostaje zatrzymany.
+
 > To materiał do nauki przed testem, a nie porada prawna.
 
 ## Częste pytania
 ### Czy trzeba nosić przy sobie dowód?
 Tożsamość można ustalić też inaczej, na przykład z mObywatela albo z oświadczenia sprawdzonego w bazie. [^legitymowanie]
+
+### Czy nieletniego też można wylegitymować?
+Rozporządzenie nie podaje granicy wieku. [^legitymowanie]
+
+### Kto zawiadamia rodzinę?
+Dzieje się to na żądanie zatrzymanego. [^kpk] Warto więc wyraźnie wskazać osobę.
+
+### Czy można odmówić podania danych?
+Policja ma prawo ustalić Twoją tożsamość. [^ustawa] Odmowa podania danych jest wykroczeniem z art. 65 Kodeksu wykroczeń. [^kw]
 
 ### Gdzie składa się zażalenie na zatrzymanie?
 Do sądu. Na sposób legitymowania zażalenie składa się do prokuratora. [^kpk] [^legitymowanie] To jedna z najczęstszych pomyłek.
