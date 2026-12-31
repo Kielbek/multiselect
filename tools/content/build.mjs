@@ -146,7 +146,11 @@ function parse(dir, name) {
   const asked = blocks.flatMap((b) =>
     b.k === 'questions' ? b.items.flatMap((q) => [q.text, ...q.options, q.why]) : [],
   );
-  const words = [m[2], ...asked].join(' ').split(/\s+/).length;
+  // Kreski tabel, znaczniki i przypisy to nie słowa.
+  const words = [m[2].replace(/\[\^[^\]]+\]|\]\([^)]*\)/g, ' '), ...asked]
+    .join(' ')
+    .split(/\s+/)
+    .filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   return {
     ...meta,
     path: `/${dir}/${meta.slug}`,

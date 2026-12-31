@@ -662,5 +662,49 @@
   "gdansk-tatuaze": {
     "name": "KWP w Gdańsku: Co z tatuażami?",
     "url": "https://pomorska.bip.policja.gov.pl/KPG/sluzba-w-policji/informacje-dla-kandydat/30600,Co-z-tatuazami.html"
+  },
+  "kurs-operacyjny": {
+    "name": "Program kursu dla policjantów wykonujących czynności operacyjno-rozpoznawcze (Dz.Urz. KGP 2024 poz. 44)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2024/44/akt.pdf"
+  },
+  "kurs-dochodzeniowy": {
+    "name": "Program kursu dla policjantów wykonujących czynności dochodzeniowo-śledcze (Dz.Urz. KGP 2026 poz. 52)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2026/52/akt.pdf"
+  },
+  "kurs-technik": {
+    "name": "Program kursu dla techników kryminalistyki (Dz.Urz. KGP 2026 poz. 29)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2026/29/akt.pdf"
+  },
+  "kurs-drogowka": {
+    "name": "Program kursu w zakresie ruchu drogowego (Dz.Urz. KGP 2026 poz. 37)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2026/37/akt.pdf"
+  },
+  "kurs-motocykl": {
+    "name": "Program kursu kierowania motocyklem służbowym (Dz.Urz. KGP 2024 poz. 9)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2024/9/akt.pdf"
+  },
+  "kurs-dzielnicowy": {
+    "name": "Program kursu dla dzielnicowych (Dz.Urz. KGP 2025 poz. 35)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2025/35/akt.pdf"
+  },
+  "kurs-pies": {
+    "name": "Program kursu dla przewodników psów patrolowo-tropiących (Dz.Urz. KGP 2025 poz. 82)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2025/82/akt.pdf"
+  },
+  "kurs-pies-narkotyki": {
+    "name": "Program kursu dla przewodników psów do wyszukiwania narkotyków (Dz.Urz. KGP 2025 poz. 85)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2025/85/akt.pdf"
+  },
+  "kurs-pies-wybuchowe": {
+    "name": "Program kursu dla przewodników psów do wyszukiwania materiałów wybuchowych (Dz.Urz. KGP 2025 poz. 94)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2025/94/akt.pdf"
+  },
+  "kurs-pies-bojowy": {
+    "name": "Program kursu dla przewodników psów bojowych (Dz.Urz. KGP 2025 poz. 87)",
+    "url": "https://edziennik.policja.gov.pl/DU_KGP/2025/87/akt.pdf"
+  },
+  "podcast-kryminalny": {
+    "name": "Policja.pl: Z policjantem służby kryminalnej, część 2, zapis podcastu",
+    "url": "https://www.policja.pl/download/1/39507/zpolicjantemsluzbykryminalnej-czes2transkrypcja.pdf"
   }
 }
