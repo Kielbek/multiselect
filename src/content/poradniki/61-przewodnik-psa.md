@@ -143,6 +143,9 @@ Gdy jest użyty jako środek przymusu, co do zasady tak. Wyjątkiem są między 
 ### Czy na nabór „na przewodnika” można iść z cywila?
 Droga opisana przez Policję zaczyna się od zwykłej rekrutacji i szkolenia podstawowego. [^psy-slaskie]
 
+### Czy alergia na sierść wyklucza?
+Decyduje lekarz. Powiedz o niej, zanim zgłosisz się na kurs.
+
 ### Jak długo pies pracuje?
 Najczęściej kilka lat. Po 9. urodzinach może przejść na emeryturę. [^ustawa] Gdy kończy służbę, najczęściej zostaje z przewodnikiem. [^psy-pomorskie]
 

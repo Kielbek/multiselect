@@ -3,7 +3,7 @@ slug: ile-punktow-do-policji
 title: Ile punktów trzeba, żeby dostać się do Policji
 description: Policja nie ma stałego progu. Sprawdziliśmy listy rankingowe z czternastu komend z 2026 roku. Zobacz, gdzie wystarczyło 97 punktów, a gdzie trzeba było 160.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-31
 art: ranking
 topic: nabor
 cta: knowledge-exam
@@ -73,6 +73,14 @@ Z wynikiem 140 punktów w Katowicach jesteś wśród 11 procent najlepszych, a w
 
 Nie zapisujemy numerów kandydatów. Listy mają różne daty, więc porównanie pokazuje skalę, a nie dokładny ranking miast.
 
+### Trzy typowe profile
+| Kto | Skąd punkty |
+| Zapisane 100 punktów | 25 z wiedzy, 35 za sprawność, 40 za rozmowę |
+| Zapisane 125 punktów | 32 z wiedzy, 45 za sprawność, 48 za rozmowę |
+| Zapisane 150 punktów | 37 z wiedzy, 52 za sprawność, 53 za rozmowę, 8 za magistra |
+
+To nasze przykłady, a nie dane prawdziwych osób. Widać na nich, że wysoki wynik nie wymaga rekordu w jednej rzeczy. Wystarczy być dobrym we wszystkich trzech.
+
 ## Skąd biorą się punkty
 | Etap | Najwyżej | Minimum |
 | Test wiedzy | 40 | Brak |
@@ -83,6 +91,14 @@ Razem to 160 punktów. [^etapy] Do tego dochodzą [punkty za wykształcenie i um
 
 Samo zaliczenie daje najmniej 68 punktów, czyli 32 za sprawność i 36 za rozmowę. Najniższy wynik na listach był dużo wyższy, więc nie licz na samo minimum.
 
+### Dlaczego wyniki różnią się między miastami
+Na poziom listy wpływa kilka rzeczy. Nie znamy ich dokładnego udziału, ale warto je rozumieć:
+
+- **Liczba miejsc.** Gdy jest ich dużo, na liście zostają też osoby z niższym wynikiem.
+- **Praca w okolicy.** Tam, gdzie trudniej o stałą pracę, chętnych bywa więcej.
+- **Kandydaci z poprzednich terminów.** Kto czeka na kolejną listę, podnosi konkurencję.
+- **Data.** Lista z lipca i lista z grudnia w tym samym mieście mogą się mocno różnić.
+
 ## Ile daje 10 punktów
 We Wrocławiu w listopadzie 84 osoby miały co najmniej 120 punktów, a tylko 46 co najmniej 130. [^wroclaw-listy] Dziesięć punktów mogło więc przesunąć kandydata o kilkadziesiąt miejsc.
 
@@ -91,12 +107,33 @@ Najłatwiej zdobyć je w tej kolejności:
 2. **Test sprawności.** Sprawdź [normy i punkty](/poradniki/test-sprawnosci-fizycznej-policja), a potem trenuj najsłabszą próbę.
 3. **Rozmowa.** Przećwicz [typowe pytania](/poradniki/rozmowa-kwalifikacyjna-policja) na głos.
 
+## Jak ustalić swój cel
+1. Znajdź listę swojej komendy w tabeli albo na jej stronie.
+2. Odczytaj środkowy wynik i dodaj do niego 10 punktów. To bezpieczny cel.
+3. Odejmij punkty dodatkowe, które już masz.
+4. Resztę podziel na trzy etapy. Na przykład 135 punktów to 35 z wiedzy, 50 za sprawność i 50 za rozmowę.
+5. Zrób próbny test i zobacz, gdzie brakuje najwięcej.
+
+> Zapas 10 punktów to nasza rada, a nie zasada Policji. Przyda się, gdy jeden etap pójdzie gorzej.
+
+### Co zrobić z wynikiem poniżej środka
+Nie wycofuj się. Osoba z listy, dla której zabrakło miejsca, przechodzi na następną. [^rozporzadzenie] Możesz też od początku wybrać komendę z większą liczbą miejsc albo zgodzić się w kwestionariuszu na inną jednostkę w tym samym województwie.
+
 ## Częste pytania
 ### Czy 120 punktów wystarczy?
 W Katowicach tyle miała ponad połowa listy, a miejsc było więcej niż osób. W Lublinie to wynik z samego dołu. Najpierw sprawdź swoją komendę.
 
 ### Czy można mieć więcej niż 160 punktów?
 Tak, dzięki punktom dodatkowym. W Lublinie i Rzeszowie najlepsi mieli ponad 170.
+
+### Czy 90 punktów to za mało?
+Na sprawdzonych listach nikt nie miał mniej niż 92 punkty. Dziewięćdziesiąt daje więc małe szanse, choć samo w sobie może oznaczać zaliczone etapy. Podnieś najpierw wynik testu wiedzy, bo rośnie najszybciej.
+
+### Czy remis punktów coś zmienia?
+Zapytaj komendę, co decyduje przy równym wyniku.
+
+### Czy wynik widać publicznie?
+Tak, ale pod numerem, bez nazwiska. [^rozporzadzenie] Numer znasz tylko Ty i komenda.
 
 ### Czy lista z zeszłego roku coś mówi o tym?
 Pokazuje poziom, ale nie próg. Liczba miejsc i kandydatów zmienia się przy każdym terminie.

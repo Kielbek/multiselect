@@ -3,7 +3,7 @@ slug: terminy-przyjec-do-policji-2027
 title: Terminy przyjęć do Policji w 2027 roku i ile trwa rekrutacja
 description: 15 czerwca, 29 września i 30 grudnia 2027 r. Sprawdź limit miejsc, kiedy złożyć dokumenty i co się dzieje, gdy zabraknie miejsca.
 published: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-31
 art: terminy
 topic: nabor
 cta: diagnostic
@@ -19,6 +19,16 @@ Ostatni termin w 2026 roku to 30 grudnia. [^terminy]
 
 > To dni rozpoczęcia służby, a nie składania dokumentów. Do tego dnia trzeba mieć za sobą całą rekrutację.
 
+## Co decyduje o Twoim terminie
+Trzy daty są wspólne dla kraju. Na to, czy zdążysz, wpływają jednak cztery rzeczy:
+
+1. **Nabór w Twojej komendzie.** Musi być otwarty i mieć wolne miejsca.
+2. **Terminy testów.** Jedne komendy robią je co tydzień, inne rzadziej.
+3. **Badania.** Komisja lekarska i psycholog mają własne kolejki.
+4. **Punkty.** Na listę wchodzi każdy, kto zaliczył etapy, ale przyjęć jest tyle, ile miejsc. [^rozporzadzenie]
+
+Do badań lekarskich kieruje się osoby z najwyższą liczbą punktów, z uwzględnieniem liczby planowanych przyjęć. [^rozporzadzenie] Słaby wynik testów może więc wydłużyć czekanie, nawet jeśli wszystko jest zaliczone.
+
 ## Kiedy złożyć dokumenty
 Jak najwcześniej. Rekrutacja zaczyna się w dniu, w którym złożysz dokumenty. [^etapy] Dzień przyjęcia jest wspólny, ale datę testów wyznacza Twoja komenda.
 
@@ -33,6 +43,17 @@ Przepisy nie podają jednego czasu. Zależy on od liczby kandydatów, terminów 
 - **Wyniki badań lekarskich.** Komisja może zlecić dodatkowe badania. [^komisje]
 - **Zaliczenie za pierwszym razem.** Powtórka potrafi przesunąć przyjęcie o kilka miesięcy.
 
+### Kolejne kroki od podania do przyjęcia
+| Krok | Od kogo zależy tempo |
+| Dokumenty | Od Ciebie |
+| Test wiedzy i test sprawności | Od kalendarza komendy |
+| Badanie psychologiczne i rozmowa | Od komendy |
+| Komisja lekarska | Od komisji i Twoich badań |
+| Sprawdzenie danych i dostęp do tajemnic | Od Policji i innych urzędów |
+| Lista i przyjęcie | Jeden z trzech terminów |
+
+Kolejność etapów w środku bywa różna. Zapytaj o nią przy składaniu dokumentów.
+
 ## Bezpieczny plan na każdy termin
 Komendy nie podają jednej daty granicznej. To nasza propozycja z zapasem na powtórki i badania.
 
@@ -42,6 +63,13 @@ Komendy nie podają jednej daty granicznej. To nasza propozycja z zapasem na pow
 | 30 grudnia | Do końca lipca | Sierpień i wrzesień | Od września do listopada |
 
 Jeśli czytasz to później, i tak złóż dokumenty. Zaliczone etapy przydadzą się przy następnym terminie.
+
+### Co robić w czasie czekania
+- **Trenuj dalej.** Między testem a przyjęciem może minąć kilka miesięcy.
+- **Nie zmieniaj numeru telefonu.** Jeśli musisz, od razu powiedz o tym komendzie.
+- **Nie zbieraj mandatów.** Dane sprawdza się jeszcze raz przed zatwierdzeniem listy. [^rozporzadzenie]
+- **Odłóż pieniądze.** Przyda się zapas na dojazdy i pierwsze tygodnie szkolenia.
+- **Załatw zęby i zaległe badania.** Potem będzie trudniej o wolny dzień.
 
 ## Gdy coś nie wyjdzie
 Policz, na który termin jeszcze zdążysz:
@@ -58,6 +86,14 @@ O kolejności decyduje suma punktów. Gdy zaliczysz wszystko, ale zabraknie miej
 
 Dlatego warto zebrać więcej niż minimum. Sprawdź [punkty dodatkowe](/poradniki/punkty-dodatkowe-do-policji) i policz wynik w [kalkulatorze](/kalkulator-punktow-policja). Zobacz też, [ile punktów mieli kandydaci](/poradniki/ile-punktow-do-policji) w poszczególnych komendach.
 
+### Przykład: ta sama osoba w dwóch komendach
+Piotr ma 118 punktów i zaliczone wszystkie etapy. W komendzie, gdzie na 159 miejsc jest 118 osób, dostaje się w pierwszym terminie. Tak było w grudniu 2026 roku w Bydgoszczy. [^bydgoszcz-listy] W Lublinie na 51 miejsc było 117 osób, a ostatnia w limicie miała 160 punktów. [^lublin-listy] Tam Piotr czekałby na kolejną listę.
+
+Punkty Piotra są zmyślone, a liczby z komend prawdziwe. Jeśli możesz służyć w kilku miejscach, porównaj je przed złożeniem podania.
+
+### Jak sprawdzić, czy jesteś na liście
+Komenda publikuje na swojej stronie listę z numerami i punktami. Nazwisk na niej nie ma. [^rozporzadzenie] Dlatego zachowaj numer identyfikacyjny z początku rekrutacji. Obecność na liście oznacza zaliczone etapy, a nie jeszcze przyjęcie. O przyjęciu komenda informuje osobno.
+
 ## Ile miejsc ma moja komenda
 Komenda Główna nie podaje stałego podziału na województwa. Limity ustala na bieżąco, według wolnych etatów. [^terminy]
 
@@ -68,8 +104,23 @@ W 2026 roku terminów było więcej. Wrocław na przykład publikował listy na 
 ### Czy 2800 osób to dużo?
 To minimum na cały kraj i cały rok. Średnio około 930 osób na termin. Jak to wygląda w poszczególnych miastach, pokazuje poradnik [ile punktów do Policji](/poradniki/ile-punktow-do-policji).
 
+### Kto wysyła informację o przyjęciu?
+Komenda, w której masz dokumenty. Dlatego podaj aktualny telefon i sprawdzaj też e-mail.
+
+### Czy opłaca się czekać z dokumentami do lata?
+Raczej nie. Kto zacznie zimą, ma w zapasie dwa kolejne terminy. Kto zacznie w sierpniu, liczy już tylko na grudzień.
+
+### Czy w 2028 roku będą podobne terminy?
+Komendant Główny ustala je co roku na nowo i ogłasza w Biuletynie Informacji Publicznej. [^rozporzadzenie]
+
 ### Czy mogę wybrać termin?
 Możesz powiedzieć, na który celujesz. O przyjęciu decydują zaliczone etapy, punkty i wolne miejsca.
+
+### Czy rekrutacja trwa też w wakacje?
+Terminy ustala każda komenda. W lecie część osób ma urlopy, więc badania mogą się przesunąć. Przy przyjęciu 29 września nie zostawiaj ich na sierpień.
+
+### Czy mogę przesunąć przyjęcie na później?
+Kto jest na liście, a z ważnego powodu nie może przyjść w danym terminie, trafia na kolejną listę. Warunkiem jest ważne badanie psychologiczne. [^rozporzadzenie] Zgłoś powód jak najwcześniej.
 
 ### Co z wypowiedzeniem w obecnej pracy?
 Nie składaj go po samym zaliczeniu testów. Poczekaj na potwierdzenie przyjęcia i zapytaj komendę, ile wcześniej je dostaniesz.
