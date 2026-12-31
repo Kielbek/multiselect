@@ -56,6 +56,23 @@ export async function listOrders(env: Env, userId: string) {
   }));
 }
 
+/** Kolory i nazwa jak na stronie. Ikonę Stripe pobiera z publicznego adresu. */
+const checkoutLook = (env: Env): Partial<Stripe.Checkout.SessionCreateParams> => ({
+  branding_settings: {
+    display_name: SITE.name,
+    icon: { type: 'url', url: `${env.SITE_URL}/icons/512.png` },
+    font_family: 'inter',
+    border_style: 'rounded',
+    background_color: '#e8f0ff',
+    button_color: '#1955ad',
+  },
+  custom_text: {
+    submit: {
+      message: `Dostęp włączy się po potwierdzeniu płatności. Masz ${WITHDRAW_DAYS} dni na odstąpienie od umowy.`,
+    },
+  },
+});
+
 export async function checkout(req: Request, env: Env, body: { terms?: unknown }) {
   if (!salesOpen(env)) throw new ApiError(503, 'Sprzedaż PRO jeszcze nie ruszyła.');
   const user = await requireUser(req, env);
@@ -69,27 +86,37 @@ export async function checkout(req: Request, env: Env, body: { terms?: unknown }
     .bind(id, user.id, amount, Date.now())
     .run();
   try {
-    const session = await stripe(env).checkout.sessions.create(
-      {
-        mode: 'payment',
-        locale: 'pl',
-        customer_email: user.email,
-        client_reference_id: id,
-        line_items: [
-          {
-            quantity: 1,
-            price_data: {
-              currency: 'pln',
-              unit_amount: amount,
-              product_data: { name: `${SITE.name}: plan PRO bez limitu czasu` },
+    const params: Stripe.Checkout.SessionCreateParams = {
+      mode: 'payment',
+      locale: 'pl',
+      customer_email: user.email,
+      client_reference_id: id,
+      line_items: [
+        {
+          quantity: 1,
+          price_data: {
+            currency: 'pln',
+            unit_amount: amount,
+            product_data: {
+              name: 'Plan PRO bez limitu czasu',
+              description:
+                'Wszystkie pytania, pełna symulacja 400 pytań i przygotowanie do rozmowy. Płacisz raz.',
             },
           },
-        ],
-        success_url: `${env.SITE_URL}/konto?platnosc=ok`,
-        cancel_url: `${env.SITE_URL}/konto`,
-      },
-      { idempotencyKey: id },
-    );
+        },
+      ],
+      success_url: `${env.SITE_URL}/konto?platnosc=ok`,
+      cancel_url: `${env.SITE_URL}/konto`,
+    };
+    const { sessions } = stripe(env).checkout;
+    const session = await sessions
+      .create({ ...params, ...checkoutLook(env) }, { idempotencyKey: id })
+      .catch((e: unknown) => {
+        if (!(e instanceof Stripe.errors.StripeInvalidRequestError)) throw e;
+        // Wygląd nie może zablokować sprzedaży, np. gdy Stripe nie pobierze ikony.
+        console.error('checkout: wygląd', e);
+        return sessions.create(params, { idempotencyKey: `${id}-prosty` });
+      });
     return json({ url: session.url });
   } catch (e) {
     console.error('checkout', e);

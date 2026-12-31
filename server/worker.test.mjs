@@ -353,6 +353,20 @@ test('raport tygodniowy: raz w poniedziałek o 7, same liczby', async () => {
   assert.doesNotMatch(mail.text, /@b\.pl/);
 });
 
+test('strona płatności ma nasz wygląd, a jego błąd nie blokuje sprzedaży', async () => {
+  const user = await s.login('a@b.pl');
+  assert.equal((await user.post('/api/checkout', { terms: true })).status, 200);
+  const look = s.stripe.sessions.at(-1);
+  assert.ok(look['branding_settings[display_name]']);
+  assert.equal(look['branding_settings[button_color]'], '#1955ad');
+  assert.match(look['branding_settings[icon][url]'], /\/icons\/512\.png$/);
+  s.down.stripeLook = true;
+  assert.equal((await user.post('/api/checkout', { terms: true })).status, 200);
+  const plain = s.stripe.sessions.at(-1);
+  assert.equal(plain['branding_settings[display_name]'], undefined);
+  assert.equal(plain['line_items[0][price_data][unit_amount]'], '9900');
+});
+
 test('awaria Stripe i poczty daje czytelny błąd i nie zostawia śmieci', async () => {
   const user = await s.login('a@b.pl');
   s.down.stripe = true;

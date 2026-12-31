@@ -46,7 +46,7 @@ export async function startServer({
   const stripe = { sessions: [], refunds: [] };
   /** Dane, które „Google” wpisze do tokenu, i ostatnie żądanie o token. */
   const google = { claims: {}, last: null, down: false };
-  const down = { stripe: false, mail: false };
+  const down = { stripe: false, mail: false, stripeLook: false };
   const outbound = async (req) => {
     const url = new URL(req.url);
     const text = await req.text();
@@ -68,6 +68,11 @@ export async function startServer({
         stripe.refunds.push(form);
         return Response.json({ id: 're_1', object: 'refund' });
       }
+      if (down.stripeLook && form['branding_settings[icon][url]'])
+        return Response.json(
+          { error: { type: 'invalid_request_error', message: 'icon' } },
+          { status: 400 },
+        );
       stripe.sessions.push(form);
       return Response.json({ id: 'cs_1', object: 'checkout.session', url: `${site}/test-stripe` });
     }
@@ -208,7 +213,7 @@ export async function startServer({
         ])
           await db.prepare(`DELETE FROM ${t}`).run();
         mails.length = stripe.sessions.length = stripe.refunds.length = 0;
-        down.stripe = down.mail = google.down = false;
+        down.stripe = down.stripeLook = down.mail = google.down = false;
         google.claims = {};
       },
       cron,
