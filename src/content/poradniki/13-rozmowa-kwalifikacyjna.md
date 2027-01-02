@@ -3,7 +3,7 @@ slug: rozmowa-kwalifikacyjna-policja
 title: Rozmowa kwalifikacyjna do Policji 2027: za co są punkty
 description: Cztery oceniane obszary, 60 punktów i próg 36. Sprawdź, co wpisuje do arkusza komisja i jak przygotować odpowiedzi.
 published: 2026-12-24
-updated: 2026-12-27
+updated: 2027-01-02
 art: rozmowa
 topic: nabor
 ---
@@ -104,6 +104,9 @@ Piętnaście kryteriów po 1–4 punkty daje najwyżej 60. [^rozporzadzenie]
 | 3,5 | 53 |
 
 Kilka słabszych odpowiedzi nie przekreśla rozmowy. Bardziej szkodzi odpowiadanie na wszystko ogólnikami, bo wtedy każde kryterium dostaje niską ocenę.
+
+## Próbna rozmowa w aplikacji
+W planie PRO czeka [próbna rozmowa](/rozmowa): 12 pytań, do każdego dopytanie, a na końcu arkusz z tymi samymi piętnastoma kryteriami. Zobaczysz wynik na 60 punktów i trzy rzeczy do poprawy. Ocenę wystawiasz Ty albo osoba, która Cię słucha. Nie robi tego automat.
 
 ## Plan na 7 dni
 | Dzień | Co zrobić |

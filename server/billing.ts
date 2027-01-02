@@ -100,7 +100,7 @@ export async function checkout(req: Request, env: Env, body: { terms?: unknown }
             product_data: {
               name: 'Plan PRO bez limitu czasu',
               description:
-                'Wszystkie pytania, pełna symulacja 400 pytań i przygotowanie do rozmowy. Płacisz raz.',
+                'Wszystkie pytania, pełna symulacja 400 pytań i próbna rozmowa. Płacisz raz.',
             },
           },
         },

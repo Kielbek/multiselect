@@ -132,7 +132,7 @@ export class MobileNavComponent {
   protected readonly more = [
     { path: '/rekrutacja', label: 'Moja rekrutacja', pro: false },
     { path: '/cennik', label: 'Cennik', pro: false },
-    { path: '/rozmowa', label: 'Rozmowa z psychologiem', pro: true },
+    { path: '/rozmowa', label: 'Próbna rozmowa', pro: true },
     { path: '/baza', label: 'Baza pytań', pro: false },
     { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend', pro: false },
     { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów', pro: false },

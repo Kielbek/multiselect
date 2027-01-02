@@ -66,7 +66,7 @@ const APP_ROUTES: Routes = [
   },
   {
     path: 'rozmowa',
-    title: 'Rozmowa z psychologiem',
+    title: 'Przygotowanie do rozmowy',
     canActivate: [featureGuard('interviewPrep')],
     loadComponent: () =>
       import('./features/interview-prep/interview-prep.component').then(
@@ -154,7 +154,7 @@ export const routes: Routes = [
     path: 'cennik',
     data: seo(
       'Cennik: plan darmowy i PRO',
-      'Porównaj darmowy trening z planem PRO: liczba pytań, symulacja na czas, raport par kontrolnych i przygotowanie do rozmowy.',
+      'Porównaj darmowy trening z planem PRO: liczba pytań, symulacja na czas, raport par kontrolnych i próbna rozmowa kwalifikacyjna.',
       'Cennik',
       '/cennik',
     ),

@@ -81,7 +81,7 @@ export class PricingComponent {
     ['Symulacja na czas, 400 pytań', 'nie', 'tak'],
     ['Raport par kontrolnych', '2 pary', 'wszystkie'],
     ['Eksport i wydruk raportu', 'nie', 'tak'],
-    ['Przygotowanie do rozmowy', 'nie', 'tak'],
+    ['Próbna rozmowa kwalifikacyjna', 'nie', 'tak'],
     ['Poradniki', 'wszystkie', 'wszystkie'],
   ];
 }

@@ -29,8 +29,8 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
     text: 'Zapiszesz raport do pliku JSON albo go wydrukujesz.',
   },
   interviewPrep: {
-    title: 'Przygotowanie do rozmowy jest w planie PRO',
-    text: 'Lista tematów do przemyślenia połączona z Twoimi ostatnimi sprzecznościami.',
+    title: 'Próbna rozmowa jest w planie PRO',
+    text: 'Przećwiczysz pytania z dopytaniami i ocenisz się w 15 kryteriach z urzędowego arkusza. Dostaniesz też listę tematów na rozmowę z psychologiem.',
   },
 };
 

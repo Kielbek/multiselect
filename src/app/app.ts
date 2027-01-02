@@ -356,7 +356,7 @@ export class App {
         { path: '/pulpit', label: 'Pulpit' },
         { path: '/testy', label: 'Testy' },
         { path: '/powtorki', label: 'Powtórki' },
-        { path: '/rozmowa', label: 'Rozmowa', pro: true },
+        { path: '/rozmowa', label: 'Próbna rozmowa', pro: true },
         { path: '/baza', label: 'Baza pytań' },
       ],
     },

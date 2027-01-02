@@ -56,7 +56,7 @@ export const PRO_BENEFITS = [
   'Cała baza pytań i własne ustawienia treningu',
   'Próbne testy wiedzy z nowymi pytaniami, ćwiczenie po temacie i symulacje na czas',
   'Pełny raport par kontrolnych i powtórki błędów',
-  'Eksport raportu i przygotowanie do rozmowy',
+  'Próbna rozmowa kwalifikacyjna i eksport raportu',
 ];
 
 export const daysTo = (n: number): string =>

@@ -5,6 +5,7 @@ import { QuestionBankService } from '../../core/services/question-bank.service';
 import { StorageService } from '../../core/services/storage.service';
 import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { answerLabel } from '../../shared/ui/format';
+import { MockInterviewComponent } from './mock-interview.component';
 
 const GROUPS = [
   {
@@ -98,90 +99,117 @@ const isIdList = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x ===
 
 @Component({
   selector: 'app-interview-prep',
-  imports: [EmptyStateComponent],
+  imports: [EmptyStateComponent, MockInterviewComponent],
   template: `
     <div class="page max-w-4xl space-y-5">
       <header>
-        <h1 class="text-2xl">Rozmowa z psychologiem</h1>
-        <p class="text-muted mt-2">
-          Ta lista pomaga przypomnieć sobie fakty i przykłady. Nie zawiera gotowych odpowiedzi, bo
-          wyuczone kwestie trudno utrzymać w rozmowie.
-        </p>
-        <p class="mt-3 text-sm font-medium tabular-nums" aria-live="polite">
-          Gotowe: {{ done().length }} z {{ total }}
-        </p>
+        <h1 class="text-2xl">Przygotowanie do rozmowy</h1>
+        <div class="tabs mt-3" role="group" aria-label="Rodzaj rozmowy">
+          <button
+            type="button"
+            class="tab"
+            [attr.aria-pressed]="view() === 'board'"
+            (click)="view.set('board')"
+          >
+            Kwalifikacyjna
+          </button>
+          <button
+            type="button"
+            class="tab"
+            [attr.aria-pressed]="view() === 'psychologist'"
+            (click)="view.set('psychologist')"
+          >
+            Z psychologiem
+          </button>
+        </div>
       </header>
 
-      <section class="panel" aria-labelledby="topics-title">
-        <h2 id="topics-title" class="text-lg">Tematy z Twoich testów</h2>
-        <p class="text-muted mt-1 text-sm">
-          Pary, w których odpowiedzi się rozjechały. Zastanów się, która jest prawdziwa i jaki
-          przykład ją pokazuje.
-        </p>
-        <ul class="divide-line mt-2 divide-y">
-          @for (t of topics(); track t.id) {
-            <li class="py-3">
-              <p class="text-muted text-sm">{{ t.category }}</p>
-              @for (l of t.lines; track l.text) {
-                <p class="mt-1">
-                  „{{ l.text }}” <span class="text-muted">{{ l.answer }}</span>
-                </p>
-              }
-            </li>
-          } @empty {
-            <li>
-              <app-empty art="chairs">
-                <p class="font-semibold">Nie ma sprzecznych par</p>
-                <p class="text-muted mt-1">
-                  {{
-                    tested()
-                      ? 'W ostatnich podejściach odpowiedzi do siebie pasują.'
-                      : 'Zrób próbny test MultiSelect, a tematy do przemyślenia pojawią się tutaj.'
-                  }}
-                </p>
-              </app-empty>
-            </li>
-          }
-        </ul>
-      </section>
+      <!-- Ukrywamy zamiast usuwać, żeby zmiana zakładki nie przerwała próby. -->
+      <app-mock-interview [class.hidden]="view() !== 'board'" />
 
-      @for (g of groups; track g.title) {
-        <fieldset class="panel min-w-0">
-          <legend class="float-left w-full text-lg tracking-tight font-semibold">
-            {{ g.title }}
-          </legend>
-          <div class="divide-line clear-both divide-y">
-            @for (item of g.items; track item.id) {
-              <label class="flex items-start gap-3 py-3">
-                <input
-                  type="checkbox"
-                  class="accent-accent mt-1 size-4 shrink-0"
-                  [checked]="done().includes(item.id)"
-                  (change)="toggle(item.id)"
-                />
-                <span
-                  >{{ item.text }}<span class="text-muted block text-sm">{{ item.tip }}</span></span
-                >
-              </label>
+      <div class="space-y-5" [class.hidden]="view() !== 'psychologist'">
+        <header>
+          <p class="text-muted">
+            Ta lista pomaga przypomnieć sobie fakty i przykłady. Nie zawiera gotowych odpowiedzi, bo
+            wyuczone kwestie trudno utrzymać w rozmowie.
+          </p>
+          <p class="mt-3 text-sm font-medium tabular-nums" aria-live="polite">
+            Gotowe: {{ done().length }} z {{ total }}
+          </p>
+        </header>
+
+        <section class="panel" aria-labelledby="topics-title">
+          <h2 id="topics-title" class="text-lg">Tematy z Twoich testów</h2>
+          <p class="text-muted mt-1 text-sm">
+            Pary, w których odpowiedzi się rozjechały. Zastanów się, która jest prawdziwa i jaki
+            przykład ją pokazuje.
+          </p>
+          <ul class="divide-line mt-2 divide-y">
+            @for (t of topics(); track t.id) {
+              <li class="py-3">
+                <p class="text-muted text-sm">{{ t.category }}</p>
+                @for (l of t.lines; track l.text) {
+                  <p class="mt-1">
+                    „{{ l.text }}” <span class="text-muted">{{ l.answer }}</span>
+                  </p>
+                }
+              </li>
+            } @empty {
+              <li>
+                <app-empty art="chairs">
+                  <p class="font-semibold">Nie ma sprzecznych par</p>
+                  <p class="text-muted mt-1">
+                    {{
+                      tested()
+                        ? 'W ostatnich podejściach odpowiedzi do siebie pasują.'
+                        : 'Zrób próbny test MultiSelect, a tematy do przemyślenia pojawią się tutaj.'
+                    }}
+                  </p>
+                </app-empty>
+              </li>
             }
-          </div>
-        </fieldset>
-      }
+          </ul>
+        </section>
 
-      <section class="panel">
-        <label for="notes" class="text-lg font-semibold">Notatki</label>
-        <textarea
-          id="notes"
-          rows="6"
-          class="field mt-3"
-          aria-describedby="notes-info"
-          [value]="notes()"
-          (input)="saveNotes($any($event.target).value)"
-        ></textarea>
-        <p id="notes-info" class="text-muted mt-2 text-sm">
-          Zapisują się tylko w tej przeglądarce.
-        </p>
-      </section>
+        @for (g of groups; track g.title) {
+          <fieldset class="panel min-w-0">
+            <legend class="float-left w-full text-lg tracking-tight font-semibold">
+              {{ g.title }}
+            </legend>
+            <div class="divide-line clear-both divide-y">
+              @for (item of g.items; track item.id) {
+                <label class="flex items-start gap-3 py-3">
+                  <input
+                    type="checkbox"
+                    class="accent-accent mt-1 size-4 shrink-0"
+                    [checked]="done().includes(item.id)"
+                    (change)="toggle(item.id)"
+                  />
+                  <span
+                    >{{ item.text
+                    }}<span class="text-muted block text-sm">{{ item.tip }}</span></span
+                  >
+                </label>
+              }
+            </div>
+          </fieldset>
+        }
+
+        <section class="panel">
+          <label for="notes" class="text-lg font-semibold">Notatki</label>
+          <textarea
+            id="notes"
+            rows="6"
+            class="field mt-3"
+            aria-describedby="notes-info"
+            [value]="notes()"
+            (input)="saveNotes($any($event.target).value)"
+          ></textarea>
+          <p id="notes-info" class="text-muted mt-2 text-sm">
+            Zapisują się tylko w tej przeglądarce.
+          </p>
+        </section>
+      </div>
     </div>
   `,
 })
@@ -190,6 +218,7 @@ export class InterviewPrepComponent {
   private readonly history = inject(HistoryService);
   private readonly bank = inject(QuestionBankService);
 
+  protected readonly view = signal<'board' | 'psychologist'>('board');
   protected readonly groups = GROUPS;
   protected readonly total = GROUPS.reduce((s, g) => s + g.items.length, 0);
   protected readonly done = signal<string[]>(this.storage.read('interview', [], isIdList));

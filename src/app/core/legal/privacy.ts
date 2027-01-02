@@ -25,7 +25,7 @@ export const privacy = ({ operator, email }: Owner): LegalDoc => ({
         'Te dane zapisują się w pamięci przeglądarki i nie są wysyłane na serwer:',
         [
           'odpowiedzi, wyniki, raporty i błędy, także odpowiedzi na pytania o Ciebie,',
-          'daty, wyniki i dokumenty zaznaczone w „Mojej rekrutacji” oraz notatki do rozmowy,',
+          'daty, wyniki i dokumenty zaznaczone w „Mojej rekrutacji” oraz notatki i oceny z próbnej rozmowy,',
           'wybrana komenda, wynik quizu i kalkulatora,',
           'własne pytania wczytane do aplikacji oraz ustawienia, na przykład ciemny motyw.',
         ],
