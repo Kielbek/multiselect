@@ -72,7 +72,7 @@ const COPY: Partial<Record<Feature, { title: string; text: string }>> = {
             </button>
             <p class="text-muted mb-2 text-sm">Demo działa na darmowych pytaniach.</p>
           }
-          <button type="button" class="btn" (click)="dialog.close()">Zostań przy FREE</button>
+          <button type="button" class="btn" (click)="dialog.close()">Zostań przy darmowym</button>
         </div>
       </div>
     </dialog>

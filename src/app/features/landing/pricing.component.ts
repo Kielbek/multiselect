@@ -60,6 +60,11 @@ import STATS from '../../../content/stats.json';
           >{{ account.salesOpen() ? 'Kup PRO' : 'Załóż konto' }}</a
         >
       </div>
+      @if (account.salesOpen()) {
+        <p class="text-muted mt-4 text-sm sm:text-right">
+          Płacisz raz, bez abonamentu. Masz 14 dni na odstąpienie od umowy.
+        </p>
+      }
     </div>
   `,
 })
@@ -80,6 +85,7 @@ export class PricingComponent {
     ['Własny trening: kategorie i długość', 'nie', 'tak'],
     ['Symulacja na czas, 400 pytań', 'nie', 'tak'],
     ['Raport par kontrolnych', '2 pary', 'wszystkie'],
+    ['Błędy z wyjaśnieniem po próbnym teście', '3', 'wszystkie'],
     ['Eksport i wydruk raportu', 'nie', 'tak'],
     ['Próbna rozmowa kwalifikacyjna', 'nie', 'tak'],
     ['Poradniki', 'wszystkie', 'wszystkie'],

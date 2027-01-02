@@ -25,6 +25,8 @@ export const FEATURE_TIER: Record<Feature, Tier> = {
 
 /** Ile par kontrolnych pokazuje raport w planie FREE. */
 export const FREE_PAIR_PREVIEW = 2;
+/** Ile błędów z wyjaśnieniem pokazuje raport w planie FREE. */
+export const FREE_MISTAKE_PREVIEW = 3;
 
 function isPlan(v: unknown): boolean {
   if (typeof v !== 'object' || v === null) return false;

@@ -5,13 +5,18 @@ import { isCorrect } from '../../core/logic/scoring';
 import { CATEGORY_LABELS, PairResult, isGradable } from '../../core/models/question.model';
 import { HistoryService } from '../../core/services/history.service';
 import { PaywallService } from '../../core/services/paywall.service';
-import { FREE_PAIR_PREVIEW, PlanService } from '../../core/services/plan.service';
+import {
+  FREE_MISTAKE_PREVIEW,
+  FREE_PAIR_PREVIEW,
+  PlanService,
+} from '../../core/services/plan.service';
 import { QuestionBankService } from '../../core/services/question-bank.service';
 import { SessionLauncherService } from '../../core/services/session-launcher.service';
-import { PAIR_STATUS, answerLabel, clock, plural } from '../../shared/ui/format';
+import { PAIR_STATUS, answerLabel, clock, plural, questionsLabel } from '../../shared/ui/format';
 import { FigureCellComponent, FigureComponent } from '../../shared/ui/figure.component';
 import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
-import { ProBadgeComponent } from '../../shared/ui/pro-badge.component';
+import { ProOfferComponent } from '../../shared/components/pro-offer.component';
+import STATS from '../../../content/stats.json';
 
 type PairFilter = 'all' | 'contradiction' | 'tension' | 'consistent';
 type TaskFilter = 'wrong' | 'all';
@@ -21,7 +26,7 @@ type TaskFilter = 'wrong' | 'all';
   imports: [
     DatePipe,
     RouterLink,
-    ProBadgeComponent,
+    ProOfferComponent,
     FigureComponent,
     FigureCellComponent,
     EmptyStateComponent,
@@ -37,20 +42,12 @@ type TaskFilter = 'wrong' | 'all';
               {{ given() }} z {{ a.questionIds.length }}
             </p>
           </div>
-          <div class="no-print flex gap-2">
-            <button type="button" class="btn" (click)="exportJson()">
-              Zapisz JSON
-              @if (!pro()) {
-                <app-pro-badge [locked]="true" />
-              }
-            </button>
-            <button type="button" class="btn" (click)="print()">
-              Drukuj
-              @if (!pro()) {
-                <app-pro-badge [locked]="true" />
-              }
-            </button>
-          </div>
+          @if (pro()) {
+            <div class="no-print flex gap-2">
+              <button type="button" class="btn" (click)="exportJson()">Zapisz JSON</button>
+              <button type="button" class="btn" (click)="print()">Drukuj</button>
+            </div>
+          }
         </header>
 
         @if (selfReport()) {
@@ -190,16 +187,9 @@ type TaskFilter = 'wrong' | 'all';
                 }
               </ul>
               @if (hiddenPairs() > 0) {
-                <div
-                  class="bg-sunken no-print mt-2 flex flex-wrap items-center gap-4 rounded-md p-4"
-                >
-                  <p class="mr-auto text-sm">
-                    W pełnym raporcie zobaczysz jeszcze {{ pairsLabel(hiddenPairs()) }}.
-                  </p>
-                  <button type="button" class="btn" (click)="paywall.open('fullReport')">
-                    Pełny raport <app-pro-badge [locked]="true" />
-                  </button>
-                </div>
+                <p class="bg-sunken text-muted no-print mt-2 rounded-md p-4 text-sm">
+                  W pełnym raporcie zobaczysz jeszcze {{ pairsLabel(hiddenPairs()) }}.
+                </p>
               }
             } @else {
               <p class="text-muted mt-2">
@@ -208,14 +198,9 @@ type TaskFilter = 'wrong' | 'all';
             }
           </section>
 
-          <section class="panel" aria-labelledby="profile-title">
-            <h2 id="profile-title" class="flex items-center gap-2 text-lg">
-              Profil samoopisu
-              @if (!pro()) {
-                <app-pro-badge [locked]="true" />
-              }
-            </h2>
-            @if (pro()) {
+          @if (pro()) {
+            <section class="panel" aria-labelledby="profile-title">
+              <h2 id="profile-title" class="text-lg">Profil samoopisu</h2>
               <p class="text-muted mt-1 text-sm">
                 Jak mocno opisujesz u siebie daną cechę. To opis Twoich odpowiedzi, a nie ocena.
               </p>
@@ -235,22 +220,14 @@ type TaskFilter = 'wrong' | 'all';
                   <li class="text-muted">W tej sesji nie było pytań o cechy.</li>
                 }
               </ul>
-            } @else {
-              <p class="text-muted mt-1 text-sm">Zestawienie odpowiedzi w pięciu obszarach.</p>
-              <button type="button" class="btn mt-4" (click)="paywall.open('fullReport')">
-                Zobacz, co obejmuje PRO
-              </button>
-            }
-          </section>
+            </section>
+          }
         }
 
         @if (tasks().length) {
           <section class="panel" aria-labelledby="tasks-title">
-            <h2 id="tasks-title" class="flex items-center gap-2 text-lg">
-              Zadania z kluczem
-              @if (!pro()) {
-                <app-pro-badge [locked]="true" />
-              }
+            <h2 id="tasks-title" class="text-lg">
+              {{ pro() ? 'Zadania z kluczem' : 'Twoje błędy z wyjaśnieniem' }}
             </h2>
             @if (pro()) {
               <div class="tabs no-print mt-3" role="group" aria-label="Filtr zadań">
@@ -271,77 +248,80 @@ type TaskFilter = 'wrong' | 'all';
                   Wszystkie ({{ tasks().length }})
                 </button>
               </div>
-              <ul class="divide-line divide-y">
-                @for (t of visibleTasks(); track t.q.id) {
-                  <li class="py-4">
-                    <p class="font-medium">{{ t.q.text }}</p>
-                    @if (t.q.figure; as figure) {
-                      <app-figure class="my-3 max-w-64" [figure]="figure" />
-                    }
-                    @if (t.q.optionFigures; as figures) {
-                      <ul class="my-3 flex flex-wrap gap-2">
-                        @for (f of figures; track $index) {
-                          <li
-                            class="w-16 rounded-md border p-1 text-center text-xs"
-                            [class]="
-                              $index === t.q.correctIndex
-                                ? 'border-good text-good'
-                                : $index === t.value
-                                  ? 'border-bad text-bad'
-                                  : 'border-line'
-                            "
-                          >
-                            <app-figure-cell class="text-ink" [cell]="f" />{{ 'ABCDEF'[$index] }}
-                          </li>
-                        }
-                      </ul>
-                    }
-                    <p class="mt-1 text-sm">
-                      <span [class]="t.ok ? 'text-good' : 'text-bad'"
-                        >{{ t.ok ? '✓' : '✕' }} {{ label(t.q, t.value) }}</span
-                      >
-                      @if (!t.ok) {
-                        <span class="ml-3"
-                          >Poprawna: <strong>{{ label(t.q, t.q.correctIndex!) }}</strong></span
+            }
+            <ul class="divide-line divide-y">
+              @for (t of visibleTasks(); track t.q.id) {
+                <li class="py-4">
+                  <p class="font-medium">{{ t.q.text }}</p>
+                  @if (t.q.figure; as figure) {
+                    <app-figure class="my-3 max-w-64" [figure]="figure" />
+                  }
+                  @if (t.q.optionFigures; as figures) {
+                    <ul class="my-3 flex flex-wrap gap-2">
+                      @for (f of figures; track $index) {
+                        <li
+                          class="w-16 rounded-md border p-1 text-center text-xs"
+                          [class]="
+                            $index === t.q.correctIndex
+                              ? 'border-good text-good'
+                              : $index === t.value
+                                ? 'border-bad text-bad'
+                                : 'border-line'
+                          "
                         >
+                          <app-figure-cell class="text-ink" [cell]="f" />{{ 'ABCDEF'[$index] }}
+                        </li>
                       }
-                    </p>
-                    <p class="text-muted mt-1 text-sm">{{ t.q.explanation }}</p>
-                  </li>
-                } @empty {
-                  <li class="text-muted py-4">Bez błędów.</li>
-                }
-              </ul>
-            } @else {
-              <p class="text-muted mt-1 text-sm">
-                Lista odpowiedzi z wyjaśnieniami. Błędy: {{ wrongCount() }}.
-                @if (a.preset === 'knowledge-exam') {
-                  W PRO próbny test losuje też nowe pytania z całej bazy.
-                }
+                    </ul>
+                  }
+                  <p class="mt-1 text-sm">
+                    <span [class]="t.ok ? 'text-good' : 'text-bad'"
+                      >{{ t.ok ? '✓' : '✕' }} {{ label(t.q, t.value) }}</span
+                    >
+                    @if (!t.ok) {
+                      <span class="ml-3"
+                        >Poprawna: <strong>{{ label(t.q, t.q.correctIndex!) }}</strong></span
+                      >
+                    }
+                  </p>
+                  <p class="text-muted mt-1 text-sm">{{ t.q.explanation }}</p>
+                </li>
+              } @empty {
+                <li class="text-muted py-4">Bez błędów.</li>
+              }
+            </ul>
+            @if (hiddenMistakes() > 0) {
+              <p class="bg-sunken text-muted no-print mt-2 rounded-md p-4 text-sm">
+                W pełnym raporcie zobaczysz jeszcze {{ mistakesLabel(hiddenMistakes()) }}.
               </p>
-              <button type="button" class="btn mt-4" (click)="paywall.open('fullReport')">
-                Zobacz, co obejmuje PRO
-              </button>
             }
           </section>
         }
 
+        @if (!pro()) {
+          <app-pro-offer class="no-print" heading="Co dalej w PRO" [text]="offer()">
+            <ul class="space-y-2">
+              @for (b of benefits; track b) {
+                <li class="flex gap-2">
+                  <span class="text-blue-200" aria-hidden="true">✓</span>{{ b }}
+                </li>
+              }
+            </ul>
+          </app-pro-offer>
+        }
+
         <div class="no-print flex flex-wrap gap-3">
-          @if (history.weak().length) {
-            <button type="button" class="btn btn-primary" (click)="launcher.weak()">
-              Ćwicz słabe kategorie
-              @if (!pro()) {
-                <app-pro-badge [locked]="true" />
-              }
-            </button>
-          }
-          @if (history.reviewIds().length) {
-            <button type="button" class="btn" (click)="launcher.review()">
-              Powtórz błędy
-              @if (!pro()) {
-                <app-pro-badge [locked]="true" />
-              }
-            </button>
+          @if (pro()) {
+            @if (history.weak().length) {
+              <button type="button" class="btn btn-primary" (click)="launcher.weak()">
+                Ćwicz słabe kategorie
+              </button>
+            }
+            @if (history.reviewIds().length) {
+              <button type="button" class="btn" (click)="launcher.review()">Powtórz błędy</button>
+            }
+          } @else {
+            <a routerLink="/testy" class="btn">Kolejne darmowe ćwiczenie</a>
           }
           <a routerLink="/pulpit" class="btn">Wróć na pulpit</a>
         </div>
@@ -434,9 +414,29 @@ export class ReportComponent {
     return [...map.values()].sort((a, b) => a.ok / a.all - b.ok / b.all);
   });
   protected readonly wrongCount = computed(() => this.tasks().filter((t) => !t.ok).length);
-  protected readonly visibleTasks = computed(() =>
-    this.taskFilter() === 'all' ? this.tasks() : this.tasks().filter((t) => !t.ok),
+  protected readonly visibleTasks = computed(() => {
+    const wrong = this.tasks().filter((t) => !t.ok);
+    if (!this.pro()) return wrong.slice(0, FREE_MISTAKE_PREVIEW);
+    return this.taskFilter() === 'all' ? this.tasks() : wrong;
+  });
+  protected readonly hiddenMistakes = computed(() =>
+    this.pro() ? 0 : Math.max(0, this.wrongCount() - FREE_MISTAKE_PREVIEW),
   );
+
+  /** Zdanie dopasowane do wyniku. Bez straszenia i bez obietnicy, że PRO wystarczy do przyjęcia. */
+  protected readonly offer = computed(() => {
+    const weakest = this.topics()[0];
+    const total = weakest && (STATS.topics as Record<string, number>)[weakest.name];
+    if (weakest && total && weakest.ok < weakest.all)
+      return `Najsłabszy temat w tej próbie: ${weakest.name}. Pełna baza ma na ten temat ${questionsLabel(total)}.`;
+    return `Darmowy plan ma ${questionsLabel(STATS.free)}, a pełna baza ${questionsLabel(STATS.all)}.`;
+  });
+  protected readonly benefits = [
+    'Wszystkie błędy z wyjaśnieniem i wszystkie pary kontrolne',
+    'Powtórka błędów i ćwiczenie jednego tematu',
+    'Próbny test wiedzy z nowymi pytaniami za każdym razem',
+    'Symulacja 400 pytań i próbna rozmowa kwalifikacyjna',
+  ];
 
   protected text(id: string): string {
     return this.bank.get(id)?.text ?? 'Pytanie z usuniętej paczki';
@@ -444,6 +444,10 @@ export class ReportComponent {
 
   protected pairsLabel(n: number): string {
     return plural(n, 'parę', 'pary', 'par');
+  }
+
+  protected mistakesLabel(n: number): string {
+    return plural(n, 'błąd', 'błędy', 'błędów');
   }
 
   protected print(): void {

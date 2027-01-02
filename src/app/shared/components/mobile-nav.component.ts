@@ -71,22 +71,27 @@ import { ProBadgeComponent } from '../ui/pro-badge.component';
             <a routerLink="/konto" [queryParams]="{ tryb: 'nowe' }" class="btn">Załóż konto</a>
           </div>
         }
-        <ul class="divide-line border-line mt-4 divide-y border-t">
-          @for (l of more; track l.path) {
-            <li>
-              <a
-                [routerLink]="l.path"
-                routerLinkActive="text-accent! font-medium"
-                ariaCurrentWhenActive="page"
-                class="flex min-h-12 items-center justify-between gap-3"
-              >
-                {{ l.label }}
-                @if (l.pro && !plan.isPro()) {
-                  <app-pro-badge [locked]="true" />
-                }
-              </a>
-            </li>
-          }
+        @for (g of more; track g.name) {
+          <h3 class="text-muted mt-5 text-sm font-medium">{{ g.name }}</h3>
+          <ul class="divide-line border-line mt-1 divide-y border-y">
+            @for (l of g.links; track l.path) {
+              <li>
+                <a
+                  [routerLink]="l.path"
+                  routerLinkActive="text-accent! font-medium"
+                  ariaCurrentWhenActive="page"
+                  class="flex min-h-12 items-center justify-between gap-3"
+                >
+                  {{ l.label }}
+                  @if (l.pro && !plan.isPro()) {
+                    <app-pro-badge [locked]="true" />
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        }
+        <ul>
           <li class="sm:hidden">
             <button
               type="button"
@@ -130,16 +135,31 @@ export class MobileNavComponent {
     { path: '/poradniki', label: 'Poradniki', icon: 'book' },
   ] as const;
   protected readonly more = [
-    { path: '/rekrutacja', label: 'Moja rekrutacja', pro: false },
-    { path: '/cennik', label: 'Cennik', pro: false },
-    { path: '/rozmowa', label: 'Próbna rozmowa', pro: true },
-    { path: '/baza', label: 'Baza pytań', pro: false },
-    { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend', pro: false },
-    { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów', pro: false },
-    { path: '/quiz-stanowiska-w-policji', label: 'Quiz o stanowiskach', pro: false },
-    { path: '/jednostki', label: 'Jednostki', pro: false },
-    { path: '/o-nas', label: 'O nas', pro: false },
-    { path: '/metodologia', label: 'Metodologia i źródła', pro: false },
+    {
+      name: 'Nauka',
+      links: [
+        { path: '/rozmowa', label: 'Próbna rozmowa', pro: true },
+        { path: '/baza', label: 'Baza pytań', pro: false },
+        { path: '/cennik', label: 'Cennik: darmowy i PRO', pro: false },
+      ],
+    },
+    {
+      name: 'Rekrutacja',
+      links: [
+        { path: '/rekrutacja', label: 'Moja rekrutacja', pro: false },
+        { path: '/nabor-do-policji-wojewodztwa', label: 'Mapa komend', pro: false },
+        { path: '/kalkulator-punktow-policja', label: 'Kalkulator punktów', pro: false },
+        { path: '/quiz-stanowiska-w-policji', label: 'Quiz o stanowiskach', pro: false },
+        { path: '/jednostki', label: 'Jednostki', pro: false },
+      ],
+    },
+    {
+      name: 'O stronie',
+      links: [
+        { path: '/o-nas', label: 'O nas', pro: false },
+        { path: '/metodologia', label: 'Metodologia i źródła', pro: false },
+      ],
+    },
   ];
 
   constructor() {

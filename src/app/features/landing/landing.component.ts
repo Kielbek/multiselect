@@ -6,6 +6,7 @@ import { INTERVALS } from '../../core/logic/study';
 import { DEMO, GUIDES, UNITS } from '../content/content';
 import STATS from '../../../content/stats.json';
 import { questionsLabel } from '../../shared/ui/format';
+import { ProOfferComponent } from '../../shared/components/pro-offer.component';
 import { TryQuestionComponent } from '../content/try-question.component';
 
 const REVIEW_DAYS = INTERVALS.map((_, i) =>
@@ -14,7 +15,7 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
 
 @Component({
   selector: 'app-landing',
-  imports: [IconComponent, RouterLink, TryQuestionComponent],
+  imports: [IconComponent, RouterLink, ProOfferComponent, TryQuestionComponent],
   template: `
     <section class="border-line border-b bg-[#e6eef7] dark:bg-[#172940]">
       <div
@@ -27,8 +28,8 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
             Przygotuj się do<br />testów do Policji
           </h1>
           <p class="text-muted mt-5 max-w-lg text-base leading-relaxed sm:text-lg">
-            Zrób próbny test MultiSelect: 24 zadania na czas. W raporcie sprawdzisz odpowiedzi i
-            zobaczysz, co jeszcze przećwiczyć.
+            Zrób próbny test MultiSelect: 24 zadania na czas. W raporcie zobaczysz wynik i to, co
+            jeszcze przećwiczyć.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
             <button
@@ -72,8 +73,8 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         <div>
           <h2 class="text-3xl">Próbny test wiedzy</h2>
           <p class="text-muted mt-4 max-w-md leading-relaxed">
-            Masz 40 minut na 40 pytań, tak jak podczas naboru. Po teście sprawdzisz odpowiedzi i
-            podstawy prawne.
+            Masz 40 minut na 40 pytań, tak jak podczas naboru. Po teście zobaczysz wynik w każdym
+            temacie i wyjaśnienie trzech błędów.
           </p>
           <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
             <button type="button" class="btn px-5" (click)="launcher.free('knowledge-exam')">
@@ -201,7 +202,27 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
         </figure>
       </div>
     </section>
-    <div class="page grid gap-x-20 gap-y-10 py-12 lg:grid-cols-2 lg:py-16">
+    <div class="page py-12 lg:py-16">
+      <app-pro-offer
+        heading="Darmowy start, PRO na poważne przygotowanie"
+        ownedHeading="Masz plan PRO"
+        text="Najpierw sprawdź się za darmo. PRO kupujesz wtedy, gdy chcesz ćwiczyć dalej."
+      >
+        <div class="grid gap-x-12 gap-y-6 border-t border-white/20 pt-5 md:grid-cols-2">
+          @for (c of plans; track c.name) {
+            <div>
+              <h3 class="text-lg">{{ c.name }}</h3>
+              <ul class="mt-3 space-y-2">
+                @for (i of c.items; track i) {
+                  <li class="flex gap-2 text-blue-100"><span aria-hidden="true">✓</span>{{ i }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </app-pro-offer>
+    </div>
+    <div class="page grid gap-x-20 gap-y-10 pb-12 lg:grid-cols-2 lg:pb-16">
       <section aria-labelledby="guides">
         <h2 id="guides" class="text-2xl">Poradniki</h2>
         <ul class="divide-line border-line mt-5 divide-y border-y">
@@ -258,17 +279,32 @@ const REVIEW_DAYS = INTERVALS.map((_, i) =>
 export class LandingComponent {
   protected readonly launcher = inject(SessionLauncherService);
   protected readonly shortcuts = [
-    { path: '/poradniki/test-multiselect-policja', title: 'Test MultiSelect: jak wygląda' },
     {
       path: '/poradniki/multiselect-przykladowe-pytania',
       title: 'MultiSelect: przykładowe pytania',
     },
-    { path: '/trening-zdarzenia', title: 'Pamięć zdarzeń' },
-    { path: '/poradniki/jak-dostac-sie-do-policji', title: 'Etapy rekrutacji do Policji' },
     { path: '/kalkulator-punktow-policja', title: 'Kalkulator punktów za sprawność' },
     { path: '/nabor-do-policji-wojewodztwa', title: 'Mapa komend i punkty rekrutacji' },
     { path: '/quiz-stanowiska-w-policji', title: 'Które stanowisko do Ciebie pasuje?' },
     { path: '/pulpit', title: 'Twój plan nauki i wyniki' },
+  ];
+  protected readonly plans = [
+    {
+      name: 'Za darmo',
+      items: [
+        'Próbny test MultiSelect i próbny test wiedzy',
+        'Krótkie ćwiczenia z językiem, figurami i pamięcią',
+        'Codzienne powtórki, kalkulator i wszystkie poradniki',
+      ],
+    },
+    {
+      name: 'W PRO także',
+      items: [
+        `Cała baza, ${questionsLabel(STATS.all)}, w tym ${STATS.knowledge} z testu wiedzy`,
+        'Symulacja 400 pytań i próbna rozmowa kwalifikacyjna',
+        'Wszystkie błędy z wyjaśnieniem i powtórka tego, co nie wychodzi',
+      ],
+    },
   ];
   protected readonly demo = DEMO;
   protected readonly knowledge = questionsLabel(STATS.knowledge);
